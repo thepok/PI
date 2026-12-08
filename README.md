@@ -6,7 +6,7 @@ Nobody knows. It is not even known whether the digit 7 appears infinitely
 often. This repository is a research program on exactly that question, with
 every result machine-checked in Lean 4, and it carries a standing prize:
 
-> ## 💰 USD 10,000 for a Lean proof
+> ## 💰 USD 500 for a Lean proof
 >
 > Paid to the first person who submits a pull request proving
 > `Theory.PiDigits.V1`, exactly as stated in
