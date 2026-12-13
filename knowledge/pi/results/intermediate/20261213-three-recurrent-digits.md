@@ -38,6 +38,41 @@ assert all(
 An arbitrarily late hit contradicts the purported two-digit tail. The
 calculation checks the exclusion intervals, not a single digit of π.
 
+
+## A wider set of sufficient hits
+
+For irrational x with a two-digit tail as above, write C = 0.(9e₁)(9e₂)… with bits eᵢ
+and put h = b−a. In hC, after scaling by 10^i, the unprocessed 0/9
+tail contributes floor zero when e_(i+1) = 0 and h−1 otherwise:
+that tail is respectively in (0, 0.1) or (0.9, 1). Subtracting ten
+times the preceding floor gives the ith digit of 9x after the same
+shift as D_h(eᵢ,e_(i+1)) = (10−h)eᵢ + (h−1)e_(i+1).
+
+The permitted adjacent words come from overlapping bit pairs. The
+following exact enumeration leaves **56 forbidden two-digit words**,
+including `15`. Arbitrarily late hits of any of these cylinders by
+9π would suffice. More generally, for each fixed gap h one can use
+a different word outside its own allowed set.
+
+```python
+pairs = {
+    h: {10*((10-h)*u + (h-1)*v) + (10-h)*v + (h-1)*w
+        for u in (0, 1) for v in (0, 1) for w in (0, 1)}
+    for h in range(1, 10)
+}
+forbidden = set(range(100)) - set().union(*pairs.values())
+assert len(forbidden) == 56 and 15 in forbidden
+```
+
+Even a pair of distinct recurrent digits of 9π other than 0 or 9
+whose sum is not 9 suffices: for each h the two available interior
+digits are complementary. These are one-way tests. For instance let
+C have bit blocks 0^k1^k with increasing k. Then C and {C+1/9} have
+the same fractional part after multiplication by 9, but the latter
+has digits 1−eᵢ+e_(i+1) and has three recurrent digits, not two.
+No late hit for π is proved; the multiplier bound below is only
+for the original interval, not this wider collection of targets.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
