@@ -2,9 +2,8 @@
 
 **Does every finite string of digits appear somewhere in π?**
 
-Nobody knows. It is not even known whether the digit 7 appears infinitely
-often. This repository is a research program on exactly that question, with
-every result machine-checked in Lean 4, and it carries a standing prize:
+This is open. Pi Lab develops machine-checked Lean 4 results and
+separately labeled experiments and proof sketches. It carries a standing prize:
 
 > ## 💰 USD 500 for a Lean proof
 >
@@ -28,17 +27,21 @@ Nothing in this repository proves V1. What it contains is the map of where
 the known roads end, and a precise statement of the first thing anyone would
 have to prove to get past them.
 
-## Why this is hard
+## Start here
 
-Every property of π that has ever been proved (irrationality, transcendence,
-the irrationality-exponent bound 7.1032…, the BBP digit-extraction formula,
-Machin-type identities) is also satisfied by numbers whose decimal expansion
-*avoids* a chosen digit string entirely. Such numbers exist in abundance:
-badly approximable, transcendental, and living inside every deleted-digit
-Cantor set. Any proof of V1 therefore needs an input that those numbers do not
-have, and no such input is known. The program here makes that wall explicit,
-theorem by theorem, and reduces the problem to a single named question about
-the intersection of two well-studied sets of real numbers.
+1. **Understand the gap:** read the opening of [FRONTIER.md](FRONTIER.md)
+   for the exact target and the first missing input.
+2. **Pick a smaller target:** can we show that [three distinct digits recur
+   in π](knowledge/pi/results/intermediate/20261213-three-recurrent-digits.md)?
+   The [open problems](knowledge/pi/workstreams/OPEN_PROBLEMS.md) list other targets.
+3. **Avoid repeating a dead end:** read the
+   [attempt ledger](knowledge/pi/workstreams/ATTEMPT_LEDGER.md).
+   The [Ridout route audit](knowledge/pi/results/negative/20261213-ridout-decimal-separator.md)
+   shows why stronger rational-approximation bounds alone do not force a
+   prescribed next word.
+
+The core test is simple: if a number that avoids the target word also
+satisfies your premise, the premise alone cannot prove the desired hit.
 
 ## What is inside
 
