@@ -1080,6 +1080,14 @@ results:
     statement: Finite-prime Ridout bounds plus recurrence of all decimal words up to fixed length k do not force a prescribed word of length k+1.
     does_not_show: Not-proved:any new occurrence result for π or any implication with additional π-specific hypotheses.
     source: knowledge/pi/results/negative/20261213-ridout-decimal-separator.md
+  - id: RIDOUT-WORD-FREQUENCY
+    title: Quantitative rank bound for recurrent words of π
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261213-ridout-word-frequency.md
+    statement: For each fixed base b and length k the (k+1)st-largest k-word count of π is omega(log N); the count also diverges within each dyadic window of starts.
+    does_not_show: 'Not-proved: a prescribed word, three recurrent single decimal digits, positive density, normality or V1.'
+    source: knowledge/pi/results/intermediate/20261213-ridout-word-frequency.md#frequency-bound
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1407,5 +1415,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 6833
+  index_estimated_tokens: 6923
   generated_by: workflows/verification/build_knowledge.py
