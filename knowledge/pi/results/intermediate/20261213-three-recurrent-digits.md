@@ -73,6 +73,34 @@ has digits 1−eᵢ+e_(i+1) and has three recurrent digits, not two.
 No late hit for π is proved; the multiplier bound below is only
 for the original interval, not this wider collection of targets.
 
+
+## A signed test that allows gaps between digits
+
+For the ith digit of 9x after the decimal point, write φᵢ = +1 on
+1,…,4, −1 on 5,…,8, and 0 on 0 or 9. On an eventual two-digit tail
+of x, the digit formula gives φᵢ = σ_h(e_(i+1)−eᵢ), where σ_1=0,
+σ_h=+1 for h=2,…,5, and σ_h=−1 for h=6,…,9. The 00 and 11
+transitions emit the ignored endpoints; the two other transitions
+emit opposite signs. Thus every sum over a consecutive interval of
+starts beyond the tail cutoff has absolute value at most one.
+
+A single signed target for 9π is therefore: for every cutoff find
+a finite interval beyond it with |Σφᵢ| ≥ 2. Equivalently, after
+deleting 0 and 9, the remaining sign sequence has arbitrarily late
+equal consecutive signs. The two offending digits need not be
+adjacent in the original expansion. No such unbounded statement
+is proved here. The [Ridout separator](../negative/20261213-ridout-decimal-separator.md)
+on a two-digit Cantor tail also satisfies the bound of one, so
+the finite-prime Ridout estimates alone do not contradict it.
+
+**Finite check, not recurrence.** If P is the integer from
+[T173's certified 10,015-place interval](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean),
+then `(9*P)//100 == (9*(P+1)-1)//100` determines 10,013
+fractional digits of 9π exactly. At one-based positions 10,011 and
+10,012 it gives `78`, a signed sum of −2. This tests the convention
+and the arithmetic, not the existence of violations beyond every
+cutoff.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
