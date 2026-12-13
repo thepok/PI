@@ -8,6 +8,15 @@ or claim of priority is made here.
 
 - [OpenAI's September manuscript](https://github.com/openai/math/tree/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026)
   reports that π has irrationality exponent 2.
+  [PI's native verification run](https://github.com/thepok/PI/actions/runs/39036618132/job/117407671035)
+  rechecked the pinned upstream proof (`openai/math@1581d4cbdd69a0faf34b2089614fe2a814316a6a`)
+  in Lean 4.34.1. The literal `Real.pi` statements and four axiom
+  reports passed; the only axioms listed are `propext`, `Classical.choice`
+  and `Quot.sound`. The [original archived report and axiom log](../../archive/pi-exponent-native-20261017.zip)
+  were checked against GitHub's SHA-256:
+  `57138fa33a3d9251b72c23ec3642117c714a6c1b6f1e4f4c35f0fe1c2aa6e763`.
+  This records verification in the upstream environment, not a port to
+  PI's toolchain or a digit-occurrence result.
 - [Yu, 3 December, arXiv:2612.06532](https://arxiv.org/abs/2612.06532)
   reports that the base-b irrationality exponent of π is 1. This yields
   restrictions on long constant runs, not lower bounds forcing their
