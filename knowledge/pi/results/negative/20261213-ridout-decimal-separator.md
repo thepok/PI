@@ -122,3 +122,42 @@ all rational polynomials costs zero measure. Thus even the qualitative
 independence of the phase and the other special values does not exclude
 two-digit tails. This does not test quantitative estimates uniform at
 the powers 10^n, nor the full preprint.
+
+## Nonlinear images can be normal even in the same base
+
+A `proof sketch` ruling out another marginal-statistics route: even
+absolute normality of x², or joint equidistribution of several
+nonlinear images, need not imply three recurring decimal digits in x.
+The examples can keep any chosen finite prefix of π and all the
+finite-prime Ridout bounds.
+
+Use a prefixed two-digit Cantor measure μ from the packing argument.
+After affine rescaling it is a non-atomic self-similar measure on
+[0,1]. [Baker–Banaji, Theorem 1.1](https://link.springer.com/article/10.1007/s00208-025-03091-z)
+gives power Fourier decay for every non-affine analytic image of
+this measure; composing the map with the affine rescaling preserves
+its being non-affine. As a concrete example take x² and x³. For
+integers h₀,h₂,h₃ with (h₂,h₃)≠(0,0), the polynomial
+P(x)=h₀x+h₂x²+h₃x³ is non-affine, so P_*μ has decay exponent η>0.
+
+Fix an integer base b≥2. The squared L²(μ) norm of
+Σ_(n≤N) exp(2πi bⁿP(x)) is O(N): the diagonal contributes N, and
+the off-diagonal terms are bounded in total by a constant times
+Σ_(n≥1) n b^(−ηn), using |bⁿ−bᵐ|≥(1−1/b)bⁿ for m<n.
+Chebyshev and Borel–Cantelli give convergence of the normalized
+sum to zero along N=j²; bounded summands and (j+1)²/j²→1 fill
+the gaps. Intersect over the countably many bases and harmonics,
+and with the full-measure Ridout set. In particular (x²,x³) is
+jointly equidistributed under multiplication by bⁿ modulo 1,
+including b=10. More strongly, every weak subsequential limit of
+the empirical orbits of (x,x²,x³) on the torus factors as its
+first-coordinate marginal times Haar measure on the other two
+coordinates: all Fourier coefficients with (h₂,h₃)≠(0,0) vanish.
+
+This also applies to the equal-length allowed block measures above,
+so nonlinear equidistribution can coexist with every shorter word
+recurring while the prescribed longer word is absent from the tail.
+It proves no distribution result for π² or π³. A viable transfer
+needs control of the pure linear harmonics or some other input
+selecting the original decimal target, not stronger distribution
+of nonlinear images alone.
