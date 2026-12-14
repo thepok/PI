@@ -110,3 +110,81 @@ and satisfies all the finite-prime Ridout bounds almost everywhere,
 by the same packing argument. Thus these inputs do not force four
 recurrent mask pairs. This also separates the rank bound from a
 π-specific obstruction to all two-digit tails.
+
+## A sharp fixed comparison: π and 17π
+
+Status: `proof sketch` with an exact finite certificate. For every
+irrational real x, **at least one of x and 17x has three recurring
+decimal digits**. No smaller positive integer can replace 17. This
+does not identify which stream has the third recurring digit.
+
+For an integer m≥1 and zero-based shift i, set c_i=floor(m·{10^i x}).
+If a_i and b_i are the next fractional digits of x and mx, then
+`10 c_i + b_i = m a_i + c_(i+1)`, with carries in {0,…,m−1}.
+Given two allowed digits in each stream, keep every labelled edge
+of this identity on the carry states. If both expansions eventually
+use at most two digits, they give an infinite path in one of these
+graphs. The following self-contained exact check shows that every
+cyclic strongly connected component at m=17 is a simple directed
+cycle, including edge multiplicity. An infinite path therefore
+eventually cycles, contradicting irrationality of x.
+
+```python
+from collections import Counter
+from itertools import combinations
+
+hist = Counter()
+for A in combinations(range(10), 2):
+    for B in combinations(range(10), 2):
+        E = [[] for _ in range(17)]
+        for right in range(17):
+            for a in A:
+                left, b = divmod(17*a + right, 10)
+                if b in B:
+                    E[left].append(right)  # Keep parallel edges.
+        R = [{i, *row} for i, row in enumerate(E)]
+        for k in range(17):
+            for row in R:
+                if k in row:
+                    row.update(R[k])
+        hist.update(sum(i in R[j] for j in row) for i, row in enumerate(E))
+assert hist == {0: 33429, 1: 996}
+```
+
+For m=1,…,9, concatenate single digits 0 and 1 according to an
+aperiodic sequence; the multiplied digits are 0 and m. For
+m=10,…,16, concatenate all-zero blocks and, respectively, the
+blocks shown below in a non-eventually-periodic order. Each product
+fits the same width, including leading zeros, so there is no carry
+between blocks. Both streams use at most two digits.
+
+| m | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|
+| Input block | 01 | 01 | 05 | 0077 | 05 | 02 | 05 |
+| Product block | 10 | 11 | 60 | 1001 | 70 | 30 | 80 |
+
+**Quantitative consequence for π.** Let C₃(z;I) be the third-largest
+single-digit count in positions I of z's fractional expansion. Then
+`max(C₃(π;[0,N)), C₃(17π;[0,N))) = ω(log N)`; the same maximum in
+every window [N,2N) tends to infinity. Indeed a stretch of positions
+with both digits allowed crosses at most 16 component-changing
+edges. Inside each component, an internal run of t>p edges on a
+cycle of period p≤17 gives two equal π factors of length t−p at
+distance p. Yu's Lemma 5.1 gives t≤2p+o(N) uniformly in [N,2N).
+Thus the whole stretch has length at most K(N)=o(N), uniformly
+over the two choices of alphabets. If E is the number of violating
+positions, N−E≤(E+1)K(N), so E tends to infinity. Summing this
+uniform bound over complete dyadic intervals gives E=ω(log N)
+in [0,N). In either interval select the two most frequent digits
+from each stream: E is at most 8(C₃(π;I)+C₃(17π;I)).
+
+For each m<17 the two input blocks above also generate an
+Ahlfors-regular base-10 grid Cantor measure. The [Ridout packing
+separator](../negative/20261213-ridout-decimal-separator.md#a-target-word-separator)
+therefore gives irrational examples satisfying all finite-prime
+Ridout bounds for which both third counts vanish. In this sense
+those arithmetic bounds do not reduce the universal comparator.
+
+The quantitative input is specific to π, but it does not select
+the π branch, a prescribed digit, or a positive density. Searching
+for more comparators does not address that missing selection.

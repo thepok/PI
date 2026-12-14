@@ -87,8 +87,8 @@ data file carries its own provenance note in
 Contributions are accepted under the license of the path they touch.
 
 Cite the repository with GitHub's **Cite this repository** button, generated
-from [`CITATION.cff`](CITATION.cff); a Zenodo DOI is added there at the first
-release.
+from [`CITATION.cff`](CITATION.cff). Include a permalink to the exact Git
+commit used, or cite an archived release when one is available.
 
 ## Papers
 
