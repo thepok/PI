@@ -72,3 +72,41 @@ nonzero (k+2)nd count, when that rank exists. For k=2, a two-digit
 alphabet can therefore supply three recurrent pairs without
 supplying three recurrent digits. A prescribed block still needs
 information selecting that block.
+
+## Recurrence after forgetting which digit changed
+
+The same arithmetic input also constrains the **change masks** of any
+hypothetical two-digit tail of π. In that tail, write c_i=0 if d_i=d_(i+1)
+and c_i=1 otherwise. For each k≥1 the (k+1)st-largest count of length-k
+mask words in the first N tail starts is ω(log N); the same rank tends
+to infinity in each [N,2N) window. In particular at least three of
+`00,01,10,11` must recur in the mask. This is a restriction on a
+two-digit tail, not an exclusion of all such tails.
+
+**Separation even after swapping the two digits.** Let b be the
+base and let the two digits be a and A. Equal k-bit masks at i and i+s
+mean the two underlying digit blocks of length L=k+1 agree, or match
+after swapping a and A throughout. This follows by propagating the
+initial match or mismatch across each shared mask bit. Thus on the
+matched blocks d_(i+s+j)=σ d_(i+j)+c, with (σ,c)=(1,0) or (−1,a+A).
+Write x_i={b^iπ}. The block relation gives
+`|x_(i+s)−σ x_i−c/(b−1)| ≤ 2 b^(−L)` by summing the first L digits
+and bounding the two remaining tails and the truncated constant.
+Consequently q=(b−1)b^i(b^s−σ) is a positive integer divisible by b^i
+and |qπ−p|≤2(b−1)b^(−L) for some integer p. The same denominator
+estimate from [Yu, (5.1)](https://arxiv.org/html/2612.11441v1#S5.SS2)
+gives L≤s+η(i+s) for every η>0 and sufficiently large i+s (choose a
+smaller exponent first to absorb fixed factors). No fixed pair of
+starts can have arbitrarily long mask matches: the q is fixed for
+whichever of the two relations holds and π is irrational. This
+recovers the uniform o(N) separation used above, now for mask words.
+Applying the overlap-graph proof to the binary mask alphabet proves
+the rank bound. No numerical digit sample enters this deduction.
+
+**Stop rule.** Concatenate independent blocks aa and AA in a two-digit
+tail. The mask can only change across block boundaries, so it avoids
+`11` but the underlying base-b grid Cantor measure is Ahlfors regular
+and satisfies all the finite-prime Ridout bounds almost everywhere,
+by the same packing argument. Thus these inputs do not force four
+recurrent mask pairs. This also separates the rank bound from a
+π-specific obstruction to all two-digit tails.
