@@ -188,3 +188,38 @@ those arithmetic bounds do not reduce the universal comparator.
 The quantitative input is specific to π, but it does not select
 the π branch, a prescribed digit, or a positive density. Searching
 for more comparators does not address that missing selection.
+
+## Reciprocal and affine images
+
+`Proof sketch` from Yu's two-sided bound (1.1). For rational u≠0 and
+r, the frequency bound above holds for both z=uπ+r and z=u/π+r,
+in every integer base: the (k+1)st-largest length-k count is ω(log N)
+and tends to infinity in each [N,2N) window. In particular it applies
+to the decimal expansion of 1/π, with no assertion about a prescribed
+digit. These are individual bounds, not a joint digit-distribution
+claim for π and its reciprocal.
+
+Write u=A/C, r=B/C with integers A≠0, B and C>0. To bound a rational
+approximation p/q to z, only p/q in a small fixed neighborhood of z
+need be considered: outside it the desired lower bound tends to zero
+because s_D(q)≤q. In the affine case invert to
+(Cp−Bq)/(Aq); its denominator, before reduction and after choosing
+the sign, is |A|q. In the reciprocal case invert to
+Aq/(Cp−Bq). The absolute denominator is comparable to q since
+Cp/q−B approaches Cz−B≠0. The inverse maps are Lipschitz on the
+chosen neighborhood. Use Yu's denominator-prime bound in the first
+case, but his **numerator-prime** bound in the second: the supported
+prime part of the numerator |A|q is at least s_D(q). The statement
+allows unreduced fractions, so no support is lost to cancellation.
+In either case, applying (1.1) with exponent ε/2 and absorbing fixed
+constants for large q gives |z−p/q|>s_D(q)/q^(2+ε).
+The proof of Lemma 5.1 now works for z in place of π, and the same
+overlap-graph argument gives the stated counts.
+
+**Scope check.** All these individual conclusions hold equally for
+a two-digit replacement x satisfying the [finite-prime
+separator](../negative/20261213-ridout-decimal-separator.md).
+Thus even having the bounds for every rational affine image of x
+and of 1/x does not rule out a two-digit tail of x. The reciprocal
+step in this proof uses numerator control; a denominator-only
+bound on π would not justify that step.
