@@ -101,6 +101,42 @@ fractional digits of 9π exactly. At one-based positions 10,011 and
 and the arithmetic, not the existence of violations beyond every
 cutoff.
 
+## A top-prime test for the Bellard shadow
+
+`proof sketch` (exact finite checks below). [Kim's folded Plouffe–Bellard
+formula](https://hexagonmath.org/2612.00527v1) suggests checking whether an
+explicit large-prime component could select the interval J. Put
+$S_N=2\sum_{k=0}^N k!/(2k+1)!!$. For a prime $q>5$, let
+$h=(q-1)/2$ and $N=h+j<q$ with $j\ge0$, and set
+$B_j=\sum_{i=0}^j 8^{j-i}\binom{2i}{i}$. The $q$-primary component of
+$9\,10^nS_N$ modulo 1 is $R/q$, where $R$ is the least residue
+satisfying
+
+$$
+ R \equiv 18\left(\frac{-2}{q}\right) B_j\,
+            5^{3j}10^{n-3j}\pmod q \qquad(n\ge3j).
+$$
+
+Here the parenthesis is the Legendre symbol. In particular for fixed
+$j$, the component cannot vanish for $q>B_j$ and $q>5$.
+
+Indeed no term before $h$ has $q$ in its denominator, and later
+terms through $N<q$ have exactly one such factor. At $h$,
+Wilson's theorem gives $q\cdot2h!/(2h+1)!!\equiv 2^{h+1}(-1)^h=2\left(\frac{-2}{q}\right)\bmod q$.
+The ratio at step $h+i$ is $(h+i)/(q+2i)\equiv(2i-1)/(4i)$;
+its product through $i$ is $\binom{2i}{i}/8^i$. Summing and
+multiplying by $9\,10^n$ gives the formula. Checked against reduced
+exact rational partial sums in 20,928 cases over primes $7\le q<401$,
+all $0\le j\le h$, and $n-3j\in\{0,1,7\}$.
+
+**Stop rule.** For any cofactor denominator $D$ coprime to $q$, the
+same $q$-component is compatible with every point of the circular grid
+$\{R/q+s/D:0\le s<D\}\bmod1$. For $D\ge15$ this grid hits both J
+and its complement. Even a nonzero, explicit local residue
+therefore does not give a directed hit. Reopen only with joint
+Archimedean control of the other prime components and of the scaled tail
+at unbounded $n$, not with more isolated top-prime residues.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
@@ -109,6 +145,15 @@ digits, and keeps any chosen finite prefix. In particular a finite search
 for hits cannot establish R3-9PI. Continue only with a π-specific input
 that gives a certified late hit in the stated interval for every starting
 cutoff, or with a different restriction on all two-digit tails.
+
+[Xiang's special-value independence preprint](https://hexagonmath.org/2612.02052v1)
+reports a joint algebraic-independence theorem including π (linked Lean
+code not replayed here). Keeping the other generators fixed, their
+field over the algebraic numbers and its algebraic closure are countable.
+An uncountable two-digit continuation family with any finite π prefix
+therefore contains a replacement preserving the joint independence.
+This excludes the qualitative conclusion alone as a route to three
+recurrent digits, not further use of effective analytic inputs.
 
 ## Why a bounded multiplier is not enough
 
