@@ -137,6 +137,38 @@ therefore does not give a directed hit. Reopen only with joint
 Archimedean control of the other prime components and of the scaled tail
 at unbounded $n$, not with more isolated top-prime residues.
 
+**Orbit-level control (proof sketch).** More strongly, for any $Q>1$
+coprime to 10 and residue $R$, a single purely periodic decimal on
+$\{2,3\}$ realizes the entire local orbit $10^n R/Q\bmod 1$, while
+every real shift misses J. A second periodic decimal has that same
+local orbit but hits J at least once per period. Here “local” means the
+component supported on the primes dividing $Q$.
+
+To see both, choose $b=10^p\equiv1\bmod Q$ and let $A$ be the full
+divisor of $b-1$ supported on those primes. Choose $r\equiv1\bmod A$
+large enough to leave $A-1$ free $p$-digit blocks after any prescribed
+leading word. Write $b^r-1=AD$; the geometric sum is $r\bmod\ell$ for
+each prime $\ell\mid Q$, so $\gcd(D,Q)=1$. Make a numerator $C$ whose
+$r p$ digits are the prescribed word followed by 2s. Increment the
+last digit in $m$ of the free blocks, where
+$m=(RD(A/Q)-C)\bmod A$ in $[0,A-1]$. Each increment is $1\bmod A$
+and creates no carry. The resulting numerator $X$ satisfies
+$X\equiv RD(A/Q)\bmod A$, so $X/(AD)-R/Q$ has denominator dividing
+$D$. Use no prescribed word for the miss, or a leading 15 for the
+recurrent hit. Checked the congruence and word constraints on 1,580
+exact cases (including composite moduli and leading zeros).
+
+In particular, arbitrarily accurate rational shadows with arbitrarily
+chosen components on a **moving** finite set of primes can still
+approximate one fixed irrational two-digit avoider. At each stage
+extend a sufficiently long prefix of that avoider by the construction
+above. For a prescribed component after scaling by $10^n$, apply the
+inverse of $10^n\bmod Q$ before constructing the shadow. A shadow
+strictly below the avoider is obtained by changing a sufficiently late
+3 to 2 in the prescribed prefix. This controls no height, truncation,
+or cofactor of the actual Bellard partial sums; a proof would need to
+use such additional structure.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
