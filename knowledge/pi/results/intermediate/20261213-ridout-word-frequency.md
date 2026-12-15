@@ -223,3 +223,37 @@ Thus even having the bounds for every rational affine image of x
 and of 1/x does not rule out a two-digit tail of x. The reciprocal
 step in this proof uses numerator control; a denominator-only
 bound on π would not justify that step.
+
+## How short can a periodic model of a π prefix be?
+
+Status: `proof sketch`, from Yu's factor-separation results. For a
+fixed base b, let C(N) be the least s+p for a digit stream with
+preperiod s≥0 and period p≥1 that matches the first N fractional
+digits of π. This is a symbolic prefix model; it does not assert that
+the true expansion ever becomes periodic. Then
+`liminf C(N)/N ≥ 1/2` and `limsup C(N)/N ≥ 2/3`.
+
+For the first bound, write j=s+p for a minimizing model. One can
+always take j≤N for N≥1. Positions s and j in the π prefix agree
+for length N−j. By [Yu, Lemma 5.1](https://arxiv.org/html/2612.11441v1#S5.SS2),
+N−j≤p+ηj for every η>0 and sufficiently large j, hence
+N≤(2+η)j. Here j tends to infinity: finitely many models of bounded
+cost cannot match arbitrarily long prefixes of an irrational stream.
+
+The second bound uses an exact identity. For any digit stream, let
+r(k) be the first start where a length-k factor repeats an earlier
+one. Then **C(r(k)+k)=r(k)** for that stream. Indeed, take matching
+starts i<j=r(k) and repeat the segment from i through j−1 forever
+after the first i symbols. The two matching factors make this
+model agree through position j+k−1, even if they overlap: for
+each position t in [j,j+k), its digit is the digit at t−(j−i),
+which is already matched at the earlier position. Conversely a
+model of cost j'<j matching the same prefix would give a repeated
+length-k factor by start j', contradicting minimality. By
+[Yu, Theorem 1.3](https://arxiv.org/html/2612.11441v1#S5.SS3),
+limsup r(k)/k≥2 for π, giving the asserted 2/3 subsequential bound.
+
+This constrains periodic compression of π, not its alphabet.
+The Ridout separator already supplies two-digit tails with the
+same arithmetic input; a poor fit by periodic models is not
+evidence for a third recurrent digit.
