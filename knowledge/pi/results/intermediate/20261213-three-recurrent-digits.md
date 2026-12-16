@@ -260,6 +260,72 @@ real embedding. Reopen with a linked tensor and an embedding-specific
 estimate that does not take the sign of $F$ as input. First require
 opposite, certified decisions on the two exact controls above.
 
+## Growing-window test and a marked sign certificate
+
+**Proof sketch, with exact finite controls.** Use the same relative
+schedule $N_j$ in two windows starting at $n$ and $n+d$. Put
+$z_j=e(9\cdot10^{n+j} S_{N_j})$ and
+$u_j=e(9\cdot10^{n+j+1}(S_{N_{j+1}}-S_{N_j}))$, where $e(t)=\exp(2\pi it)$.
+Then $z_{j+1}=z_j^{10}u_j$. If the decimal scales clear the powers of 5
+in the term denominators, all these phases have a common order $D$
+coprime to 10. The automorphism with exponent $10^d\bmod D$ and
+$1\bmod 2000$ carries the whole tuple, including individual term phases
+and corrections, to the second window. The same holds for any rational
+algebraic construction from the tuple and the endpoint marker.
+Consequently any conjugacy-invariant measurement of that construction
+gives the same answer for both windows. This compares aligned
+truncations; it does not rule out using the cost of changing the
+truncation schedule in a specified embedding.
+
+For $N_j=67100+4j$ and $j=0,1,2,3$, exact brackets of width
+$10^{-12}$, including the scaled true tail, have lower endpoints
+(in units of $10^{-12}$) as follows:
+
+| Start $n$ | Lower endpoints |
+| --- | --- |
+| 20000 | 834708851891, 347088518919, 470885189194, 708851891942 |
+| 20039 | 162248145268, 622481452685, 224814526857, 248145268573 |
+
+To test whether a **marked** estimate supplies enough sign information,
+take $c=.1445$, $t=2\pi(x-c)$ and
+$
+P(x)=(\cos t-.97523)\left|\sum_{j=0}^{13} a_j e^{ijt}\right|^2,\qquad
+a=(208,407,588,743,866,951,995,995,951,866,743,588,407,208).
+$
+Since $\cos(.071\pi)<.97523$, $P\le0$ off J. Write
+$C_h=\sum_j a_j a_{j+h}$, with out-of-range coefficients zero,
+and $b_h=100000(C_{|h-1|}+C_{h+1})-195046C_h$.
+Then $P=(b_0+2\sum_{h=1}^{14} b_h\cos(ht))/200000$,
+$b_0=4377579904$, and $\sum_{h=1}^{14}|b_h|=222114102160$.
+A bound of $.0098$ on the magnitudes of all the first 14 empirical
+Fourier moments on the same window is sufficient for a positive mean;
+a direct bound on the signed weighted mean suffices as well.
+Frequency 10 can use the frequency-1 bound with a $2/L$ endpoint
+correction for a true decimal-orbit window of length $L$.
+
+The two marked four-step mean scores lie in $[-24060,-24059]$ and
+$[297128,297129]$, respectively. These bounds use outward rational
+interval arithmetic: reduce each cosine angle to $[-\pi,\pi]$,
+use the degree-40 cosine series and its next term as remainder, and
+allow a full bracket width times
+$16\sum_{h=1}^{14}h|b_h|/200000$ for endpoint uncertainty.
+This verifies the sign test on the controls, not a late-window estimate.
+
+Degree 14 is minimal among positive-mean trigonometric polynomials
+nonpositive off J: place a gap of a uniformly spaced 14-point grid
+at $c$. The gap has width $1/14>.071$; the grid integrates every
+polynomial of degree at most 13 exactly and all its points miss J.
+This grid need not be invariant under multiplication by 10. A separate
+invariant control is the uniform grid $(1+9j)/99$, $0\le j<11$:
+it misses J between $10/99$ and $19/99$, has zero first ten moments,
+and multiplication by 10 permutes it. Thus just forcing those ten
+moments small, even for an invariant measure, is insufficient.
+
+The missing input is a bound for the actual Bellard numerator in the
+specified embedding on windows starting arbitrarily late. Reopen with
+a new estimate for that input, not a norm invariant under the
+conjugation above or further finite-digit scans.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
