@@ -120,6 +120,57 @@ summation and countable intersection apply. Nonatomicity then allows
 discarding the algebraic points without losing the almost-sure
 cancellation. This does not control either average for π.
 
+## Sparse control against a constant short-window Fourier bound
+
+**Proof sketch.** One can retain a fixed π prefix and all of Yu's
+finite-prime inequalities while both low Fourier modes fail the
+short-window test on *every* sufficiently late window. In digit-depth
+blocks $[2^j,2^{j+1})$ for $j\ge12$, place $j^2$ evenly spaced free
+positions (round down the equally spaced depths). Use independent
+fair digits 0 and 1 there and 0 elsewhere. Almost surely both digits
+recur, and the measure is nonatomic.
+
+For the packing proof above, support-centered balls are bracketed by
+matching cylinders at depths $\log_{10}(1/r)+O(1)$: the distance at
+the first differing digit $i$ is at least $(8/9)10^{-i}$. For radii
+$r\asymp AB/Q^2$ and $\delta\asymp AB Q^{-2-\varepsilon}$, the
+intervening depth interval has length $\gg_\varepsilon\log Q$ and
+lies below $O_\varepsilon(\log Q)$. Its later half meets only a
+bounded number of dyadic depth blocks with depths comparable to
+$\log Q$. It thus contains $\gg_\varepsilon(\log\log Q)^2$ free
+positions. The relative small-ball mass is at most
+$\exp(-c_\varepsilon(\log\log Q)^2)$ times that of the large ball.
+Summing the latter masses over disjoint large balls and then over
+the polylogarithmically many groups is summable on $Q=2^u$.
+The same countable intersection and prefix rescaling apply.
+
+For a fixed $m\ge1$, write $M_m(I)$ for the mean of
+$\exp(2\pi i m10^n x)$ over a window $I$ of starts. The geometry of
+the sparse digits gives, for each fixed $L_0\ge1$,
+$
+ \liminf_{N\to\infty}\ \inf_{L\ge L_0}\Re M_m([N,N+L))
+ \ \ge\ 1-\frac{2\pi^2m^2}{99 L_0}.
+$
+Indeed, let $K\to\infty$ be a lower bound for gaps between free
+positions in the remaining tail. For $L<K/2$, the window plus
+the following $\lfloor K/2\rfloor$ digits contains at most one
+free digit. Its total contribution to the real-part loss is at
+most $2\pi^2m^2\sum_{d\ge1}10^{-2d}=2\pi^2m^2/99$, using
+$1-\cos t\le t^2/2$. The later tail contributes an exponentially
+small error per shift. For $L\ge K/2$, each free digit in the
+window costs at most $1/9$ in the sum of fractional parts, and
+the entire later tail costs $O(1)$ by geometric summation.
+There are at most $1+L/K$ free digits in the window, so the
+normalized real-part loss is $O_m(1/K)$.
+
+In particular, for both $m=1,2$ and all sufficiently late
+windows of length at least six, the modulus exceeds $.86$.
+The same construction works for the two modes simultaneously.
+It does not keep the Bellard numerator of π fixed. It rules out
+a fixed useful short-window bound based on the finite-prime
+inequalities alone, rather than only ruling out a bound on long
+prefixes or dyadic blocks.
+
 ## Consequence for PI
 
 Do not try to deduce a prescribed longer word solely from the finite-prime
