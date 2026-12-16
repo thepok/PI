@@ -404,18 +404,35 @@ The total charge per pair is below $.055$ by summing the geometric
 series, and at most one pair beyond the window is charged. If there
 is no future equal pair the baseline is exact. This gives the bound.
 
-Under the gap-seven hypothesis for actual π, the third-most-frequent
-two-digit word in $[N,2N)$ has count $\omega(\log N)$ by the
-[dyadic consequence of Yu's bound](20261213-ridout-word-frequency.md).
-At most two words alternate, so $D_{[N,2N)}=\omega(\log N)$.
-Consequently the first moment modulus in these windows would exceed
-$A+C\log N/N$ eventually for every fixed $C$. Thus another sufficient
-input is an upper bound $A+O(\log N/N)$ on arbitrarily late dyadic
-first-mode windows, plus a separate strict bound below $1/2$ for
-mode 2 on arbitrarily late windows. The other gap cases above use
-the $1/2$ projection directly. The near-alternating periodic control
-has first moment exactly $A$, but has no equal pairs and does not
+Under the gap-seven hypothesis for actual π, at most two words
+alternate. Thus the [consequence of Yu's bound](20261213-ridout-word-frequency.md)
+gives $D_{[N,2N)}\to\infty$, and a count $\omega(\log N)$ for prefixes
+(after discarding the finite initial segment). The two rates differ.
+The first moment modulus would therefore exceed $A+C/N$ on all
+sufficiently late dyadic windows and $A+C\log N/N$ on all sufficiently
+long prefixes, for every fixed $C$. An upper bound with the
+corresponding $O(1/N)$ or $O(\log N/N)$ margin, along an unbounded
+sequence, suffices when paired with a separate strict bound below
+$1/2$ on arbitrarily late mode-2 windows. The other gap cases use
+the $1/2$ projection directly. The exact alternating control has
+first moment modulus $A$, but it has no equal pairs and does not
 satisfy the Ridout premise. No such upper bound for π is proved here.
+
+**Unconditional but small cancellation for actual π.** For any fixed
+$m\ge1$, put $z_n=e(m10^n\pi)$ and let $M$ be its mean in a window
+of length $L$. Then
+$4L(1-|M|^2)\ge\sum |z_{n+1}-z_n|^2$, summing only internal jumps:
+use the squared triangle inequality around $M$ and count each point
+at most twice. If the first two digits of $\{9m10^n\pi\}$ differ,
+the jump has modulus at least $2\sin(\pi/100)$, since the decimal
+fraction lies in $[.01,.99]$. Apply the affine factor-separation
+argument to $9m\pi$. The graph on equal-digit pairs consists of
+ten isolated loops, so the number of differing adjacent pairs
+tends to infinity on $[N,2N)$ and is $\omega(\log N)$ in prefixes;
+discarding the last jump does not affect either rate. Consequently
+$N(1-|M|^2)$ has those same respective lower growth rates. This
+uses actual π but also holds for Ridout two-digit replacements;
+it gives no constant upper bound below $1$ in the limit.
 
 **Missing input.** Bound the two averages of the actual
 unmultiplied Bellard phases $e(m10^n S_{N_n})$ at arbitrarily late
