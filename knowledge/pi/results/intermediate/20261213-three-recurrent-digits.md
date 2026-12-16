@@ -326,6 +326,70 @@ specified embedding on windows starting arbitrarily late. Reopen with
 a new estimate for that input, not a norm invariant under the
 conjugation above or further finite-digit scans.
 
+## Direct two-frequency criterion for three recurrent digits
+
+**Proof sketch.** This bypasses the specific interval for $9\pi$.
+For each of $m=1,2$ it suffices to find arbitrarily late finite
+windows $I$ of length at least 9 satisfying
+$
+\left|\frac{1}{|I|}\sum_{n\in I} e(m10^n\pi)\right|\le .410 .
+$
+The two frequencies need not use the same windows.
+
+If a tail uses only $a<b$, set $h=b-a$. Its shifts have first
+digit $d\in\{a,b\}$ and lie in $[d/10+a/90,d/10+b/90]$.
+After multiplication by $m$, the two bands fit in a circular arc
+of length $\|mh/10\|+mh/90$. For $h=1,\ldots,9$, take
+$m=(1,1,1,2,2,2,1,1,1)$; the arc lengths in units of $1/90$
+are $(10,20,30,26,10,30,34,26,18)$. Except for $h=7$, they
+are at most $1/3$, giving a projection of at least $1/2$ on the
+arc midpoint for every term.
+
+For $h=7$ and $m=1$, let $x=\{10^n\pi\}$ and use projection
+$-\cos(2\pi(x-(a+b)/18))$. Encode $a$ by 0 and $b$ by 1. For the
+eight three-bit words in binary order, certified lower bounds on
+this projection in units of $1/1000$ are
+$(760,730,415,374,374,415,730,760)$. Indeed for the three-bit
+word $uvw$, write $A=100u+10v+w$; then the cosine argument divided
+by $2\pi$ lies in $7[9A-500,9A-499]/9000$. The endpoint closest
+to zero gives the least projection; the bounds follow by bounding
+$\pi$ with Machin's alternating series and using the cosine series
+through degree 40 with the next term as remainder. Put
+$g(00)=g(11)=0$ and $g(01)=g(10)=41$. Each lower bound is at
+least $415+g(vw)-g(uv)$. Summing telescopes: the average projection
+is at least $(415-41/|I|)/1000>.410$ for $|I|\ge9$.
+An eventual one-digit tail is covered by enlarging its alphabet.
+
+**Experiment.** For the two existing control starts $20000$ and
+$20039$, length-9 Bellard windows with $N=67200$ and the factor of
+9 removed give squared moment brackets, in units of $10^{-6}$:
+$(20708,20709)$ and $(45266,45267)$ for the first start,
+$(50030,50031)$ and $(132184,132185)$ for the second
+(frequencies 1 and 2, respectively; endpoints included).
+The positive Bellard tail was included before interval evaluation.
+All four satisfy the criterion locally; these two finite controls
+give no late-window theorem.
+
+**One-mode controls.** Center at $(a+b)/18$. The balanced
+mixture of constant-digit orbits and the alternating two-cycle
+give centered coefficients $\cos(\pi mh/9)$ and
+$\cos(\pi mh/11)$, respectively. Their signs differ for
+$(m,h)=(1,5)$ and $(2,7)$, so an appropriate convex mixture
+cancels the indicated mode. An irrational two-digit stream
+realizes the mixture: concatenate stages of linearly growing
+length, allocating the stage in the chosen proportions to
+constant-$a$, constant-$b$, and alternating runs. Rounding and the
+summed approximation error from the end of each run cost $O(1)$
+per stage by geometric decay. Thus either individual average
+can tend to zero on a two-digit irrational with any prescribed
+finite prefix.
+
+**Missing input.** Bound the two averages of the actual
+unmultiplied Bellard phases $e(m10^n S_{N_n})$ at arbitrarily late
+starts with margin. The transfer error per term is at most
+$2\pi m\,10^n 2^{1-N_n}$. Neither interval recurrence for $9\pi$
+nor either late-window bound for $\pi$ follows from the controls.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
