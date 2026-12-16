@@ -79,6 +79,47 @@ can be discarded. Fixing a finite decimal prefix preserves regularity;
 the packing argument applies to the resulting translated and scaled
 measure, rather than assuming prime parts are translation invariant.
 
+## One low harmonic can vanish under the same Ridout bounds
+
+**Proof sketch.** For either $m=1$ or $m=2$, there is a transcendental
+$x$ with any prescribed finite π prefix and exactly two recurrent
+decimal digits, satisfying (1.1) and
+$\lim_{K\to\infty}K^{-1}\sum_{n<K}\exp(2\pi i m10^n x)=0$.
+The two witnesses need not be the same. In particular, adding the
+finite-prime bounds does not make either mode of the
+[two-frequency criterion](../intermediate/20261213-three-recurrent-digits.md#direct-two-frequency-criterion-for-three-recurrent-digits)
+sufficient on its own.
+
+Use the stationary symmetric Markov chain on digits $\{0,h\}$ with
+staying probability $p$. Reflection about $h/18$ makes the centered
+complex expectation real. It is continuous in $p$, by uniform
+approximation by finite prefixes. At $p=0$ (alternation) and $p=1$
+(the equal mixture of the constant orbits), it equals $\cos(\pi mh/11)$
+and $\cos(\pi mh/9)$, respectively. Their signs differ for
+$(m,h)=(1,5),(2,7)$, so there is an interior zero. For $(1,5)$ one can
+take $p=1/2$ directly: the two equally likely first-digit phases cancel,
+independently of the suffix. At an interior zero the chain is ergodic,
+so its orbit average vanishes almost surely and both digits recur.
+
+The Markov law need not be Ahlfors regular. It does satisfy the relative
+ball bound $\mu(B(x,\delta))\le C(\delta/r)^s\mu(B(x,r))$ for
+$0<\delta\le r$, support centers $x$, and bounded radii, with
+$s=-\log_{10}\max(p,1-p)>0$. Indeed first differing digit $j$ separates
+two points by at least $(8h/9)10^{-j}$. For $10^{-k-1}<r\le10^{-k}$
+the support ball contains the length-$(k+1)$ cylinder at $x$ and is
+contained in its length-$k$ cylinder. Apply this at each radius and use
+the bound $\max(p,1-p)$ for each additional transition; the bounded
+depth slack is absorbed in $C$. A fixed prefix preserves this bound
+after rescaling and only changes finitely many orbit terms.
+
+In the packing argument above, cover each bad interval by the
+$2\delta$-ball about its chosen support point. Sum the relative bound
+over the disjoint $r$-balls: their masses sum to at most 1, so the bad
+mass per group is still $O(Q^{-\varepsilon s})$. The same dyadic
+summation and countable intersection apply. Nonatomicity then allows
+discarding the algebraic points without losing the almost-sure
+cancellation. This does not control either average for π.
+
 ## Consequence for PI
 
 Do not try to deduce a prescribed longer word solely from the finite-prime
