@@ -384,6 +384,39 @@ per stage by geometric decay. Thus either individual average
 can tend to zero on a two-digit irrational with any prescribed
 finite prefix.
 
+**A π-specific margin at the exceptional gap.** For a gap-seven
+two-digit tail, let $D_I$ count equal adjacent pairs starting in a
+window $I$, and put $A=-\cos(7\pi/11)$ (about $.415415$).
+The same marked first-mode projection has sum at least
+$
+ A|I|+.260D_I-.055 .
+$
+Compare each shift with the alternating continuation of its first
+digit. Its baseline is $A$. At an equal adjacent pair the three-bit
+bounds above give a gain of at least $.730-A>.314$; more precisely
+the nonconstant equal-pair words $001,110$ have projection above
+$.733$, by the same endpoint check, so the gain is above $.317$ for
+every equal pair. At any other shift, if the first equal pair is
+$j$ positions ahead ($j\ge1$), the first differing decimal digit is
+at position $j+2$. The loss in projection is at most
+$2\pi(7/9)10^{-j-1}$. Charge that loss to the first equal pair.
+The total charge per pair is below $.055$ by summing the geometric
+series, and at most one pair beyond the window is charged. If there
+is no future equal pair the baseline is exact. This gives the bound.
+
+Under the gap-seven hypothesis for actual π, the third-most-frequent
+two-digit word in $[N,2N)$ has count $\omega(\log N)$ by the
+[dyadic consequence of Yu's bound](20261213-ridout-word-frequency.md).
+At most two words alternate, so $D_{[N,2N)}=\omega(\log N)$.
+Consequently the first moment modulus in these windows would exceed
+$A+C\log N/N$ eventually for every fixed $C$. Thus another sufficient
+input is an upper bound $A+O(\log N/N)$ on arbitrarily late dyadic
+first-mode windows, plus a separate strict bound below $1/2$ for
+mode 2 on arbitrarily late windows. The other gap cases above use
+the $1/2$ projection directly. The near-alternating periodic control
+has first moment exactly $A$, but has no equal pairs and does not
+satisfy the Ridout premise. No such upper bound for π is proved here.
+
 **Missing input.** Bound the two averages of the actual
 unmultiplied Bellard phases $e(m10^n S_{N_n})$ at arbitrarily late
 starts with margin. The transfer error per term is at most
