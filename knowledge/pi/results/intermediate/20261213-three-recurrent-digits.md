@@ -169,6 +169,33 @@ strictly below the avoider is obtained by changing a sufficiently late
 or cofactor of the actual Bellard partial sums; a proof would need to
 use such additional structure.
 
+## A guard-digit bound for the real comparison
+
+**Proof sketch from [Yu's Ridout bound](https://arxiv.org/abs/2612.11441).**
+With $\|z\|$ denoting distance to an integer, every $\varepsilon>0$
+gives, for all sufficiently large $t$,
+$$
+  \|9\cdot10^t\pi\| > 9^{-1-\varepsilon}10^{-\varepsilon t}.
+$$
+Indeed use the nearest integer $p$ and the unreduced denominator
+$q=9\cdot10^t$ in Yu's estimate with numerator prime set empty and
+denominator prime set $\{2,5\}$. The denominator's supported part is
+$10^t$; multiplying the lower bound by $q$ proves the claim. In
+particular, for $t=n+k$ the scaled value $9\cdot10^n\pi$ stays further
+than $9^{-1-\varepsilon}10^{-k-\varepsilon(n+k)}$ from the entire
+decimal grid $10^{-k}\mathbb Z$. Taking $k=3$ covers both boundaries
+of J and all wrap points at once.
+
+Thus for any fixed $\eta>0$, the exact Bellard enclosure at
+$N=\lceil(1+\eta)(n+k)\log_2 10\rceil$ eventually certifies the
+$k$-digit block at every such shift: its scaled error is at most
+$9\cdot10^n\,2^{1-N}\le18\cdot10^{-k-\eta(n+k)}$, smaller than the
+grid clearance with $\varepsilon=\eta/2$. This gives a sufficient
+asymptotic guard budget, not an effective cutoff or a bound by a
+fixed number of extra digits. It removes one reason a correct
+cofactor computation might be inconclusive; it does not select a
+side of either boundary or prove a late hit.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
