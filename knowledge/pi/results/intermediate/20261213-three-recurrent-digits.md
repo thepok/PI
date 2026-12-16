@@ -423,6 +423,43 @@ starts with margin. The transfer error per term is at most
 $2\pi m\,10^n 2^{1-N_n}$. Neither interval recurrence for $9\pi$
 nor either late-window bound for $\pi$ follows from the controls.
 
+## Completion into a full orbit exceeds the Bellard precision window
+
+**Proof sketch.** Fix $0<\eta<1$ and take
+$N=\lceil(1+\eta)n\log_2 10\rceil$. Use a single $S_N$ for an
+entire window of successive unmultiplied phases starting at $n$.
+Write its reduced denominator as $Q_N$, and that of $10^n S_N$
+as $D$. The irrationality-exponent bound for π and
+$0<\pi-S_N<2^{1-N}$ imply
+$\log_{10} Q_N\ge N\log_{10}2/(2+\varepsilon)-O_\varepsilon(1)$
+for every $\varepsilon>0$ and all sufficiently large $N$.
+The reduced denominators tend to infinity since $S_N$ tends to an
+irrational. They are odd and their powers of $5$ are at most $2N+1$
+by the factorial valuation bound above. For large $n$ this gives
+$\gcd(D,10)=1$ and $\log_{10}D\ge \log_{10}Q_N-O(\log N)$.
+The exact rational orbit period $P=\mathrm{ord}_D(10)$ satisfies
+$D\mid 10^P-1$. In particular
+$
+ \liminf_{n\to\infty} P/n\ \ge\ (1+\eta)/2.
+$
+
+On the other hand, the first omitted Bellard summand gives
+$\pi-S_N\ge 2^{-N}/(2N+3)$, using
+$\binom{2k}{k}\le4^k$ at $k=N+1$.
+To keep even a fixed absolute error budget for $10^{n+j} S_N$
+at every shift $j$ in the window, its length is at most
+$N\log_{10}2-n+O(\log N)=\eta n+O(\log n)$.
+Hence that transfer window cannot contain a full period;
+if $\eta<1/3$ it cannot contain half a period. This rules out
+a direct transfer from a complete-subgroup bound by averaging
+one or more full periods at this cutoff. It does not rule out
+a short incomplete sum, wrap-aware control of the tail, a deeper
+cutoff, or genuine estimates with moving denominators.
+For example, the complete-subgroup estimate of
+[Bourgain–Chang](https://math.ucr.edu/~mcc/paper/122%20NewExp.pdf)
+also requires bounded prime support for its composite-modulus setting,
+which is not available uniformly here.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
