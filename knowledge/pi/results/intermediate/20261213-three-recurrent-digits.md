@@ -196,6 +196,28 @@ fixed number of extra digits. It removes one reason a correct
 cofactor computation might be inconclusive; it does not select a
 side of either boundary or prove a late hit.
 
+**Actual denominator growth (proof sketch).** The certified truncation
+schedule above does not have bounded prime support. Fix $k,\eta$ with
+$\eta>0$. For every fixed $K$, [Maynard's bounded prime
+clusters](https://arxiv.org/abs/1311.4600) give arbitrarily large clusters
+of $K$ primes in intervals of bounded length. For each such cluster
+take the first $n$ for which $2N_n+1$ reaches its largest prime,
+where $N_n=\lceil(1+\eta)(n+k)\log_2 10\rceil$. The increments of $N_n$
+are bounded. Every prime $q$ of the cluster then satisfies
+$N_n<q\le 2N_n+1$ for large clusters, and its offset
+$j=N_n-(q-1)/2$ is bounded independently of the cluster's location.
+Thus eventually $q>B_j$ for every member, and the top-prime formula
+forces all $K$ distinct factors to survive in the reduced denominator
+of $9\cdot10^nS_{N_n}$. They are each comparable to $n$.
+
+In particular, even after deleting any fixed number of prime factors,
+the remaining denominator exceeds $n^C$ along a subsequence for every
+fixed $C$: choose $K$ larger than $C$ plus the deletion budget. This is
+a worst-subsequence bound, not a density or phase result. It rules out
+a uniformly bounded number of exact local pieces or a uniformly
+polynomial-size exact cofactor on this schedule, but not estimating
+their combined Archimedean contribution without reconstructing it.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
