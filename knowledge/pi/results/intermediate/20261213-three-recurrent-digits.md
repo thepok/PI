@@ -425,40 +425,53 @@ nor either late-window bound for $\pi$ follows from the controls.
 
 ## Completion into a full orbit exceeds the Bellard precision window
 
-**Proof sketch.** Fix $0<\eta<1$ and take
-$N=\lceil(1+\eta)n\log_2 10\rceil$. Use a single $S_N$ for an
-entire window of successive unmultiplied phases starting at $n$.
-Write its reduced denominator as $Q_N$, and that of $10^n S_N$
-as $D$. The irrationality-exponent bound for π and
-$0<\pi-S_N<2^{1-N}$ imply
-$\log_{10} Q_N\ge N\log_{10}2/(2+\varepsilon)-O_\varepsilon(1)$
-for every $\varepsilon>0$ and all sufficiently large $N$.
-The reduced denominators tend to infinity since $S_N$ tends to an
-irrational. They are odd and their powers of $5$ are at most $2N+1$
-by the factorial valuation bound above. For large $n$ this gives
-$\gcd(D,10)=1$ and $\log_{10}D\ge \log_{10}Q_N-O(\log N)$.
-The exact rational orbit period $P=\mathrm{ord}_D(10)$ satisfies
-$D\mid 10^P-1$. In particular
-$
- \liminf_{n\to\infty} P/n\ \ge\ (1+\eta)/2.
-$
+**Proof sketch.** Let $Q_N$ be the reduced denominator of $S_N$.
+The irrationality-exponent bound for π and $0<\pi-S_N<2^{1-N}$
+give $\log Q_N\gg N$. The denominators tend to infinity since $S_N$
+converges to an irrational. Legendre's formula shows that $Q_N$
+divides the least common multiple of the odd integers up to $Y=2N+1$:
+each term is odd in the denominator, and for each odd prime $p$ its
+$p$-exponent is at most $\lfloor\log_p Y\rfloor$ (each floor difference
+in the factorial quotient is 0 or 1). Thus $\gg N/\log N$ distinct
+primes divide $Q_N$, even after excluding 2, 5 and the divisors of
+a fixed harmonic $m\ge1$.
 
-On the other hand, the first omitted Bellard summand gives
-$\pi-S_N\ge 2^{-N}/(2N+3)$, using
-$\binom{2k}{k}\le4^k$ at $k=N+1$.
-To keep even a fixed absolute error budget for $10^{n+j} S_N$
-at every shift $j$ in the window, its length is at most
-$N\log_{10}2-n+O(\log N)=\eta n+O(\log n)$.
-Hence that transfer window cannot contain a full period;
-if $\eta<1/3$ it cannot contain half a period. This rules out
-a direct transfer from a complete-subgroup bound by averaging
-one or more full periods at this cutoff. It does not rule out
-a short incomplete sum, wrap-aware control of the tail, a deeper
-cutoff, or genuine estimates with moving denominators.
-For example, the complete-subgroup estimate of
+Let $P$ be the eventual decimal period of $m S_N$. Each remaining
+prime $p$ has $d=\mathrm{ord}_p(10)\mid P$. For fixed $d\le\sqrt Y$,
+there are $O(\sqrt Y)$ possibilities for $p$ since they all divide
+$10^d-1$. For $d>\sqrt Y$, there are at most $Y/d$ since $p\equiv1\bmod d$.
+Consequently $\tau(P)\gg \sqrt N/\log N$, where $\tau$ counts divisors.
+The elementary inequality $\tau(M)=O_\varepsilon(M^\varepsilon)$
+for every $\varepsilon>0$ now gives $P>N^A$ eventually for every
+fixed $A$. Scaling by a power of 10 leaves the period unchanged.
+
+The first omitted term gives $\pi-S_N\ge 2^{-N}/(2N+3)$ using
+$\binom{2k}{k}\le4^k$ at $k=N+1$. A fixed absolute scaled-error
+budget allows only $O(N)$ successive shifts, starting at any
+$n\ge0$. Thus even a deeper fixed cutoff cannot make room for a
+complete period in such a transfer window.
+
+**A pointwise wrapped transfer still needs a different scale.**
+Suppose $\|m10^{n+j}(\pi-S_N)\|\le\rho$ for each $0\le j<L$,
+with fixed $\rho<1/11$. The centered errors satisfy $e_{j+1}=10e_j$:
+their difference is an integer of magnitude at most $11\rho<1$.
+For the starting error, use Yu's inequality with denominator
+$q=m Q_N10^n$, denominator prime set $\{2,5\}$, and empty numerator
+set. The nearest integer to $m10^n(\pi-S_N)$ gives a rational of
+this denominator approximating π; multiplying the inequality by
+$m10^n$ gives
+$$
+ |e_0|>m^{-1-\varepsilon} Q_N^{-2-\varepsilon}10^{-\varepsilon n}.
+$$
+Hence $L\le \varepsilon n+(2+\varepsilon)\log_{10}Q_N+O_{m,\rho}(1)$
+eventually for every fixed $\varepsilon>0$. The least common multiple
+bound gives $\log Q_N=O(N\log N)$ directly. In particular $L=o(P)$
+if $n=O(P)$, including polynomially bounded starts in $N$.
+This does not exclude cancellation of transfer errors in an average,
+a larger wrapped tolerance, incomplete sums, or moving truncations.
+The complete-subgroup result of
 [Bourgain–Chang](https://math.ucr.edu/~mcc/paper/122%20NewExp.pdf)
-also requires bounded prime support for its composite-modulus setting,
-which is not available uniformly here.
+also has a bounded-prime-support condition not available here.
 
 ## Research stop rule
 
