@@ -218,6 +218,48 @@ a uniformly bounded number of exact local pieces or a uniformly
 polynomial-size exact cofactor on this schedule, but not estimating
 their combined Archimedean contribution without reconstructing it.
 
+## Test of simultaneous adelic tensor comparison
+
+**Proof sketch, with exact finite controls.** Apply [OpenAI's simultaneous
+adelic comparison, Theorem 1.3](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
+to a signed algebraic encoding of J. Let $\eta=\exp(2\pi i/2000)$,
+let $z=\exp(2\pi i R/D)$ be the phase of a reduced Bellard shadow, and
+set $w=\eta^{-289}z$ and $\kappa=\eta^{71}$. The real algebraic integer
+$F=w+w^{-1}-\kappa-\kappa^{-1}$ is positive exactly when $R/D$ modulo 1
+lies in J. The strict comparison is at the chosen complex embedding.
+
+**What the comparison sees.** Factor $F=(w-\kappa)(w-\kappa^{-1})/w$.
+If $D$ has two distinct prime divisors outside $\{2,5\}$, both endpoint
+ratios $w/\kappa^{\pm1}$ retain them in their orders. For a root of
+unity $u$ of order $m>1$, $1-u$ is a unit if $m$ is not a prime power:
+its cyclotomic norm is $\Phi_m(1)=1$. Thus $F$ is a unit and *all*
+finite-place scalar losses in Theorem 1.3 are zero. The same holds
+for the two-leg tensor $\operatorname{diag}(1,F)$, which is integrally
+equivalent to the identity at every finite place. The bounded-cluster
+argument above yields arbitrarily late actual truncations satisfying
+this unit condition. It gives no sign at the chosen embedding.
+
+**Actual Bellard test, not a free residue completion.** At $N=67100$,
+exact binary splitting puts the fractional parts of $9\cdot10^n S_N$
+at $n=20000$ in $[.834708851891,.834708851892]$ (miss) and at $n=20039$
+in $[.162248145268,.162248145269]$ (hit); the positive tail fits in
+the same brackets. The top-prime residues $B_5\bmod134191=46124$ and
+$B_{12}\bmod134177=51430$ show both encodings are units. Moreover the
+reduced denominator at $n=20000$ is coprime to 10: the unscaled terms
+have odd denominators, and Legendre's factorial formula bounds the
+5-exponent of any term by $\lfloor\log_5(2N+1)\rfloor=7$. For the
+same truncation the later phase is $z^{10^{39}}$. Since
+$\gcd(D,2000)=1$, this is a Galois conjugation fixing $\eta$. Thus the
+two actual values of $F$ have the same conjugate multiset but opposite
+signs in the distinguished embedding. Averaging over embeddings
+cannot distinguish these two decisions.
+
+This rules out this scalar/diagonal application, not tensor methods
+that genuinely couple successive truncations and retain a specified
+real embedding. Reopen with a linked tensor and an embedding-specific
+estimate that does not take the sign of $F$ as input. First require
+opposite, certified decisions on the two exact controls above.
+
 ## Research stop rule
 
 Do not use the [finite-prime Ridout bounds alone](../negative/20261213-ridout-decimal-separator.md):
