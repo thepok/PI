@@ -171,6 +171,39 @@ a fixed useful short-window bound based on the finite-prime
 inequalities alone, rather than only ruling out a bound on long
 prefixes or dyadic blocks.
 
+## Sparse perturbations preserve growing-window laws
+
+**Proof sketch.** Start with any decimal tail $y$ on two digits $a<b$.
+Use the same sparse free positions as above, but keep the digits of
+$y$ elsewhere and choose $a$ or $b$ fairly at each free position.
+Any prescribed finite prefix can be kept. The first differing digit
+still separates support points by at least $(8(b-a)/9)10^{-i}$.
+The relative ball proof is unchanged, so almost every resulting $x$
+satisfies (1.1), is transcendental, and has both digits recurring.
+
+Let $T$ multiply by 10 on the circle, $I=[N,N+L)$, and $G_N$ be the
+minimum gap between free positions after depth $N$. Put $h=b-a$.
+A free digit within the window's depths $N+1$ through $N+L$ costs
+at most $h/9$ in the sum of the distances between $T^n x$ and $T^n y$.
+There are at most $1+L/G_N$ such digits. Even changing every digit at
+later depths costs at most $h/81$ by summing the geometric series.
+Thus the mean distance is at most
+$h/(9G_N)+10h/(81L)$. Since $G_N$ tends to infinity, all continuous
+test averages differ by $o(1)$ as both $N$ and $L$ tend to infinity,
+by uniform continuity on the circle.
+
+This preserves the full set of weak limits along any specified sequence
+of growing late windows, not just individual Fourier averages. For
+example, seed with growing runs of the two constant orbits and the
+alternating orbit as in the
+[two-frequency controls](../intermediate/20261213-three-recurrent-digits.md#direct-two-frequency-criterion-for-three-recurrent-digits).
+For gap seven, taking alternating proportion about $.796932$ and
+splitting the rest equally between the constant runs makes both
+moduli tend to about $.486617$ on dyadic windows. By the perturbation
+argument this same limiting pair is compatible with (1.1). This does
+not preserve bounded-length window statistics uniformly, or preserve
+the numerator of a Bellard truncation of π.
+
 ## Consequence for PI
 
 Do not try to deduce a prescribed longer word solely from the finite-prime
