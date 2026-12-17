@@ -169,6 +169,35 @@ strictly below the avoider is obtained by changing a sufficiently late
 or cofactor of the actual Bellard partial sums; a proof would need to
 use such additional structure.
 
+## Correcting the Bellard endpoint changes its real phase
+
+**Proof sketch.** Put $t_k=2k!/(2k+1)!!$, $A_N=\sum_{k<N}t_k$
+and $c_N=4t_{N+1}$. A sharper lower endpoint is $C_N=A_N+c_N$.
+Using $t_k=2^{1-k}\int_0^1(1-x^2)^k\,dx$, sum the geometric
+series to express $(\pi-A_N)/t_N$ as the average of $2/(1+x^2)$
+under the density proportional to $(1-x^2)^N$.
+Sandwich $1/(1+x^2)$ between $1-x^2$ and $1-x^2+x^4$.
+The corresponding second and fourth moments are $1/(2N+3)$ and
+$3/[(2N+3)(2N+5)]$, by integration by parts. Hence
+$
+0<\pi-C_N<\frac{3c_N}{2(N+1)(2N+5)}.
+$
+
+Put $u_N=-\log_{10}c_N$ and $n_N=\lfloor u_N\rfloor$.
+The corrected endpoint has scaled error $O(1/N)$ for
+$n_N\le n\le n_N+\lfloor\log_{10}N\rfloor$.
+In contrast, $u_N$ is equidistributed modulo one: its consecutive
+differences tend to the irrational $\log_{10}2$ by the term ratio.
+For each nonzero integer $m$, telescoping
+$e(mu_{N+1})-e(mu_N)$ shows that $(e(m\log_{10}2)-1)$ times
+the average of $e(mu_N)$ tends to zero; apply Weyl's criterion.
+Thus $10^{n_N}c_N=10^{-\{u_N\}}$ lies in $[1/4,1/3]$ on a set
+of cutoffs of natural density $\log_{10}(4/3)$.
+For those cutoffs, eventually the circle distance between
+$10^{n_N}A_N$ and $10^{n_N}\pi$ is at least $1/4$.
+A pointwise transfer at these starts must use the corrected phase
+or estimate its rotation; this is not a bound on a Fourier mean.
+
 ## A guard-digit bound for the real comparison
 
 **Proof sketch from [Yu's Ridout bound](https://arxiv.org/abs/2612.11441).**
