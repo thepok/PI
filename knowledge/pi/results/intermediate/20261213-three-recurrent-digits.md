@@ -198,6 +198,41 @@ $10^{n_N}A_N$ and $10^{n_N}\pi$ is at least $1/4$.
 A pointwise transfer at these starts must use the corrected phase
 or estimate its rotation; this is not a bound on a Fourier mean.
 
+## A conditional count over the missing cofactor
+
+**Proof sketch.** Split a scaled corrected endpoint into a fixed
+prime part $R/p$ and a coprime cofactor part $b/Q$. For fixed $m$
+and $0\le j<L$, set $\alpha_j=e(m10^jR/p)$ and
+$Z_j(b)=\alpha_j e(m10^jb/Q)$. Over uniform $b\bmod Q$, if
+$Q>|m|(10^L-1)/9$, then for each $\delta>0$,
+$
+\Pr\left(\left|L^{-1}\sum_j Z_j\right|\ge\delta\right)
+\le 4\exp(-L\delta^2/4).
+$
+For real $v\in[-1,1]$, convexity gives $e^{tv}\le\cosh t+v\sinh t$.
+Apply this to each real projection of $Z_j$. In the product of these
+bounds every nonconstant term averages to zero: its frequency is
+$m\sum_j \epsilon_j10^j$ with $\epsilon_j\in\{-1,0,1\}$, nonzero
+by its largest term and strictly smaller than $Q$ in modulus.
+The exponential moment is at most $(\cosh t)^L\le e^{Lt^2/2}$.
+Use the four signed real and imaginary projections with threshold
+$\delta/\sqrt{2}$. The bound allows arbitrary fixed $\alpha_j$ of
+modulus one, so no independence of the prime phases is needed.
+
+For $C_N$ above and $p=2N+3$ prime, the denominator of $C_N$ is
+exponential in $N$ by the irrationality exponent $2$ and the
+exponential upper error. Multiplying by $10^{n_N}$ loses at most
+a polynomial factor: each $t_k$ has 5-adic denominator exponent
+at most $\lfloor\log_5(2k+1)\rfloor$ by the factorial formula.
+Removing $p$ still leaves exponential $Q$. For $L$ of order $\log N$
+the count therefore applies, even after restricting to reduced
+cofactor numerators: the bound increases by at most
+$Q/\varphi(Q)=O(\log N)$ since every denominator prime is $\le2N+3$.
+Thus almost all cofactors on these grids pass any fixed positive
+two-mode cap. This says nothing about whether the actual cofactor
+avoids the exceptional set. Separate phase averages and additional
+prime residues are not a substitute for locating that numerator.
+
 ## A guard-digit bound for the real comparison
 
 **Proof sketch from [Yu's Ridout bound](https://arxiv.org/abs/2612.11441).**
