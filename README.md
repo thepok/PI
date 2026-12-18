@@ -31,9 +31,8 @@ have to prove to get past them.
 
 1. **Understand the gap:** read the opening of [FRONTIER.md](FRONTIER.md)
    for the exact target and the first missing input.
-2. **Pick a smaller target:** can we show that [three distinct digits recur
-   in π](knowledge/pi/results/intermediate/20261213-three-recurrent-digits.md)?
-   The [open problems](knowledge/pi/workstreams/OPEN_PROBLEMS.md) list other targets.
+2. **Pick a smaller target:** the [weaker π problem pool](knowledge/pi/workstreams/OPEN_PROBLEMS.md#weaker-π-problem-pool)
+   starts with recurrent digit pairs and separates coverage from frequency.
 3. **Avoid repeating a dead end:** read the
    [attempt ledger](knowledge/pi/workstreams/ATTEMPT_LEDGER.md).
    The [Ridout route audit](knowledge/pi/results/negative/20261213-ridout-decimal-separator.md)
