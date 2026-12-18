@@ -1,0 +1,288 @@
+# Finite-prime Ridout bounds and decimal targets
+
+Status of the separator: `proof sketch` (not formalized). The literature
+below was checked against the cited versions. No conclusion about V1 for π
+or claim of priority is made here.
+
+## What the literature adds
+
+- [OpenAI's September manuscript](https://github.com/openai/math/tree/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026)
+  reports that π has irrationality exponent 2.
+  [PI's native verification run](https://github.com/thepok/PI/actions/runs/39036618132/job/117407671035)
+  rechecked the pinned upstream proof (`openai/math@1581d4cbdd69a0faf34b2089614fe2a814316a6a`)
+  in Lean 4.34.1. The literal `Real.pi` statements and four axiom
+  reports passed; the only axioms listed are `propext`, `Classical.choice`
+  and `Quot.sound`. The [original archived report and axiom log](../../archive/pi-exponent-native-20261017.zip)
+  were checked against GitHub's SHA-256:
+  `57138fa33a3d9251b72c23ec3642117c714a6c1b6f1e4f4c35f0fe1c2aa6e763`.
+  This records verification in the upstream environment, not a port to
+  PI's toolchain or a digit-occurrence result.
+- [Yu, 3 December, arXiv:2612.06532](https://arxiv.org/abs/2612.06532)
+  reports that the base-b irrationality exponent of π is 1. This yields
+  restrictions on long constant runs, not lower bounds forcing their
+  occurrence.
+- [Yu, 7 December, arXiv:2612.11441v1](https://arxiv.org/html/2612.11441v1)
+  gives the stronger finite-prime inequalities (1.1) and consequences for
+  repetitions and subword complexity. The [pinned Lean statement](https://github.com/YinkaiYu/pi-ridout-theorem/blob/cd15c3cb954bcfae74d765b29ef142d2dbb22352/lean/Main.lean#L12-L19)
+  states the bound for Mathlib's π; [Paperlane](https://pragyaangaur.dev/Paperlane/lean/YinkaiYu/pi-ridout-theorem.html)
+  reports a clean build for that commit. We did not rebuild or import it here.
+  The paper's own Theorem 1.6 concerns normality: its universal subsequential
+  digit laws imply that every word occurs, by considering the invariant law
+  of the periodic repetition of the word. Its witnesses do not separate V1.
+
+## A target-word separator
+
+For any positive-dimensional Ahlfors-regular probability measure on
+[3,4], almost every point satisfies all inequalities (1.1) with that
+point in place of π. In particular:
+
+- Omitting 7 from an independent uniform decimal tail gives transcendental
+  witnesses with arbitrarily long runs of both 0 and 9 but no 7 in the tail.
+  Without a fixed prefix, 7 never occurs. An arbitrary fixed finite prefix
+  can also be retained, and some sufficiently long run of 7 still never occurs.
+- For any integer k ≥ 1 and chosen word w of length k+1, choose a digit d
+  different from both endpoint digits of w. Form independent blocks
+  `u d^(k+1)`, where u ranges uniformly over all k-digit words. Every k-digit
+  word occurs infinitely often almost surely, by independence at block
+  starts. Yet w cannot occur in the tail: it cannot fit in a free block,
+  lie inside a separator, or cross one boundary without starting or ending
+  with d. It cannot cross both boundaries of a separator of length k+1.
+  The uniform measure on these blocks is Ahlfors regular with dimension
+  k/(2k+1), by using standard base-10^(2k+1) grid cylinders.
+- Omitting 0 or 9 instead gives witnesses for exactly one of CW0 and CW9,
+  while E holds in either case. For any allowed finite word in these
+  independent digit constructions, the occurrence probability on a fixed
+  aligned block is positive, so it occurs infinitely often almost surely.
+
+## Packing argument
+
+Write s_P(n) for the part of n supported on a finite prime set P. Fix
+P, D and ε > 0. For Q = 2^u, consider q in [Q,2Q). If the inequality
+fails anywhere on the support, the bad radius is at most
+(|p|/q)Q^(−ε); for Q^(−ε) < 1/2 we must have |p| ≤ 16Q.
+Group by the exact pair A = s_P(|p|), B = s_D(q). There are
+O((log Q)^(|P|+|D|)) groups. Within a group AB divides pq′−p′q,
+so distinct centers are at least AB/(4Q²) apart. This also handles
+overlapping prime sets and unreduced fractions.
+
+Give each distinct center radius δ = AB Q^(−2−ε) and put r = AB/(16Q²).
+For large Q, δ < r. From each interval meeting the support choose a point
+of the support in the interval. Its r-ball is disjoint from all other
+such r-balls, and its 2δ-ball covers the bad interval on the support.
+Ahlfors regularity of dimension s > 0 gives O(r^(−s)) balls and a total
+bad mass O((δ/r)^s) = O(Q^(−εs)) per group. Regularity constants can
+be extended over bounded radii by adjusting the constants. The dyadic
+sum converges even with the polylogarithmic group count. Borel–Cantelli,
+then a countable intersection over P,D and ε = 1/n, give all inequalities.
+The measure is nonatomic, so decimal endpoints and algebraic numbers
+can be discarded. Fixing a finite decimal prefix preserves regularity;
+the packing argument applies to the resulting translated and scaled
+measure, rather than assuming prime parts are translation invariant.
+
+## One low harmonic can vanish under the same Ridout bounds
+
+**Proof sketch.** For either $m=1$ or $m=2$, there is a transcendental
+$x$ with any prescribed finite π prefix and exactly two recurrent
+decimal digits, satisfying (1.1) and
+$\lim_{K\to\infty}K^{-1}\sum_{n<K}\exp(2\pi i m10^n x)=0$.
+The two witnesses need not be the same. In particular, adding the
+finite-prime bounds does not make either mode of the
+[two-frequency criterion](../intermediate/20261213-three-recurrent-digits.md#direct-two-frequency-criterion-for-three-recurrent-digits)
+sufficient on its own.
+
+Use the stationary symmetric Markov chain on digits $\{0,h\}$ with
+staying probability $p$. Reflection about $h/18$ makes the centered
+complex expectation real. It is continuous in $p$, by uniform
+approximation by finite prefixes. At $p=0$ (alternation) and $p=1$
+(the equal mixture of the constant orbits), it equals $\cos(\pi mh/11)$
+and $\cos(\pi mh/9)$, respectively. Their signs differ for
+$(m,h)=(1,5),(2,7)$, so there is an interior zero. For $(1,5)$ one can
+take $p=1/2$ directly: the two equally likely first-digit phases cancel,
+independently of the suffix. At an interior zero the chain is ergodic,
+so its orbit average vanishes almost surely and both digits recur.
+
+The Markov law need not be Ahlfors regular. It does satisfy the relative
+ball bound $\mu(B(x,\delta))\le C(\delta/r)^s\mu(B(x,r))$ for
+$0<\delta\le r$, support centers $x$, and bounded radii, with
+$s=-\log_{10}\max(p,1-p)>0$. Indeed first differing digit $j$ separates
+two points by at least $(8h/9)10^{-j}$. For $10^{-k-1}<r\le10^{-k}$
+the support ball contains the length-$(k+1)$ cylinder at $x$ and is
+contained in its length-$k$ cylinder. Apply this at each radius and use
+the bound $\max(p,1-p)$ for each additional transition; the bounded
+depth slack is absorbed in $C$. A fixed prefix preserves this bound
+after rescaling and only changes finitely many orbit terms.
+
+In the packing argument above, cover each bad interval by the
+$2\delta$-ball about its chosen support point. Sum the relative bound
+over the disjoint $r$-balls: their masses sum to at most 1, so the bad
+mass per group is still $O(Q^{-\varepsilon s})$. The same dyadic
+summation and countable intersection apply. Nonatomicity then allows
+discarding the algebraic points without losing the almost-sure
+cancellation. This does not control either average for π.
+
+## Sparse control against a constant short-window Fourier bound
+
+**Proof sketch.** One can retain a fixed π prefix and all of Yu's
+finite-prime inequalities while both low Fourier modes fail the
+short-window test on *every* sufficiently late window. In digit-depth
+blocks $[2^j,2^{j+1})$ for $j\ge12$, place $j^2$ evenly spaced free
+positions (round down the equally spaced depths). Use independent
+fair digits 0 and 1 there and 0 elsewhere. Almost surely both digits
+recur, and the measure is nonatomic.
+
+For the packing proof above, support-centered balls are bracketed by
+matching cylinders at depths $\log_{10}(1/r)+O(1)$: the distance at
+the first differing digit $i$ is at least $(8/9)10^{-i}$. For radii
+$r\asymp AB/Q^2$ and $\delta\asymp AB Q^{-2-\varepsilon}$, the
+intervening depth interval has length $\gg_\varepsilon\log Q$ and
+lies below $O_\varepsilon(\log Q)$. Its later half meets only a
+bounded number of dyadic depth blocks with depths comparable to
+$\log Q$. It thus contains $\gg_\varepsilon(\log\log Q)^2$ free
+positions. The relative small-ball mass is at most
+$\exp(-c_\varepsilon(\log\log Q)^2)$ times that of the large ball.
+Summing the latter masses over disjoint large balls and then over
+the polylogarithmically many groups is summable on $Q=2^u$.
+The same countable intersection and prefix rescaling apply.
+
+For a fixed $m\ge1$, write $M_m(I)$ for the mean of
+$\exp(2\pi i m10^n x)$ over a window $I$ of starts. The geometry of
+the sparse digits gives, for each fixed $L_0\ge1$,
+$
+ \liminf_{N\to\infty}\ \inf_{L\ge L_0}\Re M_m([N,N+L))
+ \ \ge\ 1-\frac{2\pi^2m^2}{99 L_0}.
+$
+Indeed, let $K\to\infty$ be a lower bound for gaps between free
+positions in the remaining tail. For $L<K/2$, the window plus
+the following $\lfloor K/2\rfloor$ digits contains at most one
+free digit. Its total contribution to the real-part loss is at
+most $2\pi^2m^2\sum_{d\ge1}10^{-2d}=2\pi^2m^2/99$, using
+$1-\cos t\le t^2/2$. The later tail contributes an exponentially
+small error per shift. For $L\ge K/2$, each free digit in the
+window costs at most $1/9$ in the sum of fractional parts, and
+the entire later tail costs $O(1)$ by geometric summation.
+There are at most $1+L/K$ free digits in the window, so the
+normalized real-part loss is $O_m(1/K)$.
+
+In particular, for both $m=1,2$ and all sufficiently late
+windows of length at least six, the modulus exceeds $.86$.
+The same construction works for the two modes simultaneously.
+It does not keep the Bellard numerator of π fixed. It rules out
+a fixed useful short-window bound based on the finite-prime
+inequalities alone, rather than only ruling out a bound on long
+prefixes or dyadic blocks.
+
+## Sparse perturbations preserve growing-window laws
+
+**Proof sketch.** Start with any decimal tail $y$ on two digits $a<b$.
+Use the same sparse free positions as above, but keep the digits of
+$y$ elsewhere and choose $a$ or $b$ fairly at each free position.
+Any prescribed finite prefix can be kept. The first differing digit
+still separates support points by at least $(8(b-a)/9)10^{-i}$.
+The relative ball proof is unchanged, so almost every resulting $x$
+satisfies (1.1), is transcendental, and has both digits recurring.
+
+Let $T$ multiply by 10 on the circle, $I=[N,N+L)$, and $G_N$ be the
+minimum gap between free positions after depth $N$. Put $h=b-a$.
+A free digit within the window's depths $N+1$ through $N+L$ costs
+at most $h/9$ in the sum of the distances between $T^n x$ and $T^n y$.
+There are at most $1+L/G_N$ such digits. Even changing every digit at
+later depths costs at most $h/81$ by summing the geometric series.
+Thus the mean distance is at most
+$h/(9G_N)+10h/(81L)$. Since $G_N$ tends to infinity, all continuous
+test averages differ by $o(1)$ as both $N$ and $L$ tend to infinity,
+by uniform continuity on the circle.
+
+This preserves the full set of weak limits along any specified sequence
+of growing late windows, not just individual Fourier averages. For
+example, seed with growing runs of the two constant orbits and the
+alternating orbit as in the
+[two-frequency controls](../intermediate/20261213-three-recurrent-digits.md#direct-two-frequency-criterion-for-three-recurrent-digits).
+For gap seven, taking alternating proportion about $.796932$ and
+splitting the rest equally between the constant runs makes both
+moduli tend to about $.486617$ on dyadic windows. By the perturbation
+argument this same limiting pair is compatible with (1.1). This does
+not preserve bounded-length window statistics uniformly, or preserve
+the numerator of a Bellard truncation of π.
+
+## Consequence for PI
+
+Do not try to deduce a prescribed longer word solely from the finite-prime
+bounds and shorter-word coverage. This does not close an approach with a
+separate π-specific signed input. For a smaller positive target, keep
+[MC0 / CW0](../../workstreams/OPEN_PROBLEMS.md) separate from V1: it asks
+for arbitrarily long runs of zeros. The packing result says that even
+arbitrarily close returns to integers (E), plus the Ridout bounds, cannot
+choose the zero side. A new approach needs a genuinely directed estimate.
+
+## A check on qualitative transcendence
+
+[OpenAI's December Schanuel preprint](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026)
+reports algebraic independence of e, π, log π, exp(π), π^e (Corollary
+“Algebraic independence of five constants”). Its Schanuel statement
+would also add the decimal-orbit phase exp(2πiπ) to that tuple. In
+fact apply it to 1, iπ, log π, π, e·log π and 2iπ². The five-constant
+corollary implies the real arguments are rationally independent, and
+π irrational gives the independence of the two imaginary arguments.
+The six arguments and their exponentials belong, up to adjoining i,
+to the field generated by the enlarged tuple. This is a deduction
+from the reported statement, not an audit of the preprint.
+
+**Separator (proof sketch).** Even that enlarged independence property,
+with x in place of π (keeping the fixed phase normalization 2πi),
+holds together with all the Ridout inequalities on almost every point
+of any prefixed two-digit Cantor measure above. To see the independence,
+evaluate a nonzero rational polynomial in
+(e, x, log x, exp(x), x^e, exp(2πix)). Its coefficients after substitution
+of e are not all zero, since e is transcendental. Group its terms by
+the decreasing lexicographic order of (k, a+eb, c), where a, b, c and k
+are the powers of x, x^e, log x and exp(x), respectively. Irrationality
+of e makes a+eb distinct for distinct pairs (a,b). The leading
+coefficient is therefore a nonzero trigonometric polynomial in x,
+coming from powers of exp(2πix). On a sequence x = n+t, with t chosen
+so that this leading coefficient does not vanish, dividing by the
+leading growth gives a nonzero limit. The evaluated polynomial is a
+nonzero real-analytic function (possibly complex-valued) on x > 0;
+its zeros are isolated there. Excluding their countable union over
+all rational polynomials costs zero measure. Thus even the qualitative
+independence of the phase and the other special values does not exclude
+two-digit tails. This does not test quantitative estimates uniform at
+the powers 10^n, nor the full preprint.
+
+## Nonlinear images can be normal even in the same base
+
+A `proof sketch` ruling out another marginal-statistics route: even
+absolute normality of x², or joint equidistribution of several
+nonlinear images, need not imply three recurring decimal digits in x.
+The examples can keep any chosen finite prefix of π and all the
+finite-prime Ridout bounds.
+
+Use a prefixed two-digit Cantor measure μ from the packing argument.
+After affine rescaling it is a non-atomic self-similar measure on
+[0,1]. [Baker–Banaji, Theorem 1.1](https://link.springer.com/article/10.1007/s00208-025-03091-z)
+gives power Fourier decay for every non-affine analytic image of
+this measure; composing the map with the affine rescaling preserves
+its being non-affine. As a concrete example take x² and x³. For
+integers h₀,h₂,h₃ with (h₂,h₃)≠(0,0), the polynomial
+P(x)=h₀x+h₂x²+h₃x³ is non-affine, so P_*μ has decay exponent η>0.
+
+Fix an integer base b≥2. The squared L²(μ) norm of
+Σ_(n≤N) exp(2πi bⁿP(x)) is O(N): the diagonal contributes N, and
+the off-diagonal terms are bounded in total by a constant times
+Σ_(n≥1) n b^(−ηn), using |bⁿ−bᵐ|≥(1−1/b)bⁿ for m<n.
+Chebyshev and Borel–Cantelli give convergence of the normalized
+sum to zero along N=j²; bounded summands and (j+1)²/j²→1 fill
+the gaps. Intersect over the countably many bases and harmonics,
+and with the full-measure Ridout set. In particular (x²,x³) is
+jointly equidistributed under multiplication by bⁿ modulo 1,
+including b=10. More strongly, every weak subsequential limit of
+the empirical orbits of (x,x²,x³) on the torus factors as its
+first-coordinate marginal times Haar measure on the other two
+coordinates: all Fourier coefficients with (h₂,h₃)≠(0,0) vanish.
+
+This also applies to the equal-length allowed block measures above,
+so nonlinear equidistribution can coexist with every shorter word
+recurring while the prescribed longer word is absent from the tail.
+It proves no distribution result for π² or π³. A viable transfer
+needs control of the pure linear harmonics or some other input
+selecting the original decimal target, not stronger distribution
+of nonlinear images alone.

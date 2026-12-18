@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: >-
-  Please cite the archived software release and, once available, the
-  preferred-citation below.
+  If you use Pi Lab, please cite this software and include the exact Git
+  commit or archived release used.
 title: "Pi Lab: Lean 4 formalization and reproducible research on decimal disjunctivity of pi"
 type: software
 version: "1.0.0"
@@ -31,12 +31,3 @@ keywords:
 # CC BY 4.0 terms in LICENSE-docs; see README.md.
 # Zenodo concept DOI placeholder; uncomment only after Zenodo assigns it:
 # doi: "10.5281/zenodo.REPLACE-WITH-CONCEPT-RECORD-NUMBER"
-
-preferred-citation:
-  type: article
-  title: "Obstructions to proving decimal disjunctivity of pi"
-  authors:
-    - family-names: "Richter"
-      given-names: "Marcel"
-  # year: 2026
-  # url: "https://arxiv.org/abs/YYMM.NNNNN"

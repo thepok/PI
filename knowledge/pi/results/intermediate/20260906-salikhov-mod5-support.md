@@ -514,3 +514,42 @@ This fixed-modulus signed result does not determine the ordered residues of
 \(10^m(-a_n/b_n)\). Growing compatible local precision and the other
 denominator primes remain uncontrolled. No E, CW0, CW9, or V1 conclusion
 follows from this coefficient-support result.
+
+### What simultaneous precision still does not determine
+
+[PR #21](https://github.com/thepok/PI/pull/21) reports both actual error
+signs and growing reduced two/five-adic precision on positive-density
+subsets of the original indices. The following separator (`proof sketch`)
+tests only the reported absolute error profile and valuations, not the
+defining Salikhov recurrence or a stronger height constraint.
+
+Fix any C > 0, 0 < ρ < 1 and θ/π irrational, with any phase φ.
+Choose x with an eventual {4,5} tail from the
+[Ridout separator](../negative/20261213-ridout-decimal-separator.md);
+it can retain any fixed finite prefix of π. Put b_n = floor(√n).
+Choose the least Q_n = 5^b_n · 3^u, u ≥ 0, at least
+30n(4/ρ)^n. Then Q_n < 90n(4/ρ)^n for all sufficiently large n.
+Choose P_n = 4^n v, where v ≡ 1 (mod 30) is nearest to
+Q_n(x−Cρ^n cos(nθ+φ))/4^n. Rounding costs at most 15 units of v.
+It follows that the fraction is reduced, Q_n is odd, v₂(P_n)=2n,
+v₅(Q_n)=b_n, and
+
+    |(x−P_n/Q_n) − Cρ^n cos(nθ+φ)| ≤ ρ^n/(2n).
+
+Both signs with |x−P_n/Q_n| comparable to ρ^n occur on sets of
+positive lower density, by the irrational rotation on the two arcs
+where cos is at least 1/2 or at most −1/2. Meanwhile every sufficiently
+late {9·10^m x} lies in [0,.1] ∪ [.9,1): with a {4,5} tail
+multiplication by 9 leaves the associated 0/9 Cantor digits. The
+interval J=(.109,.180) has a positive distance from that set.
+For any m=m(n)→∞ with m=o(n), the scaled error
+9·10^m |x−P_n/Q_n| tends to zero, so the approximant residues
+also miss J eventually, even at m=b_n.
+
+Thus the signs, growing valuations and oscillatory absolute error
+rate can all hold without a directed decimal hit. For the actual
+Salikhov family take a known growing m=o(n) with 5^m dividing Q_n.
+The remaining input is an interval estimate for
+(9·2^m P_n mod (Q_n/5^m))/(Q_n/5^m), inside J by more than
+the scaled error, at arbitrarily late selected n. The separator does
+not rule out using the defining recurrence to prove such an estimate.
