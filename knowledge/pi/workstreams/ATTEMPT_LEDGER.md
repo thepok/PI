@@ -772,6 +772,10 @@ Reopen with a proved affordable combination whose second coordinate is S*10^m (a
 
 No archived branch is needed by the main build. None of these PRs proves a new rung in the weaker π problem pool or V1.
 
+2026-12-18 prime-spectrum calibration: [Kadlec, §§3–5 and Table 3](https://hexagonmath.org/pdf/2612.01233v1) (`literature-checked`) reports 47 enclosed digits for its spectral reconstruction with an auxiliary zero enclosure, versus 78 for the raw $\zeta(12)$ Euler product at the same prime cutoff $10^7$. Its separate blind suffix tests failed the prespecified confirmation criteria. The reported cross-kernel checks concern 12 auxiliary identities, not the numerical reconstruction or a digit theorem.
+
+Raw Euler cutoff (`proof sketch`): for fixed even $s\ge2$ write $Z_X=\prod_{p\le X}(1-p^{-s})^{-1}$ and $a_X=\pi(Z_X/\zeta(s))^{1/s}$, which is an explicit algebraic lower approximation by [Euler's even-zeta formula](https://dlmf.nist.gov/25.6.E2). By [the Euler product](https://dlmf.nist.gov/27.4.E3), $s\log(\pi/a_X)=\sum_{p>X}p^{-s}(1+O_s(X^{-s}))$. Partial summation with the [prime number theorem](https://dlmf.nist.gov/27.2) gives $\sum_{p>X}p^{-s}\sim X^{1-s}/((s-1)\log X)$, hence $\pi-a_X\sim \pi X^{1-s}/(s(s-1)\log X)$. This requires $X=\Omega_s((10^n/n)^{1/(s-1)})$ to keep $10^n(\pi-a_X)$ bounded. The cutoff cost concerns only the raw fixed-order product with direct real-error transfer. It is not a bound for spectral corrections, growing orders, or computations modulo one. Reopen for a proved target-sensitive estimate on an unbounded actual-π sequence, not a longer finite prefix or another suffix scan.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
