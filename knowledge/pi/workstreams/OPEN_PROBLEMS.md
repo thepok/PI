@@ -24,6 +24,73 @@ Audit: independently audited three times on 2026-09-02 for well-posedness and co
 Date: 2026-09-02.
 Provenance: paper Section 5, produced by ChatGPT Pro runs and revised after adversarial audits, reviewed by Claude.
 
+## Weaker π problem pool
+
+Start here if full decimal normality is too large a target. A word is
+**recurrent** if it occurs at arbitrarily late positions. The checkpoints
+below are a partial order, not a ranking of how hard the proofs are.
+
+| Target | Status | What a proof would give |
+| --- | --- | --- |
+| Two distinct recurrent decimal digits | `machine-checked`: [T13](../../../TheoryLib/PiDigits/T13PiDigitsTwoRecurrentDigits.lean) | Baseline: rules out an eventually constant tail. |
+| At least four distinct recurrent adjacent pairs | `conjecture`, active below | Rules out two-digit tails in which one digit is always isolated. This can hold with only two digits. |
+| At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md). |
+| One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
+| Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
+| Every word of a fixed length, starting with length two | `conjecture` | Coverage at a fixed scale without a frequency claim. Do not equate it with normality. |
+| Every finite decimal word occurs | `conjecture`: [frozen V1](../../../TheoryLib/PiDigits/T7Statements.lean) | Full decimal coverage, still weaker than decimal normality. |
+
+**Working rule.** Develop one candidate at a time. Record the exact missing
+input for π, a counterexample to any proposed generic premise, and what
+the result would unlock. The [attempt ledger](ATTEMPT_LEDGER.md) records
+what not to repeat. A finite hit can calibrate a method, never show recurrence.
+
+### First active problem: four recurrent adjacent pairs
+
+**New reduction (`proof sketch`).** For every cutoff, it suffices to find
+a later occurrence in 9π of a triple of the form `0d9` or `9d0` with
+`d` between 1 and 8. The triple can vary with the cutoff.
+This gives 16 additional targets beyond the targets that work for the
+three-digit goal. No arbitrarily late occurrence is proved here.
+
+Why it works: the graph of recurrent adjacent pairs is strongly connected
+on its recurrent digits. After discarding the finitely occurring pairs,
+the tail still visits every vertex infinitely often. With at most three
+edges, a graph on at least three vertices must be a directed cycle, giving
+an eventually periodic decimal. The same holds for one vertex, or for two
+vertices with just the two cross-edges. Thus an irrational with at most
+three recurrent pairs eventually uses two digits with both cross-edges
+and just one loop. In bit notation its tail avoids either `00` or `11`.
+This also proves the implication from three recurrent digits in the table.
+
+Use the [9π digit transducer](../results/intermediate/20261213-three-recurrent-digits.md#a-wider-set-of-sufficient-hits):
+for a digit gap h, bits u,v emit (10−h)u+(h−1)v.
+The exact finite check is:
+
+```python
+from itertools import product
+
+extra = {f"0{d}9" for d in range(1, 9)} | {f"9{d}0" for d in range(1, 9)}
+full, one_loop = set(), set()
+for h in range(1, 10):
+    for bits in product((0, 1), repeat=4):
+        word = "".join(str((10-h)*u + (h-1)*v) for u, v in zip(bits, bits[1:]))
+        full.add(word)
+        pairs = set(zip(bits, bits[1:]))
+        if (0, 0) not in pairs or (1, 1) not in pairs:
+            one_loop.add(word)
+assert (len(full), len(one_loop)) == (112, 96)
+assert full - one_loop == extra
+```
+
+All 16 additional targets are compatible with a two-digit tail: a
+fair independent tail on two digits of the appropriate gap realizes
+the needed four-bit words recurrently and can also satisfy the
+[finite-prime approximation bounds](../results/negative/20261213-ridout-decimal-separator.md).
+Thus hitting this new target would not, by itself, prove three recurrent
+digits. Next seek a signed bound for actual 9π on this larger set of
+cylinders before specializing again to the three-digit target.
+
 # 5. Open problems and reopening conditions
 
 All decimal expansions remain canonical, i.e. not eventually $9$. Retain from Section 4 the notation
