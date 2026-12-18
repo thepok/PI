@@ -855,7 +855,42 @@ $$
 \quad\text{for all sufficiently large }n
 \tag{5.16}
 $$
-\cite{ZeilbergerZudilin2020}. This bounds an existing run; it does not prove one exists. Theorem A gives full relative dimension $d_{0^k}$ in $C_{0^k}$, and $d_{9^k}$ in $C_{9^k}$, for transcendental badly approximable numbers. Since every badly approximable irrational has irrationality exponent $2$, these sets also lie in $\{x:\mu(x)=2\}$; they are not dimension-one claims.
+\cite{ZeilbergerZudilin2020}. This is the older general-exponent bound.
+
+**2026-12-19, rational-template obstruction (`proof sketch`).**
+[Yu, Theorem 1.1 and §5.2](https://arxiv.org/html/2612.11441v1#S5.SS2)
+give a stronger, uniform bound using the decimal denominator. Write
+$x_n=\{10^n\pi\}$ and let $s_D(v)$ be the part of $v$ supported on a fixed
+finite prime set $D\supseteq\{2,5\}$. For every $\eta>0$, all sufficiently
+large $n$, and every $a/v\in[0,1]$ with $v\ge1$,
+$$
+|x_n-a/v|>\frac{s_D(v)}{v^{2+\eta}}10^{-\eta n}.
+$$
+Indeed, the rational approximant to $\pi$ has numerator
+$v\lfloor10^n\pi\rfloor+a$ and denominator $q=10^nv$, so $s_D(q)=10^ns_D(v)$.
+The denominator-only inequality also holds for large unreduced $q$:
+reducing by $g$ costs at most a factor $g$ in $s_D(q)$ and gains
+$g^{2+\eta}$ in the denominator power. If the reduced denominator is
+below Yu's threshold, the finitely many reduced rationals with that
+denominator bound in a fixed neighborhood of $\pi$ are separated from
+$\pi$, while $s_D(q)/q^{2+\eta}\le q^{-1-\eta}$ tends uniformly to zero.
+
+In particular, an $\ell$-digit match to a rational template with a
+$D$-smooth denominator and $\log_{10}v=O(n)$ has
+$\ell\le\log_{10}v+o(n)$, uniformly when the constant in $O(n)$ is fixed.
+An endpoint template uses $0/1$ or $1/1$ (for nines, compare directly to
+$1$ from below). A constant interior digit $d$ uses $d/9$. Thus the
+length of **any** constant-digit run starting after position $n$ is
+$o(n)$, uniformly in the digit. The same applies to repeating any fixed
+word, using denominator $10^{|w|}-1$ and the fixed primes dividing it.
+
+**Stop rule.** This only excludes runs too long for their start, not
+arbitrarily long runs. In the [three-pair separator above](#first-active-problem-four-recurrent-adjacent-pairs),
+choose the two digits $1,2$: the same denominator-only approximation
+bounds hold for the selected control, although its tail contains
+neither a zero nor a nine. To advance the occurrence rung, a new input
+must produce one of the two signed near-integer returns, not strengthen
+this lower bound on distance. Theorem A gives full relative dimension $d_{0^k}$ in $C_{0^k}$, and $d_{9^k}$ in $C_{9^k}$, for transcendental badly approximable numbers. Since every badly approximable irrational has irrationality exponent $2$, these sets also lie in $\{x:\mu(x)=2\}$; they are not dimension-one claims.
 
 **What does not by itself imply a P4 component.** Proving $\mathrm E$ yields only the disjunction and does not select a direction, whereas disproving $\mathrm E$ resolves both $\pi$ components negatively. A result in a multiplicatively independent base does not by itself settle a decimal component. Bases $10^r$ do transfer: zero digits give decimal zero blocks, the digit $10^r-1$ gives decimal nine blocks, and the converse loses only a bounded alignment offset. Finite records, almost-everywhere results, and conditional theorems still lack the quantified assertion for the named constant unless their hypotheses are proved.
 
