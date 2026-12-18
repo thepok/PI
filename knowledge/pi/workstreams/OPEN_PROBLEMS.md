@@ -129,6 +129,43 @@ classification give the same dimension as an upper bound for irrational
 failures. Neither these bounds nor exponential recurrent-word growth
 alone can supply a fourth pair.
 
+### Quantitative baseline for fixed-length coverage
+
+**`proof sketch`.** For every fixed $k\ge1$, the $(k+1)$-st largest
+count of a decimal word of length $k$ among starts $0,\ldots,N-1$ in
+π, divided by $\log N$, tends to infinity. In particular at least $k+1$
+distinct length-$k$ words recur. This neither names them nor proves full
+coverage at any $k$.
+
+Fix a menu $E$ of at most $k$ words of length $k$. Form the overlap
+graph with these words as labelled edges, from their $(k-1)$-prefixes
+to their $(k-1)$-suffixes. Each strongly connected component is a
+simple directed cycle or a singleton with no internal edge. Otherwise
+some vertex has two different internal outgoing edges. Follow each by a
+shortest path back to that vertex, and concatenate the two first-return
+loops in a non-eventually-periodic order. The resulting infinite edge
+sequence, hence its digit sequence, is not eventually periodic: visits
+to that vertex recover the loop choices. Yet it uses at most $k$
+length-$k$ words. This is impossible by the elementary complexity
+argument: if $p(0)=1$ and $p(k)\le k$, the nondecreasing block counts
+have a plateau $p(j)=p(j+1)$ for some $j<k$. Every length-$j$ word then
+has a unique right extension, so the sequence is eventually periodic.
+
+A stretch of consecutive starts using only $E$ therefore decomposes into
+at most $k$ periodic pieces and at most $k$ inter-component edges; read
+the first digit of each edge to get these pieces in the decimal string.
+Their periods are at most $k$. By
+[Yu, Lemma 5.1](https://arxiv.org/html/2612.11441v1#S5.SS2), a piece
+of period $q$ starting at $i$ has length at most $2q+\eta(i+q)$
+for every fixed $\eta>0$ once $i$ is large. Thus between consecutive
+escapes $e_j<e_{j+1}$ from $E$, the gap is $o(e_{j+1})$, since each
+piece starts no later than $e_{j+1}$ and their number is bounded.
+There are infinitely many escapes (an eventual walk in this graph
+would be periodic), so $e_{j+1}/e_j\to1$. The logarithmic count
+argument above yields $\omega(\log N)$ escapes uniformly over the
+finitely many $E$. Use the $k$ most frequent words as $E$; each
+of the other $10^k-k$ counts is at most the $(k+1)$-st largest.
+
 # 5. Open problems and reopening conditions
 
 All decimal expansions remain canonical, i.e. not eventually $9$. Retain from Section 4 the notation
