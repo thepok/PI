@@ -166,6 +166,43 @@ argument above yields $\omega(\log N)$ escapes uniformly over the
 finitely many $E$. Use the $k$ most frequent words as $E$; each
 of the other $10^k-k$ counts is at most the $(k+1)$-st largest.
 
+### Carry-independent targets for a specified word
+
+**`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
+$d$ updates remainder $r$ to $r+d$ modulo 9 and emits
+$\lfloor(10r+d)/9\rfloor$. For a target word of length $L$ and
+value $a$, set $C=10^L$ and choose $t\in\{0,\ldots,8\}$ so that
+$B=(9a+t)\bmod C$ is not divisible by 3. Such a choice exists
+because the nine consecutive residues wrap at most once and one
+run has at least four consecutive integers. The padded $L$-digit
+block $B$ emits the target with entering remainder
+$j=\lfloor(9a+t)/C\rfloor$. Since $C\equiv1\bmod9$, repeating $B$
+nine times visits all entering remainders. Therefore this single
+$9L$-digit certificate forces the target in $x$ regardless of carry.
+
+For instance, nine consecutive fours in $9\pi$ force a seven in π.
+Nine is optimal for a **fixed input word that works with every entering
+remainder** in this one-digit case: each position can emit a seven
+for at most one initial remainder, since the interim state map is
+bijective and the emitted digit is strictly increasing in that state.
+This does not rule out a shorter input after learning the actual carry.
+
+For any $d=1,\ldots,8$, three consecutive copies of $d$ in $9\pi$
+already force three different consecutive digits in π: the state
+cycle has length at least three. Arbitrarily late hits of any of
+these eight triples therefore suffice for three recurrent digits
+(finitely many possible output triples), hence also for four recurring
+pairs. In contrast, runs of 0 or 9 in $9\pi$ emit constant runs in π.
+Thus unbounded same-digit runs in $9\pi$ would give either unbounded
+same-digit runs in π or at least three recurrent digits there; no
+such unbounded run is established here.
+
+**Stop rule.** The [finite-prime separator omitting seven](../results/negative/20261213-ridout-decimal-separator.md#a-target-word-separator)
+applies even after any fixed prefix. It therefore also avoids arbitrarily
+late hits of the nine-fours certificate in $9x$. The required new input
+is a directed late hit for actual $9\pi$, not a stronger lower bound on
+rational approximation or a finite digit scan.
+
 # 5. Open problems and reopening conditions
 
 All decimal expansions remain canonical, i.e. not eventually $9$. Retain from Section 4 the notation
