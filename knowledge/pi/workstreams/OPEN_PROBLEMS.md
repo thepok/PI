@@ -91,6 +91,44 @@ Thus hitting this new target would not, by itself, prove three recurrent
 digits. Next seek a signed bound for actual 9π on this larger set of
 cylinders before specializing again to the three-digit target.
 
+**Quantitative baseline from Ridout (`proof sketch`).** The third-largest
+adjacent-pair count among the first $N$ digits of π, divided by
+$\log N$, tends to infinity. This is a prefix count, not a positive
+frequency or a fourth recurrent pair. Fix two allowed pairs and list the
+starting positions $e_j$ of all other pairs. Between escapes the digits
+follow a graph with at most two edges. Any long such path is constant or
+alternating after deleting at most one digit at each end: two non-loop
+edges must form a two-cycle to admit a long path, and with a loop an
+additional non-loop edge can only be an endpoint transition.
+
+By [Yu, Lemma 5.1](https://arxiv.org/html/2612.11441v1#S5.SS2), a
+period-$q$ segment of length $L$ at position $i$, with $q=1$ or $2$,
+satisfies $L\le 2q+\eta(i+q)$ for each fixed $\eta>0$ once $i$ is large:
+compare its two length-$(L-q)$ factors at distance $q$. Hence the escape
+positions are infinite and $e_{j+1}/e_j\to1$. For any fixed $\delta>0$
+the eventual ratio is at most $1+\delta$, giving at least
+$\log N/\log(1+\delta)-O_\delta(1)$ escapes. There are finitely many
+choices of the allowed pair set, so this lower bound holds uniformly.
+Take the two most frequent pairs; each of the remaining 98 counts is at
+most the third-largest count.
+
+**Stop rule for the fourth pair (`proof sketch`).** After any fixed prefix,
+take a two-digit Markov tail with bit pairs 00, 01 and 10 allowed but
+11 forbidden. From 0 use probabilities $(1/\varphi,1/\varphi^2)$
+and from 1 always go to 0, with $\varphi=(1+\sqrt5)/2$. Almost surely
+every allowed word recurs; there are exactly three recurrent pairs.
+For the stationary measure, cylinder masses are comparable to
+$\varphi^{-L}$: telescope $P_{uv}=r_v/(\varphi r_u)$, where
+$r=(\varphi,1)$. At the first differing decimal place $i$ the
+distance is comparable to $10^{-i}$. This gives an Ahlfors-regular
+measure of dimension $\log_{10}\varphi$, to which the
+[existing packing lemma](../results/negative/20261213-ridout-decimal-separator.md#packing-argument)
+applies after fixing the prefix. Almost every such tail satisfies all
+finite-prime bounds. Fibonacci cylinder counts and the graph
+classification give the same dimension as an upper bound for irrational
+failures. Neither these bounds nor exponential recurrent-word growth
+alone can supply a fourth pair.
+
 # 5. Open problems and reopening conditions
 
 All decimal expansions remain canonical, i.e. not eventually $9$. Retain from Section 4 the notation
