@@ -198,6 +198,32 @@ $10^{n_N}A_N$ and $10^{n_N}\pi$ is at least $1/4$.
 A pointwise transfer at these starts must use the corrected phase
 or estimate its rotation; this is not a bound on a Fourier mean.
 
+### An increment-preserving control for corrected packets
+
+**Proof sketch and experiment.** Let $a_i/D_i$ be a packet of reduced
+scaled corrected endpoints, put $H=\gcd_i D_i$ and
+$G=H/\operatorname{rad}(H)$, where $\operatorname{rad}$ multiplies the
+distinct prime divisors. Translating every endpoint by the same $u/G$
+preserves the *exact rational differences*, not just congruences.
+It also preserves every reduced denominator: for each prime
+$q\mid D_i$, $D_i/G$ is divisible by $q$, so the numerator changes by
+a multiple of $q$. The local components at primes absent from $G$
+are unchanged. For example this preserves all primes above
+$\sqrt{2(N+K)+3}$ for cutoffs $N,\ldots,N+K-1$, by the factorial
+valuation bound. Translating the target by the same amount keeps all
+signed approximation errors.
+
+For eight consecutive corrected endpoints starting at $N=1000$,
+scale by $9\cdot 10^{301}$. The common denominator $H$ has 855 decimal
+digits and $G$ has 17. To move the first phase $x$ to within $1/G$
+below a desired phase $y$, take $u=\lfloor G\{y-x\}\rfloor$.
+Exact rational checks with $y=.15$ and $.23$ place all eight phases
+in $[.149999999999,.150000695967]$ and
+$[.229999999999,.230000695967]$ respectively. This switches the
+marked interval decision while preserving the increments and large
+prime components. It does not preserve the absolute Bellard numerator
+or show that $G$ grows on an unbounded sequence of cutoffs.
+
 ## A conditional count over the missing cofactor
 
 **Proof sketch.** Split a scaled corrected endpoint into a fixed
