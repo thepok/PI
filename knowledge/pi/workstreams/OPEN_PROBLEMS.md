@@ -165,6 +165,30 @@ In this control zero runs are bounded, while the Markov control above
 has unbounded zero runs on the very same three-pair graph. This does
 not supply a recurrence theorem for π.
 
+**Independent-base normality does not repair the gap
+(`proof sketch`, 2026-12-19).** The bounded-repetition control can
+also be normal simultaneously in every integer base that is not a
+power of 10, including 2 and 20. Instead of fixing the ternary
+square-free word, draw it from an ergodic shift-invariant measure on
+the nonempty compact square-free subshift. Pair it with independent
+fair bits for the block choices. This product is ergodic (the
+Bernoulli shift is mixing). Under decoding, the aligned coded measure
+is ergodic for multiplication by $10^{13}$ modulo 1 and has entropy
+at least $\log 2$ (each block determines its fair bit).
+
+Apply [Hochman–Shmerkin, Theorem 1.10](https://math.huji.ac.il/~mhochman/preprints/normality.pdf)
+with source $10^{13}$: a target integer base is multiplicatively
+independent of this source exactly when it is not a power of 10.
+Its smooth-coordinate version permits the affine map that prepends
+a prescribed decimal prefix. Take a countable intersection over
+bases. Separately, after conditioning on the ternary word the coding
+is the same Ahlfors-regular measure used above, so the finite-prime
+inequalities hold almost surely also for the mixture. The three
+decimal pairs and bounded repetitions are unchanged in the tail.
+Thus even finding normality of π in all these other bases would not
+substitute for a decimal-specific input to the fourth-pair or run
+problem.
+
 ### Quantitative baseline for fixed-length coverage
 
 **`proof sketch`.** For every fixed $k\ge1$, the $(k+1)$-st largest
