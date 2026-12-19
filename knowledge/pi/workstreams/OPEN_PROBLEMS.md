@@ -926,7 +926,35 @@ choose the two digits $1,2$: the same denominator-only approximation
 bounds hold for the selected control, although its tail contains
 neither a zero nor a nine. To advance the occurrence rung, a new input
 must produce one of the two signed near-integer returns, not strengthen
-this lower bound on distance. Theorem A gives full relative dimension $d_{0^k}$ in $C_{0^k}$, and $d_{9^k}$ in $C_{9^k}$, for transcendental badly approximable numbers. Since every badly approximable irrational has irrationality exponent $2$, these sets also lie in $\{x:\mu(x)=2\}$; they are not dimension-one claims.
+this lower bound on distance.
+
+**Direct carry from other bases (`proof sketch`, 2026-12-19).**
+Suppose a reduced rational $p/q$ is to certify an endpoint run after
+position $n$ by making $10^n p/q$ an integer and keeping
+$10^n|\pi-p/q|<1$. Then $q=2^\alpha 5^\beta\mid 10^n$.
+[Yu's smooth-denominator bound](https://arxiv.org/abs/2612.06532)
+implies $n\log 10 < (1+\eta)\log q$ for every fixed $\eta>0$
+eventually along any such infinite family. Hence
+$$
+(n-\alpha)\log 2+(n-\beta)\log 5
+=n\log 10-\log q=o(n),
+$$
+so both $\alpha=n-o(n)$ and $\beta=n-o(n)$ are necessary.
+Bounded reduced denominators cannot contribute along $n\to\infty$,
+because π is irrational and the candidates must converge to it.
+
+For example, a base-20 truncation with unreduced denominator $20^m$
+clears at decimal position $2m$, but the clearance multiplier is
+$5^m$. A following base-20 run of digit 0 or 19 has
+length $o(m)$ by the fixed-base bound, whereas making the designated
+decimal error smaller than one needs it to beat a linear threshold.
+The same applies to a fixed base $2^u5^v$ with $u\ne v$ when clearing
+the full base power. Earlier clearance after reduction can evade this
+only if the **reduced** prime exponents approach balance as above.
+This is not a prohibition on transferring digit information between
+bases: a nonzero residue mod the remaining denominator can itself
+provide the needed signed hit. That would require control of the
+actual numerator and is not supplied by a long source-base run alone. Theorem A gives full relative dimension $d_{0^k}$ in $C_{0^k}$, and $d_{9^k}$ in $C_{9^k}$, for transcendental badly approximable numbers. Since every badly approximable irrational has irrationality exponent $2$, these sets also lie in $\{x:\mu(x)=2\}$; they are not dimension-one claims.
 
 **What does not by itself imply a P4 component.** Proving $\mathrm E$ yields only the disjunction and does not select a direction, whereas disproving $\mathrm E$ resolves both $\pi$ components negatively. A result in a multiplicatively independent base does not by itself settle a decimal component. Bases $10^r$ do transfer: zero digits give decimal zero blocks, the digit $10^r-1$ gives decimal nine blocks, and the converse loses only a bounded alignment offset. Finite records, almost-everywhere results, and conditional theorems still lack the quantified assertion for the named constant unless their hypotheses are proved.
 
