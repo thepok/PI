@@ -797,6 +797,34 @@ with a target-signed relation that survives a much wider window, or
 an independent moving-resolution estimate with controlled conversion
 to the actual π residue.
 
+2026-12-19, direct arcsine bracket (`proof sketch`): in the
+[arcsine series](https://dlmf.nist.gov/4.24#i) at $1/2$ write
+$t_k=3\binom{2k}{k}/(16^k(2k+1))$, $A_N=\sum_{k\le N}t_k$,
+and $B_N=A_N+(4/3)t_{N+1}$. These bracket π. The ratio
+$r_j=t_{j+1}/t_j=(2j+1)^2/[8(j+1)(2j+3)]$ is less than $1/4$.
+The reduced denominator of $A_N$ has two-exponent
+$4N-s_2(N)$ (the last term has strictly smallest two-valuation),
+and for $B_N$ the exponent is $4(N+1)-s_2(N+1)-2$ (the final
+valuation drop before multiplying by $4/3$ is at least three).
+Here $s_2$ is the binary digit sum.
+
+The errors satisfy $\pi-A_N>t_{N+1}$ and
+$B_N-\pi\ge (1/4-r_{N+1})t_{N+1}$. For the latter compare
+the terms with a geometric tail of ratio $1/4$ and retain the
+first deficit. With $t_{N+1}\ge 3/[4^{N+1}(2N+3)^2]$ and
+$1/4-r_{N+1}\ge1/[8(N+2)]$, both errors exceed one after
+scaling by $10^n$ at any $n$ clearing the corresponding reduced
+denominator, for $N\ge1$. Indeed the necessary exponents are
+at least $3N$ and $3N+1$, respectively; substitution in the
+displayed lower bounds gives increasing expressions already
+greater than one at $N=1$. Exact rational checks through $N=128$
+reproduce the denominator valuations. This rejects only the
+direct zero-residue use of these two actual π endpoints for
+constant runs. It neither constrains pre-clearance signed
+residues nor rules out a different approximation. Reopen for
+an oriented pre-clearance estimate, not another small absolute
+improvement to this bracket.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
