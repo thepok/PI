@@ -776,6 +776,27 @@ No archived branch is needed by the main build. None of these PRs proves a new r
 
 Raw Euler cutoff (`proof sketch`): for fixed even $s\ge2$ write $Z_X=\prod_{p\le X}(1-p^{-s})^{-1}$ and $a_X=\pi(Z_X/\zeta(s))^{1/s}$, which is an explicit algebraic lower approximation by [Euler's even-zeta formula](https://dlmf.nist.gov/25.6.E2). By [the Euler product](https://dlmf.nist.gov/27.4.E3), $s\log(\pi/a_X)=\sum_{p>X}p^{-s}(1+O_s(X^{-s}))$. Partial summation with the [prime number theorem](https://dlmf.nist.gov/27.2) gives $\sum_{p>X}p^{-s}\sim X^{1-s}/((s-1)\log X)$, hence $\pi-a_X\sim \pi X^{1-s}/(s(s-1)\log X)$. This requires $X=\Omega_s((10^n/n)^{1/(s-1)})$ to keep $10^n(\pi-a_X)$ bounded. The cutoff cost concerns only the raw fixed-order product with direct real-error transfer. It is not a bound for spectral corrections, growing orders, or computations modulo one. Reopen for a proved target-sensitive estimate on an unbounded actual-π sequence, not a longer finite prefix or another suffix scan.
 
+2026-12-19, Frobenius-window test (`proof sketch` conditional on the cited
+preprint inequality): the fixed-width two-interval argument in
+[Liu, Theorem 2.1 and §3](https://hexagonmath.org/pdf/2612.02752v1)
+does not transfer directly to a prime-power window resolving individual
+integers in a decimal numerator. With $X=e^x$, equal log-width $\beta$,
+and Liu's balanced heights, the main term is
+$\beta(1-e^{-\beta})(\sqrt X+2+X^{-1/2})/|G|$.
+For any fixed field the upper-error allowance is
+$2C_L(\beta)=\beta\log(1/\beta)+O_L(\beta)$.
+A log window of width $O(1/X)$ resolves bounded-width real intervals
+around $X$; at that resolution the allowance divided by the main term
+is at least of order $\sqrt X\log X$. Even a matching two-sided bound
+of this size could not certify a positive count there. The paper's
+Laplace argument uses fixed width over a continuous translation
+parameter; it gives no positivity on the sparse sequence required
+for the actual π numerator. Nor would finding a prime in a wider
+window identify that numerator. Reopen this specific transfer only
+with a target-signed relation that survives a much wider window, or
+an independent moving-resolution estimate with controlled conversion
+to the actual π residue.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
