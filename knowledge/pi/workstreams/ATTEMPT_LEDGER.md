@@ -825,6 +825,29 @@ residues nor rules out a different approximation. Reopen for
 an oriented pre-clearance estimate, not another small absolute
 improvement to this bracket.
 
+**Arcsine pre-clearance prime test (same date, `proof sketch`).**
+Write $A_N=P/(2^\lambda D)$ in lowest terms with $D$ odd,
+$\lambda=4N-s_2(N)$. Simultaneously for every prime $p>3$ with
+$N<p\le 2N+1$, one has $v_p(D)=1$ and
+$pA_N\equiv3(-1)^{(p-1)/2}\pmod p$. Indeed the unique nonintegral
+term at $p$ has index $(p-1)/2$: its binomial coefficient is
+$(-1)^{(p-1)/2}$ modulo $p$ and its power of 16 is 1 modulo $p$.
+The law was reproduced for 1,671 pairs $(N,p)$ with $N\le128$.
+
+At decimal depth $n=\lfloor N\log_{10}4\rfloor$ the geometric
+tail gives $10^n(\pi-A_N)=O(1/N)$. But even fixing the **entire**
+odd residue $P\bmod D$ and the low $r\ge1$ bits of $P$ leaves
+$P$ in an arithmetic progression of step $D2^r$. If $n+r<\lambda$,
+the possible phases of $9\cdot10^n A_N$ run through a translate of
+the full grid with mesh $2^{-(\lambda-n-r)}$, since $9\cdot5^n$
+is odd. Keeping the same small real correction just translates
+the grid. Thus an unbounded bit deficit leaves phases in every
+fixed target cylinder and outside it, without changing any of
+these known residues. These are counterexamples to the residue
+premises, not alternative arcsine partial sums. The prime law
+provides actual multiple residues, but the unsupplied step is
+selection of the actual high-bit phase at transferable depth.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
