@@ -129,6 +129,42 @@ classification give the same dimension as an upper bound for irrational
 failures. Neither these bounds nor exponential recurrent-word growth
 alone can supply a fourth pair.
 
+**Stronger control: bounded repetitions with only three pairs
+(`proof sketch`, 2026-12-19).** The same gap persists if one also rules
+out long overlapping repeats at every scale. Take an infinite ternary
+[square-free word](https://arxiv.org/abs/2007.03557) (no adjacent copies
+of any nonempty word). For each successive letter independently choose
+one of two binary blocks: prepend the marker `10000` to a payload
+from the following pairs, one pair per letter:
+
+- `10001000` or `10001010`
+- `10010010` or `10010100`
+- `10100010` or `10100100`
+
+The marker occurs exactly at block starts: only there is a run of
+four zeros, and each payload begins with 1. The concatenation has
+exactly the three recurrent pairs `00,01,10`. Suppose a factor of length
+at least $2s+18$ has period $s\ge1$. The first full marker at or after
+its start begins at offset at most 12. Its copy shifted by $s$ lies
+inside the factor, so $13$ divides $s$. From that first aligned
+position the factor has room for two equal runs of $s/13$ whole blocks.
+The six blocks are distinct, so decoding gives a ternary square,
+a contradiction. In particular any two equal factors at distance
+$s$ have length less than $s+18$, a stronger overlap restriction than
+Yu's asymptotic separation along late starts.
+
+Give the two choices at each block equal probability. A cylinder
+through $m$ whole blocks has mass $2^{-m}$; partial blocks change it
+by at most a factor of 2. First differing bit gives distance
+comparable to its decimal place, so the measure is Ahlfors regular
+of dimension $(\log_{10}2)/13$, even after a fixed prefix.
+The packing lemma gives all finite-prime inequalities on almost
+every such tail. Thus even the conjunction of these inequalities
+and the uniform overlap restriction cannot force a fourth pair.
+In this control zero runs are bounded, while the Markov control above
+has unbounded zero runs on the very same three-pair graph. This does
+not supply a recurrence theorem for π.
+
 ### Quantitative baseline for fixed-length coverage
 
 **`proof sketch`.** For every fixed $k\ge1$, the $(k+1)$-st largest
