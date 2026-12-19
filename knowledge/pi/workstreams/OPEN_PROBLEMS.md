@@ -259,6 +259,22 @@ $\mathrm{changes}(100,\lfloor N/2\rfloor)\le 3e+1$.
 This strengthens the prefix rate only: it supplies no fourth
 recurrent pair, named word, positive frequency or signed $9\pi$ hit.
 
+**Uniform regrouping still has a separator.** In the synchronized
+three-pair control above, a run of $q$ copies of any length-$L$
+block has period $L$, so $qL<2L+18$ and hence $q\le19$ uniformly
+in $L\ge1$. Even starting at any alignment, the first $N$ aligned
+blocks of the tail therefore have at least $\lceil N/19\rceil-1$
+changes. Thus a *linear*, uniform change bound in every base $10^L$
+can hold while the fourth decimal pair never recurs. We do not
+assert one threshold for bases outside the decimal powers. For the
+ergodic coded control, the decimal empirical measure is the average
+of the 13 phase pushforwards of the aligned measure, by the ergodic
+theorem. It is nonatomic, so each fixed nonzero harmonic has limit
+of modulus strictly below one (a unit-modulus mean would require
+constant phase on a finite fiber). Even a linear prefix deficit at
+each fixed decimal harmonic, with frequency-dependent constants,
+does not select the cylinders of interest.
+
 ### Carry-independent targets for a specified word
 
 **`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
