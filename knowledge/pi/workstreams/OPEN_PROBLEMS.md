@@ -228,6 +228,37 @@ argument above yields $\omega(\log N)$ escapes uniformly over the
 finitely many $E$. Use the $k$ most frequent words as $E$; each
 of the other $10^k-k$ counts is at most the $(k+1)$-st largest.
 
+**Explicit rate from Darling (`proof sketch`, 2026-12-19).**
+[Mick Darling's Theorem D](https://hexagonmath.org/2612.03143v1)
+gives $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$ digit changes
+in every integer base with uniform constants. The
+[pinned Lean declaration](https://github.com/DollhouseMCP/pi-exchange-complexity/blob/32ca4913ccfd96603b6c83b9509111036f181c5b/PiExchangeComplexity/Conclusions.lean#L30-L33)
+states the uniform bound; the author reports a Nanoda replay.
+The transfer below is a proof sketch, not a local replay or Lean proof.
+
+The same order now bounds the $(k+1)$-st largest decimal length-$k$
+prefix count for every fixed $k$. Fix a menu $E$ as above and let $e$
+count escapes. Within the first $N$ starts, use the associated first
+digits. The graph argument partitions these digits into $O_k(e+1)$
+periodic pieces of periods at most $k$ (treat escapes and
+inter-component edges as singleton pieces). Set $L=\operatorname{lcm}
+(1,\dots,k)$ and group into aligned base-$10^L$ digits. Two successive
+aligned $L$-blocks entirely in the same piece are equal. Each piece
+boundary lies in at most two comparison windows. Therefore the
+first $\lfloor N/L\rfloor$ base-$10^L$ digits have $O_k(e+1)$ changes.
+Theorem D gives the asserted lower bound on $e$, and taking the menu
+of the $k$ most frequent words divides this by at most $10^k-k$.
+
+For the third-largest adjacent-pair count specifically, apply base
+100 with two allowed pairs. A changing comparison window of four
+decimal digits either contains an escape (at most two windows per
+escape) or belongs to one allowed run. Such a run is constant or
+alternating apart from at most one transition at an endpoint, so it
+contributes at most one changing window. This gives
+$\mathrm{changes}(100,\lfloor N/2\rfloor)\le 3e+1$.
+This strengthens the prefix rate only: it supplies no fourth
+recurrent pair, named word, positive frequency or signed $9\pi$ hit.
+
 ### Carry-independent targets for a specified word
 
 **`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
