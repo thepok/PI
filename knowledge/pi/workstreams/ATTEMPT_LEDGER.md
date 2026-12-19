@@ -848,6 +848,32 @@ premises, not alternative arcsine partial sums. The prime law
 provides actual multiple residues, but the unsupplied step is
 selection of the actual high-bit phase at transferable depth.
 
+2026-12-19, Euler–Wallis spigot depth (`proof sketch`): this
+quantifies a computational consequence for actual π, not a way to
+prove a late hit. For the [unbounded spigot](https://www.cs.ox.ac.uk/jeremy.gibbons/publications/spigot.pdf),
+compose $x\mapsto2+kx/(2k+1)$ for $k=1,\ldots,m$ in nesting order.
+Use the safe seed $[2,5]$, which is invariant under every such map.
+The true residual is in $[3,4]$, so the resulting interval of width
+$w_m=3\cdot2^m(m!)^2/(2m+1)!$ has π at distance at least $w_m/3$ from both endpoints. Let $m(n)$ be the first depth where the floors
+of both endpoints after scaling by $10^n$ agree. Write
+$\Delta_n=\|10^n\pi\|$ and let $m_0(n)$ be the first depth with
+$10^nw_m\le1$. Agreement is guaranteed when $10^nw_m<\Delta_n$ and
+implies $10^nw_m\le3\Delta_n$. The fixed-base bound of
+[Yu](https://arxiv.org/abs/2612.06532) gives $-\log\Delta_n=o(n)$.
+Since $w_{m+1}/w_m=(m+1)/(2m+3)\in[1/3,1/2)$, the additional
+depth is $o(n)$. Stirling's formula and the ratio then give
+$$
+m_0(n)=n\log_2 10-\tfrac12\log_2 n+O(1),
+\qquad
+m(n)-m_0(n)=\log_2(1/\Delta_n)+O(1).
+$$
+In the second estimate, using the ratio relative to $1/2$ over
+$o(n)$ steps changes the logarithm by $o(1)$, while the factor 3
+and rounding cost only $O(1)$. Unbounded overhead is therefore
+equivalent to the **unsigned** near-integer return $E$: it cannot
+distinguish zero runs from nine runs. Reopen for an independent
+signed estimate on actual endpoints, not timing or finite scans.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
