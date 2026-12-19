@@ -37,7 +37,7 @@ below are a partial order, not a ranking of how hard the proofs are.
 | At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md). |
 | One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
 | Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
-| Every word of a fixed length, starting with length two | `conjecture` | Coverage at a fixed scale without a frequency claim. Do not equate it with normality. |
+| Every word of a fixed length recurs, starting with all 100 length-two words | `conjecture` for recurrence | All 100 pairs already occur by decimal digit 606 (last new pair: `68`); the open target asks for arbitrarily late occurrences without a frequency claim. |
 | Every finite decimal word occurs | `conjecture`: [frozen V1](../../../TheoryLib/PiDigits/T7Statements.lean) | Full decimal coverage, still weaker than decimal normality. |
 
 **Working rule.** Develop one candidate at a time. Record the exact missing
@@ -190,6 +190,8 @@ substitute for a decimal-specific input to the fourth-pair or run
 problem.
 
 ### Quantitative baseline for fixed-length coverage
+
+The finite length-two baseline is visible in [Bellard's digits](https://bellard.org/pi/pi2700e9/pidigits.html): there are 99 distinct pairs through fractional digit 605, and `68` completes the list at digit 606. An independent exact Machin interval check gives the same prefix. This is finite evidence, not recurrence. Keep the open target at a single fixed length: recurrence at **every** length is equivalent to V1 (apply V1 to a word preceded by an arbitrarily long zero prefix).
 
 **`proof sketch`.** For every fixed $k\ge1$, the $(k+1)$-st largest
 count of a decimal word of length $k$ among starts $0,\ldots,N-1$ in
