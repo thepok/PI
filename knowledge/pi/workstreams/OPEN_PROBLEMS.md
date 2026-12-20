@@ -1077,6 +1077,126 @@ Theorem A gives full relative dimension $d_{0^k}$ in $C_{0^k}$, and $d_{9^k}$ in
 
 **What does not by itself imply a P4 component.** Proving $\mathrm E$ yields only the disjunction and does not select a direction, whereas disproving $\mathrm E$ resolves both $\pi$ components negatively. A result in a multiplicatively independent base does not by itself settle a decimal component. Bases $10^r$ do transfer: zero digits give decimal zero blocks, the digit $10^r-1$ gives decimal nine blocks, and the converse loses only a bounded alignment offset. Finite records, almost-everywhere results, and conditional theorems still lack the quantified assertion for the named constant unless their hypotheses are proved.
 
+**Which integer multipliers preserve the endpoint targets? (`proof sketch`).**
+For irrational $x$, multiplying by any positive integer preserves
+CW0 and CW9 in the forward direction. Each direction is also
+reversible for $m$ supported on 2 and 5: apply the forward implication
+again with $10^k/m$ for $m\mid 10^k$, then discard the finite decimal
+shift. For other $m$, even both endpoint targets for $mx$ need not
+give either for $x$, including under the finite-prime bounds.
+
+Indeed, take a prime $p\mid m$ other than 2 or 5 and put
+$r=(p-1)/(2p)=0.\overline{w}$. Use independent equiprobable blocks
+$w$, $1^{|w|}$ and $8^{|w|}$ in $x
+
+With $\mathcal R(n)$ as in P2, define
+$$
+y_0=0,
+\qquad
+y_{n+1}=\{16y_n+\mathcal R(n)\}
+\quad(n\in\mathbb N_0).
+\tag{5.17}
+$$
+The proposition is
+$$
+\tag{P5}
+\boxed{
+(\forall N\in\mathbb N_0)
+\qquad
+\overline{\{y_n:n\ge N\}}=[0,1].
+}
+$$
+Equivalently, for every rational $0\le a<b\le1$ and every $N\in\mathbb N_0$, some $n\ge N$ satisfies $a<y_n<b$.
+
+The represented seed is
+$$
+\theta=\sum_{n\ge0}\frac{\mathcal R(n)}{16^{n+1}}=\frac\pi{16},
+\qquad
+\tau_n=\sum_{j\ge0}\frac{\mathcal R(n+j)}{16^{j+1}}.
+$$
+Then
+$$
+\mathcal R(n)=16\tau_n-\tau_{n+1},
+\qquad
+\tau_n\longrightarrow0,
+$$
+and
+$$
+\{y_n+\tau_n\}=\{16^n\theta\}
+\quad(n\ge0),
+\qquad
+\{16^n\theta\}=\{16^{n-1}\pi\}
+\quad(n\ge1).
+\tag{5.18}
+$$
+This exact vanishing-tail identity gives asymptotic shadowing, not a topological conjugacy. For any sequence $z=(z_n)_{n\ge0}\subset[0,1]$, let
+$$
+\omega(z)
+=
+\bigcap_{N\ge0}\overline{\{z_n:n\ge N\}}.
+$$
+Put $x_n=\{16^n\theta\}$, and let $p:[0,1]\to\mathbb T=\mathbb R/\mathbb Z$ be the quotient map. Lagarias's endpoint-qualified condition gives
+$$
+p(\omega(y))=p(\omega(x))
+$$
+\cite{Lagarias2001}. Thus the two tail limit sets agree after identifying $0$ and $1$. This suffices for equivalence of density and for equivalence of finiteness, although the literal Euclidean limit sets may differ at the endpoints. Hence P5 is equivalent to D16.
+
+The equivalence
+$$
+\mathrm{D16}\Longleftrightarrow\mathrm{D2}
+$$
+follows from base-power invariance of disjunctivity, not from any generic dense-subsequence claim. A hexadecimal word is four binary digits; conversely, a finite binary superword containing a target encoding at all four offsets modulo four guarantees an aligned hexadecimal occurrence. Since $\pi$ is irrational, its binary and hexadecimal expansions have no terminating dual representation, so no expansion ambiguity enters this regrouping argument.
+
+BBP gives the series \cite{BBP1997}; Bailey--Crandall and Lagarias give the orbit framework, tail identity, and finite/dense discussion \cite{BaileyCrandall2001,Lagarias2001}. Under their BBP-type hypotheses, finiteness of $\omega(y)$ is equivalent to rationality of the represented seed. Here $\theta=\pi/16$ is irrational \cite{Niven1947}, so $\omega(y)$ is infinite, which is weaker than density. Lagarias's Weak Dichotomy would upgrade finite-or-infinite to finite-or-dense, and Bailey--Crandall's Hypothesis A would give equidistribution; neither is proved for this orbit.
+
+**What does not by itself imply P5.** Assuming either conjecture, proving only infinitely many limit points, finite computation, an almost-everywhere initial-condition theorem, or a replacement example does not by itself imply the displayed tail-density proposition; the missing step is the specific unconditional tail quantifier. One open interval missed by one tail is a complete disproof.
+
+### Position in the target DAG
+
+$$
+\mathrm{AN}\Rightarrow\mathrm{N10}\Rightarrow\mathrm{V1}\Rightarrow\mathrm{CW},
+$$
+$$
+\mathrm{CW}\Rightarrow\mathrm{CW0},
+\qquad
+\mathrm{CW}\Rightarrow\mathrm{CW9},
+\qquad
+\mathrm{CW0}\Rightarrow\mathrm E,
+\qquad
+\mathrm{CW9}\Rightarrow\mathrm E,
+$$
+with
+$$
+\mathrm E\iff(\mathrm{CW0}\lor\mathrm{CW9}),
+$$
+and
+$$
+\mathrm{HA}\Rightarrow\mathrm{N16}
+\Longleftrightarrow\mathrm{N2}
+\Rightarrow\mathrm{D16}
+\Longleftrightarrow\mathrm{D2}.
+$$
+Moreover,
+$$
+\mathrm{P3}\Longleftrightarrow\mathrm{CW0}.
+$$
+BBP--V1 enters V1. The frozen P2 conditions enter CW0; P3 is equivalent to CW0 and gives no CW9 entrance without a separate reflected certificate. P4 names the endpoint components, P5 is the hexadecimal/binary density branch, and P1/P1$^{\prime}$ are separator problems rather than additional $\pi$-nodes. No further arrow beyond these placements and the frozen target DAG is asserted.
+s decimal expansion. The
+first digit of $w$ is 3 or 4, so zero and nine runs in $x$ are
+uniformly bounded and the three blocks have separated cylinders.
+Almost surely, for every $j$, the patterns $w^j1^{|w|}$ and
+$w^j8^{|w|}$ recur. The shifts at their starts approach $r$ from
+below and above as $j$ grows. Since $mr$ is an integer, the two
+families supply arbitrarily long nine and zero runs in $mx$,
+respectively. The block measure is Ahlfors regular of dimension
+$\log_{10}(3)/|w|$, so the [packing argument](../results/negative/20261213-ridout-decimal-separator.md#packing-argument)
+also supplies the finite-prime bounds after any finite prefix.
+
+For example, both endpoint limits for $9\pi$ could in principle
+come from shifts of π close to $1/3$, not close to a decimal
+endpoint. To prove CW0 or CW9 for actual π by this approach one
+must select the correct preimage, not merely an endpoint of $9\pi$.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
