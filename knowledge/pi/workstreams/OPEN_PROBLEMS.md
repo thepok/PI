@@ -151,6 +151,25 @@ choices of the allowed pair set, so this lower bound holds uniformly.
 Take the two most frequent pairs; each of the remaining 98 counts is at
 most the third-largest count.
 
+**Ordinary complexity does not upgrade recurrence (`proof sketch`).**
+A lower bound on $\limsup p(k)/k$ for ordinary factor counts, even
+on every fixed suffix, does not transfer to counts of recurrent words.
+For a control, take the graphs of a binary [Sturmian language](https://arxiv.org/abs/1609.06064),
+with length-$j$ vertices and length-$(j+1)$ edges. Each is strongly
+connected and has a vertex with two different outgoing edges. Follow
+each edge back to its start; repeating the two resulting walks to
+equalize length gives two freely concatenable loops with different
+first labels. Thus the graph admits exponentially many long words.
+
+At stage $j$, extend the current valid $(j-1)$-suffix to a valid
+$j$-vertex, then walk in graph $j$, visiting every vertex and enough
+loop concatenations to get $p(K_j)\ge j K_j$ at some $K_j\ge j$.
+Every fixed $k$ eventually sees only Sturmian factors, and all its
+Sturmian factors recur by the vertex visits. The resulting decimal
+has exactly $k+1$ recurrent words of length $k$, yet the ordinary
+limsup is infinite in every suffix. This only tests the ordinary
+complexity conclusion, not Yu's full approximation or overlap bounds.
+
 **Stop rule for the fourth pair (`proof sketch`).** After any fixed prefix,
 take a two-digit Markov tail with bit pairs 00, 01 and 10 allowed but
 11 forbidden. From 0 use probabilities $(1/\varphi,1/\varphi^2)$
