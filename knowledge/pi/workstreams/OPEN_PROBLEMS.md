@@ -91,6 +91,17 @@ Thus hitting this new target would not, by itself, prove three recurrent
 digits. Next seek a signed bound for actual 9π on this larger set of
 cylinders before specializing again to the three-digit target.
 
+**Three dispersed digit hits suffice (`proof sketch`).** It is also
+enough that 0, 9, and any interior digit each recur in 9π. They need
+not occur in the same window. Under the one-loop hypothesis above,
+the gap $h=1$ emits only 0 and 9. For $h\ge2$, a 0 requires the bit
+pair 00 and a 9 requires 11; at least one of these pairs is absent
+from the tail. Thus recurrent hits of both ends, together with a
+recurrent interior digit to exclude $h=1$, rule out every one-loop
+tail. In particular this asks less than the `0d9`/`9d0` target:
+those triples force all three hits, but the hits may be dispersed.
+No recurrence for actual 9π is established.
+
 **Quantitative baseline from Ridout (`proof sketch`).** The third-largest
 adjacent-pair count among the first $N$ digits of π, divided by
 $\log N$, tends to infinity. This is a prefix count, not a positive
