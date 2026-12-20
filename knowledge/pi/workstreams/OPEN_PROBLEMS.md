@@ -33,7 +33,7 @@ below are a partial order, not a ranking of how hard the proofs are.
 | Target | Status | What a proof would give |
 | --- | --- | --- |
 | Two distinct recurrent decimal digits | `machine-checked`: [T13](../../../TheoryLib/PiDigits/T13PiDigitsTwoRecurrentDigits.lean) | Baseline: rules out an eventually constant tail. |
-| At least four distinct recurrent adjacent pairs | `conjecture`, active below | Rules out two-digit tails in which one digit is always isolated. This can hold with only two digits. |
+| At least four distinct recurrent adjacent pairs | `conjecture`, active below | [T31](../../../TheoryLib/PiQuantitativeBlockHitting/T31T31RecurrentFactorComplexity.lean#L148-L163) machine-checks three recurrent pairs (take $n=2$). A fourth rules out a two-digit tail with one digit always isolated. |
 | At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md). |
 | One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
 | Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
