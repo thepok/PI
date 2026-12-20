@@ -102,6 +102,34 @@ tail. In particular this asks less than the `0d9`/`9d0` target:
 those triples force all three hits, but the hits may be dispersed.
 No recurrence for actual 9π is established.
 
+**Quantitative baseline for the multiplier (`proof sketch`).**
+The third-largest decimal pair count in the first $N$ digits of 9π
+is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
+[Darling, Theorem D](https://hexagonmath.org/2612.03143v1) for actual
+π in base $10^{18}$. Fix two allowed pairs in 9π and cut after each
+of the $E$ other pair starts. On each resulting path, at most two
+edges are allowed. A two-edge graph gives a constant or alternating
+segment up to endpoints, or a path of at most three digits. Thus
+each path splits into at most three pieces of period 1 or 2.
+
+In decimal long division of 9π by 9, an input digit $d$ sends the
+carry $r$ to $r+d\pmod 9$ and emits $\lfloor(10r+d)/9\rfloor$.
+Within a period-$q$ piece ($q=1,2$), the carry returns after $9q$
+steps, so the corresponding output piece has period 18 regardless
+of the incoming carry. Comparing adjacent aligned 18-digit blocks
+of π can register a change only when their combined window
+straddles a piece boundary. Each boundary contributes at most two
+comparisons. Hence the number of such changes is at most $6(E+1)$.
+Apply Theorem D to $\lfloor N/18\rfloor$ blocks and choose the two
+most frequent 9π pairs; each of the remaining 98 counts is at most
+the third-largest count.
+
+This names no recurrent digit in 9π. For example, the one-loop
+Markov control below, using source digits 0 and 2, emits only 0,
+1 and 8 in 9x, with positive frequencies for pairs 00, 01 and 18.
+Even a much stronger rate of the same kind does not supply the
+missing endpoint 9.
+
 **Quantitative baseline from Ridout (`proof sketch`).** The third-largest
 adjacent-pair count among the first $N$ digits of π, divided by
 $\log N$, tends to infinity. This is a prefix count, not a positive
