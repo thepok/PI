@@ -170,6 +170,28 @@ has exactly $k+1$ recurrent words of length $k$, yet the ordinary
 limsup is infinite in every suffix. This only tests the ordinary
 complexity conclusion, not Yu's full approximation or overlap bounds.
 
+**A limit on Fibonacci-like windows in actual π (`proof sketch`).**
+For each fixed $\delta>0$, no sufficiently late interval starting
+at $i$ and of length $H\ge\delta i$ in π matches a factor of the
+Fibonacci word, under any fixed relabeling of its two digits. Write
+$\sigma:0\mapsto01,1\mapsto0$. Both $\sigma^7(0)$ and $\sigma^7(1)$
+contain $(010)^3$. Consequently each level-$(n+7)$ tile contains
+$\sigma^n(010)^3$, a cube of period $s=|\sigma^n(010)|$.
+With $B_n=|\sigma^{n+7}(0)|$, take the largest $n$ such that
+$2B_n\le H$. The window contains a whole tile, and
+$H<2B_{n+1}\le4B_n\le512s$. The cube gives equal factors of
+length $2s$ at separation $s$, starting at some $u$ with
+$u+s\le i+H$. This contradicts
+[Yu, Lemma 5.1](https://arxiv.org/html/2612.11441v1#S5.SS2)
+for sufficiently small fixed $\eta$ in $2s\le s+\eta(u+s)$.
+
+In particular, the Hamming distance from any Fibonacci digit
+coding through position $N$ is $\omega(\log N)$: for each
+fixed $M$, split each sufficiently late dyadic interval into $M$
+equal-sized pieces, each requiring a mismatch. This excludes a
+specific sparse-edit model, not an arbitrary three-pair tail, and
+does not give a fixed-length non-Fibonacci word recurring in π.
+
 **Stop rule for the fourth pair (`proof sketch`).** After any fixed prefix,
 take a two-digit Markov tail with bit pairs 00, 01 and 10 allowed but
 11 forbidden. From 0 use probabilities $(1/\varphi,1/\varphi^2)$
