@@ -874,6 +874,50 @@ equivalent to the **unsigned** near-integer return $E$: it cannot
 distinguish zero runs from nine runs. Reopen for an independent
 signed estimate on actual endpoints, not timing or finite scans.
 
+2026-12-21, three low harmonics do not detect a prescribed digit
+(`proof sketch`). There is an irrational decimal $x$ omitting 7
+with $\Theta(\sqrt N)$ adjacent changes and all three sums
+$\sum_{n<N}\exp(2\pi i h10^n x)$, $h=1,2,3$, bounded along the same
+prefix cutoffs. In particular the real deficit $D_N$ in the
+[digit-seven test](OPEN_PROBLEMS.md#a-zero-mean-test-for-a-specified-recurrent-digit)
+is $N+O(1)$ there.
+
+Let $\zeta=\exp(2\pi i/9)$ and give the fixed point $d/9$ weight
+$p_d=2-\zeta^{4(d-7)}-\zeta^{-4(d-7)}$ for $d=0,\ldots,8$.
+The weights sum to 18 and are positive except for $p_7=0$.
+Orthogonality gives $\sum_d p_d\zeta^{hd}=0$ for $h=1,2,3$:
+none of $h,h-4,h+4$ is divisible by 9. On the eight allowed
+digits the real-linear map $L$ from run lengths to the three
+complex sums has columns $(\zeta^d,\zeta^{2d},\zeta^{3d})$ and
+rank six. An annihilator would give a real trigonometric
+polynomial of degree at most three vanishing at eight distinct
+points, which is impossible unless the annihilator is zero.
+
+Fix a right inverse $R$ of $L$. At stage $j$ append a constant
+run of each allowed digit in increasing order with lengths
+obtained by rounding $(A+j)p-RE$, where $E$ is the Fourier
+vector of the previous prefix with zero continuation. Extending
+the prefix changes its vector by a uniformly bounded amount:
+at a term with $r$ known digits left, the tail changes by at
+most $10^{-r}$, and the coordinate Lipschitz bound is $2\pi h$.
+The same geometric bound compares each new run's sum to its
+constant fixed point, and rounding costs only $O(1)$. Since
+$Lp=0$ and $LRE=E$, the new total with zero continuation is
+uniformly bounded. Induction therefore permits a single
+sufficiently large $A$ so all runs are positive, and switching
+to the final infinite continuation still costs $O(1)$.
+
+Stage $j$ has length $18(A+j)+O(1)$ and eight new run starts
+(up to the first boundary), so the change count is
+$\Theta(\sqrt N)$. Infinitely many changes and unbounded constant
+runs rule out eventual periodicity. Between cutoffs the three
+sums are at most $O(\sqrt N)$ as well. This separates low-mode
+cancellation and unsigned change counts from the oriented
+comparison in the digit-seven test. It does not claim that the
+control satisfies finer actual-π arithmetic premises. Reopen
+for an independent bound on the needed signed combination,
+not a stronger estimate on the same three modes alone.
+
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
