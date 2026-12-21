@@ -194,6 +194,32 @@ of 001 in bit notation) exhibit signed growth, not cancellation.
 Continue this test only with a new actual-π signed estimate;
 changing the weight or computing a longer prefix does not supply one.
 
+**A late-window version of the signed tests (`proof sketch`).**
+For any fixed $\delta>0$ put $M=\lfloor(1+\delta)N\rfloor$.
+A bounded subsequence of either $S_M-S_N$ or $A_M-A_N$ suffices
+for a fourth recurrent pair, even without bounds on the prefixes.
+
+Under the three-pair hypothesis, reflect the bit labels to the
+no-11 case. In the window $[N,M)$ cut immediately before the final
+1 of each completely contained 001. If there are $r$ cuts, the
+remaining pieces avoid both 11 and 001. Each is alternating up to
+its first 00 and then constant, so the window partitions into at most
+$2(r+1)$ pieces of period 1 or 2. Such a piece in actual $\pi$ of
+length $L>q$ and period $q$ yields two equal factors of length $L-q$
+with starts $i,i+q$. [Yu, Lemma 5.1](https://arxiv.org/html/2612.11441v1#S5.SS2)
+gives $L\le2q+\eta(i+q)$ for each fixed $\eta>0$ at sufficiently
+late starts. Since $i+q\le M$, the maximum piece length is $o(N)$
+uniformly; hence the number $r$ tends to infinity.
+
+Each contained 001 contributes a distinct 00 loop to $S_M-S_N$
+and a positive unpaired summand, uniformly bounded away from zero,
+to $A_M-A_N$. The endpoint correction in $S$ telescopes as above;
+pairs crossing the boundaries of the smooth window cost only $O(1)$.
+Thus both signed differences diverge in the direction of the
+surviving loop (with signs reversed under reflection). This uses a
+local bound on periodic pieces, not a local version of the prefix
+rate $F$. No bounded subsequence for actual $\pi$ is shown.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
