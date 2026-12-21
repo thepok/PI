@@ -542,6 +542,33 @@ $F(N)$ tending to zero would prove recurrence of 7 alone. The
 same construction rotates to any specified digit, not to all
 digits from a single estimate.
 
+**Normalize by the observed real deficit.** Write
+$D_N=\sum_{n<N}(1-\cos(2\pi x_n))$. Off the grid the sine product
+formula gives
+$$
+-g(x)=\frac{2^{-19}(1-\cos(20\pi x))}
+{\sin(\pi(x-7/10))\sin(\pi(x-8/10))}.
+$$
+Outside the open seven cylinder the denominator lies in $(0,1]$
+away from the grid. The inequality
+$-g(x)\ge 2^{-19}(1-\cos(20\pi x))$ extends to the grid by
+continuity. Since $x_{n+1}=10x_n\bmod 1$, eventual absence of 7
+would force
+$$
+\sum_{n<N}g(x_n)\le-2^{-19} D_N+O(1).
+$$
+Hence $\limsup_{N\to\infty}\sum_{n<N}g(x_n)/D_N>-2^{-19}$
+suffices. This compares two real orbit statistics rather than
+requiring an absolute cancellation bound on the scale $F(N)$.
+In fact $D_N=\Omega(F(N))$: at a decimal change, the corresponding
+two-digit tail is in $[.01,.99]$. Even without that rate, for an
+irrational orbit $D_N\to\infty$: otherwise the summands tend to
+zero, which forces the decimal shift orbit to approach the fixed
+point 0 on the circle. Once the circle distance is always less
+than $1/20$, it grows by exactly a factor of ten at each step,
+so the orbit must actually land on 0, impossible for an irrational.
+This does not establish the needed signed comparison for π.
+
 The one-loop control with digits 0 and 2 has positive frequency
 of changes and a linearly negative sum, so digit changes alone
 give no such cancellation. The missing input is a small
