@@ -122,6 +122,33 @@ $(\log N)^{5/4}/(\log\log N)^{3/4}$ under this hypothesis. No
 such bounded subsequence or sign changes have been proved for
 actual $9\pi$.
 
+**A smooth signed test (`proof sketch`).** The same rung would follow
+if each of the sine sums
+$\sum_{n<N}\sin(2\pi k\,9\cdot10^n\pi)$, $k=1,2,3$, has a bounded
+subsequence, even at different cutoffs. Under a one-loop tail, at
+least one of these sums diverges with a fixed sign.
+
+To see this, first suppose bit 1 is isolated and let
+$C_n=0.(9e_n)(9e_{n+1})\ldots$. The sine at step $n$ has phase
+$H C_n$ with $H=kh$, because the shared digit contributes an integer.
+Choose $k=3$ for $h=1,2$, $k=1$ for $3\le h\le7$, and $k=2$ for
+$h=8,9$. Thus $H$ is in $[3,7]\cup\{16,18\}$.
+Pair each 1 with the zero immediately before it. If the 1 has
+phase $H-p$, then $p\in[H/11,H/10]$ and its preceding zero
+has phase $a=(H-p)/10\le p$. The sine contribution of the pair is
+$\sin(2\pi a)-\sin(2\pi p)\ge0$: the sum $a+p$ is in
+$[2H/11,0.19H]$, where $\cos(\pi(a+p))\le0$ for the selected $H$.
+
+Each unpaired zero has another zero after it, so its phase
+lies in $[0,H/100]$ and its sine is nonnegative. Each gap of two
+or more zeros also contributes a zero two places before the next
+1, with phase in $[0.009H,0.01H]$, giving a uniform positive
+contribution. There are infinitely many such gaps because the
+00 loop and both cross edges recur. Boundary pairs cost $O(1)$.
+Reflecting $C_n$ to $1-C_n$ handles the other loop and reverses the
+sign. This gives fixed smooth observables to target, but no
+cancellation estimate for their actual values at π.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
