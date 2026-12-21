@@ -501,6 +501,30 @@ $T(k)$ and no stronger lower bound on $R(k)$ alone. In particular
 a three-pair language can have exponential complexity, so this
 tradeoff does not exclude it.
 
+**Low-complexity comparisons allowing alignment drift (`proof sketch`).**
+The same first-repeat input extends Darling's substitution-only
+comparison to ordinary edit distance. For a finite comparator $v$,
+write $p_v(k)$ for its number of different length-$k$ factors. In any
+source interval with distinct length-$k$ factors, a subinterval of
+$p_v(k)+k$ letters cannot occur verbatim anywhere in $v$: it has
+$p_v(k)+1$ distinct factors. In an edit alignment that subinterval
+therefore charges either a substitution/deletion on one of its
+letters or an insertion strictly between two of them. Disjoint
+subintervals never double-charge an edit.
+
+Fix integers $C,M\ge1$. In each sufficiently late dyadic interval
+$[R,2R)$ of the actual π digits, take $k=\lfloor R/(M(C+1))\rfloor$.
+Pack $M$ disjoint subintervals of $(C+1)k$ letters inside it.
+Darling's distinct-start statement with $A=4M(C+1)$ applies because
+$2R\le Ak$ for large $R$. Each subinterval costs an edit whenever
+$p_v(k)\le Ck$. For comparators satisfying that bound at every $k$,
+sum over full dyadic intervals before $N$ and let $M$ grow. The
+edit distance from the $N$-digit prefix is $\omega(\log N)$,
+uniformly even when $v$ and its length depend on $N$. The result
+excludes logarithmically many alignment slips as a repair for a
+uniformly linear-complexity model, not an exponentially complex
+three-pair language.
+
 ### Carry-independent targets for a specified word
 
 **`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
