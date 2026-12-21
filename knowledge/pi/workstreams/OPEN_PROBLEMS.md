@@ -149,6 +149,22 @@ Reflecting $C_n$ to $1-C_n$ handles the other loop and reverses the
 sign. This gives fixed smooth observables to target, but no
 cancellation estimate for their actual values at π.
 
+**How much cancellation is enough?** Under the same hypothesis the
+selected signed sine sum is in fact $\Omega(F(N))$ in magnitude,
+where $F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}$. In the reflected
+no-11 case, cut the bit tail at each occurrence of 001. Each
+remaining piece is alternating until its first 00, and then
+constant: a later first 1 would create a 001. It therefore takes
+at most two periodic pieces per cut. In π, adjacent aligned
+two-digit blocks change only across piece boundaries, at most
+twice per boundary. [Darling, Theorem D](https://hexagonmath.org/2612.03143v1)
+for actual π in base 100 then forces $\Omega(F(N))$ occurrences
+of 001 after any fixed cutoff. Each gives the positive unpaired
+term above. Thus it suffices to show
+$\liminf_{N\to\infty}|\sum_{n<N}\sin(2\pi k\,9\cdot10^n\pi)|/F(N)=0$
+for each $k=1,2,3$; bounded sums are not necessary. The known
+deficit below maximal modulus does not give this signed estimate.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
