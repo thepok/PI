@@ -540,11 +540,39 @@ nine times visits all entering remainders. Therefore this single
 $9L$-digit certificate forces the target in $x$ regardless of carry.
 
 For instance, nine consecutive fours in $9\pi$ force a seven in π.
-Nine is optimal for a **fixed input word that works with every entering
-remainder** in this one-digit case: each position can emit a seven
-for at most one initial remainder, since the interim state map is
-bijective and the emitted digit is strictly increasing in that state.
-This does not rule out a shorter input after learning the actual carry.
+More generally, $9L$ is sharp for every length-$L$ repdigit
+(`proof sketch`). For digit $t$, its target value satisfies
+$9a=tC-t$. A hit with entering remainder $r$ and input block
+$B$ requires $9a\le rC+B\le9a+8$. Its only possibilities are
+$r=t$, $0\le B\le 8-t$, and $r=t-1$, $C-t\le B<C$, omitting
+invalid remainders or empty ranges. These types begin with
+$L-1$ zeros and $L-1$ nines, respectively. If two hits overlap,
+the second start is in that initial constant part, so the type
+is unchanged and the skipped digits sum to zero modulo nine.
+The two windows therefore cover the same initial remainder.
+Nine different initial remainders require nine disjoint windows.
+
+For the pair `68`, a shorter certificate is
+`120120141220120` (`proof sketch`; exact replays `experiment`).
+Long division from entering remainders 0 through 8 gives a hit
+at positions 7, 11, 5, 4, 9, 2, 1, 14 and 13, respectively
+(one-based). Length 15 is minimal for a fixed carry-independent
+input. An input pair can emit 68 only when its entering remainder
+is 6 and its value is 12 through 20. The only overlap of two such
+candidate pairs is `120`, and it cannot extend to a third.
+Nine distinct initial remainders thus require at least nine hit
+starts, and at most 14 letters would force exactly four overlapping
+pairs of starts (four copies of `120`) and one isolated
+two-letter candidate, with no spacers. The lone isolated candidate
+can split the four triples into at most two runs of consecutive
+triples. In each run the prefix sums modulo nine at hit starts
+occupy two residue classes modulo three (the offsets in a triple
+are 0 and 1, and its digit sum is 3). The two runs share at least
+one such class, which receives four hit starts in total, so two
+have the same prefix sum modulo nine. This also holds with one
+run of four. Those starts require the same initial remainder,
+contradicting coverage of nine. This is only shortening a sufficient
+input certificate: no late occurrence in actual $9\pi$ is proved.
 
 For any $d=1,\ldots,8$, three consecutive copies of $d$ in $9\pi$
 already force three different consecutive digits in π: the state
