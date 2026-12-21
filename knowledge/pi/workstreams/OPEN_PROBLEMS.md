@@ -165,6 +165,35 @@ $\liminf_{N\to\infty}|\sum_{n<N}\sin(2\pi k\,9\cdot10^n\pi)|/F(N)=0$
 for each $k=1,2,3$; bounded sums are not necessary. The known
 deficit below maximal modulus does not give this signed estimate.
 
+**A single fixed smooth test for all digit gaps (`proof sketch`).**
+Let $f(x)=\sin(2\pi x)((1+\cos(2\pi x))/2)^7$ and
+$A_N=\sum_{n<N} f(9\cdot10^n\pi)$. It suffices that
+$\liminf_{N\to\infty}|A_N|/F(N)=0$. This requires control of one
+fixed linear combination, not separate bounds on its Fourier modes.
+
+In the same no-11 model, use $H=h$, so the paired phases $a,p$
+both lie in $[.09,.9]$ and $a\le p$. The derivative of $f$ is
+$2\pi((1+c)/2)^7(8c-7)$ with $c=\cos(2\pi x)$. In that interval
+$c\le\cos(.18\pi)<\sqrt3/2<7/8$, so $f(a)-f(p)\ge0$.
+An unpaired zero has phase in $[0,.09]$; one starting 001 has
+phase in $[.009,.09]$, giving a uniform positive contribution.
+As above, the number of such starts is $\Omega(F(N))$ by the
+base-100 digit-change bound. The complementary loop reverses
+the sign since $f(-x)=-f(x)$. This proves the claimed implication
+up to a bounded initial and terminal contribution. Using only
+[Yu's fixed-base bound](https://arxiv.org/abs/2612.06532v1) in place
+of Darling still makes $|A_N|/\log N\to\infty$ in the one-loop
+model, so $O(\log N)$ on an unbounded subsequence would suffice.
+
+For a direct Fourier target, the coefficient of $\sin(2\pi kx)$
+in $f$ is $2^{-17}k\binom{16}{8-k}$ for $1\le k\le8$. This follows
+by differentiating $\cos^{16}(\pi x)$ and dividing by $-8\pi$.
+No small-sum subsequence for actual π is known here. The no-11
+controls (for example the 0/2 model below with positive frequency
+of 001 in bit notation) exhibit signed growth, not cancellation.
+Continue this test only with a new actual-π signed estimate;
+changing the weight or computing a longer prefix does not supply one.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
