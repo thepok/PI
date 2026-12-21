@@ -473,6 +473,34 @@ constant phase on a finite fiber). Even a linear prefix deficit at
 each fixed decimal harmonic, with frequency-dependent constants,
 does not select the cylinders of interest.
 
+**First repeats versus recurrent complexity (`proof sketch`).**
+Let $R(k)$ count the recurrent length-$k$ words of π, and let
+$T(k)$ be one more than the last start of any occurring but
+nonrecurrent length-$k$ word, or zero if none occur. Use zero-based
+starts. If $r(k)$ is the least second-start index of any repeated
+length-$k$ word, then
+$$
+r(k)\le T(k)+R(k).
+$$
+Indeed, the $R(k)+1$ starts from $T(k)$ through $T(k)+R(k)$
+all have recurrent words, so two must agree.
+
+[Darling, Theorem A §6.2 and Corollary 4](https://hexagonmath.org/pdf/2612.03455v1#page=7)
+give $r(k)/k\to\infty$ for actual π. Thus $(T(k)+R(k))/k\to\infty$.
+Along any scales with $R(k)\le Ck$ for fixed $C$, there must be
+a nonrecurrent word starting beyond every fixed multiple of $k$.
+Conversely, an upper bound $T(k)=O(k)$ along a subsequence would
+force $R(k)/k\to\infty$ there. The same source gives, for fixed
+integer $A\ge1$ and sufficiently large $k$, distinct words at
+all starts from $0$ through $Ak$. At least
+$\max(0,Ak+1-R(k))$ of these words are therefore nonrecurrent.
+
+The input concerns first-repeat location, not merely a lower
+bound on ordinary factor count. It gives no upper bound on
+$T(k)$ and no stronger lower bound on $R(k)$ alone. In particular
+a three-pair language can have exponential complexity, so this
+tradeoff does not exclude it.
+
 ### Carry-independent targets for a specified word
 
 **`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
