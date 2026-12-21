@@ -102,6 +102,26 @@ tail. In particular this asks less than the `0d9`/`9d0` target:
 those triples force all three hits, but the hits may be dispersed.
 No recurrence for actual 9π is established.
 
+**One signed count suffices (`proof sketch`).** Let $S_N$ be the
+number of zeros minus the number of nines in the first $N$ decimal
+digits of $9\pi$. If π has only three recurrent pairs, then $S_N$
+eventually has fixed sign and its magnitude tends to infinity.
+In particular, arbitrarily late bounded values or sign changes
+would give a fourth pair, without naming an interior digit.
+
+Indeed, in a two-digit tail with bit pairs $(u,v)$, the signed
+endpoint indicator for the corresponding digit of $9\pi$ is
+$1-u-v$ when $h\ge2$: only 00 emits 0 and only 11 emits 9.
+When $h=1$ the emitted digit is $9u$, so the indicator is $1-2u$.
+Its difference from $1-u-v$ is $v-u$, which telescopes. Thus
+$S_N$ is the signed count of the sole recurring loop, up to a
+bounded error from the prefix and endpoints. The loop count
+diverges. In fact, the Darling prefix bound below for the
+third-largest pair count of π makes $|S_N|$ at least of order
+$(\log N)^{5/4}/(\log\log N)^{3/4}$ under this hypothesis. No
+such bounded subsequence or sign changes have been proved for
+actual $9\pi$.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
