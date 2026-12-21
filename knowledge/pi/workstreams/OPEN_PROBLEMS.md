@@ -510,6 +510,44 @@ late hits of the nine-fours certificate in $9x$. The required new input
 is a directed late hit for actual $9\pi$, not a stronger lower bound on
 rational approximation or a finite digit scan.
 
+### A zero-mean test for a specified recurrent digit
+
+**`proof sketch`.** For the target 7 put $x_n=\{10^n\pi\}$ and
+$$
+g(x)=-\sin(\pi(x-7/10))\sin(\pi(x-8/10))
+\prod_{\substack{0\le j\le9\\j\ne7,8}}\sin^2(\pi(x-j/10)).
+$$
+The function is periodic, positive on $(7/10,8/10)$, and negative
+elsewhere except at the ten decimal grid nodes. It is a real
+trigonometric polynomial of degree at most nine (18 half-frequency
+sine factors). Its mean is exactly zero: averaging modes of degree
+at most nine over the ten grid nodes integrates them exactly, and
+$g$ vanishes at all those nodes. Degree nine is minimal for a
+nonzero, zero-mean trigonometric polynomial nonpositive outside
+that open interval. Grid averaging forces zeros at all ten nodes;
+the eight strictly exterior zeros have even multiplicity. There
+are therefore at least 18 zeros with multiplicity, and a nonzero
+degree-$m$ polynomial has at most $2m$ on the circle.
+
+If 7 stops occurring, $g(x_n)\le0$ eventually. Additionally,
+whenever the first two digits of $x_{n+1}$ differ, its distance to
+$\{0,1\}$ is at least $1/100$, so $x_n$ is at least $1/1000$
+from the decimal grid. On the compact part of the complementary
+arc that far from the grid, $g$ is bounded above by a negative
+constant. Thus the digit-change bound for actual π
+([Darling, Theorem D](https://hexagonmath.org/2612.03143v1), now
+in base 10) implies $\sum_{n<N}g(x_n)\le-c F(N)+O(1)$ for some
+$c>0$ if 7 stops occurring. A subsequence with this sum divided by
+$F(N)$ tending to zero would prove recurrence of 7 alone. The
+same construction rotates to any specified digit, not to all
+digits from a single estimate.
+
+The one-loop control with digits 0 and 2 has positive frequency
+of changes and a linearly negative sum, so digit changes alone
+give no such cancellation. The missing input is a small
+subsequence for actual π; a longer digit scan or a generic
+modulus bound does not supply it.
+
 # 5. Open problems and reopening conditions
 
 All decimal expansions remain canonical, i.e. not eventually $9$. Retain from Section 4 the notation
