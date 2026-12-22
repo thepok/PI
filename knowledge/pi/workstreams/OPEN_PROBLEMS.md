@@ -501,6 +501,25 @@ $T(k)$ and no stronger lower bound on $R(k)$ alone. In particular
 a three-pair language can have exponential complexity, so this
 tradeoff does not exclude it.
 
+**Shortcoming of first-repeat information (`proof sketch`).**
+The two-digit Markov control above can have only three recurrent
+pairs even though its first repeat is exponentially late in $k$.
+Take bits that go from 0 to either bit with probability $1/2$ and
+from 1 to 0 with probability 1, then write the bits as decimal
+digits 0 and 2. All three allowed transitions recur almost surely.
+For any starts $i<j$, condition on the prefix up to but not including
+$j$. Matching the length-$k$ word at $i$ forces one specific next
+$k$-digit string: if the windows overlap, each subsequent required
+digit is already determined by copying from $j-i$ places earlier.
+At least $\lfloor k/2\rfloor$ of those transitions are from zero,
+since a valid path has no adjacent ones. The conditional match
+probability is thus at most $2^{-\lfloor k/2\rfloor}$. A union bound
+over $0\le i<j\le\lfloor e^{ck}\rfloor$ is summable in $k$ for
+$0<c<(\log 2)/4$. Borel--Cantelli gives $r(k)>\lfloor e^{ck}\rfloor$
+eventually, almost surely. This separates even exponential
+first-repeat growth from a fourth recurrent pair; it does not
+assert that the control satisfies all of π's arithmetic constraints.
+
 **Low-complexity comparisons allowing alignment drift (`proof sketch`).**
 The same first-repeat input extends Darling's substitution-only
 comparison to ordinary edit distance. For a finite comparator $v$,
