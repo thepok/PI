@@ -33,7 +33,7 @@ below are a partial order, not a ranking of how hard the proofs are.
 | Target | Status | What a proof would give |
 | --- | --- | --- |
 | Two distinct recurrent decimal digits | `machine-checked`: [T13](../../../TheoryLib/PiDigits/T13PiDigitsTwoRecurrentDigits.lean) | Baseline: rules out an eventually constant tail. |
-| At least four distinct recurrent adjacent pairs | `conjecture`, active below | [T31](../../../TheoryLib/PiQuantitativeBlockHitting/T31T31RecurrentFactorComplexity.lean#L148-L163) machine-checks three recurrent pairs (take $n=2$). A fourth rules out a two-digit tail with one digit always isolated. |
+| At least four distinct recurrent adjacent pairs | `conjecture`, active below | [T31](../../../TheoryLib/PiQuantitativeBlockHitting/T31T31RecurrentFactorComplexity.lean#L148-L163) machine-checks three recurrent pairs (take $n=2$). A fourth rules out a two-digit tail with one digit always isolated, and by [T32](../../../TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean#L197-L204) would give at least $k+2$ recurrent length-$k$ words for every $k\ge2$. |
 | At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md). |
 | One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
 | Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
@@ -53,15 +53,20 @@ a later occurrence in 9π of a triple of the form `0d9` or `9d0` with
 This gives 16 additional targets beyond the targets that work for the
 three-digit goal. No arbitrarily late occurrence is proved here.
 
-Why it works: the graph of recurrent adjacent pairs is strongly connected
-on its recurrent digits. After discarding the finitely occurring pairs,
-the tail still visits every vertex infinitely often. With at most three
-edges, a graph on at least three vertices must be a directed cycle, giving
-an eventually periodic decimal. The same holds for one vertex, or for two
-vertices with just the two cross-edges. Thus an irrational with at most
-three recurrent pairs eventually uses two digits with both cross-edges
-and just one loop. In bit notation its tail avoids either `00` or `11`.
-This also proves the implication from three recurrent digits in the table.
+Why it works: write $R(k)$ for recurrent length-$k$ complexity.
+[T31](../../../TheoryLib/PiQuantitativeBlockHitting/T31T31RecurrentFactorComplexity.lean#L136-L143)
+gives $R(1)\ge2$, $R(2)\ge3$, and
+[T32](../../../TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean#L197-L204)
+gives $R(k+1)\ge R(k)+1$. If $R(2)\le3$, these imply exactly
+two recurrent digits and three recurrent pairs. Beyond a common cutoff
+only the recurrent digits and pairs occur. Both cross-pairs must recur:
+after the cutoff, take any visit to one digit and a later visit to the
+other and consider the first change. Thus exactly one loop remains.
+In bit notation the tail avoids either `00` or `11`.
+Conversely, a third recurrent digit forces a fourth pair by T32.
+More generally, induction from $R(2)\ge4$ with the same checked
+increment gives $R(k)\ge k+2$ for all $k\ge2$ (conditional deduction,
+not a new machine-checked theorem or a proof of the hypothesis).
 
 Use the [9π digit transducer](../results/intermediate/20261213-three-recurrent-digits.md#a-wider-set-of-sufficient-hits):
 for a digit gap h, bits u,v emit (10−h)u+(h−1)v.
