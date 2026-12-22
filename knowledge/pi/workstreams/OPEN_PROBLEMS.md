@@ -68,6 +68,17 @@ More generally, induction from $R(2)\ge4$ with the same checked
 increment gives $R(k)\ge k+2$ for all $k\ge2$ (conditional deduction,
 not a new machine-checked theorem or a proof of the hypothesis).
 
+**A pair of recurrent doubles suffices (`machine-checked` implication).**
+[T32](../../../TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean#L242-L272)
+now proves that if $aa$ and $bb$ recur for distinct decimal digits
+$a,b$, then π has at least $k+2$ recurrent length-$k$ words for all
+$k\ge2$. After the recurrent-pair cutoff, a visit to $a$ followed by
+one to $b$ forces a recurrent nonloop exit from $a$; likewise for $b$.
+These two exits and the two doubles are distinct, giving four pairs.
+The checked implication needs neither arbitrarily long runs nor a
+specified pair of digits. In particular, proving recurrence of both
+`00` and `99` would suffice. Neither double's recurrence is proved here.
+
 Use the [9π digit transducer](../results/intermediate/20261213-three-recurrent-digits.md#a-wider-set-of-sufficient-hits):
 for a digit gap h, bits u,v emit (10−h)u+(h−1)v.
 The exact finite check is:

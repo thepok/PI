@@ -1088,6 +1088,17 @@ results:
     statement: For each fixed base b and length k the (k+1)st-largest k-word count of π is omega(log N); the count also diverges within each dyadic window of starts.
     does_not_show: 'Not-proved: a prescribed word, three recurrent single decimal digits, positive density, normality or V1.'
     source: knowledge/pi/results/intermediate/20261213-ridout-word-frequency.md#frequency-bound
+  - id: T32
+    title: Recurrent complexity increment and two-double criterion
+    label: machine-checked
+    lean:
+      - Theory.PiDigits.RecurrentFactorComplexity.pi_recurrentFactorComplexity_succ_lower_bound
+      - Theory.PiDigits.RecurrentFactorComplexity.four_recurrent_pairs_of_two_doubles
+      - Theory.PiDigits.RecurrentFactorComplexity.pi_recurrentFactorComplexity_of_two_doubles
+    file: TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean
+    statement: Recurrent complexity of π increases by at least one per length; recurrence of two distinct doubles implies at least k+2 recurrent length-k words for k≥2.
+    does_not_show: Not-proved:two-distinct-recurrent-doubles;four-recurrent-pairs;V1.
+    source: TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1415,5 +1426,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 6923
+  index_estimated_tokens: 6994
   generated_by: workflows/verification/build_knowledge.py

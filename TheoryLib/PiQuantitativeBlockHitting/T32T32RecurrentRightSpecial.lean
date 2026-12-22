@@ -202,6 +202,72 @@ theorem pi_recurrentFactorComplexity_succ_lower_bound (n : ℕ) :
   exact recurrentFactorComplexity_succ_lower_bound Theory.PiDigits.piDigit
     piDigit_not_eventuallyPeriodic n
 
+/-- A recurring double with another distinct recurring double has a recurrent nonloop exit. -/
+lemma recurrent_exit_of_two_doubles (s : Stream α) (a b : α) (hab : a ≠ b)
+    (ha : RecurrentBlock s 2 ![a, a]) (hb : RecurrentBlock s 2 ![b, b]) :
+    ∃ c : α, c ≠ a ∧ RecurrentBlock s 2 ![a, c] := by
+  obtain ⟨C, hC⟩ := exists_recurrentBlock_cutoff s 2
+  obtain ⟨i, hi, hia⟩ := ha C
+  obtain ⟨j, hj, hjb⟩ := hb (i + 1)
+  have hsi : s i = a := by
+    simpa [blockAt] using congrFun hia 0
+  have hsj : s j = b := by
+    simpa [blockAt] using congrFun hjb 0
+  have hex : ∃ n : ℕ, s (i + n) ≠ a := by
+    refine ⟨j - i, ?_⟩
+    rw [show i + (j - i) = j by omega, hsj]
+    exact hab.symm
+  have hne : Nat.find hex ≠ 0 := by
+    intro hzero
+    have h := Nat.find_spec hex
+    rw [hzero, Nat.add_zero, hsi] at h
+    exact h rfl
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hne
+  have hnext : s (i + (m + 1)) ≠ a := by
+    have h := Nat.find_spec hex
+    rw [hm] at h
+    exact h
+  have hprev : s (i + m) = a := by
+    by_contra h
+    have hle := Nat.find_min' hex h
+    omega
+  refine ⟨s (i + (m + 1)), hnext, ?_⟩
+  have hr := hC (i + m) (by omega)
+  have heq : blockAt s 2 (i + m) = ![a, s (i + (m + 1))] := by
+    funext j
+    fin_cases j <;> simp [blockAt, hprev, Nat.add_assoc]
+  rwa [heq] at hr
+
+/-- Two distinct recurrent constant pairs force four recurrent pairs. -/
+theorem four_recurrent_pairs_of_two_doubles (s : Stream α) (a b : α) (hab : a ≠ b)
+    (ha : RecurrentBlock s 2 ![a, a]) (hb : RecurrentBlock s 2 ![b, b]) :
+    4 ≤ recurrentFactorComplexity s 2 := by
+  obtain ⟨c, hca, hc⟩ := recurrent_exit_of_two_doubles s a b hab ha hb
+  obtain ⟨d, hdb, hd⟩ := recurrent_exit_of_two_doubles s b a hab.symm hb ha
+  let f : Fin 4 → RecurrentFactor s 2 :=
+    ![⟨![a, a], ha⟩, ⟨![b, b], hb⟩, ⟨![a, c], hc⟩, ⟨![b, d], hd⟩]
+  have hf : Function.Injective f := by
+    intro i j h
+    have h0 := congrArg (fun w : RecurrentFactor s 2 => w.val 0) h
+    have h1 := congrArg (fun w : RecurrentFactor s 2 => w.val 1) h
+    fin_cases i <;> fin_cases j <;> simp [f] at h0 h1 ⊢ <;> aesop
+  simpa [recurrentFactorComplexity] using Nat.card_le_card_of_injective f hf
+
+/-- If two distinct decimal doubles recur in pi, its recurrent complexity
+is at least `n + 2` at every length at least two. -/
+theorem pi_recurrentFactorComplexity_of_two_doubles (a b : Fin 10) (hab : a ≠ b)
+    (ha : RecurrentBlock Theory.PiDigits.piDigit 2 ![a, a])
+    (hb : RecurrentBlock Theory.PiDigits.piDigit 2 ![b, b])
+    (n : ℕ) (hn : 2 ≤ n) :
+    n + 2 ≤ recurrentFactorComplexity Theory.PiDigits.piDigit n := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
+  induction k with
+  | zero => simpa using four_recurrent_pairs_of_two_doubles Theory.PiDigits.piDigit a b hab ha hb
+  | succ k ih =>
+    have hinc := pi_recurrentFactorComplexity_succ_lower_bound (2 + k)
+    rw [Nat.add_assoc] at hinc
+    omega
+
 end Theory.PiDigits.RecurrentFactorComplexity
 
 #print axioms Theory.PiDigits.RecurrentFactorComplexity.exists_recurrent_rightSpecial_blocks
@@ -209,3 +275,7 @@ end Theory.PiDigits.RecurrentFactorComplexity
 #print axioms Theory.PiDigits.RecurrentFactorComplexity.pi_exists_recurrent_rightSpecial_blocks
 #print axioms
   Theory.PiDigits.RecurrentFactorComplexity.pi_recurrentFactorComplexity_succ_lower_bound
+
+#print axioms Theory.PiDigits.RecurrentFactorComplexity.recurrent_exit_of_two_doubles
+#print axioms Theory.PiDigits.RecurrentFactorComplexity.four_recurrent_pairs_of_two_doubles
+#print axioms Theory.PiDigits.RecurrentFactorComplexity.pi_recurrentFactorComplexity_of_two_doubles
