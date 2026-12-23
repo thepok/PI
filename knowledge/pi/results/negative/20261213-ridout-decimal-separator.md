@@ -363,3 +363,65 @@ repetend lower bound, can therefore hold simultaneously with
 the deficient decimal language. A short-prefix transfer would
 need actual numerator-sensitive hits, not further marginal
 continued-fraction or full-period statistics.
+
+## Signed digit changes and quadratic convolution
+
+[Cai, 2612.04144v2, Theorem 1.1 and §2](https://hexagonmath.org/2612.04144v2)
+obtains a uniform lower bound of order
+$(\log N)^{7/2}/(\log\log N)^{9/2}$ for the number of nonzero
+bounded signed digits of quadratic irrationals. The author reports
+Lean verification of the signed bounds, not the whole paper.
+Its mechanism uses exact quadratic and power identities to make
+integer truncation errors vanish except at few indices; a finite-field
+convolution argument then forces many jumps.
+
+**A fixed-degree approximate identity cannot replace this step
+for π (proof sketch).** Let $\xi=a+c\pi$, for fixed rational a,c
+with $c\ne0$, and write $\xi=\sum_{i\ge0}d_i b^{-i}$ with
+integer $|d_i|\le B$. For each N consider any nonzero
+$P_N\in\mathbb Z[X]$ of degree at most a fixed D≥1 and height
+$H_N\le N^A$ for fixed A≥0 (height is the maximum absolute
+coefficient). Let $T_{P,n}$ be the expansion of $P(\xi)$
+retaining terms whose index sum is at most n, including the
+constant term. Then $b^nT_{P,n}$ is an integer. Counting
+compositions of the omitted total index gives, uniformly in the
+signed expansion,
+$$
+|P(\xi)-T_{P,n}|\le C H(n+1)^{D-1}b^{-n}.
+$$
+The [fixed-degree π polynomial approximation theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/PiPolynomialApproximation.lean),
+[independently checked at the exact statement](https://math.mit.edu/~drew/leopoldt/),
+gives $|P(\xi)|\ge c_0 H^{-D-1}$: compose with the fixed rational
+affine map and clear a fixed denominator; bounded heights are
+handled by transcendence. Thus for $n$ between
+$K\log_b N$ and N, with fixed $K>A(D+2)+D$, the truncation
+error is eventually less than half $|P_N(\xi)|$. Consequently
+$b^nT_{P_N,n}\ne0$ at **every** such index, not merely a sparse
+exceptional set. In particular a polynomial-height approximate
+quadratic equation cannot substitute for the exact identity
+in Cai's Lemma 2.1 / Proposition 2.2. This does not exclude
+growing degrees or direct modular cancellation without real equality.
+
+**Uniform signed-support bounds still have a three-pair separator
+(proof sketch).** In the preceding 11/12 block measure, fix any
+integer b≥2, B≥1 and rational affine map $\xi=a+cx$, $c\ne0$.
+There are at most
+$$
+(2B+1)(N+1)\exp[N(h(\delta)+\delta\log(2B))]
+$$
+signed prefixes through index N with at most $\delta N$ nonzero
+digits at indices 1 through N, for $0<\delta<1/2$, where h is binary
+entropy in natural logarithms. Each prefix locates ξ in an interval
+of radius $B b^{-N}/(b-1)$ by the tail bound. The transformed
+measure is s-regular, $s=\log 2/\log100$, so each interval has
+mass $O(b^{-sN})$. Choose δ so that
+$h(\delta)+\delta\log(2B)<s\log b$; the total exceptional
+mass is summable. Borel–Cantelli gives, almost surely, **every**
+bounded signed expansion of ξ at least $\delta N$ nonzero
+digits through N for all sufficiently large N. Countable
+intersection covers all fixed b,B and rational affine maps
+simultaneously, together with the preceding Ridout and
+continued-fraction properties. Thus even a linear bound
+uniform over all bounded signed representations is compatible
+with only three recurrent decimal pairs and no late zero,
+seven or nine in x. A target-directed estimate is still needed.
