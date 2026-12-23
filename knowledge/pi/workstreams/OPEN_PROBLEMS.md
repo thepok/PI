@@ -79,6 +79,17 @@ The checked implication needs neither arbitrarily long runs nor a
 specified pair of digits. In particular, proving recurrence of both
 `00` and `99` would suffice. Neither double's recurrence is proved here.
 
+**Payoff of recurrent constant words (`proof sketch`).** More generally,
+if distinct constant words $a^k,b^k$ both recur, then $R(k)\ge2k$ and,
+by T32, $R(n)\ge n+k$ for $n\ge k$. After arbitrarily late occurrences
+of $a^k$, follow the run to its first non-$a$ digit (it exists by
+irrationality). The $k-1$ length-$k$ words beginning with $a^j$ and
+then a non-$a$ digit, $1\le j<k$, recur for at least one choice per
+$j$ by finite pigeonhole. These and $a^k$ give $k$ distinct words;
+the $b$ argument gives another $k$, distinguished by first digit.
+Thus proving both CW0 and CW9 gives $R(k)\ge2k$ for every $k$.
+Neither run hypothesis is proved.
+
 Use the [9π digit transducer](../results/intermediate/20261213-three-recurrent-digits.md#a-wider-set-of-sufficient-hits):
 for a digit gap h, bits u,v emit (10−h)u+(h−1)v.
 The exact finite check is:
@@ -236,6 +247,27 @@ surviving loop (with signs reversed under reflection). This uses a
 local bound on periodic pieces, not a local version of the prefix
 rate $F$. No bounded subsequence for actual $\pi$ is shown.
 
+**Quantifying weak dyadic windows (`proof sketch`).** Put
+$P=2^j$ and $U_j=S_{4P}-S_{2P}$. By
+[Darling, Proposition 3, (8) and §6.1](https://hexagonmath.org/pdf/2612.03143v1),
+for $h=2^a\ge32$ all but at most
+$A_0(a+6)^3h^4$ bands $[P,2P)$ in base 100 have at least
+$\lfloor h/9\rfloor$ internal changes, where $A_0=100\cdot409600^2$.
+Under the three-pair hypothesis, let $L_j$ count the sole bit loop
+starting in the raw decimal interval $[2P,4P)$. The signed endpoint
+identity gives $L_j\le |U_j|+1$. Every internal changed base-100 edge
+contains a loop in its four-bit window (otherwise the bits alternate);
+each loop belongs to at most two such windows. Hence the number of
+changed edges is at most $2(|U_j|+1)$.
+For $H\ge1$, choose the least dyadic $h\ge36(H+2)$. The number of
+bands beyond the unknown cutoff with $|U_j|\le H$ is therefore
+$O(H^4\log^3(2H))$ over all scales. In particular for fixed
+$0<\alpha<1/4$, all but $O(J^{4\alpha}\log^3(2J))$ of the first $J$
+scales beyond the cutoff have $|U_j|>j^\alpha$ with the sign of the
+surviving loop. This is a relative-density statement in scale index,
+not digit density. Cancellation on enough actual-$\pi$ bands remains
+unproved; one-loop controls can obey the same growth and sign.
+
 **Quantitative baseline for the multiplier (`proof sketch`).**
 The third-largest decimal pair count in the first $N$ digits of 9π
 is $\Omega((\log N)^{5/4}/(\log\log N)^{3/4})$, using
@@ -284,6 +316,57 @@ $\log N/\log(1+\delta)-O_\delta(1)$ escapes. There are finitely many
 choices of the allowed pair set, so this lower bound holds uniformly.
 Take the two most frequent pairs; each of the remaining 98 counts is at
 most the third-largest count.
+
+**Near-full Hankel rank, even in late windows (`proof sketch`).**
+Write $d_i$ for the zero-based fractional base-$b$ digits of $\pi$.
+For fixed $C\ge0$, let $H_{N,s}=(d_{s+i+j})_{0\le i,j<N}$.
+Then $\operatorname{rank}_{\mathbb Q}H_{N,s}=N-o(N)$ uniformly
+in $0\le s\le CN$, and uniformly over bases $b\ge2$ supported on
+any fixed finite prime set (in particular all $10^k$).
+For $s=0$, the same result holds over all integer bases for any
+irrational with exponent 2, using ordinary approximation only.
+[Hong–Li, Theorem A](https://arxiv.org/abs/2612.32774v1) treats algebraic
+matrices; $\pi$ is not algebraic. Here is a scalar adaptation using
+[Yu, (5.1)](https://arxiv.org/html/2612.11441v1#S5.SS2).
+
+If rank $\le(1-\delta)N$ infinitely often, take
+$h=\lfloor(1-\delta/2)N\rfloor$ columns. A pigeonhole difference
+of vectors in $[0,M]^h\cap\mathbb Z^h$, against at most
+$(1-\delta)N$ independent integer row sums, gives a nonzero
+kernel polynomial $A(Z)$ of degree $<h$ and height
+$M=(20bN)^{\lceil6/\delta\rceil}$. Indeed each independent row
+has at most $(b-1)hM+1$ sums and $h-r\ge\delta N/3$ for large $N$.
+We must not assume $A(b)\ne0$: remove every factor $Z-b$.
+There are at most $\log_b M$ such factors, since the first
+nonzero coefficient of $A$ is divisible by $b$ to that multiplicity.
+The integral quotient has height at most $M$ by the constant-to-high
+coefficient recursion. For a quotient relation $u_i$ on the digit
+rows, the original relation says $u_{i+1}=bu_i$; integrality and
+$|u_i|\le(b-1)hM$ force $u_i=0$ except within
+$O_\delta(\log N)$ rows of the end. Each division loses at most
+that many rows. Thus the remaining polynomial $B$ has $B(b)\ne0$
+and its relation holds for $L=N-O_\delta(\log^2N)$ initial rows.
+Writing $q_0=|B(b)|$, summing the fractional digit expansions
+against its coefficients gives some integer $p$ with
+$$
+q_0\le b^{h+O_\delta(\log N)},\qquad
+|b^s q_0\pi-p|\le b^{-N+O_\delta(\log^2N)}.
+$$
+For $Q=b^s q_0$, Yu's bound for unreduced fractions gives
+$|Q\pi-p|>q_0^{-1}Q^{-\eta}$ for sufficiently large $Q$,
+uniformly for the chosen prime set. Choose $\eta>0$ with
+$(1-\delta/2)+\eta(C+1)<1$ to contradict the upper bound.
+Bounded $Q$ is excluded by irrationality. When $s=0$ the ordinary
+irrationality exponent exactly 2 gives the same contradiction
+without a prime-set restriction. All bounds on $\log_b M$ above
+are uniform in $b\ge2$.
+
+This additional linear-complexity baseline still names no recurrent
+digit: the two-digit fair aligned-block control on `00,02` has
+exactly three recurrent pairs and almost surely satisfies the same
+[finite-prime inequalities](../results/negative/20261213-ridout-decimal-separator.md#packing-argument),
+so it also has near-full ranks, even in these late windows.
+Do not optimize rank further without a new target-sensitive premise.
 
 **Ordinary complexity does not upgrade recurrence (`proof sketch`).**
 A lower bound on $\limsup p(k)/k$ for ordinary factor counts, even
