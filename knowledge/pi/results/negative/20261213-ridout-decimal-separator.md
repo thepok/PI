@@ -286,3 +286,80 @@ It proves no distribution result for π² or π³. A viable transfer
 needs control of the pure linear harmonics or some other input
 selecting the original decimal target, not stronger distribution
 of nonlinear images alone.
+
+## Continued-fraction statistics and repetend transfer
+
+**Length of a convergent's decimal period (proof sketch).**
+The [curve-period subspace theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+(as announced in December, [independently checked for the exact
+statement](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace),
+not imported into PI) gives the following consequence. For fixed
+integer b≥2 and ε>0, uniformly for large M and 0≤r<M,
+$$
+\|(b^M-b^r)\pi\|>b^{-\varepsilon M}.
+$$
+Indeed, for a violating sequence use the integer vector
+$(u,v,p)=(b^M,b^r,p)$, p a nearest integer to $(u-v)\pi$.
+The independent forms at infinity are $\pi(u-v)-p,u,v$;
+at primes dividing b use the identity forms. The product formula
+cancels u and v, while the finite-place factors of p are at most
+one. The remaining product is at most $b^{-\varepsilon M}$,
+and the vector height is $O(b^M)$. The theorem places these vectors
+in finitely many proper rational subspaces. On a subsequence
+with $M-r\to\infty$, a relation $Au+Bv+Cp=0$ divided by u
+gives $A+C\pi=0$, so $A=C=0$ and then $B=0$. Otherwise fix the
+bounded difference g on a subsequence and use the same theorem in
+dimension two on $(b^r,p)$ with the irrational curve period
+$(b^g-1)\pi$. Dividing any proper-subspace relation by $b^r$
+again contradicts irrationality. Here π belongs to the curve-period
+field by integrating $dz/z$ around the unit circle.
+
+For a reduced continued-fraction convergent $p_j/q_j$ of π,
+write $q_j=q'_j d_j$, where $q'_j$ is supported on the primes
+dividing b and $\gcd(d_j,b)=1$. By
+[Yu, §5.1](https://arxiv.org/html/2612.11441v1#S5.SS1),
+$q'_j=q_j^{o(1)}$. Let r be the least exponent with $q'_j\mid b^r$
+and m the multiplicative order of b modulo $d_j$ (eventually
+$d_j>1$). The denominator divides $b^r(b^m-1)$, so, at
+$M=r+m$, the preceding bound and the convergent error give
+$$
+b^{-\varepsilon M}
+ < |(b^M-b^r)(\pi-p_j/q_j)|
+ < b^M/q_j^2.
+$$
+Since $r=o(\log_b q_j)$, the period length satisfies
+$m\ge(2-o(1))\log_b q_j$. By $\mu(\pi)=2$, a common
+prefix of π and the convergent has at most
+$(2+o(1))\log_b q_j$ fractional digits. Thus it cannot
+contain two complete periods for all sufficiently late convergents.
+This constrains the available prefix for a repetend-coverage route;
+it neither excludes a single complete period nor proves recurrence.
+
+**Matched separator (proof sketch).** Even a much stronger
+continued-fraction input can coexist with only three recurrent
+decimal pairs, and with no arbitrarily long zero or nine runs.
+After any fixed π prefix take independent fair blocks 11 or 12.
+The resulting strongly separated homogeneous self-similar
+measure has dimension s=log 2/log 100 and satisfies the above
+packing argument; the recurrent pairs are almost surely
+11,12,21. [Simmons–Weiss, Theorem 1.2 and §13](https://arxiv.org/abs/1611.05899)
+give Haar-generic diagonal lattice flow for almost every point
+of this set, hence Gauss-normal continued fractions and the usual
+Lévy limit $\log q_j/j\to\pi^2/(12\log 2)$ (their Lemma 13.3
+with the constant identified by Lebesgue-a.e. points).
+
+The displayed difference-of-powers bound also holds almost surely
+on this same measure, for all fixed b. At depth comparable to
+$b^{-M}$ partition into its equal-scale cylinders. Since
+$b^M-b^r$ is between $(1-1/b)b^M$ and $b^M$, each cylinder
+maps to a bounded-length interval, meeting only $O(1)$ integer
+neighborhoods of radius $b^{-\varepsilon M}$. Their inverse
+images have lengths $O(b^{-(1+\varepsilon)M})$.
+Relative to the cylinder mass, regularity bounds their mass
+by $O(b^{-s\varepsilon M})$. Sum over cylinders and the M
+choices of r, then apply Borel–Cantelli and take countable
+intersections. All the preceding conclusions, including the
+repetend lower bound, can therefore hold simultaneously with
+the deficient decimal language. A short-prefix transfer would
+need actual numerator-sensitive hits, not further marginal
+continued-fraction or full-period statistics.
