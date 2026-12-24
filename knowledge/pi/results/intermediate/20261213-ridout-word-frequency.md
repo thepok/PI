@@ -350,3 +350,90 @@ factorization conclusion can therefore coexist with missing
 digits and a three-pair tail. A new named-word implication
 would require information about particular factors or residues,
 not just the size of the prime-supported part.
+
+
+## A computational-model restriction beyond linear complexity (2026-12-24)
+
+Status: `proof sketch`. In any fixed integer base, no tail of
+π's digit sequence can be the output of a deterministic pushdown
+automaton reading the positional expansion of its index, or the
+coding of a fixed point of an exponentially growing morphism.
+Moreover, for each fixed model of either kind, its Hamming
+distance from the first $N$ digits of π is $\omega(\log N)$.
+These are computational-model restrictions, not recurrence
+of an additional digit. The pushdown model is specifically
+[Adamczewski--Cassaigne--Le Gonidec, Definition 2.12](https://adamczewski.perso.math.cnrs.fr/HS.pdf),
+not an arbitrary stack-equipped computer or Turing machine.
+
+**Arithmetic input.** [Darling, §6.2, Corollary 4](https://hexagonmath.org/2612.03455v1)
+gives $r_b(k)/k\to\infty$ for actual π (and for every
+irrational real curve period), where $r_b(k)$ is the start of
+its first repeated length-$k$ factor. In particular any
+fixed $A>0$ excludes equal length-$k$ factors at distinct
+starts in $[0,Ak]$ for all sufficiently large $k$.
+
+**Exact model exclusion.** The Diophantine exponent of a digit
+word is the supremum of ratios $|UV^\alpha|/|UV|$ attained on
+arbitrarily long prefixes $UV^\alpha$ ($V$ nonempty, fractional
+repetition allowed). For π it equals one. Indeed if the
+ratio is at least $1+\delta$, put $j=|UV|$ and
+$k=|UV^\alpha|-j\ge\delta j$. The prefix contains equal
+length-$k$ factors at starts $|U|$ and $j$; both starts
+are $O_\delta(k)$, contradicting the arithmetic input as
+the prefix length tends to infinity. A fixed initial shift
+does not change the argument. Adamczewski--Cassaigne--Le
+Gonidec (2020), proofs of Theorems 1.2 and 1.3, establishes
+an exponent strictly larger than one for both specified
+models. In particular this also excludes the associated
+tag machines of dilation greater than one. The result
+does not exclude polynomial-growth morphisms in general.
+
+**Robust comparison.** The same paper's §6.1, equations
+(6.2) and (6.3), explicitly records more than the exponent
+bound: the chosen repeated prefixes have a fixed
+$\delta>0$ as above and successive $j=|UV|$ bounded
+in ratio by a constant $K$. For an aperiodic model these $j$
+tend to infinity: bounded $j$ along infinitely long
+prefixes would leave only finitely many $U,V$, forcing an
+eventually periodic word. Truncate each repeat if necessary
+so it supplies equal factors of length $k=\lfloor\delta'j\rfloor$
+with $0<\delta'<\min(1,\delta)$.
+
+Fix any integer $M\ge1$. In the second half of these
+two equal model factors, partition corresponding positions
+into $M$ disjoint chunk pairs of length
+$\lfloor(k-\lceil k/2\rceil)/M\rfloor$. For large $j$
+the chunk length is proportional to $j$ and both starts
+are bounded by $(1+\delta')j$. Actual π cannot have
+equal factors at those starts, by Darling's result.
+Thus each chunk pair requires a mismatch with the model.
+Even if the two copies overlap, each mismatch is charged
+at most twice. The interval $[\delta'j/3,(1+\delta')j]$
+therefore contains at least $M/2$ mismatches.
+
+To sum these bounds, choose $A>3(1+\delta')/\delta'$,
+and after each selected $j$ take the first later scale
+exceeding $Aj$. The upper ratio bound gives the next
+selected scale at most $AKj$ for sufficiently large $j$.
+The corresponding intervals are disjoint, and the number
+ending before $N$ is $\Omega(\log N)$ with a constant
+independent of $M$. Hence the prefix Hamming distance
+divided by $\log N$ tends to infinity by letting $M$
+be arbitrarily large. For an eventually periodic model,
+take two copies of a length comparable to $j$ in an
+interval starting at $j$, separated by its fixed period,
+and use disjoint dyadic-scale annuli instead. The same
+chunk argument applies. The distance bound concerns each
+fixed machine and is not uniform over models chosen anew
+as $N$ varies; it does not assert an edit-distance bound
+when alignment is allowed to drift.
+
+**Scope check.** The existing three-pair Markov separator
+in the [weaker π problem pool](../../workstreams/OPEN_PROBLEMS.md)
+has exponentially late first repeats almost surely.
+It satisfies the entire comparison argument too. Thus the
+exclusion of deterministic pushdown and exponential
+substitution descriptions is an actual application of the
+new arithmetic, going beyond linear-complexity comparators,
+but does not by itself force a fourth recurrent pair.
+No priority claim or new local Lean formalization is made.
