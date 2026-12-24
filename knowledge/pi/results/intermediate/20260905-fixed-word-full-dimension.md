@@ -438,3 +438,136 @@ apply with this eta in place of eta_*, and give dimension >s with one
 kappa=kappa_mu/Q^2>0 fixed across all digit scales. The same word and
 schedule are kept as s tends to d_w; only the group, constants and kappa
 may change. This proves the explicit statement at the beginning.
+
+
+## Arbitrary sparse forcing for every forbidden word of length at least 49 (2026-12-24)
+
+Status: `proof sketch`, using the scale-local auxiliary measure and
+explicit decay comparison above. This removes the **guarded-packet
+restriction** from the digit-side construction, rather than changing the
+word-length threshold.
+
+Fix a decimal word $w$ of length $m\ge49$, its one-word avoidance SFT,
+and ANY fixed density-zero set $F$ of prescribed digit positions.
+For every $0<s<d_w$ there is a $\kappa>0$, uniform over compatible
+assignments on this fixed $F$, such that the compatible real set
+intersected with $\mathrm{BA}(\kappa)$ has dimension at least $s$.
+In particular arbitrarily long fully prescribed packets are allowed.
+The dimension of the constrained set itself is $d_w$ by the component
+argument of the [sparse-forcing note](20260905-sparse-forcing-full-shift.md).
+This is a restricted full-dimensional P1′ result, not general P1′ and
+not a digit theorem for $\pi$.
+
+**Replacing guards by endpoint multiplicity.** Use the uniform finite
+horizon law $\nu_n=g_n\,dx$ of the
+[arbitrary-word note](20260905-sparse-forcing-arbitrary-word.md):
+choose all length-$nm$ words satisfying avoidance and forcing through
+the horizon with equal probability, followed by uniform digits.
+Its exact conditional kernel is equation (3) there, including $\chi_j$.
+Compatibility makes the law well-defined. Unlike the guarded Parry law,
+a dirty block need not allow a continuation from every incoming state.
+
+Write $D$ for the prefix-automaton counting matrix, $\lambda$ for its
+Perron root and $H=2m$. The two-block comparison in (1) makes $D^H$
+strictly positive. For a fixed $c_0\in(0,1]$ one has
+$(D^l)_{uv}\ge c_0\lambda^l$ for all states and $l\ge H$:
+indeed $(D^H)_{zv}\ge a h_z$ for one $a>0$, where $h$ is the positive
+Perron vector, and sum over $z$ in $D^{l-H}D^H$.
+
+Take any positive-probability length-$N$ prefix $p$ with $N\le nm$,
+and pin its terminal automaton state. Partition the prefix into
+aligned $H$-blocks and a final fragment. Freeze the fragment and all
+blocks meeting $F$ to $p$. Merge consecutive clean blocks into maximal
+stretches; independently replace each by **any** path with the same
+two boundary states as $p$. All replacements are compatible with
+the frozen digits and the same terminal state. There are at most
+$f(N)+1$ clean stretches, of total length at least $N-Hf(N)-H$,
+where $f(N)=|F\cap[1,N]|$. Consequently the number of different
+compatible prefixes with the same terminal state is at least
+$$
+c_0^{f(N)+1}\lambda^{N-Hf(N)-H}.
+$$
+Every such prefix has exactly the same number of compatible
+continuations through the horizon: the future depends on the state,
+position and prescribed values, not the preceding path. Deterministic
+digit labels ensure distinct paths from the fixed initial state give
+distinct words. Hence
+$$
+\nu_n(D_p)\le c_0^{-1}\lambda^H\lambda^{-N}
+(\lambda^H/c_0)^{f(N)}
+\le C_\epsilon 10^{-N(d_w-\epsilon)}.
+\tag{15}
+$$
+This avoids dividing by a possibly very small total probability of
+horizon-wide forcing. For $N>nm$ the extra uniform digits retain (15)
+because $\lambda\le10$. Constants depend on the fixed $w,F,\epsilon$,
+not on the horizon, prefix, or compatible assigned values.
+
+**Conditional tails, including a forced packet.** For a positive-mass
+prefix of depth $N$ divisible by $m$, its rescaled tail $\tau_{n,p}$
+is precisely the conditional kernel of the arbitrary-word note,
+starting at the pinned state and at the shifted block index. Every block
+which, together with its next two blocks, is clean has shifted
+row-$\ell^1$ bound $D_m=20m^4$ by that note's two-block comparison
+(the last one or two clean blocks at the horizon satisfy the same bound).
+Every exceptional block costs at most $B=10^m$. At most
+$3f(N+m(J+2))$ of the next $J$ blocks are exceptional, counted even
+when a horizon truncates the forcing. The same row-norm induction,
+not a scalar cancellation bound, gives
+$$
+\sum_{|k|<B^J}|\widehat\tau_{n,p}(k)|
+\le 2D_m^J B^{3f(N+m(J+2))}.
+\tag{16}
+$$
+If the prefix is beyond the horizon the tail is uniform, also covered.
+For any $\theta_m=\log_B D_m<\alpha<\eta$, use
+$f(X)\le aX+C_a$ with $3ma<\epsilon$ and
+$\theta_m+3ma<\alpha$. Rounding the cutoff to a $B$-power and
+dyadic summation give exactly the two estimates (6), uniformly:
+$$
+\sum_{|k|\le T}|\widehat\tau_{n,p}(k)|
+\le C_\epsilon 10^{\epsilon N}(1+T)^\alpha,\qquad
+\sum_k|\widehat\tau_{n,p}(k)|(1+|k|)^{-\eta}
+\le C_\epsilon 10^{\epsilon N}.
+$$
+No local density-zero condition is required inside the tail.
+The depth factor absorbs an arbitrarily long packet whose length
+is sublinear in its absolute starting position.
+
+**Dimension and fixed constant.** Equations (15) and (16) replace
+(4) and (5) in the existing complete-cylinder slicing argument
+(7)–(9). For any $\delta$ from the auxiliary modular-group dimension
+spectrum, $\eta<e(\delta)$, and $\theta_m<\alpha<\eta$, this gives
+the same exponent $d_w+\delta-1-2\epsilon$ for all reflected
+densities $g_n(t-x)\mu$. At depth zero the uniform weighted Fourier
+tail permits one fixed rational denominator $Q$ before taking a
+positive-mass weak limit. The limit support meets avoidance and
+every prescribed digit, by the nested finite closed cylinder sets;
+BA excludes the rational endpoints with ambiguous expansions.
+The reflected support has one $\kappa=\kappa_\mu/Q^2>0$.
+Choose $\theta_m<\alpha<1/6$ using the already verified $m\ge49$
+comparison, then an actual $\delta$ sufficiently close to one
+that $e(\delta)>\alpha$ and $d_w+\delta-1>s$. Choose $\eta$ between
+$\alpha$ and $e(\delta)$ and
+$\epsilon=(d_w+\delta-1-s)/4$. The exponent is strictly greater
+than $s$. All bounds used to choose $Q$ were uniform over compatible
+assignments; only the selected numerator and weak subsequence may
+depend on the assignment. Thus the original fixed-word result now
+also works with arbitrary density-zero forcing, without a guard.
+
+Finite sanity checks for the new endpoint step used the ternary
+avoidance automata for 00, 01, 012 and 010, horizons of nine digits,
+five forcing sets (including consecutive packets), three compatible
+assignments per set and all prefix depths. In 600 cases, all 242,018
+positive prefixes had equal completion counts within each terminal
+state, and the independently multiplied clean-stretch path counts
+were bounded by the compatible prefix multiplicity in that state.
+These are exact combinatorial checks, not a local Lean formalization
+or a new verification of the auxiliary Fourier theorem.
+
+This strengthens the long-word portion of P1′ rather than the
+previously solved long-word ALA special case. For fixed words of
+length below 49 the comparison may fail; for arbitrary SFTs the
+row Fourier bound may be too large even when the endpoint argument
+works. The full P1′ claim, and all actual-$\pi$ recurrence goals,
+remain open. No new threshold optimization or priority claim.
