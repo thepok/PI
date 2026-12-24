@@ -377,3 +377,89 @@ use NumPy floating point. These remain `experiment`. The corrected analytic
 argument and packet corollary were separately inspected; neither this audit
 nor Pro's agreement upgrades them beyond `proof sketch`. No new manuscript
 theorem, Lean assertion, novelty claim, or universal P1 resolution is made.
+
+
+## A fixed-constant P1′ case with a syndetic free block (2026-12-24)
+
+Status: `proof sketch`, not a digit result for π. Motivated by
+[Sun, Survivor sets with a time-dependent forbidden word,
+v1](https://arxiv.org/abs/2612.37324v1), especially the distinction
+between ordinary and uniform sparsity in Theorem 1.6. Sun studies
+forbidden words rather than prescribed blocks; the argument below
+does not apply that theorem to forced digits.
+
+**Partial P1′ statement.** Fix a positive-entropy irreducible
+finite-type shift in base b, with Perron root λ>1, period p, and a
+compatible assignment on F of density zero. There is a fixed length
+L (depending only on the component), divisible by p, such that the
+following extra condition suffices: for some H0, every interval of
+H0 consecutive positions contains L consecutive positions outside F.
+Then for every s<log_b λ there is a single κ>0 such that the
+compatible real set intersect BA(κ) has dimension at least s. The κ
+can be chosen independently of compatible assigned values on this
+fixed F and component. In particular this covers zero upper Banach
+density, since a length-H interval with no free L-block would have
+at least floor(H/L) forced positions.
+
+**Proof.** Perron–Frobenius counting gives constants a>0, L0 such
+that whenever h>=L0 is divisible by p, any two states of the same
+cyclic class have at least a λ^h length-h paths between them.
+Choose a multiple L of p with L>=L0 and a λ^L>=4. Fix a compatible
+infinite reference path. Take H>=max(H0,L0,L), divisible by p, and
+partition positions into aligned H-blocks. Pin all boundary states
+to those of the reference. In a clean H-block (no forced digit),
+allow every path from its pinned initial to its pinned final state.
+There are at least floor(a λ^H) choices. In each dirty H-block,
+choose one free interval of length L and copy the reference outside
+it; replace its path by any path with the same endpoints. At least
+four choices remain. Every concatenation is legal, including across
+boundaries. Use a deterministic digit-labeled finite-memory graph,
+so different paths from a fixed state give different cylinder words.
+For fixed H the dirty block count through j blocks is at most f(jH)=o(j).
+
+Now put R=b^H and set κ=1/(16R²). For j>=1 a parent at level j-1
+has length r=R^{-(j-1)} and its children have length r/R.
+Set Q_j=R^{(j-1)/2}/2, Q_0=0. At this step delete every closed child
+intersecting a closed interval of radius κ/q² about a reduced p/q
+with Q_(j-1)<q<=Q_j. There is nothing to delete at j=1. For j>=2
+distinct rationals in the range are at distance at least
+Q_j^(-2)=4r. Their radii are at most
+κ Q_(j-1)^(-2)=4κ R r=r/(4R). Hence at most one such rational
+neighborhood can meet a given parent, and it meets at most two
+length-r/R children (including endpoints). At least two choices
+survive at every dirty level and at least
+M_H=floor(a λ^H)-2 at every clean level. Take H large enough that
+M_H>=2. The resulting nested compact set is contained in BA(κ):
+each reduced rational denominator is treated at exactly one level,
+and reduction handles all fractions.
+
+Split mass equally among each parent's surviving children. Every
+level-j cylinder then has mass <= M_H^(-j+o(j)), since only o(j)
+levels were dirty. Intervals of length R^(-j) meet at most a fixed
+number of grid cylinders. The mass-distribution bound gives dimension
+at least log(M_H)/log R. As H tends to infinity this tends to log_b λ.
+Choose H once for any requested s below that limit; κ remains fixed
+through every level of that construction. Rational endpoints are
+excluded by BA, so canonical expansions are unambiguous.
+
+The same proof works in an entropy-neutral general SFT after the
+component reduction above, if the free-block condition holds with
+the length L for an admitted maximal-entropy component. Fix the
+reference's finite entry prefix P of length m; at the end undo it
+by x=(P+y)/b^m, which replaces κ by κ/b^m without changing dimension.
+
+As finite sanity checks, exact binary no-11 graph counts gave at
+least five completions in 259 reference/free-window cases (H=12,
+L=6), and exact rational comparisons checked the deletion rule in
+756 grid parents (R=256, levels 2 and 3). The proof does not depend
+on the finite tests.
+
+**Limits.** This bypasses Fourier estimates for a genuinely restricted
+proper-SFT case of P1′, but not arbitrary density-zero forcing.
+The frozen ALA construction's arbitrarily long prescribed packets
+violate the free-block hypothesis. The denominator bands can then
+cross many levels with no choices at all, so their removals cannot
+be charged to a guaranteed surviving child. Neither universal P1′
+nor P1-FD/PD/NE, nor any new π recurrence, follows. Reopen this
+approach only with a way to reserve enough choices before long
+prescribed blocks while controlling all intervening rational bands.
