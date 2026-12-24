@@ -1525,6 +1525,81 @@ come from shifts of π close to $1/3$, not close to a decimal
 endpoint. To prove CW0 or CW9 for actual π by this approach one
 must select the correct preimage, not merely an endpoint of $9\pi$.
 
+
+**Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
+[Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
+asks whether
+$\lfloor\pi/\arctan(10^{-n})\rfloor=\lfloor10^n\pi\rfloor$
+for all sufficiently large $n$. This eventual equality follows
+from the new fixed-base approximation theorem
+[Yu, Theorem 1.1](https://arxiv.org/abs/2612.06532v1).
+It is not the stronger all-$n$ conjecture in the same section.
+
+For an integer $q\ge2$ write $C(q)=\lfloor\pi/\arctan(1/q)\rfloor$.
+The alternating arctangent series gives
+$$
+0<\frac{\pi}{\arctan(1/q)}-\pi q
+\le \frac{\pi}{3q(1-1/(3q^2))}<\frac2q .
+$$
+Thus any discrepancy from $\lfloor\pi q\rfloor$ is exactly one,
+and for $p=\lfloor\pi q\rfloor+1$ it implies
+$0<p/q-\pi<2/q^2$. With $q=b^n$, Yu's bound with
+$\varepsilon=1/2$ excludes that inequality eventually for every
+fixed integer base $b\ge2$. This answers the asymptotic question,
+without an explicit threshold.
+
+There is a stronger uniform consequence. For fixed finite prime
+sets $P,D$ let $s_P(p),s_D(q)$ be the corresponding smooth parts.
+[Yu, Theorem 1.1](https://arxiv.org/html/2612.11441v1#S1)
+applies even to unreduced fractions, so for every $\eta>0$ the
+exceptional $(p,q)$ above satisfy $s_P(p)s_D(q)<2q^\eta$
+eventually. In particular for every $\delta>0$ there are only
+finitely many discrepancies with $s_P(p)s_D(q)\ge q^\delta$.
+This also follows directly from OpenAI's independently checked
+[`integer_subspace` theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+([verification](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)):
+use the vector $(p,q)$, infinity forms $q\pi-p,q$, and identity
+forms at each prime in $P\cup D$. Their product is at most
+$2/[s_P(p)s_D(q)]\le 2q^{-\delta}$; the infinity forms
+have curve-period coefficients (in particular
+$2\pi i=\oint dz/z$, hence $\pi$ is in the field), and both
+matrices have independent rows. The vector norm is comparable
+to $q$, so with exponent $\delta/2$ all sufficiently large
+exceptions lie in finitely many proper rational subspaces.
+None can contain an unbounded sequence with $p/q\to\pi$,
+since every nonvertical rational line has fixed rational slope.
+The derivation here is not a new local Lean formalization.
+
+The restriction on denominators matters: for the infinitely
+many upper continued-fraction convergents $p/q$ of $\pi$,
+$0<p-\pi q<1/q$, whereas
+$\pi/\arctan(1/q)-\pi q=\pi/(3q)+O(q^{-3})>1/q$
+eventually. Thus unrestricted integer $q$ have infinitely
+many discrepancies, consistent with the distinction between
+Galperin's Questions 1 and 3.
+
+**Relevance and limit.** The collision count can be read as an
+integer first-sign test: for $q\ge2$, the first negative
+$\operatorname{Im}(q+i)^k$ occurs at $k=C(q)+1$. Indeed the
+angle increment $\arctan(1/q)$ is not a rational multiple of
+$\pi$: otherwise $(q+i)/(q-i)$ is a root of unity in
+$\mathbb Q(i)$ other than its four roots of unity. Exact
+Gaussian-integer multiplication checks for 17 values of $q$
+($q=2,3,4,5,7,8,10,16,25,32,64,100,113,128,256,512,1000$),
+compared against the T173 certified interval,
+give discrepancies at $q=7,113$ and none at the other chosen
+values. But the modular identity
+$\operatorname{Im}(1-iq)^k/q\equiv-k\bmod q^2$
+only recovers an index already supplied; it cannot select the
+first negative term. Eventual equality alone cannot force a
+digit hit: the existing 11/12-block avoiders with the same
+finite-prime approximation bounds also satisfy the analogous
+equality with their seed in place of $\pi$, yet miss 7.
+Retain the solved asymptotic question as an application of the
+new arithmetic input; a late target-dependent sign or congruence
+at the actual stopping index is still missing. No new recurrent
+digit or pair, and no priority claim, is made.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
