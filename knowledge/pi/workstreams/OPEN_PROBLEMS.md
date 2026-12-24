@@ -923,8 +923,85 @@ all scales, while keeping w and P fixed. The September 6 refinement adapts
 Lequen--Sahlsten's argument to complete cylinders with constants uniform
 in depth; its independent audit and the coordinator's checks make 49 an
 explicit sufficient FD threshold. It remains a proof sketch, not Lean.
-Universal P1 labels remain unchanged; lengths below 49,
-general P1′, and the pi digit targets are not resolved.
+Universal P1 labels remain unchanged. The sufficient range above has
+since been sharpened as follows.
+
+**2026-12-24 partial update (`proof sketch`, not Lean).**
+The [endpoint-multiplicity argument](../results/intermediate/20260905-fixed-word-full-dimension.md#arbitrary-sparse-forcing-for-every-forbidden-word-of-length-at-least-49-2026-12-24)
+first removes the guarded-packet restriction in the fixed-word proof.
+Then the sharper row bound below reduces the sufficient length from
+49 to **31**. For every fixed forbidden decimal word $w$ of length
+$m\ge31$, every fixed density-zero set $F$ of positions with compatible
+assigned digits, and every $0<s<d_w$, there is one $\kappa>0$ uniform
+over the compatible assignments on that $F$, such that the compatible
+real set intersected with $\mathrm{BA}(\kappa)$ has dimension $\ge s$.
+This includes arbitrarily long fully prescribed packets, and in
+particular gives the localized P1-FD conclusion for all such $w$.
+It is not full dimension at a single $\kappa$.
+
+**Sharper terminal-mask count.** Use the exact signed prefix/suffix
+masks in the [arbitrary-word note](../results/intermediate/20260905-sparse-forcing-arbitrary-word.md#exact-block-masks).
+Write $p_t$ for the prefix of $w$ of length $t$, $0\le t<m$.
+In the mask for terminal state $v$, the maximal excluded suffix
+cylinders under $p_v$ are precisely those $p_t$ whose longest proper
+border is $p_v$ (allow the empty border). Any intervening longer
+proper border would give a containing excluded cylinder, and
+conversely. Thus across all terminal states every nonempty $p_t$
+appears exactly once as a removed cylinder and once as its own
+positive term; $p_0$ occurs only as a positive term.
+
+A signed prefix/suffix intersection with suffix length $t$ is empty
+or an arithmetic progression of stride $10^t$, possibly a singleton.
+Its probability-normalized (factor $B^{-1}$, $B=10^m$) shifted
+$B$-point Dirichlet bound is $c(t)=2+(m-t)\log10$, since the shorter
+$10^{m-t}$ grid repeats $10^t$ times. For each fixed starting state
+there are at most $m+1$ signed prefix terms. Instead of multiplying
+the worst terminal mask size by the number of states, count all
+terminal terms:
+$$
+\sup_x\max_u\sum_{\ell=0}^{B-1}\sum_v
+ |K_{uv}(x+\ell/B)|
+ \le (m+1)\Big(c(0)+2\sum_{t=1}^{m-1}c(t)\Big)
+ =(m+1)(4m-2+m^2\log10).
+$$
+The unchanged two-block comparison before rounding its constants
+gives $(K^2)_{uv}\ge c_m10^{-v}$ with
+$c_m=2/3-(m+1)10^{-m}$, and $K\mathbf1\ge(8/9)\mathbf1$.
+Hence the clean conditioned kernel costs a factor no greater than
+$1/((8/9)c_m)<7/4$ for $m\ge3$; the final horizon cases cost
+at most $(9/8)^2<7/4$. The same factor bounds the clean guarded
+Parry mask by the Perron comparison. Using $\log10<7/3$,
+both kernels therefore have shifted row-norm bound
+$$
+D_*(m)=\frac{7(m+1)(12m+7m^2)}{12}.
+$$
+This also dominates the uniform-tail mask. Exceptional blocks and
+their predecessors still cost at most $B$, and the endpoint
+multiplicity estimate is independent of the row bound. Substitute
+$D_*$ for $20m^4$ in the earlier row-norm induction and the local
+conditional-tail estimate. All scale-local slicing and parameter
+choices are unchanged.
+
+For $R(m)=12D_*(m)$, exact integer arithmetic gives
+$R(31)=1590176$, $R(31)^6<12^6 10^{31}$,
+whereas the test at 30 fails. Since $R$ is a positive-coefficient
+cubic, $R(m+1)/R(m)\le(32/31)^3$ for $m\ge31$.
+The integer inequality $32^{18}<10\cdot31^{18}$ propagates the strict
+bound to every larger $m$. Therefore $\log_B D_*<1/6$ for every $m\ge31$; the [complete-cylinder decay
+argument](../results/intermediate/20260905-fixed-word-full-dimension.md#explicit-range-m49-uniform-cylinder-adaptation-2026-09-06)
+can again use an actual group dimension $\delta$ close enough
+to one, with $e(\delta)$ above the digit-side exponent and
+$d_w+\delta-1>s$. The fixed-constant and full-dimension conclusions
+follow as before, including arbitrary compatible forcing.
+
+The border-parent count was independently checked for all 29,520
+ternary words of lengths 2 through 9 (221,436 removed suffix terms);
+the length comparison uses exact integers. These are finite checks
+of the combinatorial and arithmetic steps, not Lean verification
+of the analytic theorem. This is a genuine smaller sufficient word
+length, not a proof of failure for lengths below 31. General P1′,
+universal P1-FD/PD/NE, and every actual-$\pi$ recurrence goal remain
+open. No priority claim or further threshold search is made.
 
 For every admissible prefix $P$, let $E_{j,P}$ denote the set $E_j$ from (4.5) formed with that prefix, and put
 $$
