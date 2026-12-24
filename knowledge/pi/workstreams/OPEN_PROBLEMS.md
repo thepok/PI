@@ -1600,6 +1600,71 @@ new arithmetic input; a late target-dependent sign or congruence
 at the actual stopping index is still missing. No new recurrent
 digit or pair, and no priority claim, is made.
 
+**Odd mass exponents and algebraic scaling (2026-12-24, `proof sketch`).**
+[OEIS A400031](https://oeis.org/A400031) records the identity
+$C_{\rm coll}(\sqrt{10}\,10^k)=\lfloor\pi\sqrt{10}\,10^k\rfloor$
+for $1\le k\le49$ and asks about every positive $k$.
+More generally, for fixed positive algebraic $a$ and positive integer $q$
+whose prime factors belong to a fixed finite set $D$, put $s=aq$.
+The [wedge count](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/) is
+$C_{\rm coll}(s)=\lceil\pi/\arctan(1/s)\rceil-1$ (strictly
+positive multiples of the angle below $\pi$); this handles the
+integer endpoint as well. The same arctangent estimate, valid
+for real $s\ge2$, gives a positive correction less than $2/s$.
+Since $\alpha=a\pi$ is irrational, a discrepancy implies
+$0<p/q-\alpha<2/(a q^2)$ for $p=\lfloor\alpha q\rfloor+1$.
+Apply the independently checked integer subspace theorem above
+with infinity forms $\alpha q-p,q$ and identity forms at $D$:
+their product is less than $2/(a q)$, eventually at most
+$\|(p,q)\|^{-1/2}$. The curve-period field contains $\alpha$
+by closure under algebraic multiplication. Rational lines cannot
+contain infinitely many such vectors with slopes tending to
+irrational $\alpha$, so there are only finitely many discrepancies.
+In particular, for any fixed integer base $b\ge2$, the mass ratios
+$b^n$ have eventually exact truncation in both parity classes
+($a=1,\sqrt b$, $q=b^k$). This is not an effective cutoff or
+a proof of the all-positive-$k$ identities.
+
+**Exact bounded check (`experiment`).** Use the strict interval
+$P/S<\pi<(P+1)/S$, $S=10^{10015}$, from
+[T173's certified decimal cylinder](../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean).
+Set $L=\lfloor\sqrt{10P^2}\rfloor$ and
+$U=\lfloor\sqrt{10(P+1)^2}\rfloor+1$, so
+$L/S<\pi\sqrt{10}<U/S$. For each of $(A,B)=(P,P+1),(L,U)$
+and $1\le k\le10014$, set $q=10^k$, $d=S/q$, $h=\lfloor A/d\rfloor$.
+All 20,028 exact integer comparisons
+$$
+((h+1)d-B)q\ge2d
+$$
+passed; they imply $h<\alpha q<\pi/\arctan(1/(aq))<h+1$
+for the corresponding $a=1,\sqrt{10}$, using $2/(aq)\le2/q$.
+For equal masses there are three collisions. At $n=1$, the
+alternating series bounds $\arctan(1/\sqrt{10})/(1/\sqrt{10})$
+strictly between $29/30$ and $1453/1500$. The exact checks
+$9S<L<U<10S$, $14530S<1500L$, and $30U<319S$ imply
+$10<\pi/\arctan(1/\sqrt{10})<11$ while
+$9<\pi\sqrt{10}<10$. Thus among all integer mass exponents
+$0\le n\le20029$ only $n=1$ differs from its parity-specific
+truncation (10 rather than 9). This uses integer arithmetic
+on an existing Lean-certified interval, not a new Lean theorem.
+The finite range and the ineffective asymptotic result do not
+close the possible intervening gap.
+
+Even both parity identities, with a replacement seed $x$ in
+place of $\pi$, do not force digit recurrence. For the existing
+prefixed 11/12 Bernoulli control in $[3,4]$, its regular
+measure of dimension $t=\log 2/\log100$ gives
+$\Pr(\|a10^k x\|<2/10^k)=O(10^{-tk})$ for each fixed
+$a=1,\sqrt{10}$: condition on a cylinder of diameter comparable
+to $10^{-k}$; only boundedly many integer windows intersect its
+scaled image, and each preimage has diameter $O(10^{-2k})$.
+The probabilities are summable, so almost surely both analogous
+counts eventually equal their truncations while 7 is absent from
+the tail. This is a separator for the count identities, not
+a physical billiard with a different value of $\pi$. No new
+recurrence or priority claim; reopen only with actual
+target-dependent information, not a longer finite scan.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
