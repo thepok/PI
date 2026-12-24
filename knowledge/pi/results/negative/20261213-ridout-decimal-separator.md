@@ -425,3 +425,85 @@ continued-fraction properties. Thus even a linear bound
 uniform over all bounded signed representations is compatible
 with only three recurrent decimal pairs and no late zero,
 seven or nine in x. A target-directed estimate is still needed.
+
+### Growing-degree Lambert test
+
+The fixed-degree obstruction leaves growing degree open. A specific
+test uses the [Lambert tangent continued fraction](https://dlmf.nist.gov/4.25):
+put $\xi=\pi/4$ and let
+$$
+L_0=1,\quad L_1=1-X,\qquad
+L_d=(2d-1)L_{d-1}-X^2L_{d-2}.
+$$
+These are denominator minus numerator polynomials for the
+convergents to $\tan X$. The exact coefficient of $X^k$ is
+$s_k a_{d,k}$, where $s_k$ repeats $1,-1,-1,1$ and
+$$
+a_{d,k}=\frac{(2d-k)!}{2^{d-k}(d-k)!k!}
+=\binom{2d-k}{k}(2(d-k)-1)!! .
+$$
+Here $(-1)!!=1$. The formula follows by induction from the
+recurrence. It gives exact height $H_d=(2d-1)!!$ since
+$a_{d,k}/H_d\le1/k!$.
+
+**Positive real residual (proof sketch).** Writing the convergent
+as $P_d/Q_d$, the initial values and the
+[spherical Bessel recurrence](https://dlmf.nist.gov/10.51)
+give $Q_d(x)\sin x-P_d(x)\cos x=x^{d+1}j_d(x)$.
+At $\xi$, sine equals cosine, and the
+[integral formula](https://dlmf.nist.gov/10.54.E1) gives
+$$
+\frac{\xi^{2d+1}}{(2d+1)H_d}
+\le L_d(\xi)\le
+\frac{\sqrt2\,\xi^{2d+1}}{(2d+1)H_d}.
+$$
+Indeed, the integrand $\cos(\xi t)$ on $[-1,1]$ is between
+$1/\sqrt2$ and 1, and its weight $(1-t^2)^d$ integrates to
+$2^{d+1}d!/(2d+1)!!$. Thus a degree of order $N/\log N$
+suffices for a tiny positive residual at decimal depth N.
+This really uses the particular π: by dominated convergence
+$L_d(x)/H_d\to\cos x-\sin x$, which is nonzero for
+$x\in(0,1)$ other than $\xi$. But the height grows exponentially
+in the desired precision; the residual is not an integer
+truncation error.
+
+**Modular structure and actual omitted carries (proof sketch).**
+For an odd prime p the double factorial in $a_{d,k}$ makes
+$L_d\bmod p$ supported on degrees $k\ge d-(p-1)/2$.
+If $p\mid d$, Lucas' theorem makes every coefficient with
+$1\le d-k\le(p-1)/2$ vanish too: writing $k'=d-k$, the low base-p digit of the
+numerator in $\binom{d+k'}{d-k'}$ is $k'$, strictly smaller
+than the denominator's $p-k'$. Hence $L_d(X)\equiv s_dX^d\pmod p$.
+
+This nonzero packet still does not give the needed carries.
+Let $D(z)=\sum_{j\ge1}d_jz^j$ be the canonical digits of
+$\xi$, starting with $d_1=7$. Put
+$c_{d,j}=[z^j]L_d(D(z))$ and
+$C_{d,n}=\sum_{j\le n}c_{d,j}10^{n-j}$.
+If $10^N L_d(\xi)\le N^A$ for fixed A, the real residual
+bound implies $d\log d+O(d)\ge N\log10-O(\log N)$.
+Consequently $d-(p-1)/2>N^{0.8}$ for all primes $p\le\log N$
+at sufficiently large N. Modular vanishing of every
+$C_{d,n}$ on Cai's $n\le N^{0.8}$ analysis window is then
+automatic for **any** input with $D(0)=0$: it only says
+the surviving powers are of too high degree.
+
+Even abandoning that shorter analysis window does not justify
+discarding carries. Fix $p=3$, $d=3^r$. Frobenius gives
+$L_d(D(z))\equiv s_dD(z^d)\pmod3$. For **every**
+$d\le n<2d$,
+$$
+C_{d,n}\equiv s_d\,7\cdot10^{n-d}\not\equiv0\pmod3,
+\qquad 0<10^nL_d(\xi)<1
+$$
+for all sufficiently large r, the second claim from the
+factorial residual. Thus
+$\lfloor10^n\sum_{j>n}c_{d,j}10^{-j}\rfloor=-C_{d,n}$
+is nonzero modulo 3 throughout those d consecutive depths.
+This is an actual carry obstruction for the analytic
+family, not only a large upper bound on the error.
+Neither small positive residual nor high-degree modular
+structure can be substituted for an exact sparse-error
+identity. A different construction would need control of
+the omitted-tail carries with a target-dependent sign;
+these identities alone do not prove any recurrent digit.
