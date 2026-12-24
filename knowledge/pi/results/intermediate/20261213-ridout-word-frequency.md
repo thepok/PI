@@ -257,3 +257,96 @@ This constrains periodic compression of π, not its alphabet.
 The Ridout separator already supplies two-digit tails with the
 same arithmetic input; a poor fit by periodic models is not
 evidence for a third recurrent digit.
+
+
+## Prime-supported parts of macroscopic digit blocks (2026-12-24)
+
+Status: `proof sketch`, an actual-π arithmetic consequence of the
+[independently checked curve-period subspace theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace).
+This constrains integer values of blocks, not their frequencies.
+
+Fix an integer base $b\ge2$, a finite prime set $S$, and $C>0$.
+For positions $m\ge0$ and length $L\ge1$ put
+$$
+D_{m,L}=\lfloor b^{m+L}\pi\rfloor-b^L\lfloor b^m\pi\rfloor,
+\qquad s_S(d)=\prod_{\ell\in S}\ell^{v_\ell(d)}\quad(d>0).
+$$
+Thus $D_{m,L}$ is the integer value of the next $L$ digits after
+position $m$, including any leading zeros. Uniformly for $0\le m\le CL$,
+as $L\to\infty$,
+$$
+\log_b D_{m,L}=L-o(L),
+\qquad
+\log_b s_S(D_{m,L})=o(L).
+$$
+In particular all sufficiently long such blocks are nonzero and
+their greatest prime factor tends to infinity, uniformly in $m$.
+The smooth part cannot consume a fixed positive proportion of the
+logarithmic size of the block. The claim is not uniform over prime
+sets growing with $L$ or over starts much larger than $L$.
+
+**Proof.** By [Yu, fixed-base exponent one](https://arxiv.org/abs/2612.06532v1),
+$\{b^m\pi\}>b^{-\eta m}$ for every $\eta>0$ and sufficiently
+large $m$. The finitely many smaller $m$ have strictly positive
+fractional parts, since π is irrational. Consequently
+$D_{m,L}=\lfloor b^L\{b^m\pi\}\rfloor$ has
+$\log_b D_{m,L}=L-o(L)$ uniformly for $m\le CL$.
+
+Suppose along a sequence $L\to\infty$ that $s_S(D_{m,L})\ge b^{\varepsilon L}$
+for some $\varepsilon>0$. Write
+$q=b^{m+L}$, $r=b^L\lfloor b^m\pi\rfloor$, $d=D_{m,L}$.
+Use OpenAI's exact
+[`integer_subspace` statement](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+with integer vector $(q,r,d)$, independent infinity forms
+$\pi q-r-d,q,d$, and identity forms at every prime in $S\cup\{\ell:\ell\mid b\}$.
+The real coefficients are in the curve-period field
+($2\pi i=\oint dz/z$). The product of infinite-place values is
+at most $qd$ because $\pi q-r-d\in[0,1)$.
+At the finite places the product is at most
+$b^{-(m+L)}b^{-L}/s_S(d)$, since $q$ and the factor $b^L$ of $r$
+are supported on the base primes. The full product is therefore
+at most $1/s_S(d)\le b^{-\varepsilon L}$.
+The vector norm is comparable to $q\le b^{(C+1)L}$.
+The subspace theorem with exponent $\varepsilon/[2(C+1)]$
+puts all sufficiently large exceptional vectors into finitely
+many proper rational subspaces.
+
+If $m$ is unbounded, take a subsequence with $m\to\infty$
+in one such subspace. This gives a fixed nonzero rational relation
+$u q+v r+w d=0$. Divide by $q$: since $r/q\to\pi$ and
+$0<d/q<b^{-m}$, we obtain $u+v\pi=0$, hence $u=v=0$.
+The resulting $wd=0$ contradicts $d>0$.
+If instead $m$ is bounded, pass to a fixed $m$ and apply the
+two-dimensional version to $(b^L,d)$, infinity forms
+$\xi b^L-d,b^L$ with $\xi=\{b^m\pi\}$ a fixed irrational curve
+period, and the same finite identity forms. Again the full
+product is at most $1/s_S(d)$; every proper rational subspace
+with unbounded positive first coordinate would fix the
+rational slope $d/b^L$, in contradiction to its limit $\xi$.
+These cover both cases and prove the restriction on smooth parts.
+The new deduction has not been formalized in PI's pinned Lean core.
+
+**Separator first.** This does not force a fourth recurrent pair.
+Take the existing independent equiprobable decimal blocks 11,12
+after any fixed prefix. Almost every such replacement has exactly
+three recurrent pairs and the
+[finite-prime approximation properties](../negative/20261213-ridout-decimal-separator.md#packing-argument).
+It also satisfies this block smooth-part restriction for every finite
+$S$, uniformly over $m\le CL$, in base 10. Indeed, for an
+$S$-smooth integer $h$ with $10^{\varepsilon L}\le h<10^L$,
+put $a=\lfloor\log_{10}h\rfloor$. Condition on the digits of
+the block preceding its last $a$ digits. Among the possible
+suffix integers in $[0,10^a)$ at most one makes the whole
+block divisible by $h$. Except for a bounded number of
+boundary or prescribed-prefix digits the suffix contains
+independent complete two-digit blocks, so that one suffix
+has probability at most $K2^{-a/2}$ with fixed $K$.
+There are $O_S(L^{|S|})$ candidate smooth integers $h$ and
+$O_C(L)$ starts. The resulting probabilities are summable
+in $L$ for every $\varepsilon>0$. Borel--Cantelli followed by
+a countable intersection proves the claim (the block has
+size $10^{L-O(1)}$ for this control). The same actual block
+factorization conclusion can therefore coexist with missing
+digits and a three-pair tail. A new named-word implication
+would require information about particular factors or residues,
+not just the size of the prime-supported part.
