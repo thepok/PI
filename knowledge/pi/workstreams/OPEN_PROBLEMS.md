@@ -1825,6 +1825,98 @@ a physical billiard with a different value of $\pi$. No new
 recurrence or priority claim; reopen only with actual
 target-dependent information, not a longer finite scan.
 
+**All fixed algebraic radices (2026-12-25, `proof sketch`).**
+For every transcendental real curve period $\alpha$, every fixed real
+algebraic $b>1$ and every $\varepsilon>0$,
+$$
+\|\alpha b^n\|>b^{-\varepsilon n}\qquad(n\text{ sufficiently large}).
+$$
+Here the norm is distance to the nearest integer. This uses the
+number-field version of the new subspace theorem, rather than only
+its integer-vector version. Compare the classical algebraic-coefficient
+power-approximation problem of
+[Corvaja–Zannier](https://arxiv.org/abs/math/0403522).
+
+Suppose there are infinitely many violations. Choose $k$ divisible
+by the orders of all root-of-unity ratios of conjugates of $b$.
+Pass to one residue class $n=kt+r$. The distinct conjugates
+$\beta_i$ of $\beta=b^k$ have no root-of-unity ratios, with
+$\beta_1=\beta>1$. Set $\gamma=\alpha b^r$; it is still a
+transcendental curve period. The nearest integers $m$ satisfy
+$|m-\gamma\beta^t|\le C\beta^{-\varepsilon t}$ and are nonzero
+for all large $t$. Let $K$ be the splitting field of $\beta$,
+$d=[\mathbb Q(\beta):\mathbb Q]$, and $S$ the finite places of
+$K$ at which some $\beta_i$ is not a unit. At each archimedean
+place fix an embedding $\sigma_v$ and index $j(v)$ with
+$\sigma_v(\beta_{j(v)})=\beta_1$.
+
+Apply OpenAI's exact
+[projective_subspace](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+([independent checks](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace))
+to $x=(m,\beta_1^t,\ldots,\beta_d^t)$. At infinity take
+$Y_0-\gamma Y_{j(v)}$ and the remaining coordinate forms $Y_i$
+($1\le i\le d$); at the finite places use identity forms.
+The matrices are invertible, with allowed coefficients.
+Use the absolute projective height $H(x)$ and the theorem's local
+weights (archimedean multiplicity or finite local degree, divided
+by $[K:\mathbb Q]$). Outside $S$ and infinity the coordinate
+maximum is 1. The product formula cancels each $\beta_i^t$,
+the finite factors for $m$ are at most 1, and the residual at
+every infinite place is the same. The normalized product is
+therefore at most $C\beta^{-\varepsilon t}H(x)^{-(d+1)}$.
+Since $\log H(x)=O(t)$, this is strictly less than
+$H(x)^{-(d+1+\eta)}$ for sufficiently small fixed $\eta>0$
+and sufficiently large $t$. Hence on an infinite subsequence
+there is one nonzero $K$-linear relation
+$u_0m+\sum_i u_i\beta_i^t=0$.
+
+If $u_0=0$, this contradicts Skolem–Mahler–Lech
+([recurrence form, Theorem 1.3](https://doi.org/10.4153/CJM-2013-048-3)):
+an infinite zero set contains an arithmetic progression, and
+the distinct powers $\beta_i^a$ for its step $a>0$ give an
+invertible Vandermonde system. If $u_0\ne0$, write
+$m=\sum_i c_i\beta_i^t$. For $d=1$, dividing by $\beta^t$
+would give $\gamma=c_1$, impossible. Otherwise apply the
+projective theorem again, now to $y=(\beta_i^t)_{i=1}^d$.
+At infinity replace coordinate form $j(v)$ by
+$\sum_i\sigma_v(c_i)Y_i-\gamma Y_{j(v)}$; at finite places use
+identity forms. The new row has nonzero coefficient at
+$j(v)$, since $\gamma$ is transcendental. At the selected
+points its value is $m-\gamma\beta^t$ because $m$ is rational.
+Relative to the original coordinate it contributes a factor
+at most $C\beta^{-(1+\varepsilon)t}$, at every infinite
+place. The product formula thus gives normalized product
+at most $C\beta^{-(1+\varepsilon)t}H(y)^{-d}$, again sufficient
+since $\log H(y)=O(t)$. A fixed proper $K$-subspace contains
+infinitely many such $y$, contradicting the same
+nondegenerate power-sum argument. This proves the bound.
+
+For $\alpha=\pi$ the earlier arctangent estimate, with
+$q=b^n$ and $\varepsilon<1$, now implies
+$\lceil\pi/\arctan(b^{-n})\rceil-1=\lfloor\pi b^n\rfloor$
+eventually for *every* fixed real algebraic $b>1$. This covers
+the $3/2$, $\sqrt3$ and golden-ratio examples of
+[Aretxabaleta et al., §7](https://www.mdpi.com/2227-7390/8/4/509).
+It gives neither a uniform or effective cutoff nor an assertion
+for transcendental radices $e,\pi$. In noninteger bases the
+integer truncation is not a canonical numeral-prefix certificate.
+
+**Limit.** The same regular 11/12-block word-avoider measure
+satisfies the displayed distance bound for almost every seed
+simultaneously for all real algebraic $b>1$: condition on
+block cylinders of diameter comparable to $b^{-n}$, whose scaled
+images have bounded length. Only boundedly many integer windows
+meet each image, and their preimages have length
+$O(b^{-(1+\varepsilon)n})$. Regularity gives conditional
+probability $O(b^{-s\varepsilon n})$ for dimension
+$s=\log2/\log100$; sum over $n$, then intersect over the
+countable algebraic radices and positive rational $\varepsilon$.
+This matches the distance conclusion, not membership in the
+curve-period field. There is still no actual decimal target
+sign. The proof is not a local Lean formalization; no new
+decimal recurrence or priority claim. Do not retry the same
+billiard transfer without a target-directed input.
+
 **Factorial-radix neighboring question (2026-12-25, `proof sketch`).**
 [Runlong Yu, Theorem 3.3](https://arxiv.org/html/2606.17303v1#S3.SS3)
 showed $e+\pi\in\mathbb Q$ iff the canonical factorial-Cantor digits
