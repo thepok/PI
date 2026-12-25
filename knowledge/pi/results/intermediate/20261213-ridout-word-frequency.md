@@ -437,3 +437,164 @@ substitution descriptions is an actual application of the
 new arithmetic, going beyond linear-complexity comparators,
 but does not by itself force a fourth recurrent pair.
 No priority claim or new local Lean formalization is made.
+
+
+## Algebraic independence from automatic reals (2026-12-25)
+
+**Proof sketch; new application, not a local Lean theorem or priority
+claim.** Every irrational automatic real $\xi$ is algebraically
+independent of $\pi$ over $\mathbb Q$. Here automatic means that, in
+some integer output base $b$, a finite automaton reading the position
+in a fixed integer input radix produces the digit. The stronger
+intermediate assertion is that such $\xi$ is transcendental over the
+real subfield $L=\text{curvePeriodField}\cap\mathbb R$. This uses the exact
+[integer subspace theorem for curve periods](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+at OpenAI's pinned commit 0a7d702ba75d, which includes $\pi\in L$ via
+$4\int_0^1dt/(1+t^2)$, and adapts the separated-height method of
+[Barez, 2612.05926v1, Proposition 3 and §§4–5](https://hexagonmath.org/pdf/2612.05926v1).
+The latter is an author-proposed preprint about exponential values,
+not a verified theorem about $\pi$. We use the independently checked
+curve-period theorem instead of its proposed exponential box theorem.
+
+**Separated-height lemma with coefficients algebraic over $L$.**
+Let $F/L$ be a fixed finite real extension, $A\in GL_r(F)$, $r\ge2$,
+and use identity forms at a finite set $S$ of primes. Write
+$\Pi(x)=\prod_j|(Ax)_j|\prod_{p\in S,j}|x_j|_p$.
+For any $\epsilon>0$ there are $m,R$ such that for each fixed $B>1$,
+some proper algebraic subset $Z_B\subset\mathbb P^{r-1}$ over
+$\overline{\mathbb Q}$ meets at least one of the projective points
+$[x_i]$ in any tuple
+$$
+h_1\le\cdots\le h_m\le B h_1,\quad h_{i+1}\ge R h_i,\quad
+0\ne x_i\in\mathbb Z^r,\quad \|x_i\|_\infty\le e^{h_i},\quad
+\Pi(x_i)\le e^{-\epsilon h_i}
+$$
+with $h_1$ sufficiently large. Here the algebraic subset may depend
+on $B$, not on the heights or the tuple.
+
+Use the weighted tensor construction in Barez, pp. 3–5: round the
+normalized logarithms of form values to finite arrays $a_{ivj}$,
+bounded by $C$ in modulus with each $i$'s sum at most
+$-\epsilon/2$. For fixed $B$ put $T=Bh_1$, $d_i=\lceil T/h_i\rceil$,
+round $d_i h_i/T\in[1,2]$ down to $b_i$ on a mesh of width
+$\delta/C$. Monomials in the local bases have weight
+$\sum_{i,j}b_i a_{ivj}u_{ij}/d_i$ with uniform mean
+$\mu_v=\sum_{i,j}b_i a_{ivj}/r$;
+$\sum_v\mu_v\le-\epsilon m/(2r)$.
+By block independence and Chebyshev, at most
+$4C^2/(\delta^2m)$ of the monomials have weight above
+$\mu_v+\delta m$. Remove them at the finite places (coordinate
+basis), and impose the infinity coefficient equations over $L$
+by expansion on an $L$-basis of $F$. This costs at most $[F:L]$
+equations per exceptional infinity monomial, exactly the
+modification in Barez §5. For original dimension $N$ and remaining
+coordinate dimension $k$, the infinity kernel dimension is
+$l\ge(1-\gamma)N$ with
+$\gamma=4C^2(|S|+[F:L])/(\delta^2m)$. Extend an $L$-row basis
+of that kernel to an invertible $k$-row matrix over $L$.
+There are finitely many discrete choices (including degrees)
+at fixed $B$.
+
+For the integer evaluation vectors $y_\nu$ of remaining monomial
+derivatives of normalized order $\sum_i|\nu_i|/d_i\le1$,
+the same weight estimates give $\|y_\nu\|_p\le e^{U_pT}$
+and the first $l$ coefficient forms at infinity at most
+$e^{U_\infty T}$, $U_v=\mu_v+4\delta m$. Rounding and the
+weight cutoff cost $2\delta m$; differentiation costs at most
+$2CT$, absorbed by choosing $m$ large. Fixed degree and matrix
+constants are absorbed in the slack. Divide every vector by
+the common integer $\prod_{p\in S}p^{\max(0,\lfloor-U_pT/\log p\rfloor)}$.
+The resulting integer vectors have infinity box exponents
+at most $\sum_vU_v+\delta m\le-\epsilon m/(4r)$ in the
+first $l$ rows and $12C(|S|+1)m$ in the rest. Take $\delta$
+small relative to $\epsilon,r,|S|$, then $m$ large enough
+to make their sum strictly negative.
+
+**Finite-union repair.** Only a finite union of proper rational
+subspaces, not a single box subspace, is asserted by the checked
+integer theorem with no finite places. It suffices here. For fixed
+discrete data the box above has negative total exponent and all
+vectors have norm at most $e^{O(T)}$. Any bounded integer combination
+of the finitely many derivative vectors has the same bounds up
+to constants, so the exact theorem puts every nonzero such
+combination into the same finite union $W_1,\ldots,W_s$ at large $T$
+(use a sufficiently small fixed negative-power exponent).
+If their span were contained in none of the $W_j$, select one
+rational annihilating form for each $W_j$ whose pullback on the
+coefficient-combination space is nonzero. The product of these
+pullbacks is a nonzero polynomial of degree $s$; it cannot vanish
+on the entire grid $\{0,\ldots,s\}^{\#\nu}$, by one-variable
+interpolation in succession. A combination outside the union would
+contradict the theorem. Thus the whole derivative span is in a
+single $W_j$. A fixed nonzero rational annihilator of each possible
+$W_j$ supplies a finite list of nonzero multihomogeneous rational
+polynomials, one of which has all those derivatives zero at the
+tuple. This avoids assuming any stronger box theorem over $F$.
+
+Now use [Evertse, Acta Arith. 73 (1995), Theorem 1](https://doi.org/10.4064/aa-73-3-215-248):
+a common component of index loci at levels separated by $\eta$
+is a product if successive degree ratios exceed
+$(mD/\eta)^D$ with $D=m(r-1)$. Choose $\eta=1/(2(D+1))$,
+$R>2(mD/\eta)^D$. Starting from index at least 1, use nested
+containing components at $1-j\eta$, $0\le j\le D+1$. Some consecutive
+components coincide by dimension; their product is proper since
+it lies in the zero locus of the selected nonzero polynomial.
+Take the finite union of the proper factor projections for all
+possible polynomials and components. This proves the claimed lemma.
+
+**Application.** Suppose $\xi$ is irrational automatic and algebraic
+over $L$. It is transcendental over $\mathbb Q$ by
+[Adamczewski–Bugeaud, Annals 165 (2007)](https://annals.math.princeton.edu/2007/165-2/p04).
+It has finite irrationality exponent: for rationally independent
+$\theta_1,\ldots,\theta_t\in L$ the checked theorem, completing
+$\sum\theta_i x_i$ with coordinate forms and inducting on its finite
+exceptional subspaces, gives $|\sum\theta_i x_i|\gg\|x\|_\infty^{-t}$
+for nonzero integer $x$. Write the coefficients of a minimal
+polynomial of $\xi$ in such a rational basis; homogenize at $p/q$,
+clear fixed denominators, and use the bound with vector height
+$O(q^{\deg P})$. The polynomial has no rational root, and a bounded
+derivative near $\xi$ yields a finite exponent.
+
+Automatic complexity is $O(n)$. For every length $n$ equal blocks
+start at some $U<V\le C'n$; put $v=V-U$ and
+$a=\lfloor b^V\xi\rfloor-\lfloor b^U\xi\rfloor$.
+Then $|(b^V-b^U)\xi-a|<b^{-n}$ and the finite irrationality
+exponent implies $V\ge c'n$ eventually. Use $h=V\log b+O(1)$.
+For $v$ tending to infinity take $x=(b^V,b^U,a)$ with
+forms $X_1,X_2,\xi(X_1-X_2)-X_3$. Finite identity places
+$p\mid b$ cancel the two powers of $b$, giving
+$\Pi(x)<b^{-n}\le e^{-c h}$ for a fixed $c>0$.
+These points escape every fixed proper algebraic subset:
+factor the highest power of $X_2$ from a nonzero defining
+homogeneous polynomial and evaluate the rest at the limiting
+$(1,0,\xi)$; the value is nonzero by transcendence.
+For bounded $v$ use $y=(b^V-b^U,a)$ with forms
+$Y_1,\xi Y_1-Y_2$. Now $\Pi(y)<b^{v-n}$, and the rational
+slopes tend to irrational $\xi$, hence escape every fixed
+proper algebraic subset of $\mathbb P^1$.
+
+Choose $m_2+m_3$ geometrically separated lengths $n_i=K^{i-1}n_0$,
+where $m_r,R_r$ come from the lemma for the two systems over
+$F=L(\xi)$ and $K$ is large enough in terms of $R_r,C',c'$.
+Let $n_0\to\infty$ and pass to a subsequence so each of the
+finitely many $v_i$ is bounded or tends to infinity.
+At least $m_2$ are bounded or at least $m_3$ tend to infinity.
+In either case their logarithmic heights have the required
+successive ratios and one fixed upper ratio $B$; all those
+projective points eventually escape $Z_B$, a contradiction.
+Thus $\xi$ is transcendental over $L$ as claimed.
+
+The bounded-grid argument was checked on 2,024 triples of small
+rational hyperplanes, and the equal-block approximation on 23,446
+finite rational binary-digit fixtures. These tests are not the
+infinite proof. This application concerns algebraic relations
+between $\pi$ and *other* numbers with automatic expansions, not
+another exclusion of an automaton for $\pi$ alone. For each of the countably many irrational automatic reals,
+exclude
+its countable algebraic closure over $\mathbb Q$. Almost every seed
+of the prefixed 11/12 decimal separator is then algebraically
+independent of each such real (pairwise, not jointly); such a
+seed still has only three recurrent decimal pairs and no late 7.
+Hence no actual target digit or fourth pair follows, and this
+does not establish the full subspace theorem over algebraic
+extensions of the curve-period field.
