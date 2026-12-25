@@ -1825,6 +1825,55 @@ a physical billiard with a different value of $\pi$. No new
 recurrence or priority claim; reopen only with actual
 target-dependent information, not a longer finite scan.
 
+**Factorial-radix neighboring question (2026-12-25, `proof sketch`).**
+[Runlong Yu, Theorem 3.3](https://arxiv.org/html/2606.17303v1#S3.SS3)
+showed $e+\pi\in\mathbb Q$ iff the canonical factorial-Cantor digits
+$d_n=\lfloor n!\pi\rfloor-n\lfloor(n-1)!\pi\rfloor$ ($0\le d_n<n$,
+$n\ge2$) eventually equal $n-2$. The new
+[algebraic independence of $e+\pi$ and $e\pi$](https://math.mit.edu/~drew/schanuel/#AlgebraicIndependenceExpPi)
+therefore gives infinitely many $d_n\ne n-2$, without selecting a sign.
+
+More generally, put $E=\overline{\mathbb Q}(e^\alpha:\alpha\in\overline{\mathbb Q})$.
+Then $\pi$ is transcendental over $E$. For any finite list of algebraic
+exponents choose a rational basis $\beta_1,\ldots,\beta_r$ of their span.
+Adjoining $i\pi$ preserves rational independence. The exact
+[complex Schanuel theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/Schanuel.lean),
+[independently checked](https://math.mit.edu/~drew/schanuel/#Schanuel)
+at that commit, gives transcendence degree at least $r+1$. As
+$e^{i\pi}=-1$ and the $\beta_j$ are algebraic, this means
+$\pi,e^{\beta_1},\ldots,e^{\beta_r}$ are algebraically independent
+over $\overline{\mathbb Q}$. Each original exponential is algebraic
+over the basis-exponential field by clearing exponent denominators.
+
+Thus no representation $\pi=A+\sum_{n\ge0}a_n/n!$ with algebraic
+$A,a_n$ can have coefficients eventually satisfying a fixed homogeneous
+constant-coefficient linear recurrence over $\overline{\mathbb Q}$.
+Such a tail has the form $\sum_j P_j(n)\lambda_j^n$ with algebraic
+polynomials and nonzero algebraic roots (zero roots contribute only to
+a finite prefix). Expand $P_j$ in falling factorials $(n)_k$:
+$$
+\sum_{n\ge k}(n)_k\lambda^n/n!=\lambda^k e^\lambda.
+$$
+The series converges absolutely and belongs to $E$, even after finite
+initial corrections, a contradiction. In particular the factorial
+digits of $\pi$ have no eventual constant-coefficient recurrence,
+rational ordinary generating function over $\overline{\mathbb Q}$,
+or quasi-polynomial tail. The exclusion extends to any nonconstant
+rational function of $\pi$ over $E$. It does not cover arbitrary
+variable-coefficient recurrences. Exact integer checks of 3,591
+truncated falling-factorial identities and 63 telescoping carry
+identities for the $n-2$ template passed; the infinite deduction
+is not a new local Lean formalization.
+
+**Limit.** The field $E$ and its algebraic closure are countable.
+Almost every point of the same prefixed 11/12 Bernoulli decimal
+word-avoider lies outside that closure and satisfies the finite-prime
+bounds, yet has exactly three recurrent decimal pairs and no late 7.
+Factorial denominators introduce other primes; no signed decimal
+transfer follows. This closes the simple factorial-carrier class,
+not the general P3 route, nor any decimal-occurrence or P4 component.
+No priority claim.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
