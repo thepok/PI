@@ -571,3 +571,149 @@ length below 49 the comparison may fail; for arbitrary SFTs the
 row Fourier bound may be too large even when the endpoint argument
 works. The full P1′ claim, and all actual-$\pi$ recurrence goals,
 remain open. No new threshold optimization or priority claim.
+
+
+## Simultaneous avoidance of a finite family of long words (2026-12-25)
+
+Status: `proof sketch`. This is a new multiple-word subclass of P1′,
+not another numerical improvement of the single-word length threshold.
+
+Fix a bound $K_0\ge1$. There is an $m_0(K_0)$ such that, for every
+nonempty family $\mathcal W$ of $K\le K_0$ distinct decimal words
+of a common length $m\ge m_0(K_0)$, the following holds if either
+$K\le2$ or a digit is absent from every word in $\mathcal W$.
+Let $\Sigma$ be the SFT avoiding every word in $\mathcal W$ and
+$d_\Sigma=\dim_H\pi_{10}(\Sigma)$. For any fixed zero-density forced
+position set $F$ and $0<s<d_\Sigma$, one $\kappa>0$ works uniformly
+over all compatible assignments on $F$:
+$$
+\dim_H(K_{\Sigma,F}\cap\mathrm{BA}(\kappa))\ge s.
+$$
+This allows arbitrary long prescribed packets and simultaneous word
+avoidance; it is not the unrestricted P1′ theorem.
+
+**Prefix automaton and block Fourier norm.** Use the set $P$ of
+distinct proper prefixes of the forbidden words, including the empty
+prefix, as states; let $p=|P|\le1+K(m-1)$. A surviving state is the
+longest suffix in $P$. With $B=10^m$, let $D$ be the digit-count
+matrix and $K(t)$ the block Fourier mask as in equation (1) of
+the [arbitrary-word note](20260905-sparse-forcing-arbitrary-word.md),
+so $K(0)=D^m/B$. (The integer $K$ counting forbidden words is
+distinguished from the matrix by its argument.)
+
+From an incoming state $u$, a forbidden occurrence within the next
+$m$ digits either crosses the initial boundary or is the whole
+block. For each forbidden word and each possible ending position
+this excludes a specified prefix cylinder, so there are at most
+$Km$ exclusions. Retain the maximal cylinders, which are disjoint.
+For a terminal state $v$, start with its suffix cylinder and
+subtract the suffix cylinders of states whose longest *proper*
+suffix in $P$ is $v$. These children have disjoint cylinders, and
+any longer suffix in $P$ lies under exactly one such child.
+Across all terminal states there are $p$ positive suffix terms
+and exactly $p-1$ negative ones: each nonempty state has one
+parent. Multiply these indicators by the initial acceptance
+indicator.
+
+Every signed intersection of a prefix and suffix cylinder is an
+arithmetic progression of integer block values with step
+$10^{|v'|}$ for the specified suffix $v'$, or is empty or a
+singleton when the prescriptions overlap. The normalized shifted
+Dirichlet $\ell^1$ estimate on the $B$-point grid from the
+arbitrary-word note bounds its cost by $2+\log B$.
+Consequently
+$$
+\sup_t\max_u\sum_{\ell=0}^{B-1}\sum_v
+  |K_{uv}(t+\ell/B)|
+\le L_{m,K}:=(Km+1)(2p-1)(2+m\log10).
+\tag{17}
+$$
+
+**Two-block mixing.** In both stated subclasses we have, for sufficiently
+large $m$ depending on $K_0$,
+$$
+K(0)\mathbf1\ge\tfrac1{10}\mathbf1,\qquad
+\tfrac1{200}10^{-|v|}\le (K(0)^2)_{uv}\le10^{-|v|}.
+\tag{18}
+$$
+If $K\le2$, no safe digit is needed. The union bound for one-block
+failure is $K\sum_{j=1}^m10^{-j}<K/9$. Condition the two-block
+digits on their last $|v|$ digits equaling $v$. The four failure
+types of equation (2) in the arbitrary-word note cost at most
+$K/9$ (crossing the initial boundary),
+$K(m+1)10^{-m}$ (wholly free occurrences),
+$K/9$ (crossing into the fixed suffix), and $K/9$ (a longer
+terminal suffix in $P$). At each longer length there are at
+most $K$ prefixes. Thus for $m\ge2$ the total is at most
+$2/3+2(m+1)10^{-m}<3/4$, giving even the lower factor $1/4$.
+
+Otherwise let $d$ be a digit not used in $\mathcal W$. A first
+$d$ resets every state and disallows all initial-boundary
+occurrences, proving the row-sum bound. For two blocks condition
+on the suffix $v$, and fix both the first digit and the digit
+immediately before that suffix to $d$ (the last digit if $v$
+is empty). These two distinct positions cost $10^{-2}$.
+They prevent all boundary-crossing forbidden occurrences and
+ensure terminal state exactly $v$: a longer proper prefix
+would contain this last $d$. Occurrences wholly in the free
+digits cost at most $2mK10^{-m}$ by the union bound. Hence if
+$2mK10^{-m}\le1/2$ the lower factor is $1/200$.
+The upper bound in both cases follows just from the required
+suffix. This uses a genuinely common unused symbol, not a
+claim that an arbitrary legal digit resets the automaton.
+
+**Arbitrary sparse forcing and full dimension.** Equation (18)
+makes $D^{2m}$ positive, so use its Perron root $\lambda$ and
+$d_\Sigma=\log_{10}\lambda$. The clean-stretch endpoint
+multiplicity proof of (15) applies with this $D$ and $H=2m$,
+uniformly for every compatible assignment and every horizon.
+For the conditional block kernel (3) in the arbitrary-word note,
+two full clean successor blocks bound the ratio of terminal
+completion weights by $200$, and the current clean row sum
+then bounds $H_{j+1}(v)/H_j(u)$ by $2000$. At the final one
+or two clean blocks the bounds are at most $10$ or $100$.
+Thus (17) gives the clean shifted-row bound
+$D_{m,K}=2000 L_{m,K}$, while exceptional rows cost at most
+$B$. In a tail after prefix depth $N$ divisible by $m$, at
+most $3f(N+m(J+2))$ of its first $J$ blocks are exceptional,
+where $f(X)=|F\cap[1,X]|$. The row-norm induction (16)
+therefore applies with $D_{m,K}$ in place of $D_m$.
+For fixed $K_0$ this is polynomial in $m$, so for every
+sufficiently large $m$,
+$\theta=\log_B D_{m,K}<1/6$. No optimization of $m_0$ is
+needed for this subclass.
+
+Choose a fixed $\alpha\in(\theta,1/6)$, then an auxiliary
+modular limit set of dimension $\delta$ close enough to one
+that $e(\delta)>\alpha$ and $d_\Sigma+\delta-1>s$, as in
+(10). Choose $\eta\in(\alpha,e(\delta))$ and
+$\epsilon=(d_\Sigma+\delta-1-s)/4$. The same full-cylinder
+localization (7)–(9), now with the multiword prefix and
+conditional tail bounds, gives exponent
+$d_\Sigma+\delta-1-2\epsilon>s$. The zero-depth Fourier pairing
+fixes one rational denominator $Q$ before taking a positive
+weak limit. All estimates choosing $Q$ were uniform over
+compatible assignments on the fixed $F$; only the numerator
+and weak subsequence may depend on the assigned values.
+Reflection gives a single $\kappa=\kappa_\mu/Q^2>0$ across
+all depths and all assignments. Nested closed compatibility
+sets and irrationality of BA points ensure the claimed digit
+constraints, including canonical endpoint conventions.
+The dimension of the constrained set itself is $d_\Sigma$,
+by the same endpoint argument and sparse loss of clean blocks.
+
+**Exact checks.** Independently enumerated 214 ternary families
+of two or three binary words of lengths 2–4 (common safe
+digit 2), checking 451,404 signed block-mask entries and
+7,140 two-block inequalities by integer arithmetic. For
+arbitrary decimal pairs, all 4,950 distinct length-2 word
+pairs and 100 length-3 pairs (indices
+$(131i+17)\bmod1000,(419i+29)\bmod1000$, $0\le i<100$)
+gave 6,631,000 matching mask entries and 44,701 valid
+two-block comparisons. These finite tests check combinatorial
+identities, not the infinite analytic slicing theorem.
+
+This removes the single-forbidden-word restriction in these
+specified subclasses. It leaves unrestricted SFTs, arbitrary
+families of mixed word lengths, and all actual-$\pi$ occurrence
+targets open. No priority claim or local Lean formalization.
