@@ -874,6 +874,75 @@ equivalent to the **unsigned** near-integer return $E$: it cannot
 distinguish zero runs from nine runs. Reopen for an independent
 signed estimate on actual endpoints, not timing or finite scans.
 
+2026-12-26, a partial answer to the Gaussian-window one-pass question
+(`proof sketch`). [Babčanec, December 16 research draft, Theorem 1 and
+boundary test](https://github.com/jbabcanec/Quasilinear-Decimal-Extraction/blob/v1.0.0/papers/03-gaussian-windows/gaussian_windows.tex)
+gives certified fixed-width decimal extraction, at $n=N-1+w$, with
+$O(n/f)$ live bits, one-pass work $O(n(\log n)^2)$ under its
+linear-space arithmetic assumptions, and $O(f)$ passes in the worst
+case. The admissible default range is $1\le f\le L^{1/5}$,
+$L=\lceil\log_2(n+2)\rceil$. Its
+[named open question](https://github.com/jbabcanec/Quasilinear-Decimal-Extraction/blob/v1.0.0/open-problems/README.md#can-the-gaussian-algorithm-keep-its-one-pass-bound)
+asks whether the one-pass bound is retained at
+$f=H=\lceil\log_2(L+1)\rceil$ even near decimal boundaries.
+
+There is a quantitative partial answer for actual $\pi$, using
+[Darling, Proposition 3 and (8)](https://hexagonmath.org/pdf/2612.03143v1)
+rather than the qualitative fixed-base exponent alone.
+For dyadic $h\ge32$, apply the marking theorem with base 10 and
+cofactor exponent zero. At most $O(h^4(\log(2h))^3)$ dyadic
+bands $[2^j,2^{j+1})$ contain an $n$ with
+$\|10^n\pi\|\le10^{-n/h}$: the written approximant has
+denominator $10^n$, so it marks $j$ directly, without reducing
+the rational or counting its repeated representations.
+
+Choose the paper's guard length $G=\Theta(n/f)$ on the first
+and subsequent passes. Its boundary test advances by
+$G-O(\log\log n)$ on a retry, with error $E=O(f^3H)$
+while the offset is $O(n)$. This latter invariant follows
+from the draft's original worst-case proof. Failure after $k\ge1$
+passes implies $\|10^n\pi\|\le 2E\,2^{-(g+G)}$,
+where $g$ is the final pass's offset. For sufficiently large
+$n$, $g+G\ge c k n/f$ and the error factor is absorbed by
+halving the constant $c>0$. Thus the failure implies
+$\|10^n\pi\|\le2^{-c' k n/f}$ for a fixed $c'>0$.
+
+For the first $J$ dyadic bands let $F_J$ bound $f(n)$ for
+$n<2^J$. For each $1\le k\le C F_J$ take $h$ to be the least
+dyadic integer at least $\max(32,(\log_2 10)F_J/(c'k))$.
+A band containing a sufficiently late query needing more than
+$k$ passes is then marked; there are at most
+$O((F_J/k)^4(\log(2F_J))^3)$ such bands (adjusting constants
+for the dyadic floor and $k\le C F_J$). No larger $k$
+is needed by the original $O(f)$ pass bound. Each band has
+$\sum_{n\ \mathrm{in\ band}}1/n=O(1)$. Writing $P_n$ for
+the number of passes, summing the tail bounds in $k$ therefore gives
+$$
+\sum_{n<2^J}\frac{P_n-1}{n}
+=O\big(1+F_J^4(\log(2F_J))^3\big).
+$$
+Here the sum starts at $n=1$ and the finite initial exceptions
+cost a constant. In particular with $f=H$, all but
+$O((\log J)^4(\log\log J)^3)$ of the first $J$ bands
+have one-pass certification at *every* sufficiently late position,
+and the logarithmically weighted mean pass count tends to 1.
+Even at the default maximum $f=\lfloor L^{1/5}\rfloor$, the
+exceptional band count is $O(J^{4/5}(\log J)^3)=o(J)$ and the
+same mean tends to 1. This is a deduction about the stated algorithm
+and cost model, not a measured implementation or a bound on the
+last exceptional position. The retry exponent inequality was
+also checked on 29,700 integer guard/offset fixtures.
+
+The all-position question remains open: density in dyadic scale
+index is not natural density in digit position, and neither
+the marking theorem nor the logarithmic mean excludes infinitely
+many late expensive queries. The certified run time is a consequence
+of endpoint avoidance, not a source of target orientation.
+Indeed the prefixed 11/12-block control stays away from both
+endpoints altogether after its prefix, while missing 7.
+No new occurrence is inferred; no more guard-depth or timing
+variants are needed without a signed actual-$\pi$ input.
+
 2026-12-21, three low harmonics do not detect a prescribed digit
 (`proof sketch`). There is an irrational decimal $x$ omitting 7
 with $\Theta(\sqrt N)$ adjacent changes and all three sums
