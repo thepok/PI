@@ -507,3 +507,119 @@ structure can be substituted for an exact sparse-error
 identity. A different construction would need control of
 the omitted-tail carries with a target-dependent sign;
 these identities alone do not prove any recurrent digit.
+
+
+## Weighted prefix repetition in the continued fraction itself (2026-12-25)
+
+Status: `proof sketch`, not a digit-recurrence statement. This addresses
+the partial-quotient sequence, not the decimal repetend of a convergent
+as in the earlier section. Adapt the three subspace applications in
+[Adamczewski–Bugeaud, Acta Math. 195 (2005), proof of Theorem 1](https://adamczewski.perso.math.cnrs.fr/ComplexityII_final.pdf)
+to the independently verified curve-period
+[`integer_subspace`](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+([verification](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)).
+No additional growth assumption on partial quotients is required for
+the following denominator-weighted statement.
+
+Write $x=\pi-3=[0;a_1,a_2,\ldots]$, with convergents $p_j/q_j$.
+For each $s\ge1$ let $t_s$ be the longest prefix shared with
+$[0;\overline{a_1,\ldots,a_s}]$. It is finite by transcendence.
+Then
+$$
+\frac{\log q_{t_s}}{\log q_s}\longrightarrow1.
+$$
+In particular, arbitrarily long initial squares of partial quotients
+are impossible. More precisely, if the initial length-$k$ word recurs
+at offset $s$ (overlap allowed), then along such occurrences with
+$s\to\infty$ one has $\log q_k=o(\log q_s)$. This follows from
+$t_s\ge s+k$ and the continuant inequality $q_{s+k}\ge q_s q_k$.
+Under an additional bound $\sup_j\log q_j/j<\infty$ this excludes
+returns of those prefixes at offsets $s=O(k)$, but that extra
+bound is not asserted for $\pi$.
+
+**Arithmetic argument.** Abbreviate $(Q,R,P,T)=(q_s,q_{s-1},p_s,p_{s-1})$.
+The periodic approximation is a zero of
+$F_s(X)=R X^2+(Q-T)X-P$, of height $O(Q)$. Sharing $t_s$ digits
+implies $|F_s(x)|\ll Q/q_{t_s}^2$. Both convergent errors
+$|Qx-P|$ and $|Rx-T|$ are at most $1/Q$; the second uses the
+next denominator in the standard convergent error bound.
+Suppose $q_{t_s}\ge Q^{1+\delta}$ for infinitely many $s$ and
+one $\delta>0$. On $(Q,R,P,T)$ the four independent linear forms
+$$
+x^2 R+x(Q-T)-P,\quad xQ-P,\quad Q,\quad R
+$$
+have product $O(Q^2/q_{t_s}^2)=O(Q^{-2\delta})$.
+They are independent since $x\ne0$, and their coefficients
+are curve periods. Apply the integer subspace theorem with
+no finite places and any smaller positive exponent. We obtain
+one fixed nonzero integer quadruple $(a,b,c,d)$ such that
+$aQ+bR+cP+dT=0$ on an infinite subsequence.
+
+The convergent errors force $(b,d)\ne(0,0)$ and
+$$
+\beta=-\frac{a+cx}{b+dx},\qquad
+\left|\frac RQ-\beta\right|=O(Q^{-2}).
+$$
+Indeed $(b+dx)R+(a+cx)Q=O(Q^{-1})$ and $b+dx\ne0$.
+The limit $\beta$ is irrational: if it were a rational with fixed
+denominator, the coprime fraction $R/Q$ for unbounded $Q$
+would be separated from it by $\gg Q^{-1}$.
+Also $\beta$ is in the curve-period field, which is essential
+for the next applications, not just an unidentified limit.
+
+On $(Q,R,P)$ use independent forms $\beta Q-R,xQ-P,Q$,
+and on $(Q,R,T)$ use $\beta Q-R,xR-T,Q$. Each product is
+$O(Q^{-1})$ and each vector has norm comparable to $Q$.
+Two further subspace applications and subsequences give fixed
+nonzero rational triples $(a_i,b_i,c_i)$ with
+$$
+a_1+b_1\beta+c_1x=0,\qquad
+a_2+b_2\beta+c_2x\beta=0
+$$
+after dividing the respective relations by $Q$ and taking
+limits. Irrationality of $x$ and $\beta$ makes $b_1,c_1,c_2$
+nonzero. Eliminating $\beta$ gives a rational polynomial in $x$
+with nonzero coefficient of $x^2$, contradicting transcendence.
+This establishes the denominator-weighted conclusion. The
+identical argument applies to every fixed continued-fraction
+tail of $x$, a rational Möbius transform still in the curve-period
+field and still transcendental. It does not give a uniform
+tail-dependent threshold. The matrix/continuant identities were
+checked exactly for all 9,840 words of lengths 1 through 8 on
+partial quotients 1,2,3 and 147,624 repeated-prefix concatenations.
+
+**Matched decimal separator.** Even the weighted conclusion
+on every fixed CF tail does not force four recurrent decimal
+pairs. Use the existing prefixed 11/12 Bernoulli measure,
+translated by the integer part into $(0,1)$, with regularity
+dimension $d=\log2/\log100$. At a dyadic denominator scale
+$Q\le q_s<2Q$, the ordinary CF cylinders have lengths
+between $1/(8Q^2)$ and $1/Q^2$. Their interiors are disjoint
+or nested; any nesting chain at this scale has bounded length
+by $q_{s+2}\ge2q_s$. Cover the regular support by
+$O(Q^{2d})$ intervals of length $Q^{-2}$, so only
+$O(Q^{2d})$ such cylinders meet the support.
+Within one cylinder, the infinite periodic approximation
+is fixed. All points extending this repeated pattern until
+their denominator reaches $q_s^{1+\delta}$ lie within distance
+$Q^{-2-2\delta}$ of that periodic approximation (use the first
+periodic-prefix depth attaining the threshold). Their total
+measure per cylinder is $O(Q^{-2d(1+\delta)})$.
+Hence the exceptional mass at scale $Q$ is $O(Q^{-2d\delta})$,
+summable on dyadic scales. Countable Borel–Cantelli gives
+the stated weighted conclusion for all positive rational
+$\delta$, almost surely. For any fixed tail index, condition
+on each of the countably many fixed CF-prefix cylinders:
+the tail coordinate is bi-Lipschitz there by its fixed
+Möbius formula, so the upper mass and support-covering estimates
+are retained with prefix-dependent constants. Intersect these
+full-measure conclusions for all tail indices.
+
+The same digit-avoiding measure already supplies the Ridout
+and Gauss-normal CF controls above.
+Thus even this prefix-repetition constraint on the actual CF
+of $\pi$ is compatible, as a property, with exactly three
+recurrent decimal pairs and no late 7. It is not a new
+decimal target direction or an application to the missing
+fourth pair; do not pursue further marginal CF restrictions
+without a genuinely new connection to an actual decimal hit.
