@@ -643,6 +643,89 @@ excludes logarithmically many alignment slips as a repair for a
 uniformly linear-complexity model, not an exponentially complex
 three-pair language.
 
+### Short relative waits on finitely many adjacent multiplier rays
+
+**Proof sketch (2026-12-25).** Fix a nonempty open decimal cylinder
+interior $J$. There is an integer $A=A(J)$ such that, for every
+$\epsilon>0$ and all sufficiently large $n$, there are integers
+$0\le a\le A$ and $0\le t\le\epsilon n$ with
+$$
+\{2^a10^{n+t}\pi\}\in J.
+$$
+The offset bound $A$ does not depend on $\epsilon$ or $n$. Thus the union
+of the finitely many rays has a hit at depth $n+o(n)$ from every late
+starting depth. In particular its number of distinct hit depths below
+$N$ is $\omega(\log N)$: for any $\epsilon>0$ use disjoint windows starting
+at successive depths of growth ratio $1+2\epsilon$ beyond the onset,
+then let $\epsilon$ decrease. This improves the fixed-ray infinite-hit
+statement in the [attempt ledger](ATTEMPT_LEDGER.md) in a different
+direction, bounding the relative gaps of the union, not the gaps of
+any individually selected ray.
+
+**Topological escape estimate.** On the circle put $T_b x=bx\bmod1$.
+For each irrational $x$, [Furstenberg, Theorem IV.1](https://math.ucsd.edu/~asalehig/F_Disjointness.pdf)
+gives $T_2^aT_{10}^t x\in J$ for some nonnegative integers $a,t$:
+2 and 10 generate a nonlacunary multiplicative semigroup. These same
+fixed exponents work on an open neighborhood of $x$.
+
+For a rational $r=p/q$ in lowest terms, write $q=q_s q_c$, where $q_s$
+is supported on 2 and 5 and $(q_c,10)=1$. Choose $t_0$ with
+$q_s\mid 10^{t_0}$ and put $r_0=T_{10}^{t_0}r$. If $q_c>1$ let
+$L=\operatorname{ord}_{q_c}(10)$ and $h=\operatorname{ord}_{q_c}(2)$,
+otherwise let $L=h=1$. Then
+$T_2^{hi}T_{10}^{t_0+Lj}r=r_0$ for every $i,j\ge0$.
+For each sign $\sigma=\pm1$ choose $0<u<v<1$ so that
+$r_0+\sigma(u,v)\pmod1\subset J$. Since $h\log 2/(L\log 10)$ is
+irrational, finitely many residues $ih\log2\bmod L\log10$ form a net
+with circular gaps strictly smaller than $\log(v/u)$. Consequently
+for every sufficiently small nonzero signed displacement
+$d=x-r$, one of these finitely many $i$ and some integer $j\ge0$ gives
+$$
+u<|d|\,2^{hi}10^{t_0+Lj}<v.
+$$
+Indeed the translated log interval is covered modulo $L\log10$;
+as $|d|\to0$ the required $j$ is nonnegative. Taking
+$\sigma=\operatorname{sgn}d$ gives the target, with
+$a=hi$ bounded and $t=t_0+Lj\le \log_{10}(1/|d|)+O(1)$.
+Take a neighborhood small enough for both signs.
+
+The irrational neighborhoods and the rational neighborhoods cover the
+circle, including their centers. Compactness gives a *finite* subcover.
+The rational-center estimates apply on their punctured neighborhoods.
+Hence there are a finite set $R$ of rational centers and constants
+$A,C$ depending only on $J$, such that for any irrational $x$ a
+suitable hit uses $a\le A$ and
+$t\le C+\max_{r\in R}\log_{10}(1/\|x-r\|)$, with the maximum omitted
+if $R$ is empty. The proof does not supply a small numerical offset.
+
+**Actual input and separator.** Use [Yu, Theorem 1.1](https://arxiv.org/html/2612.11441v1)
+with the fixed primes of $10q$ and the (possibly unreduced) denominator
+$q10^n$. For a fixed $r=p/q$ and each $\eta>0$ it gives
+$\|\{10^n\pi\}-r\|>q^{-1-\eta}10^{-\eta n}$ at sufficiently late $n$.
+This holds simultaneously for the finite set $R$, so the maximum
+logarithmic wait is $o(n)$. This is where the arithmetic input on
+actual $\pi$ enters. The [finite-prime separator](../results/negative/20261213-ridout-decimal-separator.md#packing-argument)
+also satisfies that input: take independent equally likely aligned
+blocks 11 and 12 after any fixed prefix. The resulting regular Cantor
+measure has dimension $\log2/\log100$, and almost every point
+satisfies all the same Ridout inequalities. Both blocks recur and
+produce exactly the three recurrent pairs 11, 12, 21, but never a
+late 7. It obeys the bounded-ray, short-wait conclusion for every $J$.
+Thus even named-word hits at short relative waits on finitely many
+rays do not select the literal $a=0$ ray or a fourth pair.
+
+For the rational local argument, exact integer arithmetic checked
+34 two-sign residue covers for the target $(.7,.8)$ using
+$q=1,3,6,7,9,11,13,16,25$, $p=1,q-1$ (or $p=0$ for $q=1$):
+normalize the positive rational powers $2^{hi}$ for $0\le i\le1024$
+into $[1,10^L)$, sort by cross-multiplication, and compare consecutive
+ratios, including wrap, strictly with $v/u$. All covers passed, as did
+510 direct rational-perturbation hits at distances $u'10^{-k}$ for
+$u'\in\{1,3,9\}$ and $k\in\{10,17,29,53,101\}$. These finite tests
+check the local calculation, not the infinite compactness theorem
+or the digits of $\pi$. No further off-diagonal variants without
+an independent argument selecting the actual diagonal.
+
 ### Carry-independent targets for a specified word
 
 **`proof sketch`.** In decimal long division of $9x$ by 9, an input digit
