@@ -623,3 +623,83 @@ recurrent decimal pairs and no late 7. It is not a new
 decimal target direction or an application to the missing
 fourth pair; do not pursue further marginal CF restrictions
 without a genuinely new connection to an actual decimal hit.
+
+
+## Fresh inverse Littlewood test: sparse changes with low Fourier norm (2026-12-25)
+
+Status: `proof sketch`. [Alsalem, arXiv:2612.39753v1,
+Theorem 2.2](https://arxiv.org/html/2612.39753v1) gives the inverse
+Littlewood conclusion for any finitely supported integer-valued
+coefficient function: an $L^1$ norm bounded by $K\log\|a\|_2^2$
+implies approximation by a bounded number of signed arithmetic
+progression indicators, with at most $\|a\|_2^{2\eta}$ incorrect
+positions for any fixed $\eta>0$. The author reports Lean
+verification; the external proof was not rebuilt here.
+Could this new structural information conflict with the already
+proved actual-$\pi$ digit-change and first-repeat estimates?
+
+The following explicit decimal control shows why these inputs
+alone do not conflict. Set every digit to 1 except at a sequence of
+defect positions, where it is 2. Start the defects at position 1.
+For each integer stage $m=4,5,\ldots$, take the next $m$ successive
+gaps to be
+$$
+2^m,\ 2^m+1,\ \ldots,\ 2^m+m-1 .
+$$
+All gaps are strictly increasing. Through stage $m$ there are
+$1+\sum_{j=4}^m j=\Theta(m^2)$ defects, at total depth
+$\Theta(m2^m)$; the same asymptotic comparisons hold between stages
+using the preceding complete stage. Consequently there are
+$\Theta((\log N)^2)$ defects and adjacent digit changes through
+depth $N$, with maximum gap through depth $N$ (including the next
+defect) $O(N/\log N)=o(N)$. This exceeds the known logarithmic
+digit-change rate, also for every fixed base $10^l$ by grouping:
+late isolated defects make distinct neighbouring aligned blocks.
+The number is irrational and has exactly the recurrent pairs
+11, 12, 21, omitting 7 as well as both endpoints.
+
+For every fixed $A$, each sufficiently long length-$k$ factor
+starting at most $Ak$ contains at least two consecutive defects,
+because the largest gap through $(A+1)k$ is $o(k)$.
+Equal factors would align a pair of consecutive defects of the
+same gap, which is unique globally, forcing equal starts.
+Thus $r_{10}(k)/k\to\infty$ as in the actual-$\pi$ lower bound.
+More generally two factors having different starts at most $M$
+cannot agree for length $\epsilon M$ at sufficiently large $M$,
+for any $\epsilon>0$, by the same maximal-gap estimate.
+A finite prefix may be prepended without affecting these facts
+(use a unique sufficiently late gap inside each long factor).
+
+For the coefficient polynomial $A_N(z)=\sum_{n=1}^N d_nz^n$,
+write it as a length-$N$ interval sum plus the indicator polynomial
+of the defects. The triangle inequality, the elementary
+Dirichlet-kernel $L^1=O(\log N)$ bound and Parseval give
+$$
+\|A_N\|_1\le O(\log N)+O(\sqrt{(\log N)^2})=O(\log N)
+$$
+on the probability-normalized unit circle. Its squared coefficient
+norm is $\Theta(N)$. Similarly the 11-pair indicator has this
+logarithmic $L^1$ bound and squared coefficient norm $\Theta(N)$,
+since it differs from an interval indicator in only
+$O((\log N)^2)$ positions. The 12 and 21 indicator polynomials
+also have $O(\log N)$ norm simply by their sparse support,
+but their own inverse-theorem normalization is smaller
+($\log\|a\|_2^2=O(\log\log N)$). No small norm relative to
+that latter normalization is claimed.
+
+The actual coefficient functions in the control differ from the
+single interval indicator in $O((\log N)^2)$ positions, which is
+less than $N^\eta$ for every fixed positive $\eta$ eventually.
+Thus even the full-function inverse theorem is compatible with
+high change counts and strongly separated repeated factors
+while a fourth recurrent pair is absent. The exact gap order,
+stage counts and depth lower bounds were tested with 5,044
+integer gaps through stage 100, without a digit scan.
+The control also stays away from decimal endpoints, but is
+**not** asserted to satisfy the full finite-prime Ridout inequalities
+or the all-base actual-$\pi$ theorems. This is a separator for
+the proposed Fourier/decimal-combinatorial deduction only.
+Neither a suitable small $L^1$ bound for actual $\pi$, nor an
+arithmetic contradiction from the progression approximation,
+has been supplied. Do not retry with a different Fourier norm
+or longer scan absent a genuinely target-dependent estimate.
