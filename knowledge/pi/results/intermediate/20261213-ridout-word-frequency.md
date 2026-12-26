@@ -189,6 +189,93 @@ The quantitative input is specific to π, but it does not select
 the π branch, a prescribed digit, or a positive density. Searching
 for more comparators does not address that missing selection.
 
+## A sharp fixed comparison for four pairs: π and 13π
+
+Status: `proof sketch` (2026-12-26). For every irrational $x$, if $x$
+has at most three recurrent adjacent decimal pairs, then $13x$ has
+at least three recurrent digits and hence four recurrent pairs.
+In particular at least one of $\pi,13\pi$ has four recurrent pairs;
+13 is the smallest positive integer with this universal four-pair
+conclusion. This is different from the optimal 17 above for the
+three-digit disjunction.
+
+Discard the finitely occurring pairs. The remaining recurrent-pair
+graph is strongly connected: every recurrent digit is eventually
+followed by every other recurrent digit. One vertex gives a constant
+tail, and three vertices with at most three edges give a directed
+three-cycle. Thus if there are at most three pairs, precisely two
+digits $a<b$ recur, both crossings recur, and at least one loop
+$aa$ or $bb$ is absent. Suppose also that $13x$ eventually uses
+only two digits $u<v$.
+
+Use the carry identity above with $m=13$. One vertex represents a
+carry transition $(L,C,d)$, with output digit $13d+C-10L$ in
+$\{u,v\}$ and input digit $d\in\{a,b\}$. Join $(L,C,d)$ to
+$(L',C',d')$ if $C=L'$ and $(d,d')$ is not the forbidden loop.
+An actual tail in both alphabets gives an infinite path. The exact
+check below, even allowing **all** carries 0 through 12, shows
+that every vertex has at most one outgoing arc within its strongly
+connected component:
+
+```python
+from itertools import combinations
+pairs = list(combinations(range(10), 2))
+ng = arcs = 0
+for a,b in pairs:
+    for u,v in pairs:
+        E = [(s//10,c,d) for c in range(13) for d in (a,b)
+             for s in [13*d+c] if s%10 in (u,v)]
+        for f in (a,b):
+            G = [{j for j,(L,C,D) in enumerate(E)
+                  if c == L and not (d == D == f)} for l,c,d in E]
+            R = [s.copy() for s in G]
+            for k in range(len(G)):
+                for s in R:
+                    if k in s:
+                        s.update(R[k])
+            assert all(sum(i in R[j] for j in g) <= 1
+                       for i,g in enumerate(G))
+            ng += 1
+            arcs += sum(map(len,G))
+assert (ng, arcs) == (4050, 6374)
+```
+
+There are finitely many components, so an infinite path eventually
+stays in one and follows a directed cycle. This forces an eventually
+periodic input, contradicting irrationality. The same strongly
+connected graph argument then gives at least four recurrent pairs
+for $13x$ from its three digits. An independent DFS check using
+the narrower carry range
+$[\lfloor13a/9\rfloor,\min(12,\lfloor13b/9\rfloor)]$
+also passed all 4,050 graphs (3,166 arcs). Without the forbidden-loop
+restriction, the only branching cases in those 2,025 narrower
+alphabet graphs are $(a,b;u,v)=(0,7;0,1),(1,8;4,5),(2,9;8,9)$.
+Thus the extra structural premise of the four-pair problem matters.
+
+**Sharpness even under the finite-prime separator.** Use
+non-eventually-periodic concatenations of the following fixed-width
+block pairs. For $1\le m\le9$, input blocks `00`, `01` become
+`00`, `0m` with no carry between blocks. For $m=10$ the same
+input is shifted. For $m=12$, `00`, `05` become
+`00`, `60`. In each case both streams have at most three pairs
+because the nonzero digits are isolated. For $m=11$ take
+`101010`, `110110`: the input has neither `00` nor `111`,
+including across block boundaries. Multiplication by 11 adds
+adjacent input bits without carry, so the output has only 1 and 2
+and no `22`. Thus both streams again have at most three pairs.
+The block measures have separated cylinders and are Ahlfors
+regular, so the [Ridout packing separator](../negative/20261213-ridout-decimal-separator.md#a-target-word-separator)
+applies almost surely, also after arbitrary finite prefixes of
+the input. The witnesses disprove every smaller multiplier even
+with the four-pair rather than three-digit payoff.
+
+This is an exact finite-graph reduction with a mathematical
+infinite-path argument, not a scan of $\pi$. The family statement
+does not select its $\pi$ branch, name a recurrent word, or yield
+V1. The next missing input remains actual $\pi$ orientation;
+no further multiplier search without such input. No local
+Lean formalization or literature priority is claimed.
+
 ## Reciprocal and affine images
 
 `Proof sketch` from Yu's two-sided bound (1.1). For rational u≠0 and
