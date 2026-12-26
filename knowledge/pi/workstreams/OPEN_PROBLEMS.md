@@ -1966,6 +1966,191 @@ transfer follows. This closes the simple factorial-carrier class,
 not the general P3 route, nor any decimal-occurrence or P4 component.
 No priority claim.
 
+**An effective neighboring endpoint bound for Euler's number
+(2026-12-26, `proof sketch`).** The analogue of the preceding Galperin
+rounding test with coefficient $e$ (not a physical collision count)
+can be proved for **every** positive decimal depth:
+$$
+\|10^N e\|>10^{-N},\qquad
+\left\lfloor\frac{e}{\arctan(10^{-N})}\right\rfloor
+=\lfloor10^N e\rfloor\quad(N\ge1).
+$$
+The method is different from the curve-period subspace theorem:
+use the explicit continued fraction of $e$ and the 2-adic sizes of
+its convergent denominators. It also gives eventual equality for
+each fixed even integer radix. This is only a neighboring
+coefficient, not the all-depth equality for $\pi$.
+
+Write $p_j/q_j$ for the convergents of
+$[2;1,2,1,1,4,1,1,6,\ldots]$, with $q_0=q_1=1$.
+For $n\ge1$ put $B_n=q_{3n-2}$ and $B_0=1$.
+The continued-fraction recurrence gives
+$$
+B_{n+1}=(4n+2)B_n+B_{n-1},\quad
+q_{3n-1}=(B_{n+1}-B_n)/2,\quad
+q_{3n}=(B_{n+1}+B_n)/2.
+$$
+Indeed the two consecutive unit partial quotients give the sum
+and difference identities, and $a_{3n-1}=2n$ gives the recurrence.
+The required estimate is
+$$
+2^{v_2(q_j)}\le8(j+2).
+$$
+This is related to the denominator parts of
+[Sondow–Schalm, Conjecture A.2](https://arxiv.org/pdf/0709.0671v3#page=8)
+and the subsequent
+[Berndt–Kim–Zaharescu](https://doi.org/10.1016/j.aim.2013.08.010)
+and [Paşol–Zaharescu](https://doi.org/10.1007/s00209-019-02303-y)
+work on these sequences. Here is a direct finite-coefficient
+proof for this particular estimate; no priority over those works
+or assertion about the separate factorial-numerator conjecture is made.
+
+Let
+$$
+S(x)=\sum_{k\ge0}\frac{(-1)^k}{k!}
+          \prod_{i=0}^{k-1}(x-i)(x+i+1).
+$$
+For each integer $x$ the sum terminates, and $S(-x-1)=S(x)$.
+For $n\ge0$, $(-1)^n S(n)=B_n$: put
+$c_{n,k}=(n+k)!/((n-k)!k!)$ (zero outside $0\le k\le n$);
+direct factorial cancellation yields
+$c_{n+1,k}=c_{n-1,k}+(4n+2)c_{n,k-1}$, so the signed sum
+has the same recurrence and initial values. Each $B_n$ is odd.
+
+On substituting $x=4z+r$, every product has $k$ factors
+divisible coefficientwise by 2. After extracting those 2s,
+the roots of the $k$ extracted linear factors in the variable
+$x/2$ (or $(x-1)/2$) are consecutive integers, alternating
+from the two sides of zero. On the fixed residue class modulo
+4, at least $\lfloor k/2\rfloor$ of them therefore supply another
+factor of 2. The quotient by $k!$ has coefficients in the
+2-local integers, with every coefficient divisible by
+$2^{s_2(k)+\lfloor k/2\rfloor}$; here $s_2$ is the binary digit sum.
+For $k\ge12$ this is divisible by 128.
+
+For $r=0,1,2,3$ set $F_r(z)=S(4z+r)+S(4z+r+1)$ for even $r$,
+and use $S(4z+r+1)-S(4z+r)$ for odd $r$. The resulting
+coefficientwise residues modulo 128 are
+$$
+(F_0,F_1,F_2,F_3)\equiv
+(64z,\ 8+16z,\ 64(z+1),\ 48(z+1)).
+$$
+The finite coefficient check (odd denominators inverted modulo 128):
+ 
+```python
+from math import factorial
+
+def mul_lin(p, c):
+    out = [0]*(len(p)+1)
+    for i, t in enumerate(p):
+        out[i] += c*t
+        out[i+1] += 4*t
+    return out
+
+def trunc(r):
+    s, p = [1]+[0]*22, [1]
+    for k in range(1,12):
+        i = k-1
+        p = mul_lin(mul_lin(p,r-i),r+i+1)
+        f = factorial(k)
+        v = f & -f
+        inv = pow(f//v,-1,128)
+        for j,c in enumerate(p):
+            assert c % v == 0
+            s[j] = (s[j]+(-1)**k*(c//v)*inv)%128
+    return s
+
+for r,(c,d) in enumerate([(0,64),(8,16),(64,64),(48,48)]):
+    a,b = trunc(r),trunc(r+1)
+    out = [(y+(-1)**r*x)%128 for x,y in zip(a,b)]
+    assert out == [c,d]+[0]*21
+```
+
+There are exact roots $F_0(0)=F_2(-1)=F_3(-1)=0$ by the
+symmetry and $S(0)=1,S(1)=-1$. Subtract the value at the
+corresponding root: every term of the finite difference is
+divisible by $z$ or $z+1$ without losing its coefficientwise
+2-power. The sums terminate at both integer arguments. Thus the
+quotients are respectively congruent to 64, 64, and 48 modulo
+128. The remaining $F_1$ has valuation 3 for all integer $z$.
+Since the possibly even denominators above are $|F_r|/2$,
+we obtain the exact formulas
+$$
+v_2(q_{3n-1})=
+\begin{cases}0&n\ {\rm odd},\\2+v_2(n)+v_2(n+2)&n\ {\rm even},\end{cases}
+\qquad
+v_2(q_{3n})=
+\begin{cases}1+v_2(n+1)&n\ {\rm odd},\\0&n\ {\rm even}.\end{cases}
+$$
+In the even-$n$ case $\min(v_2(n),v_2(n+2))=1$, hence the
+claimed upper bound. Independent modular iteration of the
+ordinary recurrence checked these formulas for $1\le j\le30000$.
+
+Now suppose $|e-p/q|<1/q^2$ for a positive integer $q$.
+Reduce $p/q$ to denominator $Q=q/g$, $g=\gcd(p,q)$.
+By [Fatou's theorem, as discussed in Bosma (1990)](https://www.math.ru.nl/~bosma/pubs/MathComp1990.pdf),
+the reduced rational is a convergent or an intermediate convergent.
+For an intermediate with next partial quotient $A=2n$, parameter
+$1\le u<A$, reverse ratio $t=q_{j-2}/q_{j-1}$ and fractional
+part $\theta$ of the complete quotient, its normalized error is
+$$
+Q^2|e-p/q|=\frac{(u+t)(A+\theta-u)}{A+\theta+t}.
+$$
+For $n\ge2$ the two adjacent unit partial quotients on each
+side give $t,\theta\ge1/2$. The expression is increasing in
+both and concave in $u$, hence at least
+$3(A-1/2)/(2(A+1))>1$ for $A\ge4$.
+There are no intermediate fractions at partial quotient 1.
+The only remaining intermediate at $A=2$ has denominator 2;
+if $q=10^N$ it must have $g\ge5$, but then Legendre's criterion
+already forces a convergent. More generally, for any $q\to\infty$
+this fixed rational cannot have the required error.
+
+For a convergent $Q=q_j$, the usual lower bound gives
+$Q^2|e-p/q|>1/(a_{j+1}+2)\ge1/(j+3)$.
+Consequently $g<\sqrt{j+3}$ and
+$$
+2^{v_2(q)}\le g\,2^{v_2(q_j)}
+<8(j+2)\sqrt{j+3}.
+$$
+Since $q_j\ge2^{\lfloor j/2\rfloor}$, for $q=10^N$
+we have $j\le2N\log_2(10)+1<7N+1$.
+But $2^N>8(7N+4)^{3/2}$ at $N=20$ and remains so by
+comparing successive ratios. The case $Q=1$ is excluded
+directly by $2<e<3$ and $2.7<e<2.8$.
+Thus there is no such approximation for $N\ge20$.
+The same reasoning is eventual for each even base $b$.
+
+For the remaining $1\le N<20$, use the strict rational enclosure
+$T/F<e<(T+1)/F$, where $F=60!$ and $T=F\sum_{j=0}^{60}1/j!$.
+The omitted tail after multiplying by $F$ is less than
+$\sum_{k\ge1}61^{-k}<1$. Set $q=10^N$ and $h=\lfloor Tq/F\rfloor$.
+The following 38 exact comparisons certify both endpoint distances:
+ 
+```python
+F,T = 1,1
+for k in range(1,61):
+    F,T = k*F,k*T+1
+for N in range(1,20):
+    q = 10**N
+    h = T*q//F
+    assert (T*q-h*F)*q >= F
+    assert ((h+1)*F-(T+1)*q)*q >= F
+```
+
+Equality $\|qe\|=1/q$ is impossible by irrationality.
+Finally $0<e/\arctan(1/q)-eq
+\le e/[3q(1-1/(3q^2))]<1/q$ for $q\ge2$,
+using $e<11/4$. The all-depth decimal floor equality follows.
+This also excludes length-$N$ runs of either endpoint digit
+starting after position $N$ in $e$, but does not bound the run
+length uniformly in $N$. The existing 11/12 avoiders bounded
+away from the endpoints trivially share this distance
+conclusion eventually. It supplies neither an occurrence
+theorem for $e$ nor a new $\pi$ occurrence; it uses the
+explicit continued fraction of $e$, unavailable for $\pi$.
+No new local Lean verification or claim of priority.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
