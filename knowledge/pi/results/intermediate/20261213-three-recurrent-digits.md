@@ -710,3 +710,41 @@ cross-constant estimate at the scale of $D_N$, not another
 equidistribution statement for arbitrary seeds. No new recurrence
 or local Lean proof is claimed.
 
+
+## A finite three-multiplier recurrence theorem (2026-12-26, `proof sketch`)
+
+For every irrational real $x$, **at least one of $x,9x,81x$ has three
+distinct recurrent decimal digits and at least four recurrent adjacent
+pairs.** In particular this holds for the family $\pi,9\pi,81\pi$,
+without any new approximation hypothesis.
+
+Indeed, if $x$ has fewer than three recurrent digits, it has exactly two,
+say $a<b$. Discard the finite prefix containing all other digits; put
+$h=b-a$ and encode the remaining digits by bits. Both crossings
+$01,10$ recur, since both bits recur. At least one of $00,11$ also
+recurs, since otherwise the tail alternates periodically. The exact
+transducer above for $9x$ gives the respective outputs
+$h-1,10-h$ and $0$ or $9$. If $2\le h\le9$, these three outputs are
+distinct: the two interior digits sum to 9 and cannot be equal.
+If $h=1$, the transducer is $D_1(u,v)=9u$, so $9x$ has exactly
+the two recurrent digits 0 and 9. Apply the preceding case with
+gap 9 to $9x$: then $81x$ has at least three recurrent digits.
+All multiples remain irrational.
+
+The recurrent-pair graph is strongly connected: beyond the last
+transient pair, any recurring digit is followed eventually by any other.
+A strongly connected graph on at least three vertices with at most
+three edges must be a directed three-cycle (or cannot exist).
+The corresponding decimal tail would be periodic. Thus the
+three-digit conclusion implies the four-pair conclusion.
+
+The last multiplier cannot simply be dropped: take any irrational
+with a tail on two adjacent digits, for example an irrational
+concatenation of blocks `11` and `12`. Its $9x$ has only the
+recurrent digits 0 and 9. Such tails also occur in the
+[Ridout control](../negative/20261213-ridout-decimal-separator.md);
+the shared approximation properties do not select $x$ itself.
+This finite-family statement is unconditional, but neither a
+new occurrence in $\pi$ nor a proof of the active four-pair rung
+for $\pi$. No further multiplier variants without a mechanism
+selecting the original number.
