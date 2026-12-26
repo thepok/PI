@@ -638,3 +638,75 @@ qualitative precedent for prescribed digit words, not this threshold.
 This result does not select m = 9 for π. Reopen this approach only with
 a π-specific mechanism selecting that multiplier, or a new estimate
 directly ruling out every two-digit π tail.
+
+## A cross-constant transport test (2026-12-26, `proof sketch`)
+
+The new [heat-flow preprint on Rudolph–Johnson rigidity](https://arxiv.org/html/2612.41089v1)
+motivates comparing the actual base-ten orbit to its image under doubling.
+It requires common invariance (and positive entropy for the rigidity
+conclusion); neither is established for an empirical measure of $\pi$.
+The two-digit rung instead admits the following direct quantitative test
+that uses no ergodic-measure theorem.
+
+Write $x_n=\{10^n\pi\}$, $\mu_N=N^{-1}\sum_{n<N}\delta_{x_n}$ and
+$\nu_N=N^{-1}\sum_{n<N}\delta_{\{2x_n\}}$ (the orbit of $2\pi$).
+Let $D_N$ count adjacent changes in the first $N$ decimal digits of $\pi$,
+and use the Wasserstein-1 distance $W_1$ for circle distance. If $\pi$
+has at most two recurrent digits, then
+$$
+N W_1(\mu_N,\nu_N)\ \ge\ D_N/45-O(1).
+$$
+Consequently $N W_1=o(D_N)$ along any unbounded subsequence,
+or even $\liminf NW_1/D_N<1/45$, would prove three recurrent digits
+and therefore four recurrent pairs. In view of
+[Darling's Theorem D](https://hexagonmath.org/2612.03143v1),
+$D_N\gg(\log N)^{5/4}/(\log\log N)^{3/4}$, so a bounded
+unnormalized discrepancy would also suffice. This is distinct from
+invariance of an unspecified weak limit, which permits sublinear changes.
+
+**Exact geometry.** Suppose the tail alphabet is $\{a,b\}$, $a<b$.
+Put $J=[a/10+a/90,a/10+b/90]\cup[b/10+a/90,b/10+b/90]$
+on the circle. Every late phase is in $J$. A phase starting with the
+crossing $uv\in\{ab,ba\}$ lies in
+$[(10u+v)/100+a/900,(10u+v)/100+b/900]$. For every alphabet pair
+one of the two doubled crossing intervals has circle distance at least
+$40/900=2/45$ from $J$. This finite bound is verified exactly
+(90 crossings, with the three neighboring periodic copies of both intervals):
+
+```python
+for a in range(10):
+    for b in range(a+1, 10):
+        J = [(100*a, 90*a+10*b), (90*b+10*a, 100*b)]
+        dist = []
+        for u, v in [(a,b), (b,a)]:
+            l, r = 18*(10*u+v)+2*a, 18*(10*u+v)+2*b
+            s = 900*(l//900)
+            l, r = l-s, r-s
+            dist.append(min(max(0, p+900*k-r, l-q-900*k)
+                            for p,q in J for k in (-1,0,1)))
+        assert max(dist) >= 40
+        assert any((2*u + (v >= 5)) % 10 not in (a,b)
+                   for u,v in [(a,b), (b,a)])
+```
+
+Use the 1-Lipschitz observable $g(y)=\mathrm{dist}(y,J)$.
+It vanishes at every sufficiently late $x_n$ and is nonnegative
+at every $\{2x_n\}$. The selected crossing occurs at least
+$(D_N-O(1))/2$ times: after the fixed cutoff the two directions of
+change alternate, with counts differing by at most one.
+Summing $g(\{2x_n\})-g(x_n)$ and using the Lipschitz bound in
+any transport coupling proves the claimed inequality. This checks
+an alphabet geometry, not a finite scan of $\pi$.
+
+Qualitatively, at least one of the crossing output digits
+$(2u+\mathbf 1_{v\ge5})\bmod10$ is outside $\{a,b\}$;
+the same finite enumeration verifies this. So inclusion of the
+recurrent digit alphabet of $2\pi$ in that of $\pi$ would alone
+suffice for the three-digit rung. Inclusion does not follow from
+rational scaling or from the new heat-flow theorem. Two-digit
+word-avoiders with positive change density also fail the transport
+test, as the proof itself shows. The missing input is an actual
+cross-constant estimate at the scale of $D_N$, not another
+equidistribution statement for arbitrary seeds. No new recurrence
+or local Lean proof is claimed.
+
