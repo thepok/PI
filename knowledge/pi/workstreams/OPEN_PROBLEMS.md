@@ -2151,6 +2151,42 @@ theorem for $e$ nor a new $\pi$ occurrence; it uses the
 explicit continued fraction of $e$, unavailable for $\pi$.
 No new local Lean verification or claim of priority.
 
+**Sharp binary qualification (2026-12-26, `proof sketch`).**
+For $q=2^N$ the same two floors differ **exactly** at $N=2,5$
+(respectively $10,11$ and $86,87$). Indeed, in the preceding
+continued-fraction argument the sole small intermediate of
+reduced denominator 2 has $g\ge2$ for $N\ge2$, so Legendre
+excludes it. For $N\ge10$ the convergent index satisfies
+$j\le2N+1$ and the necessary inequality would be
+$2^N<8(2N+4)^{3/2}$. Its reverse holds at $N=10$ and
+persists by successive ratios. Thus $\|2^N e\|>2^{-N}$
+for $N\ge10$, and the arctangent correction is smaller
+than $2^{-N}$.
+
+Use the same $T,F$ above for the nine remaining depths.
+For $x=1/q$, put $A=x-x^3/3$, $B=A+x^5/5$, so
+$A<\arctan x<B$. The two enclosing floor comparisons
+are exact integer calculations:
+
+```python
+for N in range(1,10):
+    q = 2**N
+    h = T*q//F
+    assert (T+1)*q//F == h
+    lo = T*15*q**5//(F*(15*q**4-5*q**2+3))
+    hi = (T+1)*3*q**3//(F*(3*q**2-1))
+    assert lo == hi == h+int(N in (2,5))
+```
+
+Both these comparisons and a separate enclosure using 30!
+and six/seven arctangent terms were checked. Consequently
+in radix $2^k$ the exceptions are depths 2 and 5 for $k=1$,
+depth 1 for $k=2,5$, and none for all other positive $k$.
+This classifies the power-of-two radices only for the
+neighboring coefficient $e$; there is no corresponding
+all-depth classification or new recurrence for $\pi$.
+No new Lean verification.
+
 ### P5. The base-16 density problem
 
 With $\mathcal R(n)$ as in P2, define
