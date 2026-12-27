@@ -1795,6 +1795,14 @@ results:
     statement: Across all irrational inputs, infinitely many timed primitive returns with order at most sqrt(k) force disjunctivity exactly when required log precision divided by sqrt(k) tends to infinity.
     does_not_show: No unbounded depth ratio is proved for pi. The necessity example may depend on the bound for a subsequence of scales.
     source: knowledge/pi/results/intermediate/20261227-period-depth.md
+  - id: PI-EXACT-IMAGES
+    title: Summability of exact affine hits for every irrational input
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-exact-images.md
+    statement: For every irrational the count of primitive rational affine images in the binary decimal Cantor set through height H is uniformly O(H^0.973599). The exact series of reciprocal heights converges.
+    does_not_show: The proof gives no uniform cutoff for the simultaneous alignment. It does not cover approximate prefix hits or exclude an exact image of pi.
+    source: knowledge/pi/results/intermediate/20261227-exact-images.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2122,5 +2130,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17199
+  index_estimated_tokens: 17307
   generated_by: workflows/verification/build_knowledge.py
