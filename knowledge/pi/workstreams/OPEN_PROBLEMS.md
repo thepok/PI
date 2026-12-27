@@ -889,6 +889,12 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [mixed-power packing](../results/intermediate/20261227-mixed-windows.md)
+permits independent arc targets in rectangles with disjoint
+projections on both axes. With $A\le N$ the window $[N,16N)$
+suffices using classical bounds. The stated uniform band input
+also gives prescribed subwindows on almost every dyadic level.
+
 The [narrow mixed-power bound](../results/intermediate/20261227-narrow-powers.md)
 reaches arcs of length $C(\log H)^{-1/4}$, with relative multiplier
 width $H^{-\delta}$ for every fixed $0<\delta<1$ under the cited

@@ -1923,6 +1923,14 @@ results:
     statement: Among 10^L consecutive multipliers of any irrational x, almost all contain every length-k decimal word recurrently when L/10^k minus ln(10^k) tends to infinity. For a prescribed word the condition L/10^k tending to infinity suffices. One sparse input witnesses sharpness. Under one-term separation for pi the guarantee extends to every stated proportional window.
     does_not_show: The exceptional set can contain multiplier one at every scale. The statement concerns coverage and does not ensure relative frequencies.
     source: knowledge/pi/results/intermediate/20261227-coverage-window.md
+  - id: PI-MIXED-WINDOWS
+    title: Disjoint axis projections and prescribed windows for mixed powers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-mixed-windows.md
+    statement: Packing near-rational depths gives almost linearly many disjoint rectangles hitting every specified arc. The classical pi measure suffices with wider decimal windows. Under the uniform band input one can prescribe shorter windows simultaneously on a density-one set of dyadic levels.
+    does_not_show: The exponent of three still varies. The controls for mixed powers prevent reading these hits as unmultiplied digits of pi.
+    source: knowledge/pi/results/intermediate/20261227-mixed-windows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2250,5 +2258,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 19159
+  index_estimated_tokens: 19277
   generated_by: workflows/verification/build_knowledge.py
