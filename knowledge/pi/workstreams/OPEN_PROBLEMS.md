@@ -878,6 +878,12 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [repeated residue test](../results/intermediate/20261227-repeated-residues.md)
+trades a deep return for distinct primitive numerators in one
+residue class. Any unbounded count would give V1. This is strictly
+weaker than the depth test, and no fixed count suffices. The exact
+check at $k=21$ gives nine labels for π.
+
 Under the one-term estimate, a [prescribed prime divisor of the order](../results/intermediate/20261227-prescribed-order.md)
 can be retained after reduction with total period at most $\sqrt k$.
 The guaranteed accuracy is polynomial in $k$. The ternary factor

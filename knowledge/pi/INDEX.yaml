@@ -1883,6 +1883,14 @@ results:
     statement: At length t log10 M, the recurrent word count of most integer multiples through M has exponent min(t,(1+t)h) in M for base-ten recurrent word entropy h. Above the threshold every multiple misses almost all words.
     does_not_show: The entropy of the original pi stream remains unknown. Coverage by multiples at one fixed exponent does not imply V1.
     source: knowledge/pi/results/intermediate/20261227-word-threshold.md
+  - id: PI-REPEATED-RESIDUES
+    title: Multiple primitive numerators in a common class
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-repeated-residues.md
+    statement: Unboundedly many distinct labels in one class suffice for V1 even with radius one. At the specified smaller radius the test is strictly weaker than unbounded relative return depth. No fixed label count suffices.
+    does_not_show: For pi the count reaches nine at level 21. Its unboundedness and the stronger finite-falsification conjecture are open.
+    source: knowledge/pi/results/intermediate/20261227-repeated-residues.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2210,5 +2218,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18512
+  index_estimated_tokens: 18616
   generated_by: workflows/verification/build_knowledge.py
