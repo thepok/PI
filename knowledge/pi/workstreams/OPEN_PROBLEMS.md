@@ -671,6 +671,12 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [simultaneous window threshold](../results/intermediate/20261227-coverage-window.md)
+for $10^L$ multipliers is sharp over irrational inputs. With
+$K=10^k$, almost all cover every length-$k$ word recurrently if
+$L/K-\ln K\to\infty$. The one-term bound gives π a common
+finite-window guarantee, with no selection of multiplier one.
+
 The [Hamming distance test](../results/intermediate/20261227-sparse-projections.md)
 would give V1 and ordered patterns at growing offsets from one
 affine energy bound. It permits nonzero digits of density zero.
