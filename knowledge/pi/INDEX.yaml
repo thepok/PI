@@ -1427,6 +1427,14 @@ results:
     statement: The two-cosine score controls the fourth pair count. Under the cited preprint inputs, π has a growing reference sum and almost all projective directions of the sorted streams have a rank bound. SORT is a separate conjecture. Integer enclosures pass the signed test in 24 finite cases.
     does_not_show: The sign comparison is not proved for π. Four recurrent pairs do not imply the conjecture. A direction can be exceptional even under the cited arithmetic controls.
     source: knowledge/pi/results/intermediate/20261227-sorted-pairs.md
+  - id: PI-OCCURRENCE-MASKS
+    title: Affine bases of words with full rank inside each occurrence sequence
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-occurrence-masks.md
+    statement: Under Darling’s input, for each sufficiently large i and all k up to a fixed small multiple of i there is an affine basis of k-digit words of π whose individual binary occurrence windows have full affine span at length at least a constant times max(√i, i/10^k, k). At each fixed k the basis can be kept along a subsequence and each selected mask has full recurrent affine span at every length.
+    does_not_show: The basis is selected, not prescribed. A sparse three-pair control also has the property. The multiplier statement is marginal, with no joint equidistribution asserted.
+    source: knowledge/pi/results/intermediate/20261227-occurrence-masks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1754,5 +1762,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 11666
+  index_estimated_tokens: 11837
   generated_by: workflows/verification/build_knowledge.py
