@@ -201,111 +201,155 @@ $9W_i\equiv45(11h-1)x_i$. The first frequency is a multiple of five.
 For $W_i=Y_{i+1}$ the corresponding frequency is $990h$. Neither
 (1) nor (2) proves J2 or a fourth recurrent pair.
 
-## A translation in just two pair coordinates
+## A circle of translations through two actual pairs
 
-**Label** — `proof sketch`. Keep $\eta,\rho,M,t$ and the box
-convention of the mixed phase estimate, taking $t=100$. Put
+**Label** — `proof sketch`. Keep $\eta,\rho,M$ and the box convention
+above. Use all 100 adjacent pair masks at the **current** start,
 $$
  X_{cd,n}=\sum_{j\ge0}\mathbf1_{(d_{n+j},d_{n+j+1})=(c,d)}10^{-j-1},
  \qquad Z_n=(x_n,(X_{cd,n})_{0\le c,d\le9}).
 $$
-Write $e_{cd}$ for the coordinate vector of the indicated pair
-in $\mathbb R^{100}$. Set $L=\lfloor\rho i\rfloor$ and
+Let $e_{cd}$ denote the coordinate vector of the indicated pair.
+Put $L=\lfloor\rho i\rfloor$ and $H_*=\lfloor\rho i/80000\rfloor$.
+For each sufficiently large $i$ there are two starts in $[i,i+L)$
+with pairs $ab,a'b$ where $a\ne a'$, and a single integer vector
+$w=(w_0,(w_{cd})_{cd})$ with
 $$
- H_* = \left\lfloor (\rho i/80)^{1/8}/18180\right\rfloor.
+ w\equiv v=(a-a',e_{ab}-e_{a'b})\pmod {10},
 $$
-For each large $i$ there are **two actual starts** in $[i,i+L)$
-with digit pairs $ab,a'b$ where $a\ne a'$. Put
+such that, simultaneously for $h\in\mathbb Z^{101}$,
 $$
- v=(a-a',e_{ab}-e_{a'b}).
-$$
-Simultaneously for all $h\in\mathbb Z^{101}$ with sup norm $\le H_*$,
-$$
- 10\nmid h\cdot v \quad\Longrightarrow\quad
+ \|h\|_\infty\le H_*,\quad h\cdot w\ne0
+ \quad\Longrightarrow\quad
  \|h\cdot Z_i\|>10^{-3\rho i}. \tag{4}
 $$
-Consequently for every integer $s$ and product $J$ of 101 circle arcs,
+Consequently, uniformly for **every** real $\tau$ and box $J$,
 $$
- \mathbb E_m \mathbf1_J(m Z_i+s v/10)
- =\mathbb E_m \mathbf1_J(m Z_i)+O(1/H_*). \tag{5}
+ \mathbb E_m\mathbf1_J(mZ_i+\tau w)
+ =\mathbb E_m\mathbf1_J(mZ_i)+O(1/H_*). \tag{5}
 $$
-Only two pair coordinates move, in opposite directions and in the
-same column. The translation has order ten in the full torus.
+The first coordinate $w_0$ is nonzero. Taking $\tau=s/10$ for
+integer $s$ gives the translation $sv/10$. Only two pair coordinates
+move, in opposite directions and in the same column. At other
+parameters more coordinates may move.
 
-In particular, fix any box on the **98 unaffected pair masks**.
-For any digit $d$, the fraction of all samples satisfying that
-condition and having first decimal digit $d$ in $\{mX_{ab,i}\}$
-is one tenth of the fraction passing the condition, up to $O(1/H_*)$.
-Indeed sum (5) over the ten shifts of that digit cell and leave
-$x_i$ and $X_{a'b,i}$ unrestricted. This is independence for a
-specific digit of a multiplied mask. The two pair labels are found
-by the proof, and neither can be prescribed in advance.
+### Consequences for individual masks
 
-### Eight integer combinations suffice
-
-Call the frequencies in the box with
-$\|h\cdot Z_i\|\le10^{-3\rho i}$ bad. We can choose eight integer
-combinations $h_1,\ldots,h_8$ of bad rows such that for each of the
-$10\binom{10}{2}=450$ possible differences $v$ up to sign,
+For **every** set $E$ of ordered pairs containing exactly one of
+$ab,a'b$, write $Y_E=\sum_{cd\in E} X_{cd,i}$. For every circle arc
+$I$ we have
 $$
- 10\mid h_j\cdot v\text{ for all }j
- \quad\Longrightarrow\quad 10\mid h\cdot v\text{ for every bad }h.
+ \mathbb E_m\mathbf1_I(mY_E)=|I|+O(1/H_*).
 $$
-Each combination has sum of absolute coefficients at most $909$.
+Indeed $\sum_{cd\in E}w_{cd}\equiv\pm1\bmod10$. Thus by (4) every
+nonzero harmonic through $H_*$ has phase distance greater than
+$10^{-3\rho i}$, including multiples of ten. Apply the geometric
+sum and the arc smoothing estimate above. The convolved indicator
+has constant coefficient $|I|$ and its other terms contribute
+$O(H_*10^{3\rho i}/M)$.
 
-Indeed for each $p=2,5$ choose a basis of the bad rows modulo $p$
-from those rows, of size at most 101. Map each $v$ to the vector of
-its pairings with this basis. There is a linear map to $\mathbb F_p^8$
-preserving nonvanishing of every nonzero vector on this list. While
-the dimension is at least nine, quotient by a line other than the
-at most 450 lines through the listed nonzero vectors. Such a line
-exists since $(p^9-1)/(p-1)>450$. Iterate and pad by zeros if needed.
-Each output coordinate corresponds to a combination of the basis
-rows. Combine the two primes coordinate by coordinate, using
-coefficients $0,5$ on the basis for two and $0,\pm2,\pm4$ on the
-basis for five. These give the required residues and the claimed
-bound $101(5+4)$.
+At least **three individual pair masks** satisfy this estimate,
+with affinely independent labels in the digit plane. Call a coordinate
+active if its entry in $w$ is nonzero. The two coordinates $ab,a'b$
+are active. For each digit $j$, the row and column sums
+$R_j=\sum_d w_{jd}$ and $C_j=\sum_c w_{cj}$ satisfy $C_j=10R_j$.
+Indeed the corresponding column sum of the $X_{cd,i}$ is the digit
+mask at the next start, congruent to ten times the current row sum
+modulo one. This exact relation has coefficients bounded by ten, so
+(4) forces it to annihilate $w$. Now $R_a\equiv1$ and
+$R_{a'}\equiv-1\bmod10$, so each of columns $a,a'$ contains an
+active pair. At least one lies outside column $b$, and if
+$b\notin\{a,a'\}$ there are at least four active pairs in total.
 
-Throughout $i\le n\le i+L$, each $h_j\cdot Z_n$ is within
-$909\cdot10^{-2\rho i}$ of its nearest integer $c_{j,n}$. Hence
+For any active pair, averaging (5) over $\tau\in[0,1]$ gives the
+arc estimate even jointly with an arbitrary box on the inactive
+coordinates. The main term is $|I|$ times the fraction passing that
+box, with the same absolute error. In particular every length-$k$
+word in the first digits of the multiplied pair mask occurs with
+relative error $o(1)$ without conditioning whenever $10^k=o(i)$.
+
+An active label must in fact occur in the next $\lceil3\rho i\rceil$
+starts. Otherwise its coordinate is at most $10^{-3\rho i}/9$,
+contradicting (4) with a single unit frequency.
+
+For either $ab$ or $a'b$, the **first digit** alone is uniform up to
+the same error even jointly with any box on the other 98 pair masks.
+Average (5) over $\tau=s/10$, $0\le s<10$, leaving $x_i$ and the
+other moving pair unrestricted. The labels can vary with $i$.
+These conclusions remain compatible with a three-pair tail and
+do not select $m=1$.
+
+### A common suffix and an integer lattice
+
+Put $D=\lceil\log_{10}(1000H_*)\rceil$. Since $10^D\le\rho i/8$,
+two starts between $i+\lceil L/2\rceil$ and $i+\lfloor3L/4\rfloor$
+have identical $D$-digit prefixes. Extend this match backwards
+until the preceding digits differ. It stops before $\lfloor L/4\rfloor$
+backward steps by [Darling's first-repeat estimate](20261227-digit-codes.md).
+Otherwise there would be equal blocks of length $\lfloor L/4\rfloor$
+at two starts at most $2i$. Thus we have two starts $n,n'$ with
+digits $a\ne a'$ followed by $D$ common digits beginning with $b$,
+and $i+\lfloor L/5\rfloor\le n,n'<i+L$. The first $D$ pairs
+differ only in the initial pair, so
 $$
- c_{j,n+1}=10c_{j,n}-h_j\cdot(d_n,e_{d_n d_{n+1}})
+ \|Z_n-Z_{n'}-v/10\|_1
+ \le (1/10+2/9)10^{-D}.
 $$
-by integrality. The table on the right has modulus at most $9090H_*$
-since $\|h_j\|_\infty\le909H_*$. Each carry has modulus at most
-$9090H_*/9+1/11$. Store the digit $d_n$ and the eight carries. There
-are at most $S=10(18180H_*)^8\le\rho i/8$ states.
+Here the digit tails agree through the $D$ places after the first,
+and each later pair contributes at most two in the unweighted
+$\ell^1$ norm.
 
-Two of the last $S+1$ states coincide. Whenever their preceding digits
-agree, the preceding states also coincide by the recurrence. Agreement
-for $L-S$ steps would give two equal blocks of length $L-S$ at starts
-in $[i,i+L]$, excluded by
-[Darling's first-repeat estimate](20261227-digit-codes.md).
-Thus we encounter distinct preceding digits $a,a'$ followed by equal
-states with digit $b$. Subtracting the recurrences modulo ten gives
-$10\mid h_j\cdot v$ for every $j$, proving (4).
+Call $h$ bad if $\|h\|_\infty\le H_*$ and
+$\|h\cdot Z_i\|\le10^{-3\rho i}$. Choose $u\le101$ independent bad
+rows $h_1,\dots,h_u$ spanning the bad rows over $\mathbb Q$.
+Let $\Lambda$ be the set of integral vectors in this span.
+First consider integral rows
+$$
+ h=\sum_j\alpha_j h_j,\qquad
+ \alpha_j\in\mathbb Z[1/10],\qquad |\alpha_j|\le1.
+$$
+Their norms are at most $101H_*$ in the sup norm. Each denominator
+divides a fixed nonzero $u$-row minor determinant by Cramer's rule,
+and is supported on two and five. Since the determinant is at most
+$u! H_*^u$ in modulus, a common $10^s$, $s=O(\log i)$, clears them
+all. For $u=0$ take $s=0$.
 
-### Arcs in every coordinate
+For $j=n,n'$ the numbers $10^{j-i}\alpha_k$ are therefore integral.
+Since $Z_j\equiv10^{j-i}Z_i$ coordinatewise modulo one,
+$$
+ \|h\cdot Z_j\|\le101\cdot10^{-2\rho i}.
+$$
+The common suffix gives
+$$
+ \|h\cdot v/10\|
+ \le202\cdot10^{-2\rho i}+101H_*(1/10+2/9)10^{-D}<1/10.
+$$
+Hence $10\mid h\cdot v$ for every such row, including the $h_j$.
+For any $h\in\Lambda$, multiply by an integer coprime to ten clearing
+all denominator factors other than two and five, then subtract
+integer multiples of the $h_j$ to reduce the coefficients to $[0,1)$.
+This proves $10\mid h\cdot v$ on all of $\Lambda$.
 
-Apply the smoothing proof above with $H_*$. Each coordinate $w$ of
-$Z_i$ either permits smoothing or admits a reduced $c/q$, $q\le H_*$,
-with $|\delta|=|w-c/q|\le M^{-1/2}/q$. In the latter case $q$ times
-its coordinate vector is bad. Thus by (4) its translation $s v_j/10$
-is on the grid of denominator $q$.
+The lattice $\Lambda$ is primitive, so its basis extends to an integral
+basis of $\mathbb Z^{101}$ by Smith normal form. In the corresponding
+unimodular row matrix applied to $v$, replace the first $u$ entries by
+zero and invert the matrix. This gives $w\equiv v\bmod10$ with
+$h\cdot w=0$ for every bad frequency, proving (4).
 
-Cut the sampling interval at every change of **any** of the
-functions $\mathbf1_{J_j}(a c/q+m\delta)$, $0\le a<q$,
-testing every integer $m$ for each $a$. This costs
-$O(q+M^{1/2})$ pieces per concentrated coordinate. On each common
-piece each such indicator is a fixed function on the grid, evaluated
-at $m c/q$ or $m c/q+s v_j/10$. Expand in frequencies $0\le k<q$.
-Together with the smoothed coordinates the translation therefore
-multiplies each coefficient by $e(s h\cdot v/10)$. All bad modes
-cancel. Replacing the concentrated coordinates by their rationals
-perturbs each remaining phase by at most $101M^{-1/2}$. The geometric
-sum estimate on $O(H_*+M^{1/2})$ pieces gives total normalized error
-$O((H_*+M^{1/2})H_*^{101}10^{3\rho i}/M)=o(1/H_*)$ in addition
-to the smoothing cost. This proves (5).
+### Passing to boxes
+
+Use the preceding arc proof with cutoff $H_*$. Each coordinate $y$
+of $Z_i$ either permits smoothing or admits a reduced $c/q$ with
+$1\le q\le H_*$ and $|y-c/q|\le M^{-1/2}/q$. In the latter case
+$q$ times its coordinate vector is bad, so its entry in $w$ is zero.
+This indicator is unchanged by the translation. Cut into
+$O(H_*+M^{1/2})$ pieces and expand on each residue grid as above.
+All bad modes cancel by (4). Replacing concentrated coordinates
+by their rationals perturbs every other phase by at most
+$101M^{-1/2}$, so its distance is at least $10^{-3\rho i}/2$.
+The normalized geometric sum contribution is
+$O((H_*+M^{1/2})(2H_*+1)^{101}10^{3\rho i}/M)=o(1/H_*)$.
+Together with the smoothing error this proves (5).
 
 ## A prescribed word subject to simultaneous restrictions
 
