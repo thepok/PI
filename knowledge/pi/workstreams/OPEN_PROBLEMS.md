@@ -47,57 +47,22 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
-The [J2 test](../results/intermediate/20261227-joint-jump.md)
-(`conjecture` for π) studies simultaneous approximation of π and the
-series of squared neighboring digit differences. An eventual three-pair
-tail would give an explicit rational relation.
+After a cutoff, three recurrent pairs would leave just two digits,
+one of which is always isolated. The table collects sufficient tests
+for excluding this possibility. Each implication is a `proof sketch`.
+Every input in the middle column remains open for π. Window tests
+require arbitrarily late hits, and scale tests require arbitrarily
+large scales.
 
-The [positive shift bound](../results/intermediate/20261227-positive-shifts.md)
-(`proof sketch`) gives every $k$-digit word using $9k$ summands.
-Even the two widest common nine-sum gaps are accessible with 37 shifts.
-The open step is to hit either of these gaps with nine shifts of π
-arbitrarily late.
-
-The [LAG27 test](../results/intermediate/20261227-lag-bounds.md)
-(`conjecture` for π) needs $.904599781D-|A|>.15$ on arbitrarily
-late 27-start windows. All 4,699,968 eligible windows pass in the
-tracked sample. A universal lower bound on $D-|A|$ falls short.
-
-In the [polynomial feature test](../results/intermediate/20261227-polynomial-features.md)
-(`proof sketch`), the degree-two lift of $2k$ windows of length $k$
-supplies $k-o(k)$ extra dimensions. One extra dimension from **squares
-or adjacent products** on starts $[k,5k)$ for arbitrarily large $k$
-would resolve this problem. The [digit-code estimates](../results/intermediate/20261227-digit-codes.md)
-bound the multiplicities of related observations but do not specify
-which quadratic columns are independent.
-
-In the [Fourier tensor test](../results/intermediate/20261227-fourier-tensor.md)
-(`proof sketch`), attaining effective rank $F_{L+3}$ on $10^L$
-starts at arbitrarily large scales would give four pairs. Here $F_j$
-is Fibonacci. Rank $10^{L-o(L)}$ on a subsequence would imply V1.
-Both premises remain open at the required frequency range.
-
-An [exact two-map test](../results/intermediate/20261227-quadratic-pairs.md)
-(`proof sketch`) separates the **number** of informative events
-from variation in their labels. The common multiplier bound gives many
-digit changes and many lag-two failures. What remains is to get
-two recurrent sums at changes or two recurrent intervening digits at
-lag-two failures. A positive determinant in either map arbitrarily
-late would suffice.
-
-Two sufficient tests (`proof sketch`) use the
-[sum of nine shifts](../results/intermediate/20261227-nine-sums.md)
-and [weighted phases between two shifts](../results/intermediate/20261227-lag-two.md).
-The first needs a sum in $(.03148,.03149)$ modulo one in every tail.
-The second needs a score above $1/4$ on arbitrarily late intervals.
-Both have finite calibrations. Neither recurrence has been established.
-
-**2026-12-27** (`proof sketch`). The [three-point test](../results/intermediate/20261227-triad.md)
-uses three successive decimal shifts on the unit circle. A product
-of squared chord lengths above 2.74 forces three distinct digits
-in the corresponding four places. The note also gives separate
-parity tests that suffice for four recurrent pairs. No arbitrarily
-late hits for π are established.
+| Test | Missing input for π | What the check distinguishes |
+|---|---|---|
+| [Local quadratic rank](../results/intermediate/20261227-polynomial-features.md) | $R_k\ge k+2$ on starts $[k,5k)$ | One extra column from squares or neighbor products suffices. The unrestricted quadratic lift can get $k-o(k)$ extra dimensions from distant products. |
+| [Two quadratic maps](../results/intermediate/20261227-quadratic-pairs.md) | A positive Gram determinant in either map | Two different sums at digit changes or two different middle digits at lag-two failures. Event counts alone allow three pairs. |
+| [Fourier effective rank](../results/intermediate/20261227-fourier-tensor.md) | $R_N\ge F_{L+3}$ for $N=10^L$, with $F_j$ Fibonacci | Exceeds the three-pair bound. The stronger $R_N=10^{L-o(L)}$ on a subsequence would imply V1. |
+| [LAG27](../results/intermediate/20261227-lag-bounds.md) | $.904599781D-\lvert A\rvert>.15$ on 27 consecutive starts | Improves the [weighted phase test](../results/intermediate/20261227-lag-two.md). All 4,699,968 eligible windows pass in the tracked prefix (`experiment`). |
+| [Squared jumps](../results/intermediate/20261227-joint-jump.md) | A hit of box (2) for some multiplier at each of an unbounded set of starts | A three-pair tail gives an explicit rational relation excluding the box. J2 (`conjecture`) would give the hit rate and a fourth pair count growing faster than $\log N$. |
+| [Nine shifts](../results/intermediate/20261227-nine-sums.md) | A nine-term sum modulo one in $(.03148,.03149)$ or either [widest gap](../results/intermediate/20261227-positive-shifts.md) | Every three-pair tail misses these arcs. The universal bounds use more summands. |
+| [Three circle points](../results/intermediate/20261227-triad.md) | $V_n>3$ in TRIAD (`conjecture`), or even $V_n>2.74$ | Forces three different digits among the corresponding four digits. Separate parity tests also suffice for four pairs. |
 
 **New reduction (`proof sketch`).** For every cutoff, it suffices to find
 a later occurrence in 9π of a triple of the form `0d9` or `9d0` with
@@ -628,63 +593,25 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
-In decimal the [four-coefficient argument](../results/intermediate/20261227-longer-shifts.md)
-(`proof sketch`) reaches $(7/6)\log_{10}N$ digits for sums of $9k$ shifts
-from a common set of $O_G(k)$ starts. It allows more than two options
-per summand.
+The following bounds have label `proof sketch`. The linked arguments
+state the precise preprint inputs and their scope. No row proves
+recurrence of any one specified digit of π.
 
-The [finite shift argument](../results/intermediate/20261227-shift-choices.md)
-(`proof sketch`) covers every length-$k$ word by selecting one start
-from each of $(b-1)k$ fixed pairs, for $b^k\le c_{b,G} N$ in $[N,2N)$.
-Its arithmetic input only rules out a long periodic block.
+| Object | Available conclusion | Remaining limitation |
+|---|---|---|
+| [Digit windows](../results/intermediate/20261227-common-multiplier.md) | Conditional on Anderson's Theorem 4, $\gg_\beta(\log N)^{3/2}/\log\log N$ disjoint late intervals each have full affine span through every length $k\le N^\beta$, $0<\beta<1$. | The [earlier span bound](../results/intermediate/20261227-pi-affine.md) and this improvement allow three pairs. |
+| [Growing words](../results/intermediate/20261227-pi-growing-rank.md) | With Darling's marked-scale estimate, at least $k+1$ words occur $\gg_\epsilon (\log N)^{5/4}/(k(\log\log N)^{3/4})$ times on $[\lceil N^{1-\epsilon/2}\rceil,N)$ for $k\le(1-\epsilon)\log_{10}N$. | The words can vary. [Digit codes](../results/intermediate/20261227-digit-codes.md) also constrain edits and multiplicities without naming a target. |
+| [Strict comparisons](../results/intermediate/20261227-strict-comparisons.md) | At all sublinear lag ranges one common direction occurs often for every lag, and both occur often for almost all lags. | No labels are specified. The exceptional order is attainable for the band inequalities. |
+| [Occurrence streams](../results/intermediate/20261227-occurrence-streams.md) | At fixed length the words requiring more than $A\log(M/u)$ edits on $[u,M)$ to reach linear factor complexity span affinely as $M/u$ grows. [Weighted series](../results/intermediate/20261227-weighted-streams.md) allow arbitrary fixed offsets. | Fixed ordinary transcendence extends to [all four-offset shapes](../results/intermediate/20261227-four-offsets.md). Six ternary or seven binary offsets can defeat the abstract quotient argument. |
+| [Two choices per summand](../results/intermediate/20261227-shift-choices.md) | For $b^k\le c_{b,G}N$ select one start per pair from $(b-1)k$ fixed pairs in $[N,2N)$ to cover every word, with spacing $G$. A wider window allows spacing $N^{1-o(1)}$. | These are sums of shifts. With no upper cutoff, all irrational inputs admit such families. |
+| [Longer decimal sums](../results/intermediate/20261227-longer-shifts.md) | Four-term separation gives all targets through $k\le(7/6)\log_{10}N$ using $9k$ summands from $O_G(k)$ candidate starts. | The [sparse example](../results/intermediate/20261227-shifted-blocks.md) meets separation and defeats fixed counts at some targets. |
+| [Integer multiples](../results/intermediate/20261227-multiplier-sampling.md) | Almost all multipliers in any interval of length at least $10^{\eta N}$ give nearly uniform counts up to $(1-\epsilon)\log_{10}N$. | The exceptional set can contain multiplier one. |
 
-The [ordinary occurrence argument](../results/intermediate/20261227-four-offsets.md)
-(`proof sketch`) covers all four-offset shapes. A seven-offset binary
-example limits what the shift and projection identities imply.
-
-The [strict comparison result](../results/intermediate/20261227-strict-comparisons.md)
-(`proof sketch`) covers arbitrary sublinear lag ranges. In many
-disjoint late blocks a single direction works for all those lags.
-Both strict directions occur often at almost every lag. The comparison
-does not identify the two digits.
-
-The [weighted extension](../results/intermediate/20261227-weighted-streams.md)
-(`proof sketch`) permits arbitrary fixed offsets in the tuple and
-even short intervals of errors. Its extra ingredient is disjointness
-for polynomially weighted series, with a proof based on the integer
-curve-period Subspace Theorem.
-
-The [occurrence stream argument](../results/intermediate/20261227-occurrence-streams.md)
-(`proof sketch`) examines *where* each word appears. For fixed $k$,
-words whose occurrence streams require more than $A\log(M/u)$ changes
-on $[u,M)$ to have linear factor complexity span the digit space
-affinely for large $M/u$. The complexity constant and $A$ are fixed.
-The words can vary with the interval. This uses a preprint and an
-extension of its scale argument.
-
-The [common multiplier argument](../results/intermediate/20261227-common-multiplier.md)
-(`proof sketch`) improves the interval count below to order
-$(\log N)^{3/2}/\log\log N$ for fixed word lengths, conditional
-on Anderson's Theorem 4. It also gives affine prediction errors
-simultaneously for all window lengths up to $N^\beta$ for any
-fixed $0<\beta<1$. The signed lag-two numerator remains open.
-
-**2026-12-27 update** (`proof sketch`). Write
-$F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}$. Using Darling's marked-scale
-bound, the [growing-length argument](../results/intermediate/20261227-pi-growing-rank.md)
-gives at least $k+1$ decimal words occurring $\gg_\epsilon F(N)/k$
-times each among starts from $\lceil N^{1-\epsilon/2}\rceil$ to $N-1$,
-uniformly for $1\le k\le(1-\epsilon)\log_{10}N$ and fixed $0<\epsilon<1$.
-A [polynomial lift](../results/intermediate/20261227-pi-affine.md)
-gives a separate exact affine prediction bound up to
-$c(\log N)^3/(\log\log N)^2$ digits. Both allow a three-pair model.
-
-The [quadratic separator](../results/intermediate/20261227-quadratic-lift.md)
-gives a concrete sufficient input for three recurrent digits. In a
-64-start window put $M_j=\operatorname{avg}_n e^{2\pi i j10^n\pi}$.
-Arbitrarily late windows with $|M_1|^2+|M_2|^2/2\le .3418$
-would suffice (LIFT64, `conjecture`). The finite audit of the tracked
-digits leaves this quantifier open.
+For the stronger three-digit goal, [LIFT64](../results/intermediate/20261227-quadratic-lift.md)
+(`conjecture`) asks for arbitrarily late 64-start windows with
+$\lvert M_1\rvert^2+\lvert M_2\rvert^2/2\le .3418$, where
+$M_j=\operatorname{avg}_n e^{2\pi i j10^n\pi}$. The finite audit
+leaves this quantifier open.
 
 The finite length-two baseline is visible in [Bellard's digits](https://bellard.org/pi/pi2700e9/pidigits.html): there are 99 distinct pairs through fractional digit 605, and `68` completes the list at digit 606. An independent exact Machin interval check gives the same prefix. This is finite evidence, not recurrence. Keep the open target at a single fixed length: recurrence at **every** length is equivalent to V1 (apply V1 to a word preceded by an arbitrarily long zero prefix).
 

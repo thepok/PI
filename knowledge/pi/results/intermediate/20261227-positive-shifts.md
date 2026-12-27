@@ -150,7 +150,7 @@ belong to $U$, and each signed image occurs as a limiting set for
 a suitable input.
 
 **Label** — `experiment` for the finite enumerations here and below.
-Run [`python workflows/experiments/pi_positive_shift_audit.py`](../../../workflows/experiments/pi_positive_shift_audit.py)
+Run [`python workflows/experiments/pi_positive_shift_audit.py`](../../../../workflows/experiments/pi_positive_shift_audit.py)
 from the repository root with NumPy. The two longest open gaps in $U$
 have length $1/22000$ and are
 $$
