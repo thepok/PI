@@ -943,6 +943,75 @@ endpoints altogether after its prefix, while missing 7.
 No new occurrence is inferred; no more guard-depth or timing
 variants are needed without a signed actual-$\pi$ input.
 
+2026-12-27, exact scope of the Bernoulli digit formula
+(`proof sketch`). [Plouffe (2022), pp. 1–2](https://arxiv.org/pdf/2201.12601)
+uses Bernoulli numbers and a finite Euler product to approximate $\pi$.
+The error being less than one radix unit does not by itself
+certify a digit: a boundary may lie between the two numbers.
+
+For positive even $m$, let $F$ be a fixed initial segment of the
+primes (possibly empty), $Q$ the next prime, and set
+$$
+a_m=\left(\frac{2m!}{2^m|B_m|}
+                 \prod_{p\in F}(1-p^{-m})^{-1}\right)^{1/m}.
+$$
+Euler's even-zeta formula gives $a_m=\pi D_m^{-1/m}$, with
+$D_m=\prod_{p\notin F}(1-p^{-m})^{-1}$. Its Dirichlet series
+has nonnegative terms supported on integers with no prime from $F$.
+So $Q^{-m}\le D_m-1\le Q^{-m}(1+Q/(m-1))$ by the integral test.
+The mean-value theorem gives
+$\pi-a_m\sim\pi Q^{-m}/m$.
+
+For each fixed integer radix $b\ge2$, let $L_m$ be the greatest
+fractional prefix length for which $\lfloor b^{L_m}a_m\rfloor
+=\lfloor b^{L_m}\pi\rfloor$ (defined for all sufficiently large $m$).
+Then
+$$
+\lim_{m\to\infty,\ 2\mid m} L_m/m=\log_b Q.
+$$
+Indeed, a common prefix needs $b^{L_m}(\pi-a_m)<1$, giving
+the upper bound $L_m\le m\log_b Q+\log_b m+O(1)$.
+For any $0<c<\log_b Q$, take $N=\lfloor cm\rfloor$ and
+$\eta>0$ with $(1+\eta)c<\log_b Q$. The smooth-denominator
+case of [Yu, Theorem 1.1](https://arxiv.org/html/2612.11441v1)
+gives $|\pi-p/b^N|>b^{-N(1+\eta)}$ for every integer $p$ and
+all large $N$. This exceeds $\pi-a_m$ eventually, so no
+$b^{-N}$ boundary lies between them and $L_m\ge N$.
+In particular the corrected decimal formula with
+$F=\{2,3,5,7\}$ certifies all first $m$ fractional decimal
+digits for all sufficiently large even $m$; stopping at 5
+does not suffice. The threshold is ineffective.
+
+For the uncorrected binary formula ($F=\varnothing$, $Q=b=2$),
+the asymptotic length ratio is 1, but equality at depth $m$
+need not hold. At $m=34$ the true scaled floor is 53972150818
+whereas the approximate floor is 53972150817, despite the
+error being less than $2^{-34}$. Here is an exact certificate
+using $B_{34}=2577687858367/6$ (also checked by the Bernoulli
+recurrence) and the first 50 places of
+[T173's certified cylinder](../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean).
+
+```python
+from math import factorial
+m, q = 34, 2**34
+num, den = 12*factorial(m), q*2577687858367
+P = 314159265358979323846264338327950288419716939937510
+D = 10**50
+h = P*q//D
+assert h == (P+1)*q//D == 53972150818
+assert (h-1)**m*den <= num*q**m < h**m*den
+assert num*(D*q)**m > den*((P+1)*q-D)**m
+```
+
+Thus even a proven exponentially good carrier needs a strict
+excess in the exponential rate for this general boundary argument;
+there is no all-depth guarantee at the critical rate. The
+argument proves a prefix-transfer result for actual $\pi$,
+not a new digit-distribution result or a local Lean theorem.
+It supplies neither a late occurrence nor a phase estimate
+on the Bernoulli numerator. No further carrier-depth sweeps
+without new target-oriented arithmetic input.
+
 2026-12-21, three low harmonics do not detect a prescribed digit
 (`proof sketch`). There is an irrational decimal $x$ omitting 7
 with $\Theta(\sqrt N)$ adjacent changes and all three sums
