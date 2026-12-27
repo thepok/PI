@@ -1939,6 +1939,14 @@ results:
     statement: The least simultaneous width score over irrational inputs is the base-100 Thue–Morse value divided by eleven. Equality forces a coded recurrent language. It implies full gain at every fixed positive lag under the interval rank input. A missing sign on a proportional pi window forces a tenfold escape in the other direction under one-term separation.
     does_not_show: A gain in one direction does not settle the missing sign in pi. Sharp controls retain the arithmetic estimates under their stated hypotheses.
     source: knowledge/pi/results/intermediate/20261227-width-extremizers.md
+  - id: PI-PRIMITIVE-CLASS
+    title: Several primitive numerators in one small residue class
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-primitive-class.md
+    statement: Using the published irrationality measure, pi admits an unbounded number of distinct primitive labels in one class for one common adjustable ternary denominator and a small cofactor on [N,8N). The one-term estimate gives the same on proportional subintervals of [N,2N).
+    does_not_show: This does not prescribe the denominator or supply the precision for square-root-length simultaneous shifts. The short window uses the cited extra input.
+    source: knowledge/pi/results/intermediate/20261227-primitive-class.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2266,5 +2274,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 19418
+  index_estimated_tokens: 19537
   generated_by: workflows/verification/build_knowledge.py

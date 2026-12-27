@@ -1152,6 +1152,7 @@ input required to reopen.
 | [Simultaneous coverage window](../results/intermediate/20261227-coverage-window.md) | Overlap estimates give the sharp logarithmic threshold for almost all multipliers to contain all words. | A sparse decimal witnesses sharpness and can miss the original target. The remaining step is control of the fixed exceptional multiplier. |
 | [Mixed windows](../results/intermediate/20261227-mixed-windows.md) | Propagation of the nearest rational packs many hits with disjoint projections. Common multipliers across scales and rounding to multiple bases allow prescribed subwindows under the uniform band hypothesis. | A short prescribed range of ternary exponents still leaves the multiplier in place. Seek repeated labels with matching residues or deeper accuracy. |
 | [Width extremizers](../results/intermediate/20261227-width-extremizers.md) | Both the exact simultaneous threshold and the tenfold opposite escape are sharp. Equality in the first gives full positive-lag gain under interval rank. | Sharp controls retain the separation inputs. To force a fourth pair one still needs the other signed test. |
+| [Primitive labels](../results/intermediate/20261227-primitive-class.md) | At radius $1/J$ one class contains $\gg\sqrt{B/J^3}$ primitive labels with the same small cofactor and adjustable ternary denominator. | To use the long-shift cancellation estimate, improve the precision or constrain the larger cofactor. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
