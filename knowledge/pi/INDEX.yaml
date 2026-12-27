@@ -1979,6 +1979,14 @@ results:
     statement: One primitive return at any of the nonexcluded orders, on unbounded levels, forces all three-point configurations up to translation and sharp entropy exponent 2/3. The finite borrow calculation excludes all five-digit alphabets. Under eventual word avoidance a bounded common ternary multiplier reaches any fixed open box.
     does_not_show: No such sequence of returns is established for pi. The bounded multiplier need not be one. The entropy conclusion allows missing words.
     source: knowledge/pi/results/intermediate/20261227-one-return-triple.md
+  - id: PI-SIGNED-LIFTS
+    title: Local entropy from simultaneous signed lift errors
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-signed-lifts.md
+    statement: Nonresonant ternary approximations to r independent linear combinations of d tails force entropy at least r/d on one short interval at each late successful level, in the fixed-block limit. This family strictly extends repeated residues. A four-start test passes on pi for levels 17 through 21.
+    does_not_show: The measurements do not establish arbitrarily late successes. The conditional approximation theorem for pi allows a common extra multiplier that can depend on the target.
+    source: knowledge/pi/results/intermediate/20261227-signed-lifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2306,5 +2314,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20037
+  index_estimated_tokens: 20167
   generated_by: workflows/verification/build_knowledge.py
