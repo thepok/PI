@@ -1739,6 +1739,22 @@ results:
     statement: For irrationality exponent two, the binary decimal mask on all rational affine images of height at most T has O(T^0.995) primitive hits. The full count divided by T converges to a finite sum over exact Cantor-set images.
     does_not_show: A nonzero limiting coefficient remains possible. The sweep only excludes exact images up to the tested height.
     source: knowledge/pi/results/intermediate/20261227-affine-diagonal.md
+  - id: PI-TRIADIC-TRANSLATES
+    title: Nine possible exceptions across all triadic translates
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-triadic-translates.md
+    statement: The triadic translates using only two recurrent digits form one consecutive string of ninths or the empty set. Under the cited input a sequence of marked translates with unbounded denominators would give six recurrent digits of pi.
+    does_not_show: The unbounded-denominator hypothesis is open. Zero can be the sole exception despite every nonzero translate passing.
+    source: knowledge/pi/results/intermediate/20261227-triadic-translates.md
+  - id: PI-FOUR-DILATIONS
+    title: Many four-shift hits for one of two dilations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-four-dilations.md
+    statement: Conditional on the band input and finite tests, on each sufficiently large scale at least one of d pi and 13 d pi gives many separated four-shift hits in a single six-digit gap, uniformly over a growing range of d.
+    does_not_show: The successful dilation and target can vary. This does not imply a fourth recurrent pair of pi.
+    source: knowledge/pi/results/intermediate/20261227-four-dilations.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2066,5 +2082,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 16432
+  index_estimated_tokens: 16649
   generated_by: workflows/verification/build_knowledge.py
