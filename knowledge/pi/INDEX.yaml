@@ -1859,6 +1859,14 @@ results:
     statement: Under the one-term estimate, each sufficiently late dyadic interval admits primitive returns of pi with a prescribed prime dividing the decimal order, for every prime in the stated range. The full denominator can have period at most the square root of the dyadic index.
     does_not_show: This gives a polynomial radius. The return lacks the particular ternary factor and short orbit cancellation required by the word criterion.
     source: knowledge/pi/results/intermediate/20261227-prescribed-order.md
+  - id: PI-FINITE-PREFIXES
+    title: Uniform affine prefix counts and an unconditional liminf
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-finite-prefixes.md
+    statement: For all real inputs at every precision the number of distinct binary prefixes of affine images through height H is O(H^0.994533). A least-height statistic converges at arbitrary growing precision. Counting all triples gives the exact-ray liminf for every irrational at 3.489 log10 T digits and a full limit for pi at 10.22 log10 T digits using a classical exponent bound.
+    does_not_show: One fixed ray can still contribute. At the shorter precision an all-scale zero test fails for pi already at T=8. Very well approximable inputs can have near-quadratic counts on other scales.
+    source: knowledge/pi/results/intermediate/20261227-finite-prefixes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2186,5 +2194,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18126
+  index_estimated_tokens: 18285
   generated_by: workflows/verification/build_knowledge.py

@@ -21,8 +21,11 @@ def binarywords(j):
         W=[10*w+d for w in W for d in (0,1)]
     return W
 
-def sweep(T,lo=LO,hi=HI):
-    j,n = len(str(T**2-1)),len(str(T**5-1))
+def sweep(T,lo=LO,hi=HI,*,precision=None):
+    j = len(str(T**2-1))
+    n = len(str(T**5-1)) if precision is None else precision
+    if n < j:
+        raise ValueError("precision must include the first-pass digits")
     J,M = 10**j,10**n
     W=binarywords(j)
     A,P=floors(T,J,lo,hi),floors(T,M,lo,hi)
