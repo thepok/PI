@@ -1995,6 +1995,14 @@ results:
     statement: An unbounded score counting affine copies of one set on a ternary grid forces all words and strictly extends repeated residues. For pi one of every three consecutive large levels supplies a growing set and at least order log log k consecutive powers of ten as directions.
     does_not_show: The fraction of directions supplied is too small to force a growing score. The stronger consequence for a moving multiple does not select pi itself.
     source: knowledge/pi/results/intermediate/20261227-rounded-directions.md
+  - id: PI-SIGNED-DIFFERENCE
+    title: One ternary difference forces both signed escapes and four digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-signed-difference.md
+    statement: A tail difference within 4 times 10^(-13) of 29/81 forces both signed width tests and four distinct digits in two ten-digit blocks, conditional on short finite checks. The tracked pi sample gives one pair at level 20 and two at 21. A single primitive return at depth ceiling(k^(2/5)) supplies many such hits at large scales.
+    does_not_show: Unbounded successes for pi remain open. The stronger density prediction is calibrated on the sample. Four digits and half entropy are separately sharp under the single-return premise.
+    source: knowledge/pi/results/intermediate/20261227-signed-difference.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2322,5 +2330,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20300
+  index_estimated_tokens: 20450
   generated_by: workflows/verification/build_knowledge.py
