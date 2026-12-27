@@ -47,6 +47,12 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+The [positive shift bound](../results/intermediate/20261227-positive-shifts.md)
+(`proof sketch`) gives every $k$-digit word using $9k$ summands.
+Even the two widest common nine-sum gaps are accessible with 37 shifts.
+The open step is to hit either of these gaps with nine shifts of π
+arbitrarily late.
+
 The [LAG27 test](../results/intermediate/20261227-lag-bounds.md)
 (`conjecture` for π) needs $.904599781D-|A|>.15$ on arbitrarily
 late 27-start windows. All 4,699,968 eligible windows pass in the
