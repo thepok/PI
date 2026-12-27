@@ -83,6 +83,11 @@ masks, averaged over a long interval of multipliers. Under Darling's
 input, three noncollinear pair labels have [occurrence sequences](../results/intermediate/20261227-occurrence-masks.md)
 whose windows of length proportional to the starting offset already
 span the full affine space in a proportional interval.
+The [dispersed mask bound](../results/intermediate/20261227-dispersed-masks.md)
+allows every width ratio below $1/179$, or below $1/3$ with just four
+dispersed pairs. For the [carry direction](../results/intermediate/20261227-carry-rank.md),
+eliminating the last possible integer gap at arbitrarily late scales
+would give three recurrent digits.
 At proportionally separated starts the
 [synchronized occurrence windows](../results/intermediate/20261227-joint-occurrences.md)
 have full joint affine rank for a spanning collection of word tuples.

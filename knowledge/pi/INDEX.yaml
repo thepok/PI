@@ -1579,6 +1579,22 @@ results:
     statement: Using the cited integer Subspace Theorem, the base-two growth exponent of the original hit count is at most 0.49546691. The isolated-digit variant J_n is eventually at most 1.305^n.
     does_not_show: The proposed linear threshold for four recurrent pairs on all positive integer multiples of π is open. The finite counts through level 36 do not imply this threshold.
     source: knowledge/pi/results/intermediate/20261227-sieve-rectangles.md
+  - id: PI-CARRY-RANK
+    title: Rank of all nine translates and the carry direction
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-carry-rank.md
+    statement: Under the interval rank input, below width ratio 1/3 at most one carry direction per translate has deficient rank. Below 1/17 simultaneous exceptions require gap one on all nine translates. A two-digit tail of gap g persists on exactly 10−g translates.
+    does_not_show: The test does not rule out a single exceptional direction in the original π digits. All directions pass only in the stated finite samples.
+    source: knowledge/pi/results/intermediate/20261227-carry-rank.md
+  - id: PI-DISPERSED-MASKS
+    title: Rank of the actual occurrence masks of dispersed words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-dispersed-masks.md
+    statement: Under the cited arithmetic input, dispersed words with full affine mask rank span real k-space at width ratio below 1/(2m−1), with m bounded by both the dispersed count minus k and 9 times 10^(k−1). In particular three noncollinear pairs pass below 1/179.
+    does_not_show: The passing words need not be prescribed. Four recurrent pairs remain open.
+    source: knowledge/pi/results/intermediate/20261227-dispersed-masks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1906,5 +1922,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 14218
+  index_estimated_tokens: 14452
   generated_by: workflows/verification/build_knowledge.py
