@@ -181,17 +181,81 @@ $8U$ digits beginning inside the band, which is impossible. The rule
 may include rounding or a nonlinear transformation, but it must stay
 fixed within that interval.
 
-Even the joint conclusion of large affine span and many escapes for
-each multiplier is compatible with only three recurrent decimal pairs.
-Use independent equiprobable blocks 11 and 12 and base 10. For each
-fixed $i$, nonzero $c$ and $U$, the probability of (1) is
-$O(10^{-6dU})$ with $d=\log 2/\log 100$, by covering the
-preimages with balls at the two scales $1/(c10^i)$ and
-$10^{-6U}/(c10^i)$. Indeed the law has ball masses comparable to
-$r^d$ on its support, so at most $O((c10^i)^d)$ of the smaller
-balls meet the support by packing. Sum over $P$ possible starts
-and $c\le10^{U/20}$. Since $6d>1/20$, the sum over dyadic
-$P$ and integral $\sqrt P\le U\le P$ converges. Our chosen
-$U=P/h$ eventually satisfies this restriction since $P\ge\sqrt X$.
-Borel–Cantelli gives the same conclusions on all these bands almost
-surely. The digit labels at which escape occurs remain uncontrolled.
+## An all-base control with no exceptional exponents
+
+**Label** — `proof sketch`. Even the uniform conclusion about exceptional
+exponents in Theorem 4 is compatible with exactly three recurrent
+decimal pairs. The control below has an empty exceptional set above
+a smaller cutoff. This comparison concerns the approximation bound
+alone. It does not impose the exponential identity used to prove it
+for $\pi$.
+
+Let $\mu$ be a compactly supported $s$-Ahlfors regular probability
+measure on the real line, $s>0$. Thus balls of radius $0<r\le1$
+centered on the support have mass comparable to $r^s$. Fix $C>2/s$.
+For $\mu$-almost every $x$, for all sufficiently large integers $i$,
+simultaneously for all integers $b\ge2$ and $1\le D\le b^i$,
+$$
+ D\|D b^i x\|>(bi)^{-C}. \tag{2}
+$$
+
+Fix $b,i$ and group the multipliers by $A\le D<2A$ with $A$ a power
+of two. A failure puts $x$ within $\delta=(bi)^{-C}/(A^2 b^i)$ of
+some $p/(D b^i)$. Distinct centers in one group differ by
+$$
+ \frac{|pD'-p'D|}{DD'b^i}\ge\frac1{4A^2b^i}.
+$$
+The common factor $b^i$ occurs only once in the denominator of this
+spacing bound. Select a support point in each distinct closed
+$\delta$-ball meeting the support. For large $i$ the balls of radius
+$r=1/(16A^2 b^i)$ around these points are disjoint, so there are
+$O(r^{-s})$ of them. Their concentric $2\delta$-balls cover all
+bad points on the support. The mass for the group is therefore
+$O((bi)^{-Cs})$. There are $O(i\log b)$ groups, and
+$\sum_{b\ge2}\sum_{i\ge1}i(\log b)(bi)^{-Cs}<\infty$.
+Borel–Cantelli proves (2).
+
+Consequently, for all large $i$ and every integer $h\ge1$,
+$$
+ i/h\ \ge\ \log_b D+C(1+\log_b i)
+ \quad\Longrightarrow\quad
+ \|D b^i x\|>b^{-i/h}.
+$$
+The hypothesis already implies $D\le b^i$. In Theorem 4's notation
+one may take $U_h=Lh\log h$ for fixed $L>2C/\log 2$ and all
+sufficiently large $h$. Indeed $i\ge U_h(1+\log_b D)$ implies
+$\log_b D\le i/(2h)$, and $C(1+\log_2 i)\le i/(2h)$ follows by
+checking at $i=Lh\log h$ and using monotonicity of
+$(1+\log_2 i)/i$ thereafter.
+
+The coefficient **one** of $\log_b D$ in the empty-set criterion is
+sharp with an additive $O(1+\log_b i)$ allowance. Fix $b,h$.
+For every real $x$ and every $i$, partition the circle into
+$Q=\lceil b^{i/h}\rceil$ equal arcs and place the $Q+1$ points
+$j b^i x$ for $0\le j\le Q$. Two share an arc, furnishing
+$1\le D\le Q$ with $\|D b^i x\|\le1/Q\le b^{-i/h}$.
+For any $0\le\lambda<1$, this $D$ satisfies
+$i/h\ge\lambda\log_b D+C(1+\log_b i)$ for all sufficiently large $i$.
+Here $D$ may vary with $i$. This sharpness argument makes no claim
+about how many exceptional exponents can share a fixed multiplier.
+
+For example, after any fixed prefix take independent fair decimal
+blocks $11$ and $12$. The dimension is $s=\log 2/\log 100$.
+Almost surely the recurrent pairs are exactly $11,12,21$.
+Relabeling the two digits allows any prescribed digit to be omitted.
+More generally, for a prescribed word $w$ of length $k+1\ge2$,
+choose a digit $a$ different from its first and last digits. Use
+independent blocks $u a^{k+1}$ with $u$ uniform over all length-$k$
+words. Every shorter word recurs almost surely. A copy of $w$ cannot
+fit in $u$, and crossing a separator would put $a$ at an endpoint.
+Thus $w$ is absent from the tail, or absent everywhere if the
+construction starts at the first fractional digit. Here
+$s=k/(2k+1)$. In both constructions level-$j$ cylinders on the
+aligned grid of block length $\ell$ have equal positive mass
+$10^{-j\ell s}$ when allowed. A ball of radius comparable to the
+grid spacing meets boundedly many cells and contains a full finer
+cell at its support center, giving the required regularity. Prefixing
+is an affine rescaling. By the
+[finite-prime packing argument](../negative/20261213-ridout-decimal-separator.md#packing-argument),
+the same points almost surely satisfy all the stated finite-prime
+inequalities as well.

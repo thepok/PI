@@ -47,6 +47,14 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+An [exact two-map test](../results/intermediate/20261227-quadratic-pairs.md)
+(`proof sketch`) separates the **number** of informative events
+from variation in their labels. The common multiplier bound gives many
+digit changes and many lag-two failures. What remains is to get
+two recurrent sums at changes or two recurrent intervening digits at
+lag-two failures. A positive determinant in either map arbitrarily
+late would suffice.
+
 Two sufficient tests (`proof sketch`) use the
 [sum of nine shifts](../results/intermediate/20261227-nine-sums.md)
 and [weighted phases between two shifts](../results/intermediate/20261227-lag-two.md).

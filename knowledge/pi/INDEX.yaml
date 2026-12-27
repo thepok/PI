@@ -1171,6 +1171,14 @@ results:
     statement: Conditional on the curve-period disjointness argument, words whose occurrence streams resist linear-complexity approximation affinely span the digit space, even after deleting an initial segment. This includes fixed arithmetic progressions of positions, any three offsets and sufficiently separated positions.
     does_not_show: Not-proved:prescribed words, a fourth recurrent decimal pair or V1. Independent blocks 11/12 pass all three tests.
     source: knowledge/pi/results/intermediate/20261227-occurrence-streams.md
+  - id: PI-QUADRATIC-PAIRS
+    title: Two quadratic maps characterize four recurrent decimal pairs
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-quadratic-pairs.md
+    statement: Two integer Gram determinants detect variation in sums at digit changes and middle digits at lag-two failures. For pi, the sum of squared differences in each map grows on late windows conditional on the common multiplier argument.
+    does_not_show: Not-proved:variation of either label arbitrarily late for pi, a fourth recurrent pair or V1.
+    source: knowledge/pi/results/intermediate/20261227-quadratic-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1498,5 +1506,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 7846
+  index_estimated_tokens: 7949
   generated_by: workflows/verification/build_knowledge.py
