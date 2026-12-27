@@ -703,3 +703,106 @@ Neither a suitable small $L^1$ bound for actual $\pi$, nor an
 arithmetic contradiction from the progression approximation,
 has been supplied. Do not retry with a different Fourier norm
 or longer scan absent a genuinely target-dependent estimate.
+
+
+## Positive lacunary interpolation with two missing endpoint runs (2026-12-27)
+
+Status: `proof sketch`. The new [positive Hermite interpolation theorem,
+§6](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf)
+admits sparse frequency nodes but requires room for arbitrarily long
+support intervals and allows a correction to the zero-frequency data.
+An interpolant for a smooth density is not an interpolant for the
+point mass at $\pi$: the latter's lacunary Fourier values have modulus
+one and do not decay. Here is a compact-support, positive,
+mass-normalized test of what even exact finite-order lacunary
+moment information would supply; it uses only finite Fourier masks,
+not the interpolation theorem as a black box.
+
+Fix integers $D,H\ge1$. There is a nonatomic probability measure
+$\mu$ with any prescribed finite $\pi$ prefix, satisfying all the
+finite-prime inequalities almost surely, such that neither CW0 nor
+CW9 holds anywhere on its support. Yet for every $1\le t\le D$,
+integers $|a_i|\le H$, and arbitrary starts $n_i$ beyond the prefix,
+$$
+ \int \exp\left(2\pi i x\sum_{i=1}^{t}a_i10^{n_i}\right)\,d\mu(x)
+ =\mathbf1_{\{\sum_i a_i10^{n_i}=0\}} .
+$$
+This is the Haar answer for every such joint Fourier moment, with
+no upper bound on the gaps between the starts. Almost surely the
+corresponding time averages also give the Haar answer. The measure
+depends on $D,H$; the claim is not cancellation of all harmonics
+on a single word-avoiding support.
+
+**Finite positive mask.** Take $B=10^\ell$ and let $S_\ell\subset
+\mathbb Z/B\mathbb Z$ consist of sums of at most $D+1$ terms
+$c10^r$ with $|c|\le DH$, $0\le r<\ell$. The set is symmetric,
+contains zero, and has size at most
+$(1+(2DH+1)\ell)^{D+1}$. For sufficiently large $\ell$ there is an
+$h$ coprime to 10 with $h,2h\notin S_\ell$: at most $3|S_\ell|$
+residues can be excluded by these two conditions (multiplication
+by 2 has fibers of size at most two), while $4B/10$ residues
+are coprime to 10. Assign probability to the base-$B$ digit
+$j=0,\ldots,B-1$ proportional to
+$$
+ \bigl(1-\cos(2\pi h j/B)\bigr)
+ \bigl(1-\cos(2\pi h(j-(B-1))/B)\bigr).
+$$
+The only zeros are $0,B-1$. The discrete Fourier transform of this
+nonnegative mask is supported on $0,\pm h,\pm2h$. After dividing
+by its positive total mass, it annihilates $S_\ell\setminus\{0\}$.
+
+Append independent blocks from this law after the fixed prefix.
+No aligned block is $0^\ell$ or $9^\ell$; any run of $2\ell-1$
+identical digits in the tail contains an aligned length-$\ell$
+block. Thus zero and nine runs are uniformly bounded, and even
+their unsigned long-run disjunction fails.
+
+**Exact sparse moments.** It suffices to start at the beginning
+of the block tail, after absorbing the fixed prefix into integer
+phases. Put $K=\sum_i a_i10^{n_i}\ne0$ and let $v$ be the greatest
+integer with $10^v\mid K$. The terms with $n_i<v$ sum to a multiple
+of $10^v$ because all other terms and $K$ are divisible by it.
+Their sum divided by $10^v$ has absolute value at most $DH$
+(and is zero if there are no such terms). Hence $K/10^v$ is
+a sum of at most $D+1$ terms of the indicated form with nonnegative
+powers, now without a degree bound.
+Write $v=q\ell+r$, $0\le r<\ell$. The first block with a possibly
+nonintegral phase is block $q+1$; its discrete Fourier frequency is
+$$
+  K/B^q=10^r(K/10^v)\pmod B .
+$$
+This is nonzero, since $10\nmid K/10^v$, and belongs to $S_\ell$
+by discarding powers at least $\ell$. Its expected phase is zero.
+Independence of later blocks proves the displayed equality for
+the whole expansion; the case $K=0$ is immediate. For time averages
+with fixed relative starts, the block shift is ergodic on each of
+the $\ell$ starting residues. Equivalently truncate the observable
+to finitely many blocks, use the strong law on disjoint windows,
+and then let the truncation length grow, by uniform continuity.
+Intersect the full-measure conclusions over the countable
+choices of lags and coefficients.
+
+The law has the same relative-ball bound as in the
+[packing argument above](#one-low-harmonic-can-vanish-under-the-same-ridout-bounds):
+the allowed digits lie in $[1,B-2]$, so the first differing
+block at depth $j$ separates values by at least
+$2B^{-j}/(B-1)$. Support-centered balls are bracketed by
+matching cylinders up to bounded depth slack. Descendant cylinder
+mass decays geometrically in additional depth, because the
+largest block probability is strictly less than one.
+The disjoint-ball argument therefore gives every finite-prime
+Ridout inequality almost surely, even after the fixed prefix;
+nonatomicity discards the algebraic points.
+
+The frequency mask and normalization step were checked for
+$(D,H,\ell)=(1,3,3),(2,2,4),(2,3,5),(3,1,5)$ and 21,264
+nonzero signed combinations with starts 0 through 11, using
+exact modular arithmetic. This is not a Lean theorem.
+It rules out finite-order bounded-harmonic moment information
+alone as a route to unbounded endpoint runs or V1, even if
+the moments at arbitrary gaps are known exactly. It does not
+test the target-specific *four-pair* criterion, nor establish
+any moment or recurrence in actual $\pi$. A viable use of
+the new interpolation tools needs an independent estimate
+on the point mass at $\pi$ or a target-dependent mass/support
+constraint, not just a stronger null-packet construction.
