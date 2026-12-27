@@ -1133,6 +1133,7 @@ input required to reopen.
 | [Triadic translates](../results/intermediate/20261227-triadic-translates.md) | Classify all exceptional translates including their digit labels. A large moving exceptional denominator forces more than $5^\ell$ frequent original words at fixed length under Anderson. | Nonzero translates alone may miss a singleton at zero. Rule out the aligned exceptional set for π or find a conflicting marked translate. |
 | [Four-shift dilations](../results/intermediate/20261227-four-dilations.md) | Many hits in one six-digit cell for one of two dilations. A sharp exception exponent on progressions under the band inequalities. | Force the original branch on unbounded scales. |
 | [Fixed-lag rank](../results/intermediate/20261227-rank-gap.md) and [word changes](../results/intermediate/20261227-rank-changes.md) | Full gain across proportional bands or constant excess with a fixed branching suffix. An exact boundary-change test and an integer-relation height obstruction distinguish the cases. | Sparse controls permit bounded excess, even with four recurrent pairs. Find nonproportional changes at unbounded boundary lengths for π. |
+| [Simultaneous distances](../results/intermediate/20261227-lag-distances.md) | Every pairwise distance from one growing set gives four ordered pairs and the convex Gram bound. The set size is sharp under the band inequalities. | Distances can all diverge. Force the fourth pair at one fixed lag, ideally one. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
