@@ -55,7 +55,11 @@ convex function of the digit difference gives a fourth independent
 column at many such lags. A [sparse decimal](../results/intermediate/20261227-distinct-differences.md)
 attains both the lag count and the squared-jump determinant orders
 with only one occurrence of `11` at each successful lag. We still need
-the fourth pair at **lag one**, arbitrarily late.
+the fourth pair at **lag one**, arbitrarily late. For the
+[squared-jump phase](../results/intermediate/20261227-jump-lags.md),
+many lags pass a simultaneous multiplier test, and every fixed
+proportional interval contains a lag giving an extra dimension for
+every strictly convex function of digit differences.
 
 After a cutoff, three recurrent pairs would leave just two digits,
 one of which is always isolated. The table collects sufficient tests

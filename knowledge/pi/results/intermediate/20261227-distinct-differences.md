@@ -22,8 +22,8 @@ expansion. Exactly 00, 01 and 10 recur. Nevertheless the number of
 lags through $N$ displaying all four pairs is $\asymp G(N)^2$,
 whether both endpoints are restricted to $[0,N)$ or allowed anywhere.
 Thus this many lags can arise entirely from pairs of isolated ones.
-The construction also matches the order of the exceptional interval
-count below for every fixed base. The base cutoff is explicit. No
+The construction satisfies the exceptional interval bound below for
+every fixed base, with a matching lower bound in decimal. The base cutoff is explicit. No
 estimate uniform over unrestricted bases or exponential identity is
 asserted for this example.
 
@@ -104,6 +104,13 @@ so $D\le b^{U/20}$. By (1) any such exception has
 $i<b^4$ or $\sqrt{\log i}/\log\log i<6h/B$. Either forces
 $\log i=O(h^2(\log h)^2)$, using eventual monotonicity in the
 second case. Cover this range by consecutive powers of $h$.
+
+The order is necessary for $b=10$ and $D=1$. Fix a small constant
+$c>0$. For $c h^2(\log h)^2\le j\le 2c h^2(\log h)^2$ we have
+$h'_j\le h/4$ if $c$ is small enough in terms of $C$. Starting at
+$i=2^j$ we see at least $V_j/3-1\ge i/h$ zeros before the marker,
+so all these $i$ are exceptional. Each interval $[a,ha)$ contains
+$O(\log h)$ powers of two. This requires $\gg h^2\log h$ intervals.
 
 ## Separation on a whole height range
 
