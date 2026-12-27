@@ -1907,6 +1907,14 @@ results:
     statement: A unimodular pair retains a prescribed ternary factor and at least the square root of an additional cofactor. For pi, the largest ternary power through 2k and a cofactor of order at most sqrt(k) allow error O(1/sqrt(k)) at least once in every three late scales by the classical measure bound. The cited one-term input gives every scale.
     does_not_show: The order restriction is on the cofactor. The accuracy falls short of the depth test, and simultaneous diversity in one class is not established.
     source: knowledge/pi/results/intermediate/20261227-ternary-order.md
+  - id: PI-NARROW-POWERS
+    title: Mixed powers in polynomially narrow multiplier intervals
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-narrow-powers.md
+    statement: Using the cited curve-period and linear forms inputs, one band of relative width H to the minus delta hits every arc of length C (log H)^(-1/4) for any fixed delta between zero and one. For pi there is a classical version on a wider window at a smaller positive delta.
+    does_not_show: The exponent of three varies. Signed near-integer returns for mixed powers still allow eight missing decimal digits.
+    source: knowledge/pi/results/intermediate/20261227-narrow-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2234,5 +2242,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18901
+  index_estimated_tokens: 19026
   generated_by: workflows/verification/build_knowledge.py

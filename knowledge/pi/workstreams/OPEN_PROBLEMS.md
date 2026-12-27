@@ -883,6 +883,13 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [narrow mixed-power bound](../results/intermediate/20261227-narrow-powers.md)
+reaches arcs of length $C(\log H)^{-1/4}$, with relative multiplier
+width $H^{-\delta}$ for every fixed $0<\delta<1$ under the cited
+inputs. Classical estimates still allow some $\delta>0$ with a
+wider window for π. This prescribes a sign with varying ternary
+exponent, with insufficient accuracy to remove that factor.
+
 The [ternary return](../results/intermediate/20261227-ternary-order.md)
 retains the full prescribed power of three and can impose an
 additional prime period. The radius $O(k^{-1/2})$ with cofactor
