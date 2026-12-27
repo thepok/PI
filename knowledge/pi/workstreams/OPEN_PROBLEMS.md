@@ -655,6 +655,12 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+For a test on the original digits, the [90 local quadratic
+observables](../results/intermediate/20261227-jump-phases.md#a-simultaneous-test-for-all-three-pair-tails)
+leave at most one possible affine rank failure below width ratio $1/3$.
+A [sparse fourth pair](../results/intermediate/20261227-fourth-rank.md)
+in the interior can force a gain of $k-1$ dimensions at once.
+
 **Sums of word positions** (`proof sketch`). For every length $k$,
 one can [select $k+1$ words simultaneously across bases](../results/intermediate/20261227-position-products.md)
 whose position sets have transcendental mixed products, even
