@@ -58,9 +58,10 @@ is unknown for $\pi$.
 **Moving lags** (`proof sketch`). Under the cited preprint input,
 [the four-pair count](../results/intermediate/20261227-many-lags.md)
 reaches $\gg_{\delta,\beta}(\log N)^3/(\log\log N)^2$ distinct
-lags in $[N^\delta,N^\beta]$ for every $0<\delta<\beta<1$. A strictly
-convex function of the digit difference gives a fourth independent
-column at many such lags. A [sparse decimal](../results/intermediate/20261227-distinct-differences.md)
+lags in $[N^\delta,N^\beta]$ for every $0<\delta<\beta<1$. At many such lags the
+[absolute jump, minimum and maximum](../results/intermediate/20261227-absolute-jumps.md)
+each give a fourth independent column, as does every strictly convex
+function of the digit difference. A [sparse decimal](../results/intermediate/20261227-distinct-differences.md)
 attains both the lag count and the squared-jump determinant orders
 with only one occurrence of `11` at each successful lag. The
 [same example](../results/intermediate/20261227-sparse-subspace.md)

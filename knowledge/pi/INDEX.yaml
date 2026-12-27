@@ -1411,6 +1411,14 @@ results:
     statement: Eleven shifts suffice to escape U for every sparse constant-digit input with diverging marker gaps. Ten suffice for coefficient one, while coefficient six can keep all ten-term sums in U even under the cited arithmetic controls. Includes an integer experiment.
     does_not_show: The open gap can depend on the cutoff. The upper bound concerns a special class, and the ten-term condition does not separate all three-pair tails.
     source: knowledge/pi/results/intermediate/20261227-sparse-shifts.md
+  - id: PI-ABSOLUTE-JUMPS
+    title: Absolute jumps and sorted digit pairs at many lags
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-absolute-jumps.md
+    statement: Under Anderson’s input, at ≫ G(N)^2 lags in every fixed polynomial range, the two digits together with any convex function of their difference having a positive second difference γ at zero give Gram determinant ≫ γ² N G(N)² with a constant column. This includes absolute jumps and yields the corresponding bounds for minimum and maximum.
+    does_not_show: The base is fixed. The successful lags can vary with N. No sign of a Fourier average at lag one is obtained.
+    source: knowledge/pi/results/intermediate/20261227-absolute-jumps.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1738,5 +1746,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 11388
+  index_estimated_tokens: 11529
   generated_by: workflows/verification/build_knowledge.py
