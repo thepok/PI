@@ -1555,6 +1555,22 @@ results:
     statement: Conditional on the integer experiment, an irrational admits a fixed eight-digit gap hit by nine shifts with arbitrary cutoff and spacing exactly when each translate by j/9 has at least four recurrent decimal pairs.
     does_not_show: The original number can have five recurrent pairs and still fail. No such escape has been shown for π.
     source: knowledge/pi/results/intermediate/20261227-nine-shifts.md
+  - id: PI-CONSTANT-GRID
+    title: Positive shifts to within a constant of twice the logarithm
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-constant-grid.md
+    statement: Under the cited separation input, in each large dyadic window sums of exactly 9k distinct mutually G-spaced decimal shifts of π hit every k-digit cylinder through twice log base ten of N minus a constant. For each fixed η > 0 a common pool of at most N^η starts suffices after adjusting the constant.
+    does_not_show: The individual digits of π do not follow from the sum result. A linear pool bound at this endpoint remains open.
+    source: knowledge/pi/results/intermediate/20261227-constant-grid.md
+  - id: PI-GRID-PAIRS
+    title: Positive shifts beyond twice the logarithm
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-grid-pairs.md
+    statement: Under separation for eight signed powers, for 2 < C < 4 and ρ > 18(1−1/C) a pool of O(k) starts suffices for every k-digit target through C log base ten of N, using ceil(ρk) shifts. A distinct pair-prefix premise gives a range with 9k shifts.
+    does_not_show: The pair-count premise is extra and remains unproved for π. This is coverage by sums of shifts only.
+    source: knowledge/pi/results/intermediate/20261227-grid-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1882,5 +1898,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 13852
+  index_estimated_tokens: 14111
   generated_by: workflows/verification/build_knowledge.py
