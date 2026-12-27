@@ -1330,6 +1330,13 @@ Theorems C and D are not an implication chain: C is target-side, whereas D is co
 
 ### P1$^{\prime}$. Sparse forced blocks in finite-type subshifts
 
+The [Fourier criterion](../results/intermediate/20261227-p1-extension.md)
+(`proof sketch`) covers arbitrary compatible sparse prescriptions
+with up to three forbidden decimal words of length at least two or eight
+of length at least three. In every base it also applies to entropy-neutral
+prescriptions for at most $c_b b^{m/2}$ forbidden words of lengths at
+least $m$, for sufficiently large $m$. General P1′ remains open.
+
 For $b\in\mathbb N$ with $b\ge2$, let $\mathrm{SFT}_b$ be the set of one-sided SFTs in $\mathcal D_b^{\mathbb N_+}$, and define
 $$
 \mathrm{FBD}(b)

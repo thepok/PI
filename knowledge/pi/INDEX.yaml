@@ -1235,6 +1235,14 @@ results:
     statement: Conditional on the exceptional-band estimates, one strict direction works in many disjoint blocks for all lags up to R=o(N). Both directions occur frequently for almost all such lags. Large exceptional sets share a common divisor.
     does_not_show: Not-proved:both signs for all growing lags, specified digit labels, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261227-strict-comparisons.md
+  - id: PI-P1-EXTENSION
+    title: Sparse forced digits in finite-type shifts with Fourier control
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-p1-extension.md
+    statement: A fourth moment and a shifted Fourier norm criterion give P1′ for three forbidden decimal words of length at least two, eight of length at least three, and other explicit families.
+    does_not_show: Not-proved:general P1′, full dimension at a single fixed BA constant or a specified digit of pi.
+    source: knowledge/pi/results/intermediate/20261227-p1-extension.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1562,5 +1570,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 8691
+  index_estimated_tokens: 8791
   generated_by: workflows/verification/build_knowledge.py
