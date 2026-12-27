@@ -1827,6 +1827,22 @@ results:
     statement: Unbounded effective rank forces four recurrent pairs. Linear effective rank supplies a lower count on every sufficiently long subinterval. Unbounded excess above k implies full adjacent gain for pi. An exact computation at k=524288 certifies rank at least 697785.
     does_not_show: Finite tests do not establish growth for pi. A fair two-digit source can meet even the strongest threshold and miss eight digits.
     source: knowledge/pi/results/intermediate/20261227-adjacent-moments.md
+  - id: PI-OPPOSITE-SHIFTS
+    title: Two opposite translates control the original digit counts
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-opposite-shifts.md
+    statement: Integer weights give sharp coefficients 7 and 9 in digit-count inequalities for x from the two histograms of x plus and minus 1/27. For pi they certify at least 15 positions outside any three digits among the first 8192.
+    does_not_show: It is unknown whether the histogram surplus for pi is unbounded.
+    source: knowledge/pi/results/intermediate/20261227-opposite-shifts.md
+  - id: PI-TRIADIC-COST
+    title: A single coset for translates with three recurrent digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-triadic-cost.md
+    statement: Subject to finite integer checks, for every irrational x all triadic translates with at most three recurrent digits lie in one coset of the subgroup of order 81. Linear finite-interval bounds hold away from specified small differences. The rare-defect version for pi also uses the cited band estimate.
+    does_not_show: The order of the containing subgroup is sharp. Membership of zero for pi remains open.
+    source: knowledge/pi/results/intermediate/20261227-triadic-cost.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2154,5 +2170,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17661
+  index_estimated_tokens: 17885
   generated_by: workflows/verification/build_knowledge.py
