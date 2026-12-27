@@ -1155,6 +1155,14 @@ results:
     statement: An arbitrarily late hit in (0.03148,0.03149) modulo one by sums of nine decimal shifts suffices for four recurrent pairs. No shorter open decimal cylinder works universally. Seventeen sums of the isolated-digit set miss 99, while eighteen fill the circle.
     does_not_show: Not-proved:arbitrarily late hits for pi, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261227-nine-sums.md
+  - id: PI-COMMON-MULTIPLIER
+    title: One exceptional multiplier for many possible period and rank failures
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-common-multiplier.md
+    statement: Conditional on Anderson Theorem 4, every fixed beta below 1 allows simultaneous full affine span through N^beta on at least a constant times (log N)^(3/2)/log log N disjoint late intervals. Each interval also forces a phase escape for each small multiplier. A separate range uses Darling alone.
+    does_not_show: Not-proved:prescribed words, cancellation for the intervening phase, four recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-common-multiplier.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1482,5 +1490,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 7619
+  index_estimated_tokens: 7736
   generated_by: workflows/verification/build_knowledge.py

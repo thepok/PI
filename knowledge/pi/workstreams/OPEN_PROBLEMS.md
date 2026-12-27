@@ -590,6 +590,13 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [common multiplier argument](../results/intermediate/20261227-common-multiplier.md)
+(`proof sketch`) improves the interval count below to order
+$(\log N)^{3/2}/\log\log N$ for fixed word lengths, conditional
+on Anderson's Theorem 4. It also gives affine prediction errors
+simultaneously for all window lengths up to $N^\beta$ for any
+fixed $0<\beta<1$. The signed lag-two numerator remains open.
+
 **2026-12-27 update** (`proof sketch`). Write
 $F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}$. Using Darling's marked-scale
 bound, the [growing-length argument](../results/intermediate/20261227-pi-growing-rank.md)
