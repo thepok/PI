@@ -1443,6 +1443,14 @@ results:
     statement: Conditional on the integer tests, the only irrationals missing every fixed gap of U at twelve shifts are signed sparse unit-marker decimals with diverging gaps, up to a terminating decimal and a multiple of one third. Even these inputs escape U at twelve terms when the gap can vary.
     does_not_show: This does not decide which case holds for π, or prove that nine shifts suffice for it.
     source: knowledge/pi/results/intermediate/20261227-twelve-shifts.md
+  - id: PI-MINIMAL-SUPPORTS
+    title: Minimal supports under a persistent ten-shift miss
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-minimal-supports.md
+    statement: If all late sufficiently separated ten-term sums lie in U, every ergodic invariant probability on the symbolic decimal orbit closure has minimal support. The lifted system has at most 10^9 points over almost every Kronecker phase in the topological support of its graph law.
+    does_not_show: An infinite minimal subsystem is not excluded. The hypothesis is not proved for π, and a ten-term escape alone would not force four recurrent pairs.
+    source: knowledge/pi/results/intermediate/20261227-minimal-supports.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1770,5 +1778,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 11981
+  index_estimated_tokens: 12109
   generated_by: workflows/verification/build_knowledge.py

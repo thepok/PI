@@ -264,4 +264,6 @@ One of the twenty choices rules out the common color, a contradiction.
 
 The conclusion excludes weakly mixing minimal components of more
 than one point. It does not show that every minimal component is
-periodic or that $X$ contains a periodic point.
+periodic or that $X$ contains a periodic point. A separate
+[return-time argument](20261227-minimal-supports.md) forces every
+ergodic invariant measure to have minimal support.
