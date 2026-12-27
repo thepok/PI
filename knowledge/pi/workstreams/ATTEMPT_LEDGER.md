@@ -1154,6 +1154,7 @@ input required to reopen.
 | [Width extremizers](../results/intermediate/20261227-width-extremizers.md) | Both the exact simultaneous threshold and the tenfold opposite escape are sharp. Equality in the first gives full positive-lag gain under interval rank. | Sharp controls retain the separation inputs. To force a fourth pair one still needs the other signed test. |
 | [Primitive labels](../results/intermediate/20261227-primitive-class.md) | At radius $1/J$ one class contains $\gg\sqrt{B/J^3}$ primitive labels with the same small cofactor and adjustable ternary denominator. | To use the long-shift cancellation estimate, improve the precision or constrain the larger cofactor. |
 | [Simultaneous tails](../results/intermediate/20261227-simultaneous-tails.md) | Joint translation of arbitrary $s$ points gives sharp entropy exponent $1-1/s$. One fixed configuration of $10^\ell$ points already forces the full level. | Nine points allow a missing digit. Prove a grid and a primitive extra difference at growing precision for π. |
+| [Full differences](../results/intermediate/20261227-difference-rigidity.md) | Equality at lower limit two forces alternating alphabets tiling by subtraction. A [finite enumeration](../results/intermediate/20261227-fifteen-pairs.md) raises the adjacent pair count to fifteen, sharply. | To apply either result to π prove full difference coverage, for example via the two-tail test. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
