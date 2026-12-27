@@ -1515,6 +1515,22 @@ results:
     statement: Conditional on the finite graph test, four recurrent pairs for an irrational are equivalent to arbitrarily late escapes from two explicit sets of ratios for sorted decimal tails. A stronger ordinary midpoint estimate at infinitely many scales would imply three recurrent digits for π.
     does_not_show: The midpoint bound passes only a finite sweep so far. Replacing absolute value by distance to an integer allows a three-pair tail.
     source: knowledge/pi/results/intermediate/20261227-tail-midpoint.md
+  - id: PI-FREQUENT-WORDS
+    title: Frequent words and fourth pairs at short lags
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-frequent-words.md
+    statement: Under the cited arithmetic input, the number of short lags with a frequent fourth pair bounds the number of frequent length-k words. If the total fourth-pair budget is small, many disjoint intervals contain all k+1 words formed by at most one isolated digit in a common background.
+    does_not_show: The sharp word-count bound permits a three-pair tail. The result neither fixes a successful lag nor forces abundance of words at a given length.
+    source: knowledge/pi/results/intermediate/20261227-frequent-words.md
+  - id: PI-LAGGED-RANK
+    title: Full Hankel rank at polynomial widths for lagged digit functions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-lagged-rank.md
+    statement: Under the cited arithmetic input, many moving lags give exact column rank at polynomial widths for the squared digit difference and for a nonzero linear perturbation. At smaller widths a common set of lags works for all positive real perturbation parameters and a second set for negative parameters.
+    does_not_show: The lags move with scale. No rank variation at lag one follows.
+    source: knowledge/pi/results/intermediate/20261227-lagged-rank.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1842,5 +1858,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 13213
+  index_estimated_tokens: 13464
   generated_by: workflows/verification/build_knowledge.py

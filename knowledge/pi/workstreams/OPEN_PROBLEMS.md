@@ -73,6 +73,10 @@ the fourth pair at **lag one**, arbitrarily late. For the
 many lags pass a simultaneous multiplier test, and every fixed
 proportional interval contains a lag giving an extra dimension for
 every strictly convex function of digit differences.
+At many moving lags the [squared difference](../results/intermediate/20261227-lagged-rank.md)
+even has full Hankel rank at polynomial widths. A separate
+[short-lag bound](../results/intermediate/20261227-frequent-words.md)
+relates counts of frequent words to counts of fourth pairs.
 For fixed adjacent pairs, [decimal carries](../results/intermediate/20261227-mask-translations.md)
 give a conditional translation acting on just two of the 100 pair
 masks, averaged over a long interval of multipliers. Under Darling's
