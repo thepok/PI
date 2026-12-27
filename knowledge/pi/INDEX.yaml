@@ -1755,6 +1755,22 @@ results:
     statement: Conditional on the band input and finite tests, on each sufficiently large scale at least one of d pi and 13 d pi gives many separated four-shift hits in a single six-digit gap, uniformly over a growing range of d.
     does_not_show: The successful dilation and target can vary. This does not imply a fourth recurrent pair of pi.
     source: knowledge/pi/results/intermediate/20261227-four-dilations.md
+  - id: PI-RANK-CHANGES
+    title: Two local changes and a rational-relation height test
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-rank-changes.md
+    statement: Two nonproportional changes of recurrent words at every boundary length characterize full quadratic gain at lag zero or one. Full gain forces large relation heights for one fixed lag in all sufficiently large integer bases.
+    does_not_show: The criteria are unproved for pi. No rational independence at the decimal base follows.
+    source: knowledge/pi/results/intermediate/20261227-rank-changes.md
+  - id: PI-RANK-GAP
+    title: A gap in rank growth at a fixed lag
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-rank-gap.md
+    statement: Under interval rank, either one fixed lag supplies full independent product columns on late proportional scale ranges or the rank excess stabilizes. In the latter case branching requires a single suffix and word growth is bounded by an explicit root depending on the lag range.
+    does_not_show: The bounded case occurs for sparse controls. The alternative for pi is unknown.
+    source: knowledge/pi/results/intermediate/20261227-rank-gap.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2082,5 +2098,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 16649
+  index_estimated_tokens: 16864
   generated_by: workflows/verification/build_knowledge.py
