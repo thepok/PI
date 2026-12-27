@@ -869,6 +869,11 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+Under the one-term estimate, a [prescribed prime divisor of the order](../results/intermediate/20261227-prescribed-order.md)
+can be retained after reduction with total period at most $\sqrt k$.
+The guaranteed accuracy is polynomial in $k$. The ternary factor
+and short-orbit distribution required below are missing.
+
 The [precision threshold](../results/intermediate/20261227-period-depth.md)
 for decimal orders up to $\sqrt k$ is sharp. An unbounded ratio
 of best decimal depth to $\sqrt k$ would give V1. Every fixed

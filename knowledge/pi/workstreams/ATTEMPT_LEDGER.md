@@ -1142,6 +1142,7 @@ input required to reopen.
 | [Two Gram moments](../results/intermediate/20261227-adjacent-moments.md) | An exact integer test bounds rank, edits and off-menu counts from two traces. A stationary chain separates the weak test from full adjacent gain. | A fair two-digit source passes even the strong test. Seek unbounded effective rank for π for the four-pair question only. |
 | [Opposite shifts](../results/intermediate/20261227-opposite-shifts.md) and [triadic differences](../results/intermediate/20261227-triadic-cost.md) | Carry weights give sharp histogram tests and a two-state cost computation restricts simultaneous three-digit exceptions to one coset. | Neither decides the original stream. Seek an unbounded histogram surplus or an exception outside the subgroup of order 81. |
 | [Adjacent widths](../results/intermediate/20261227-adjacent-width.md) | Arithmetic separation controls the timing and margin for a simultaneous escape from nine intervals. | Isolated markers show the sign problem. Seek the remaining signed escapes for π. |
+| [Prescribed order](../results/intermediate/20261227-prescribed-order.md) | Under the one-term estimate a two-sided return retains a chosen prime divisor of the period after reduction. | The order alone gives no control of a short numerator orbit. Seek a targeted factor and the deeper approximation required in the period test. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
