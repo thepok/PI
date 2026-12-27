@@ -70,6 +70,68 @@ level from 3 through 7. Here even its **maximum** over translations
 falls below that threshold. π passes both on this level. These data
 cannot distinguish the two proposed asymptotic bounds for π.
 
+## A finite adversarial control for the lift thresholds
+
+**Label** — `proof sketch`, with an exact finite integer count. The
+listed control avoids 99 by forbidding 9 at one parity. Neither
+threshold distinguishes *all* 99-avoiders at a fixed level. In fact
+one can construct a single irrational omitting 99 everywhere whose
+translation-uniform score exceeds the measured π score at every
+level 3 through 8 simultaneously. This is a deliberately fitted
+control, not a random benchmark and not a counterexample to the
+asymptotic lift implication.
+
+Keep the translated-grid notation. For each of these levels take
+$L=\lceil\log_{10}(100N)\rceil$. For $c=1,3$ and $0\le a<q$,
+use the padded $L$-digit word for the integer
+$$
+          \left\lfloor\frac{(4Ga+c)10^L}{4N}\right\rfloor.
+$$
+Keep only words not containing 99. Their exact counts are:
+
+| $k$ | $L$ | $c=1$ | $c=3$ | Guaranteed $S^-$ |
+|---:|---:|---:|---:|---:|
+| 3 | 5 | 27 | 26 | 22 |
+| 4 | 6 | 79 | 79 | 79 |
+| 5 | 7 | 231 | 230 | 230 |
+| 6 | 7 | 689 | 688 | 688 |
+| 7 | 9 | 2036 | 2035 | 2035 |
+| 8 | 9 | 6096 | 6091 | 6091 |
+
+At each level let $s$ be the minimum of the two counts and
+$\lfloor N/(2(L+1))\rfloor$. Place $s$ distinct retained words
+for each $c$ at disjoint starts in $[N,2N)$, with one separator zero
+after each. All six windows are disjoint, so these constraints
+are simultaneous. Fill the unassigned positions with zeros and
+append an irrational binary-digit tail beyond the final window
+(e.g. ones at square indices and zeros elsewhere). No 99 occurs,
+including across the word boundaries. At each assigned start,
+$Nx_i$ differs from $Ga+c/4$ by less than $N10^{-L}\le1/100$,
+regardless of the remaining digits. For any translation $\theta$,
+one of $1/4,3/4$ has circular distance at least $1/4$ from $\theta$.
+For that choice of $c$ all $s$ corresponding values have the
+same residue modulo $G$ after flooring $Nx_i-\theta$ and
+reducing modulo $N$, with distinct labels modulo $q$. Thus
+$S^-\ge s$. This verifies the table without a long digit sweep.
+
+The integer count can be reproduced directly:
+
+```python
+for k in range(3,9):
+    q,G = 3**k,10**((k+2)//3)
+    N = q*G
+    L = len(str(100*N-1))
+    counts = [sum("99" not in str((4*G*a+c)*10**L//(4*N)).zfill(L)
+                  for a in range(q)) for c in (1,3)]
+    print(k,L,*counts,min(*counts,N//(2*(L+1))))
+```
+
+This does not contradict the recorded deterministic comparison or
+the proof that one fixed word-avoider cannot keep a constant
+fraction of the lifts on unbounded levels. It isolates the role
+of the finite control construction and the indispensable
+unbounded-level quantifier.
+
 ## Reproduction
 
 Use Python 3.10+, NumPy and gmpy2. Run from the repository root,
