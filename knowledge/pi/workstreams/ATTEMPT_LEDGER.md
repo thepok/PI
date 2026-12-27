@@ -1121,6 +1121,7 @@ input required to reopen.
 | [Short-lag positions](../results/intermediate/20261227-lag-positions.md) and [stability](../results/intermediate/20261227-lag-stability.md) | The possible locations of one digit in frequent words are constrained by fourth-pair counts. Near equality forces long progressions of qualifying lags. | No fixed step is supplied for π. Establish a high enough word count relative to the lag count. |
 | [Signed midpoint depth](../results/intermediate/20261227-signed-depth.md) | The sharp universal lower bound $101/4591$ exceeds $1/90$. Under the cited input it transfers with small losses to every proportional π window in some direction. | Three recurrent pairs allow one deep direction. Obtain depth above $1/90$ in both orientations arbitrarily late. |
 | [Dilated residues](../results/intermediate/20261227-dilated-residues.md) | Determinant spacing saves a power in the mean over dilations with carry constraints. A bad digit tail would produce hits in a positive proportion. | The mean may still grow. Exclude a positive fraction of nonempty dilations, including the proportional multipliers on a single ray. |
+| [Two digits per potential](../results/intermediate/20261227-sieve-blocks.md) | Distinct differences of $0,1,10$ modulo 25 permit a small weighted entropy certificate. The resulting isolated-digit bound is $1.297^n$. | The arithmetic argument still allows the whole linear family from a three-pair tail. Test those multipliers directly. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

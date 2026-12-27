@@ -1651,6 +1651,14 @@ results:
     statement: For the unrestricted two-letter sieve with dilations and their carries, the mean count for π is at most K^(0.416601) eventually under the cited arithmetic input. A tail using only two digits forces a positive fraction of nonempty dilations.
     does_not_show: The estimate permits a positive fraction and gives no improvement at the prescribed dilation one.
     source: knowledge/pi/results/intermediate/20261227-dilated-residues.md
+  - id: PI-SIEVE-BLOCKS
+    title: Two base-five digits at a time in the isolated-digit sieve
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-sieve-blocks.md
+    statement: Under the integer Subspace Theorem and the finite integer certificates, using pairs of digits of the graph potentials bounds J_n(π) by 1.297^n eventually.
+    does_not_show: The bound leaves open the linear threshold needed in the proposed sufficient condition for four recurrent pairs.
+    source: knowledge/pi/results/intermediate/20261227-sieve-blocks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1978,5 +1986,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 15212
+  index_estimated_tokens: 15303
   generated_by: workflows/verification/build_knowledge.py
