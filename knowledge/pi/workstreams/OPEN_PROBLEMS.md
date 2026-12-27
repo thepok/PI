@@ -607,6 +607,14 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+**Sums of word positions** (`proof sketch`). For every length $k$,
+one can [select $k+1$ words simultaneously across bases](../results/intermediate/20261227-position-products.md)
+whose position sets have transcendental mixed products, even
+with finite edits. This uses only transcendence of $\pi$. Under
+[Goel v2](../results/intermediate/20261227-modular-digits.md)
+one can also exclude quadratic lattice formulas for many position
+counts. Neither statement specifies a decimal word.
+
 The following bounds have label `proof sketch`. The linked arguments
 state the precise preprint inputs and their scope. No row proves
 recurrence of any one specified digit of π.
