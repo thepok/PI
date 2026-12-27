@@ -90,6 +90,7 @@ large scales.
 
 | Test | Missing input for π | What the check distinguishes |
 |---|---|---|
+| [Common suffixes](../results/intermediate/20261227-pair-forest.md) | $t_i\ge2$ arbitrarily late. Two different predecessor edges at the logarithmic depth suffice. | The graph rank is 90 for every $640000\le i\le3400000$ on the tracked digits and only one for the three-pair control. |
 | [Local quadratic rank](../results/intermediate/20261227-polynomial-features.md) | $R_k\ge k+2$ on starts $[k,5k)$ | One extra column from squares or neighbor products suffices. The unrestricted quadratic lift can get $k-o(k)$ extra dimensions from distant products. |
 | [Two quadratic maps](../results/intermediate/20261227-quadratic-pairs.md) | A positive Gram determinant in either map | Two different sums at digit changes or two different middle digits at lag-two failures. Event counts alone allow three pairs. |
 | [Fourier effective rank](../results/intermediate/20261227-fourier-tensor.md) | $R_N\ge F_{L+3}$ for $N=10^L$, with $F_j$ Fibonacci | Exceeds the three-pair bound. The stronger $R_N=10^{L-o(L)}$ on a subsequence would imply V1. |
