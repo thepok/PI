@@ -47,6 +47,14 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+In the [polynomial feature test](../results/intermediate/20261227-polynomial-features.md)
+(`proof sketch`), the degree-two lift of $2k$ windows of length $k$
+supplies $k-o(k)$ extra dimensions. One extra dimension from **squares
+or adjacent products** on starts $[k,5k)$ for arbitrarily large $k$
+would resolve this problem. The [digit-code estimates](../results/intermediate/20261227-digit-codes.md)
+bound the multiplicities of related observations but do not specify
+which quadratic columns are independent.
+
 In the [Fourier tensor test](../results/intermediate/20261227-fourier-tensor.md)
 (`proof sketch`), attaining effective rank $F_{L+3}$ on $10^L$
 starts at arbitrarily large scales would give four pairs. Here $F_j$

@@ -1211,6 +1211,22 @@ results:
     statement: Under the cited integer subspace theorem, for every fixed set of digit offsets, tuples whose indicator streams resist low-complexity approximation affinely span the digit space. Even a logarithmic number of disjoint error intervals of sublinear local length is insufficient.
     does_not_show: Not-proved:unweighted transcendence for each selected tuple at arbitrary offsets, specified digit recurrence, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261227-weighted-streams.md
+  - id: PI-DIGIT-CODES
+    title: Separation and edit distance of finite-alphabet observations of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-digit-codes.md
+    statement: Distinct signed-difference blocks separate even across linearly growing lags. Finite-lift channels resist low-complexity comparisons under edits. General position of fixed sets of digit windows sharpens multiplicity bounds, including for equality bits on a two-digit tail.
+    does_not_show: Not-proved:repeated descent words sufficiently early, specified digit recurrence, a fourth pair or V1.
+    source: knowledge/pi/results/intermediate/20261227-digit-codes.md
+  - id: PI-POLYNOMIAL-FEATURES
+    title: Polynomial classification of digit windows and the missing local quadratic dimension
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-polynomial-features.md
+    statement: For fixed d, degree-d polynomial features on dk consecutive pi windows of length k have rank at least dk-o(k) at starts O(k). Restricted to squares and adjacent products, an extra dimension beyond the affine rank arbitrarily late would give a fourth recurrent pair.
+    does_not_show: Not-proved:the extra local dimension for arbitrarily large windows, four recurrent pairs, specified words or V1.
+    source: knowledge/pi/results/intermediate/20261227-polynomial-features.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1538,5 +1554,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 8369
+  index_estimated_tokens: 8588
   generated_by: workflows/verification/build_knowledge.py
