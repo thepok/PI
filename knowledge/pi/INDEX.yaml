@@ -1203,6 +1203,14 @@ results:
     statement: Bounded linear combinations of shifted blocks separate unless the integer multiplier vanishes. Weighted boxes give near-spacing coverage. The full repeated-coefficient estimates admit even a square-position control whose bounded signed sums miss 1/3.
     does_not_show: Not-proved:prescribed individual vectors, signed-sum hits for pi, a fourth pair or V1.
     source: knowledge/pi/results/intermediate/20261227-shifted-blocks.md
+  - id: PI-WEIGHTED-STREAMS
+    title: Arbitrary fixed offsets by differentiation of digit occurrence series
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-weighted-streams.md
+    statement: Under the cited integer subspace theorem, for every fixed set of digit offsets, tuples whose indicator streams resist low-complexity approximation affinely span the digit space. Even a logarithmic number of disjoint error intervals of sublinear local length is insufficient.
+    does_not_show: Not-proved:unweighted transcendence for each selected tuple at arbitrary offsets, specified digit recurrence, four recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-weighted-streams.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1530,5 +1538,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 8257
+  index_estimated_tokens: 8369
   generated_by: workflows/verification/build_knowledge.py

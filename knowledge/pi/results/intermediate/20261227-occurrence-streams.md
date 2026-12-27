@@ -225,11 +225,15 @@ fixed choices of $S$:
 
 * an arithmetic progression of any finite length and positive step,
 * any three offsets,
+* four positions of the form $a,a+h,a+l,a+h+l$ with $0<h<l$,
 * $k\ge2$ offsets of minimum gap $g$ with
   $b^g>(k-1)!(b-1)^{k-1}$.
 
 The quantifiers on scales and constants remain the same for each fixed
 $S$. No claim of uniformity as the offsets vary with the scale is made.
+The [weighted argument](20261227-weighted-streams.md) extends the
+two quantitative claims to every fixed set of offsets. There the
+fixed transcendence claim can require a derivative.
 
 Use the same quotient $\mathbb R/U$ and let $H_S$ be the words with
 $Z_{S,w}=[X_{S,w}]\ne0$. It suffices to prove full affine span of $H_S$.
@@ -279,6 +283,29 @@ $$
  b^2\le b^{s-r}|c_3|\le(b-1)^2(1+b^{-r})<b^2 .
 $$
 The remaining triple is a progression.
+
+**Parallelograms.** The ordinary nonzero classes also span affinely
+for $S=(0,h,k,h+k)$ with $0<h<k$. Suppose a hyperplane through $H_S$
+has coefficients $a,c,d,e$ in that order, all nonzero by the triple
+result. View each supported word as an edge from its first pair to
+its last pair. The two marginals are $Z_u$ and $b^k Z_u$.
+If either pair's linear form were injective on the digit square, every
+vertex on the opposite side would have degree at most one. Every
+incident vertex there would then have nonzero marginal, so the number
+of edges would equal the number of nonzero pair classes. Each such
+class on the other side needs an edge too, forcing a permutation and
+the impossible multiplier $b^{kr}$ around a cycle of length $r$.
+Thus each pair form has a collision and each coefficient is at most
+$B=b-1$ times its partner in modulus. Repeat with pairs at offsets
+$(0,k)$ and $(h,h+k)$. It follows that $|c|,|d|\le B|e|$ and
+$|a|\le B^2|e|$. The normal relation $a+cb^h+db^k+eb^{h+k}=0$
+now gives, for $k\ge3$,
+$$
+ 1\le B(b^{-h}+b^{-k})+B^2b^{-h-k}
+ \le 1-\frac{b^3-(b-1)(2b-1)}{b^4}<1,
+$$
+since $(b-1)(2b-1)<2b^2\le b^3$. For $b=2,h=1,k=3$ the bound is
+$11/16$. The only remaining case is a progression.
 
 ### Scope of the decimal control
 

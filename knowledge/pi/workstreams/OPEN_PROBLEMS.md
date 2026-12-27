@@ -604,6 +604,12 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [weighted extension](../results/intermediate/20261227-weighted-streams.md)
+(`proof sketch`) permits arbitrary fixed offsets in the tuple and
+even short intervals of errors. Its extra ingredient is disjointness
+for polynomially weighted series, with a proof based on the integer
+curve-period Subspace Theorem.
+
 The [occurrence stream argument](../results/intermediate/20261227-occurrence-streams.md)
 (`proof sketch`) examines *where* each word appears. For fixed $k$,
 words whose occurrence streams require more than $A\log(M/u)$ changes
