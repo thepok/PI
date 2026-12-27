@@ -1063,6 +1063,16 @@ For this one-word avoidance shift, $C_w\cap I(P)\ne\varnothing$ is equivalent to
 
 The all-label packets occupy zero-density digit intervals, which preserves entropy but not a uniform Diophantine constant. The missing step is, for example, either a fixed-Markov-constant extension theorem—given $s<d_w$, choose $\kappa(s)>0$ before branching and retain dimension at least $s$—or a sparse-blackout theorem for Schmidt or potential games. Constants tending to zero along every branch do not establish bad approximability.
 
+**2026-12-27 update** (`proof sketch`). The [all-lengths argument](../results/intermediate/20261227-p1-all-lengths.md)
+proposes P1-FD-loc for **every** nonempty forbidden decimal word,
+including one omitted digit. It uses a mean square over continued-fraction
+cylinders at frequencies up to $R^{.165}$ and telescopes decimal
+conditional densities. The key estimates to audit are (3), (6) and (7).
+This would also give FD, PD and NE, and the one-word decimal case of
+P1′ with arbitrary compatible sparse prescriptions. The historical
+partial ranges below remain for comparison. The open labels are retained
+pending verification. This is a separator result, with no hit for π.
+
 **2026-09-05 partial update (`proof sketch`, not Lean):**
 [P1PRIME-FULL-SHIFT](../results/intermediate/20260905-sparse-forcing-full-shift.md)
 gives the full-shift sparse-forcing statement with one positive constant

@@ -1099,6 +1099,14 @@ results:
     statement: Recurrent complexity of π increases by at least one per length; recurrence of two distinct doubles implies at least k+2 recurrent length-k words for k≥2.
     does_not_show: Not-proved:two-distinct-recurrent-doubles;four-recurrent-pairs;V1.
     source: TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean
+  - id: P1-ALL-LENGTHS
+    title: Sparse forcing for one forbidden decimal word of arbitrary length
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-p1-all-lengths.md
+    statement: Proposed proof of P1-FD-loc for all lengths via a local second moment over continued-fraction cylinders. For each fixed density-zero position set and s below the avoidance dimension, one positive BA constant works across compatible assignments.
+    does_not_show: Not-proved:general P1 prime, full dimension at a single constant, or digit recurrence for pi. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261227-p1-all-lengths.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1426,5 +1434,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 6994
+  index_estimated_tokens: 7102
   generated_by: workflows/verification/build_knowledge.py
