@@ -612,6 +612,12 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [strict comparison result](../results/intermediate/20261227-strict-comparisons.md)
+(`proof sketch`) covers arbitrary sublinear lag ranges. In many
+disjoint late blocks a single direction works for all those lags.
+Both strict directions occur often at almost every lag. The comparison
+does not identify the two digits.
+
 The [weighted extension](../results/intermediate/20261227-weighted-streams.md)
 (`proof sketch`) permits arbitrary fixed offsets in the tuple and
 even short intervals of errors. Its extra ingredient is disjointness

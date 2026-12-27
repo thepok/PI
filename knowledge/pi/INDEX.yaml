@@ -1227,6 +1227,14 @@ results:
     statement: For fixed d, degree-d polynomial features on dk consecutive pi windows of length k have rank at least dk-o(k) at starts O(k). Restricted to squares and adjacent products, an extra dimension beyond the affine rank arbitrarily late would give a fourth recurrent pair.
     does_not_show: Not-proved:the extra local dimension for arbitrarily large windows, four recurrent pairs, specified words or V1.
     source: knowledge/pi/results/intermediate/20261227-polynomial-features.md
+  - id: PI-STRICT-COMPARISONS
+    title: Strict digit comparisons for arbitrary sublinear lag ranges in pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-strict-comparisons.md
+    statement: Conditional on the exceptional-band estimates, one strict direction works in many disjoint blocks for all lags up to R=o(N). Both directions occur frequently for almost all such lags. Large exceptional sets share a common divisor.
+    does_not_show: Not-proved:both signs for all growing lags, specified digit labels, four recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-strict-comparisons.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1554,5 +1562,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 8588
+  index_estimated_tokens: 8691
   generated_by: workflows/verification/build_knowledge.py

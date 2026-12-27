@@ -20,7 +20,8 @@ $$
 $$
 Write $p_v(n)$ for the number of distinct length-$n$ factors of $v$.
 Let $D_v(C,M)$ denote the least Hamming distance from $v[0,M)$ to
-a length-$M$ word over the digits of the given base having at most\n$Cj$ factors of length $j$
+a length-$M$ word over the digits of the given base having at most
+$Cj$ factors of length $j$
 for every $1\le j\le M$.
 
 * For every $C\ge1$ some integer $L$ works for all sufficiently large
