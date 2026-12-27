@@ -1467,6 +1467,22 @@ results:
     statement: Under the cited arithmetic input each forest edge gives an independent direction in the joint distribution of multiplied pair masks. Rank two arbitrarily late would force four recurrent pairs. The graph has rank 90 throughout the finite test range on the tracked π digits.
     does_not_show: The rank-two condition remains conjectural asymptotically. The distribution is over multipliers and does not imply a prescribed pair recurs.
     source: knowledge/pi/results/intermediate/20261227-pair-forest.md
+  - id: PI-JOINT-OCCURRENCES
+    title: Synchronized occurrence windows at separated starts in π
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-joint-occurrences.md
+    statement: Under the cited arithmetic input, at each fixed number of proportionally separated starts, word tuples with joint phase separation and full affine rank of synchronized occurrence windows span the full tensor space of augmented word vectors. For adjacent pairs, predecessor and follower choices can be made successively.
+    does_not_show: The words are selected and can depend on the starts. The rank holds on the unmultiplied digits but still permits a three-pair tail.
+    source: knowledge/pi/results/intermediate/20261227-joint-occurrences.md
+  - id: PI-SIMULTANEOUS-MASKS
+    title: Simultaneous targets on linearly many selected long-word masks
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-simultaneous-masks.md
+    statement: Under the cited arithmetic input, one multiplier can realize all prescribed prefixes jointly on linearly many first-occurrence masks and the shifted π phase with exponentially small relative count error, when the total target length and the last mask offset are each below the multiplier exponent by a fixed margin.
+    does_not_show: The masks come from long actual words chosen by position. This does not prescribe words in π or force the multiplier to equal one.
+    source: knowledge/pi/results/intermediate/20261227-simultaneous-masks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1794,5 +1810,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 12370
+  index_estimated_tokens: 12635
   generated_by: workflows/verification/build_knowledge.py

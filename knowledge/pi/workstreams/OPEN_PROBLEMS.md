@@ -79,7 +79,13 @@ masks, averaged over a long interval of multipliers. Under Darling's
 input, three noncollinear pair labels have [occurrence sequences](../results/intermediate/20261227-occurrence-masks.md)
 whose windows of length proportional to the starting offset already
 span the full affine space in a proportional interval.
-Both properties still allow an isolated digit on a two-digit tail.
+At proportionally separated starts the
+[synchronized occurrence windows](../results/intermediate/20261227-joint-occurrences.md)
+have full joint affine rank for a spanning collection of word tuples.
+One multiplier can also hit
+[simultaneous targets](../results/intermediate/20261227-simultaneous-masks.md)
+on linearly many selected long-word masks and the shifted π phase.
+All these properties still allow an isolated digit on a two-digit tail.
 
 After a cutoff, three recurrent pairs would leave just two digits,
 one of which is always isolated. The table collects sufficient tests
