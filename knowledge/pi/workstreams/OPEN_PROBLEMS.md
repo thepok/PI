@@ -854,6 +854,12 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [timed primitive-return tests](../results/intermediate/20261227-primitive-return.md)
+would give V1 from infinitely many successes at multiplier one.
+An elementary variant uses the full period modulo a power of three
+of size comparable to $\log N$. Both tests pass levels 4–21 on
+the tracked digits. Neither has a proof of infinitely many returns.
+
 [Consecutive integer multipliers](../results/intermediate/20261227-multiplier-sampling.md)
 give simultaneous word frequencies for most members of each large
 interval (`proof sketch`). The [shifted-block estimates](../results/intermediate/20261227-shifted-blocks.md)

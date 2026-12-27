@@ -1683,6 +1683,14 @@ results:
     statement: Conditional on the finite integer tests, an irrational has at least four recurrent decimal pairs exactly when one fixed six-digit cell disjoint from the three-pair sumset admits arbitrarily late and separated four-shift sums. Both the shift count and cell depth are sharp for these tests.
     does_not_show: The cell depends on the input. No arbitrarily late escape is established for π.
     source: knowledge/pi/results/intermediate/20261227-four-shifts.md
+  - id: PI-PRIMITIVE-RETURN
+    title: Timed primitive approximations with ternary denominators
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-primitive-return.md
+    statement: Either timed primitive-return conjecture on infinitely many scales suffices for V1. For the shorter full-period denominator each success forces every word through length log base ten of k minus a constant. Under the separation input a common start works somewhere in every interval of ceil(24N/k) multipliers of π.
+    does_not_show: The step selecting multiplier one is open. Successes on the tracked digits are finite and even normality need not imply these timed tests.
+    source: knowledge/pi/results/intermediate/20261227-primitive-return.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2010,5 +2018,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 15670
+  index_estimated_tokens: 15799
   generated_by: workflows/verification/build_knowledge.py
