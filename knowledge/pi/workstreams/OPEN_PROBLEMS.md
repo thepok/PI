@@ -47,6 +47,13 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+**2026-12-27** (`proof sketch`). The [three-point test](../results/intermediate/20261227-triad.md)
+uses three successive decimal shifts on the unit circle. A product
+of squared chord lengths above 2.74 forces three distinct digits
+in the corresponding four places. The note also gives separate
+parity tests that suffice for four recurrent pairs. No arbitrarily
+late hits for π are established.
+
 **New reduction (`proof sketch`).** For every cutoff, it suffices to find
 a later occurrence in 9π of a triple of the form `0d9` or `9d0` with
 `d` between 1 and 8. The triple can vary with the cutoff.
