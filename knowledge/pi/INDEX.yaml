@@ -2011,6 +2011,14 @@ results:
     statement: At logarithmic depth the universal threshold for infinitely many lift counts forcing all words is log(count)/log(q) tending to one. It holds uniformly over translated grids. Almost every input has occupancy fraction tending to 1−exp(−1) in the stated scaling. The pi tests pass through q=2187.
     does_not_show: The asymptotic predictions for pi remain open. A control omitting 99 passes the basic test on the whole finite sample. The stronger finite threshold was calibrated after the sweep.
     source: knowledge/pi/results/intermediate/20261227-translated-grids.md
+  - id: PI-RELATIVE-GAP
+    title: Relative pair errors at many ternary scales
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-relative-gap.md
+    statement: Positive upper density of exponents with two late tails differing by 3^(-a) up to vanishing relative error gives full circle differences. For relative error eta/a a sharp exponent-one threshold holds on convergent bands, and the natural sampling window is critical for independent uniform digits. At eta=1 pi passes 18 of 21 measured levels.
+    does_not_show: No such density estimate is proved for pi. Sharp controls retain strong approximation bounds while missing part of the difference circle. Even full differences do not force all words.
+    source: knowledge/pi/results/intermediate/20261227-relative-gap.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2338,5 +2346,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20584
+  index_estimated_tokens: 20730
   generated_by: workflows/verification/build_knowledge.py
