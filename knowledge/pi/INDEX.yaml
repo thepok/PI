@@ -1947,6 +1947,14 @@ results:
     statement: Using the published irrationality measure, pi admits an unbounded number of distinct primitive labels in one class for one common adjustable ternary denominator and a small cofactor on [N,8N). The one-term estimate gives the same on proportional subintervals of [N,2N).
     does_not_show: This does not prescribe the denominator or supply the precision for square-root-length simultaneous shifts. The short window uses the cited extra input.
     source: knowledge/pi/results/intermediate/20261227-primitive-class.md
+  - id: PI-SIMULTANEOUS-TAILS
+    title: Ten simultaneous tails and the sharp threshold for all digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-simultaneous-tails.md
+    statement: Translates of every s-point configuration among the limiting decimal tails force recurrent word entropy at least 1−1/s, sharply. For s at least ten to the word length every word of that length recurs. Ten is optimal for single digits. A grid plus one moving coordinate suffices and the finite pi test passes at levels 14 through 21.
+    does_not_show: The grid conjecture is open for pi. The optimal number of points for longer words is not established.
+    source: knowledge/pi/results/intermediate/20261227-simultaneous-tails.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2274,5 +2282,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 19537
+  index_estimated_tokens: 19677
   generated_by: workflows/verification/build_knowledge.py
