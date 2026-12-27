@@ -47,6 +47,12 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+In the [Fourier tensor test](../results/intermediate/20261227-fourier-tensor.md)
+(`proof sketch`), attaining effective rank $F_{L+3}$ on $10^L$
+starts at arbitrarily large scales would give four pairs. Here $F_j$
+is Fibonacci. Rank $10^{L-o(L)}$ on a subsequence would imply V1.
+Both premises remain open at the required frequency range.
+
 An [exact two-map test](../results/intermediate/20261227-quadratic-pairs.md)
 (`proof sketch`) separates the **number** of informative events
 from variation in their labels. The common multiplier bound gives many
