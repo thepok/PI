@@ -1811,6 +1811,14 @@ results:
     statement: Under the cited two-term separation the radix orbit of pi crosses the Thue–Morse threshold strictly on every sufficiently late power range. With the common multiplier estimate many separated intervals work simultaneously for growing rational affine families.
     does_not_show: The interval is symmetric and wide. The argument does not force a prescribed digit, four recurrent pairs or a fixed positive improvement in the threshold.
     source: knowledge/pi/results/intermediate/20261227-thue-threshold.md
+  - id: PI-BINARY-SLOPES
+    title: Which slopes can have binary decimal images together
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-binary-slopes.md
+    statement: Exact binary image slopes permit a common signed decimal scaling on every finite family. For arbitrary rational translates of dyadic multiples only zero, one, two or five consecutive exponents can have two-digit tails. Under the common multiplier input related restrictions hold in finite windows for pi.
+    does_not_show: The first exact binary image of pi is neither proved nor ruled out. Exceptional dyadic runs may contain exponent zero.
+    source: knowledge/pi/results/intermediate/20261227-binary-slopes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2138,5 +2146,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17422
+  index_estimated_tokens: 17546
   generated_by: workflows/verification/build_knowledge.py
