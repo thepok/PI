@@ -47,6 +47,13 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+Two sufficient tests (`proof sketch`) use the
+[sum of nine shifts](../results/intermediate/20261227-nine-sums.md)
+and [weighted phases between two shifts](../results/intermediate/20261227-lag-two.md).
+The first needs a sum in $(.03148,.03149)$ modulo one in every tail.
+The second needs a score above $1/4$ on arbitrarily late intervals.
+Both have finite calibrations. Neither recurrence has been established.
+
 **2026-12-27** (`proof sketch`). The [three-point test](../results/intermediate/20261227-triad.md)
 uses three successive decimal shifts on the unit circle. A product
 of squared chord lengths above 2.74 forces three distinct digits

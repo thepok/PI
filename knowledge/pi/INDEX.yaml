@@ -1139,6 +1139,22 @@ results:
     statement: A triangle score above 2.74 forces at least three digits among four consecutive places. Includes parity and synchronized two-mode tests and separators.
     does_not_show: Not-proved:late TRIAD hits or parity hits for pi, three recurrent digits, four recurrent pairs, or V1.
     source: knowledge/pi/results/intermediate/20261227-triad.md
+  - id: PI-LAG-TWO
+    title: Intervening phases weighted by lag-two prediction errors
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-lag-two.md
+    statement: With at most three recurrent pairs the weighted phase score is at most 1/4 on every sufficiently late interval. Exceeding that threshold arbitrarily late would force four pairs.
+    does_not_show: Not-proved:late cancellation for pi, four recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-lag-two.md
+  - id: PI-NINE-SUMS
+    title: A five-digit test with nine shifts and a sharp sumset threshold
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-nine-sums.md
+    statement: An arbitrarily late hit in (0.03148,0.03149) modulo one by sums of nine decimal shifts suffices for four recurrent pairs. No shorter open decimal cylinder works universally. Seventeen sums of the isolated-digit set miss 99, while eighteen fill the circle.
+    does_not_show: Not-proved:arbitrarily late hits for pi, four recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-nine-sums.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1466,5 +1482,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 7431
+  index_estimated_tokens: 7619
   generated_by: workflows/verification/build_knowledge.py
