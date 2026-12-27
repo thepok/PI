@@ -856,6 +856,13 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [short-period test](../results/intermediate/20261227-short-period.md)
+allows a different multiplier at each level and still gives words
+of the original input. It would suffice to find infinitely many
+primitive returns with decimal period $T=o(k)$. With $T\le\sqrt k$
+and radius $2^{-k}$ the finite search passes 12 of 13 levels,
+missing level 11. The almost-everywhere estimate does not select π.
+
 The [timed primitive-return tests](../results/intermediate/20261227-primitive-return.md)
 would give V1 from infinitely many successes at multiplier one.
 An elementary variant uses the full period modulo a power of three
