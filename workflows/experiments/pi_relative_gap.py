@@ -40,7 +40,9 @@ def pair(v, low, high):
 
 def audit(d, eta):
     hits, misses = [], []
-    for a in range(max(3, eta+1), 26):
+    extended = len(d) == 16_777_316
+    start = (24 if eta == 1 else 26) if extended else max(3, eta+1)
+    for a in range(start, 30 if extended else 26):
         m = window(a, eta)
         if 2*m+L-1 > len(d):
             break
@@ -58,7 +60,7 @@ def audit(d, eta):
 
 if __name__ == "__main__":
     d = Path(argv[1]).read_bytes().strip()
-    assert len(d) == 4700000 and d.isdigit()
+    assert len(d) in (4_700_000, 16_777_316) and d.isdigit()
     t = bytes(48+(i.bit_count() & 1) for i in range(len(d)))
     for eta in [1, 8]:
         print("pi", eta)

@@ -1161,6 +1161,7 @@ input required to reopen.
 | [One signed difference](../results/intermediate/20261227-signed-difference.md) | A single target difference forces both signs within ten steps and excludes all three-digit menus. A primitive return of depth $\lceil k^{2/5}\rceil$ suffices. | Four-digit controls can pass. Show the difference occurs arbitrarily late for π before seeking stronger targets. |
 | [Translated grids](../results/intermediate/20261227-translated-grids.md) | Universal sufficiency at logarithmic depth needs exponent one, sharply. The metric benchmark is $1-e^{-1}$ uniformly in translation. | The finite sample cannot eliminate a high-entropy avoider under the basic test. Prove a near-full exponent on unbounded levels for π. |
 | [Relative gaps](../results/intermediate/20261227-relative-gap.md) | A fixed numerator at many ternary scales can replace the long shadow of a moving fraction. The sample length $\sqrt{a3^a}$ is critical for uniform digits at relative error $1/a$. | Controls satisfying the approximation bounds can approach exponent one while missing a whole difference cell. Obtain a genuine hit estimate for π. |
+| [Extended sample](../results/intermediate/20261227-extended-prefix.md) | Directed π bounds agree at 16,777,316 places. The original thresholds survive the added tests. The 99-avoider now fails both translated grid thresholds. | No asymptotic conclusion follows. The first dyadic level with the next ternary denominator is 41. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

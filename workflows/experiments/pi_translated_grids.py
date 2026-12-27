@@ -15,7 +15,11 @@ D = P**2
 
 def read_digits(path):
     data = path.read_bytes().strip()
-    if not data.isdigit() or sha256(data + b"\n").hexdigest() != CHECKSUM:
+    expected = {
+        4_700_000: CHECKSUM,
+        16_777_316: "88883b93aa8f21487bdb3877c4359a5f848fb8ed31385808e4bf41b3f4ca3510",
+    }
+    if not data.isdigit() or sha256(data + b"\n").hexdigest() != expected.get(len(data)):
         raise ValueError("unexpected tracked pi digits")
     return data
 
@@ -46,7 +50,7 @@ def windows(a, w):
 
 def event_order(data, q, G, u):
     N = q*G
-    if not (G == 10**u and q <= 2187 and G <= 1000 and
+    if not (G == 10**u and q <= 6561 and G <= 1000 and
             len(data) >= 2*N+u+36):
         raise ValueError("input outside certified range")
     a = np.frombuffer(data[N:2*N+u+36], dtype=np.uint8)-48
@@ -117,15 +121,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="include level 7")
     parser.add_argument("--digits", type=Path, default=DIGITS)
+    parser.add_argument("--extended", action="store_true", help="only level 8 with extended digits")
     args = parser.parse_args()
     pi = read_digits(args.digits)
-    end = 7 if args.full else 6
+    end = 8 if args.extended else (7 if args.full else 6)
     u = (end+2)//3
     length = 2*3**end*10**u + u+36
+    if len(pi) < length:
+        parser.error("generate extended digits first and pass --digits PATH")
     print("input k N q G unshifted minmax maxmax 8minmax-5q stronger")
     for r, label in enumerate(("pi", "avoid9", "avoid99")):
         data = control(r, length) if r else pi
-        for k in range(3, end+1):
+        for k in range(8 if args.extended else 3, end+1):
             print(label, *scan(data, k), flush=True)
 
 

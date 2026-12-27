@@ -64,7 +64,7 @@ def experiment(path):
     assert len(raw) >= 2**22 + 15 and raw.startswith(b"14159265") and raw.isdigit()
     digits = np.frombuffer(raw, np.uint8) - 48
     scale = 10**16
-    for k in (20, 21):
+    for k in ((22, 23) if len(raw) >= 2**24+15 else (20, 21)):
         N = 2**k
         v = np.zeros(N, dtype=np.int64)
         for i in range(16):
@@ -85,7 +85,8 @@ def experiment(path):
                     if abs(81 * int(y[j]) - int(target[i])) + 81 <= bound:
                         certain.append(pair)
         assert certain == possible
-        print("Level", k, certain)
+        print("Level", k, "count", len(certain), "threshold",
+              (4**k + 10**13 - 1) // 10**13, "first pairs", certain[:5])
 
 
 if __name__ == "__main__":

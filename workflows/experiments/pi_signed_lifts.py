@@ -34,8 +34,8 @@ def witness(z, k, places, power):
     for j, slope in enumerate((2, 3, 7), 1):
         if not len(rows):
             return None
-        # Only the finite sweep k=9,...,21 is implemented here.
-        assert 9 <= k <= 21
+        # Only the finite sweep k=9,...,23 is implemented here.
+        assert 9 <= k <= 23
         a = 2**(j-1)
         modulus = q*scale
         values = (slope*q*z[rows[:, 0]] + a*scale) % modulus
@@ -58,11 +58,14 @@ def witness(z, k, places, power):
 def experiment(name, d):
     places = 15
     z = fixed_points(d, places)
-    for k in range(9, 22):
+    for k in (range(22, 24) if len(d) >= 2**24+30 else range(9, 22)):
         ans = witness(z, k, places, 1)
         if ans is not None:
             # Independently check this selection with longer integer prefixes.
             q = 27 if k >= 14 else 9
+            N = 1 << k
+            assert all(N*(33+8*i)//32 <= n < N*(39+8*i)//32
+                       for i, n in enumerate(ans))
             scale = 10**30
             v = [q*int("".join(map(str, d[n:n+30]))) for n in ans]
             assert 8*scale//100 <= v[0] % scale <= 12*scale//100 - q

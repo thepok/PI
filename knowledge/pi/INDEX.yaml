@@ -2019,6 +2019,14 @@ results:
     statement: Positive upper density of exponents with two late tails differing by 3^(-a) up to vanishing relative error gives full circle differences. For relative error eta/a a sharp exponent-one threshold holds on convergent bands, and the natural sampling window is critical for independent uniform digits. At eta=1 pi passes 18 of 21 measured levels.
     does_not_show: No such density estimate is proved for pi. Sharp controls retain strong approximation bounds while missing part of the difference circle. Even full differences do not force all words.
     source: knowledge/pi/results/intermediate/20261227-relative-gap.md
+  - id: PI-EXTENDED-PREFIX
+    title: Testing unchanged predictions on 16777316 fractional digits of pi
+    label: experiment
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-extended-prefix.md
+    statement: In the extended prefix both primitive tests, the signed tests, the grid and the repeated-label calibration pass at levels 22 and 23. Seventeen of eighteen possible unit labels occur together at level 23. At translated grid level 8 pi passes both thresholds while the control avoiding 99 fails even the weaker one.
+    does_not_show: The calculations depend on the indicated arithmetic libraries. The finite windows overlap in part and cannot establish growth, recurrence or V1.
+    source: knowledge/pi/results/intermediate/20261227-extended-prefix.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2346,5 +2354,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20730
+  index_estimated_tokens: 20864
   generated_by: workflows/verification/build_knowledge.py
