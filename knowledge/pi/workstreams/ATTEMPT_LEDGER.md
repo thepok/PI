@@ -1134,6 +1134,7 @@ input required to reopen.
 | [Four-shift dilations](../results/intermediate/20261227-four-dilations.md) | Many hits in one six-digit cell for one of two dilations. A sharp exception exponent on progressions under the band inequalities. | Force the original branch on unbounded scales. |
 | [Fixed-lag rank](../results/intermediate/20261227-rank-gap.md) and [word changes](../results/intermediate/20261227-rank-changes.md) | Full gain across proportional bands or constant excess with a fixed branching suffix. An exact boundary-change test and an integer-relation height obstruction distinguish the cases. | Sparse controls permit bounded excess, even with four recurrent pairs. Find nonproportional changes at unbounded boundary lengths for π. |
 | [Simultaneous distances](../results/intermediate/20261227-lag-distances.md) | Every pairwise distance from one growing set gives four ordered pairs and the convex Gram bound. The set size is sharp under the band inequalities. | Distances can all diverge. Force the fourth pair at one fixed lag, ideally one. |
+| [Strict gaps](../results/intermediate/20261227-strict-shift-gaps.md) | Sorting tails by value forces unbounded alternation of predecessor labels. The resulting signed sums beat the endpoint width strictly at fixed count. | A mechanical sequence defeats the strict inequality under irrationality alone. Obtain an improvement in the number of shifts using a stronger input than separation. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

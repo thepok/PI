@@ -1779,6 +1779,14 @@ results:
     statement: Under the cited arithmetic inputs, positions in prescribed neighborhoods can be chosen independently so all cross-differences yield four pairs. A growing set has almost all differences distinct with common loops and a convex Gram bound.
     does_not_show: The spacing can vary. This does not give a fourth recurrent adjacent pair or a fourth pair at any one fixed lag.
     source: knowledge/pi/results/intermediate/20261227-lag-distances.md
+  - id: PI-STRICT-SHIFT-GAPS
+    title: Strict gaps for sums with a fixed number of shifts
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-strict-shift-gaps.md
+    statement: Under the cited two-term separation, nine separated decimal shifts hit every moving open arc of width one tenth on every large proportional window. A common list of candidate starts works simultaneously for every choice of signs.
+    does_not_show: A sum of shifts does not yield a prescribed digit of pi. The width cannot be decreased by a fixed amount using only the arithmetic input.
+    source: knowledge/pi/results/intermediate/20261227-strict-shift-gaps.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2106,5 +2114,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 16978
+  index_estimated_tokens: 17100
   generated_by: workflows/verification/build_knowledge.py
