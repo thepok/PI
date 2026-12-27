@@ -464,6 +464,14 @@ choices of the allowed pair set, so this lower bound holds uniformly.
 Take the two most frequent pairs; each of the remaining 98 counts is at
 most the third-largest count.
 
+**Exact rectangular rank in fixed base** (`proof sketch`). Under the
+[integer Subspace Theorem input](../results/intermediate/20261227-interval-rank.md),
+bounded unions of row and column intervals give full rank with fixed
+linear slack. Degree $D$ allows exact interpolation of arbitrary labels
+on all selected rows with the same slack below $D$ times the number
+of columns. For fixed word lengths the [joint mask rank](../results/intermediate/20261227-joint-occurrences.md#rank-after-discarding-intervals)
+also survives deleting any fixed number of sufficiently short intervals.
+
 **Near-full Hankel rank, even in late windows (`proof sketch`).**
 Write $d_i$ for the zero-based fractional base-$b$ digits of $\pi$.
 For fixed $C\ge0$, let $H_{N,s}=(d_{s+i+j})_{0\le i,j<N}$.

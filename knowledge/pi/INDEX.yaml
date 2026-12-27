@@ -1499,6 +1499,14 @@ results:
     statement: Conditional on the integer tests, four recurrent pairs imply a fixed eight-digit escape at ten terms. For irrational inputs, failure of every fixed gap at ten terms amounts to signed markers of coefficient 1, 2, 3 or 6 with diverging gaps up to a terminating decimal. Persistent containment further requires coefficient 3 or 6 and the corresponding separation of all positive marker differences on a tail.
     does_not_show: The implication from four pairs to escape need not reverse. This classification does not exclude any exceptional tail for π or supply the sufficient nine-term hit.
     source: knowledge/pi/results/intermediate/20261227-ten-shifts.md
+  - id: PI-INTERVAL-RANK
+    title: Exact rank and polynomial interpolation on unions of digit intervals
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-interval-rank.md
+    statement: Under the cited integer Subspace Theorem, the base-b digit matrix of π on bounded unions of row and column intervals has full rank with fixed linear slack in the side lengths. The degree-D lift interpolates arbitrary real labels on every selected row if their count is below D times the number of digit columns by a fixed linear margin.
+    does_not_show: No exact balanced-square statement or well-conditioned interpolation is claimed. A three-pair decimal can satisfy the same rank conclusions.
+    source: knowledge/pi/results/intermediate/20261227-interval-rank.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1826,5 +1834,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 12943
+  index_estimated_tokens: 13086
   generated_by: workflows/verification/build_knowledge.py

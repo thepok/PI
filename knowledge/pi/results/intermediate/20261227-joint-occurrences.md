@@ -292,3 +292,214 @@ These contradict the bound at step $l$, since
 $101\alpha_{l+1}<\min(\alpha_l,\rho/(2t))$. The final bound implies
 (1) for small $c$, proving the claim. This is a successive choice
 statement. It does not fix a single menu for all histories.
+
+## Rank after discarding intervals
+
+**Label** — `proof sketch`. Fix the word lengths as well as $t,C,\delta,\rho$
+in the joint occurrence-mask result. One can choose $c>0$ independently
+of the number of deleted intervals in the following strengthening.
+For each fixed $R\ge1$ there is $\eta_R>0$ such that the same tensor
+span holds when every passing tuple must retain full joint affine
+span on the original digits after removing **any** $R$ intervals of
+at most $\eta_R i$ starts each. The adjacent-pair menus also work
+with this extra requirement. The rank window still has length
+$r\asymp i$ with a constant independent of $R$.
+
+In particular, for each fixed $R$ and large $i$, every nontrivial
+affine predictor on the selected mask windows must fail at more
+than $R$ locations separated by at least $\eta_R i/2$. Indeed,
+repeatedly cover the earliest remaining failure by an interval to
+its right. This applies also to the prediction that a selected
+word is absent. In particular one can require a number of failures
+tending to infinity by diagonalizing over $R$, without a specified
+growth rate. The choice of tuple may depend on the deletion budget.
+
+### A separation estimate with sparse corrections
+
+Fix integers $t,B,R\ge1$ and a constant $C_0\ge1$. Let
+$$
+ T_l=\sum_{\nu=1}^R b_{l,\nu}10^{-v_{l,\nu}},\qquad
+ b_{l,\nu}\in\mathbb Z,\quad |b_{l,\nu}|\le10^{g(i)},\quad
+ 0\le v_{l,\nu}\le C_0 i,\quad v_{l,\nu}\in\mathbb Z ,
+$$
+where $g\ge0$ is any fixed function with $g(i)=o(i)$.
+For integers $q_j,A_l$ of absolute value at most $10^{C_0 i}$ and
+integer shifts $0\le n_j\le C_0 i$, define
+$$
+ z=\sum_{j=1}^t q_j10^{n_j},\qquad W=\sum_{l=1}^B A_lT_l,\qquad
+ P=\prod_j\max(1,|q_j|)\prod_l\max(1,|A_l|).
+$$
+For any fixed $\epsilon>0$, all sufficiently large $i$, and all such
+choices with $z\ne0$ and $|W|\le10^{g(i)}|z|$, one has
+$$
+ \left\|\pi z+W\right\|P>10^{-\epsilon i}.
+ \tag{5}
+$$
+In particular for $n_j=i+s_j$, $v_{l,\nu}\le5i$ as needed for the
+mask problem, for any $\gamma>0$ and
+$0<\alpha<\min(1/2,\delta/2,\gamma/(2(t+B)))$, taking all coefficients
+at most $10^{\alpha i}$ and $q\ne0$ gives
+$\|\pi z+W\|>10^{-\gamma i}$. Indeed $|z|\ge10^i$ by separation
+and $|W|\le10^{\alpha i+o(i)}$. Take $\epsilon=\gamma/2$ and
+$C_0\ge C+5$. The threshold may depend on $R,g$. The exponent
+$\alpha$ need not.
+The proof uses the [integer Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+and monomial amplification as in the
+[weighted-stream argument](20261227-weighted-streams.md#eliminating-a-weight-with-small-rational-factors).
+
+Suppose (5) fails along an infinite sequence and let $p$ be the nearest
+integer. Then $|p|\le10^{o(i)}|z|$. Take as generators all the
+$10^{n_j}$ and $b_{l,\nu}10^{-v_{l,\nu}}$ together with $10^i$.
+By passing diagonally
+to a subsequence each rational polynomial in the generators, $p,q,A$
+is eventually zero or eventually nonzero. Discard zero generators.
+Also arrange that every nonzero generator and each surviving
+$p,q_j,A_l,z$ has a rate
+$$
+                 \omega(u)=\lim_i i^{-1}\log_{10}|u|.
+$$
+This is possible by the size bounds and integrality after clearing
+powers of ten.
+
+Use rational vector spaces of sequences modulo eventual equality.
+Let $\mathcal B_m$ be a monomial basis of the span of monomials of
+degree at most $m$ in the generators, including the empty product.
+Any nonzero rational combination of basis monomials has the largest
+rate appearing. Indeed each monomial is a power of ten times a nonzero
+integer of size $10^{o(i)}$. For a group of terms of the same rate,
+factor out the smallest power of ten and clear the fixed rational
+denominators. The remaining nonzero integer has size $10^{o(i)}$.
+Lower-rate groups cannot cancel this contribution.
+
+Choose $\eta>0$ with $\eta C_0(t+B)<\epsilon/2$. Choose $m$ such that
+$|\mathcal B_{m+1}|\le(1+\eta)|\mathcal B_m|=(1+\eta)h$,
+possible by polynomial growth in $m$. Use a rational basis $\mathcal V$
+among the sequences
+$$
+ pU\quad(U\in\mathcal B_m),\qquad
+ q_jV,\ A_lV\quad(V\in\mathcal B_{m+1}).
+$$
+The dimension is at least two by using $1,10^i$ and any nonzero
+$q_j$. Zero terms including a possible $p=0$ contribute no columns.
+Express the following $h$
+sequences in this basis as fixed linear forms
+$$
+ U\left(\pi z+\sum_l A_lT_l-p\right),\qquad U\in\mathcal B_m .
+$$
+Their coefficient matrix has the form $\pi C_1+D_1$ with rational
+matrices, where the rows of $C_1$ represent $zU$.
+
+There is a nonsingular $h$-column minor of $C_1$ on columns $\mathcal P$
+such that
+$$
+ \sum_{v\in\mathcal P}\omega(v)\ge
+ h\omega(z)+\sum_{U\in\mathcal B_m}\omega(U).
+ \tag{6}
+$$
+Indeed for any threshold $\tau$ the rows with
+$\omega(z)+\omega(U)\ge\tau$ stay independent on columns of rate
+at least $\tau$. Otherwise a nontrivial rational combination of
+their $zU$ would have rate below $\tau$ or vanish, impossible by
+the monomial rate calculation. Greedily select independent columns
+in decreasing order of rate. The number selected above each threshold
+is their rank, proving (6) by ordering both lists. The same minor
+of $\pi C_1+D_1$ is nonsingular by transcendence of $\pi$.
+
+Clear the basis by a common power of ten of size $10^{O(i)}$.
+Apply the integer theorem with coordinate forms at 2 and 5, and
+coordinate forms at infinity except that the columns in $\mathcal P$
+are replaced by the displayed $h$ forms. Before replacement, the
+product at all three places costs at most
+$$
+ 10^{h\omega(z)i+o(i)}P^{(1+\eta)h} .
+$$
+Indeed each power of ten cancels, leaving at most $|p|$, $|q_j|$
+or $|A_l|$ times a $10^{o(i)}$ factor. Replacement multiplies this
+bound by at most
+$$
+ P^{-h}10^{(-h\epsilon+\sum_U\omega(U)-\sum_{v\in\mathcal P}\omega(v))i+o(i)} .
+$$
+By (6) the resulting product is at most
+$10^{-h\epsilon i+o(i)}P^{\eta h}\le10^{-h\epsilon i/2+o(i)}$.
+The vector has size $10^{O(i)}$, so the theorem forces a fixed
+rational dependence on an infinite subsequence. This contradicts
+the diagonal choice and basis independence, proving (5).
+
+### Transferring the estimate to word masks
+
+In the joint selection proof, at every integer level $\lambda$ allow
+each putative small relation an additive correction of at most
+$\lambda$ terms $A_lT_l$ with $|A_l|\le10^{\lambda a}$ and $T_l$
+as above. In (3) allow the same correction with $\lambda=D$.
+The same activation proof works. Here are the details of the bounds.
+
+* Clearing denominators from $R_0\le t$ representations at level $D$
+  in a relation at level $\lambda\le D$ produces at most $tD+\lambda$
+  correction terms. Each coefficient has size at most
+  $10^{(tD+\lambda)a}$, since denominators of the substituted rows
+  cancel individually. The $T_l$ themselves remain unchanged.
+  Hence the level $MD$ used there suffices. All formal-vector
+  independence arguments are unchanged.
+* In (4) skip the first-hit counting argument and use **all** the
+  at most $10^K$ words, since $K$ is fixed. Here $a=\lfloor ci/10^K\rfloor$
+  eventually. Clearing all their denominators and applying the
+  reconstruction identity costs at most $10^{O_{t,K}(ci)}$ in size
+  and error and leaves at most $10^K D$ correction terms per slot.
+  Eliminating $\theta$ by the minors as before thus gives at most
+  $t10^K D$ terms with coefficient sizes $10^{O_{t,K}(ci)}$.
+  This contradicts the consequence of (5) with $\gamma=\rho/2$ and $B$ fixed from
+  the largest level. All choices of $c$ are independent of $R,g$.
+
+Thus (1) holds even with one such additive correction. For the
+adjacent-pair successive choice proof one can similarly allow
+$101^{t-l}$ correction terms at step $l$, with the same coefficient
+bound as for the other coordinates at that step. Start with (5)
+and decrease $\beta$ accordingly. Each menu elimination multiplies
+the number of terms by at most 100. This proves the asserted stronger
+separation for every completed tuple.
+
+### From sparse corrections to rank
+
+First allow deletion of $R$ intervals of any given length bound
+$f(i)=o(i)$, choosing $g(i)=\lceil2f(i)+4i^{3/4}\rceil$ in (5).
+Suppose a nontrivial affine relation holds at all other starts.
+In the previous rank proof now take
+$$
+ d=\lceil i^{3/4}\rceil,\quad m=r+d,\quad
+ P=\left\lceil10^{i^{1/4}(\log(i+2))^2}\right\rceil .
+$$
+Keep rows $0\le n<N-m$ for which $[n,n+d]$ avoids the deleted
+intervals. These rows have rank at most $tm-d$ by the $d+1$
+shifted affine relations. Since $(tm)^{tm-d}<P^d$ eventually,
+the same collision gives vector polynomials $A_j$ vanishing in
+combination on the kept rows. All failures of cancellation lie in
+at most $R$ intervals of length at most $f(i)+d$.
+
+Each common division by $X-10$ preserves cancellation at a start
+where the previous cancellation held for the next
+$J=\lceil\log_{10}(tmP+1)\rceil$ consecutive starts including it,
+by integer growth. Each division reduces the coefficient bound
+by at least a factor nine. Thus the total enlargement on the left
+of each exceptional interval and the loss at the right boundary
+are at most $J\log_9 P=O(i^{1/2}\log^4(i+2))=o(d)$.
+On the remaining range $0\le n<L$, $L=N-m-o(d)$, the final
+integer sequence $b(n)=\sum_j(A_j(E)u_j)(n)$ vanishes off at most
+$R$ intervals of length at most $f(i)+2d$. One may clip overlapping
+intervals to disjoint pieces by taking them in start order and
+retaining only the still uncovered part.
+
+On such a piece $[u,v)$ its contribution to the decimal sum is
+$$
+ 10^{-v}\sum_{n=u}^{v-1}b(n)10^{v-n-1}.
+$$
+The integer coefficient is bounded by $tmP10^{v-u}\le10^{g(i)}$.
+Hence the negative of the sum of all these pieces is an allowed
+single $T_l$. The remaining tail is at most $tmP10^{-L}<10^{-3\rho i}$.
+As before the $A_j(10)$ form a nonzero vector of size at most
+$10^a$. This contradicts the strengthened (1).
+
+Finally if no $\eta_R>0$ worked, choose increasing failing $i_n$
+with removal lengths at most $i_n/n$, allowing other data to vary.
+Use $f(i_n)=\lceil i_n/n\rceil$ and zero otherwise. The preceding
+result gives a contradiction. This proves the positive-fraction
+statement with the same rank constant for every fixed $R$.
