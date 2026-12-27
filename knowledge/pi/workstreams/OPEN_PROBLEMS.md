@@ -793,6 +793,14 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+[Consecutive integer multipliers](../results/intermediate/20261227-multiplier-sampling.md)
+give simultaneous word frequencies for most members of each large
+interval (`proof sketch`). The [shifted-block estimates](../results/intermediate/20261227-shifted-blocks.md)
+also allow boxes of weights. A control with random digits only at
+square positions passes both tests and misses a neighborhood of
+$1/3$ for every fixed number of late signed summands. These averages
+cannot choose the literal multiplier 1.
+
 **Proof sketch (2026-12-25).** Fix a nonempty open decimal cylinder
 interior $J$. There is an integer $A=A(J)$ such that, for every
 $\epsilon>0$ and all sufficiently large $n$, there are integers
