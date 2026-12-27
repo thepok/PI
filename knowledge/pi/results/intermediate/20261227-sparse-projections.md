@@ -185,7 +185,7 @@ labels as input either.
 
 The seven histogram entries give stronger bounds. Write
 $$
- B_j=\sum_i H_i [z^j](1+9z)^{k-i}(1-z)^i,\qquad
+ B_j=\sum_i H_i [z^j]\,(1+9z)^{k-i}(1-z)^i,\qquad
  Q_j=9^j\sum_{s,t=0}^{J-1}\binom{\max(0,m-|s-t|)}j,
  \quad J=k-m+1.
 $$

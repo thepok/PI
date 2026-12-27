@@ -1931,6 +1931,14 @@ results:
     statement: Packing near-rational depths gives almost linearly many disjoint rectangles hitting every specified arc. The classical pi measure suffices with wider decimal windows. Under the uniform band input one can prescribe shorter windows simultaneously on a density-one set of dyadic levels.
     does_not_show: The exponent of three still varies. The controls for mixed powers prevent reading these hits as unmultiplied digits of pi.
     source: knowledge/pi/results/intermediate/20261227-mixed-windows.md
+  - id: PI-WIDTH-EXTREMIZERS
+    title: A sharp simultaneous escape threshold for adjacent widths
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-width-extremizers.md
+    statement: The least simultaneous width score over irrational inputs is the base-100 Thue–Morse value divided by eleven. Equality forces a coded recurrent language. It implies full gain at every fixed positive lag under the interval rank input. A missing sign on a proportional pi window forces a tenfold escape in the other direction under one-term separation.
+    does_not_show: A gain in one direction does not settle the missing sign in pi. Sharp controls retain the arithmetic estimates under their stated hypotheses.
+    source: knowledge/pi/results/intermediate/20261227-width-extremizers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2258,5 +2266,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 19277
+  index_estimated_tokens: 19418
   generated_by: workflows/verification/build_knowledge.py
