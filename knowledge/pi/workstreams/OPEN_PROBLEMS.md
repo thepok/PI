@@ -2296,6 +2296,46 @@ truncated falling-factorial identities and 63 telescoping carry
 identities for the $n-2$ template passed; the infinite deduction
 is not a new local Lean formalization.
 
+**Polynomial-coefficient recurrences and a natural boundary
+(2026-12-28, `proof sketch`).** The preceding exclusion actually
+extends to all P-recursive canonical factorial digit streams, not
+just constant-coefficient recurrences. More generally, suppose
+$\xi\notin E$ and $\xi=A+\sum_{n\ge0}a_n/n!$ with algebraic
+$A$ and integers $a_n$ of subexponential size. Then the ordinary
+generating function $F(z)=\sum_{n\ge0}a_nz^n$ has the **unit circle
+as a natural boundary**. In fact infinitely many coefficients
+must be nonzero (else $\xi$ is algebraic), so integrality and
+$\log(1+|a_n|)=o(n)$ give radius one. If $F$ were rational,
+its integer coefficients would yield a recurrence over $\mathbb Q$
+(by solving the finite-dimensional linear equations for a recurrence
+with rational entries). The preceding exponential-polynomial
+argument would give $\xi\in E$. The classical Pólya--Carlson dichotomy therefore gives
+the natural boundary; see [Bell--Chen--Nguyen--Zannier, §1](https://arxiv.org/html/2306.02590v1#S1).
+A nonzero homogeneous linear differential equation with polynomial
+coefficients has only finitely many possible finite singularities,
+so cannot have this boundary. In particular no nontrivial eventual
+recurrence $\sum_{j=0}^r P_j(n)d_{n+j}=0$ with polynomial coefficients
+is possible for the factorial digits $d_n$ of π: such a recurrence
+would make their ordinary generating function D-finite, by summing
+against powers of $z$ and using $z\,d/dz$ for multiplication by the
+index (finite initial terms add only a polynomial).
+
+There is also an algebraic-coefficient extension, conditional on the
+same Schanuel input for π. For algebraic $a_n$ put
+$h_N=\max_{n\le N} h(a_n)$ (logarithmic Weil height) and
+$D_N=\operatorname{lcm}_{n\le N}\operatorname{den}(a_n)$, where
+$\operatorname{den}$ is the least positive integer clearing a
+coefficient to an algebraic integer. If both $h_N=o(N)$ and
+$\log D_N=o(N)$, [Bell--Chen--Nguyen--Zannier, Theorem 1.1](https://arxiv.org/html/2306.02590v1#S1)
+makes a D-finite $F$ rational over $\overline{\mathbb Q}$, giving
+the same contradiction for $\xi=\pi$ (or any $\xi\notin E$).
+This does not exclude arbitrary non-polynomial recurrences, nor
+coefficients with faster height or denominator growth. The decimal
+separator below also applies to the strengthened conclusions;
+they are neighboring factorial-radix non-holonomicity statements,
+not decimal occurrence results. No priority claim or local Lean
+formalization.
+
 **Limit.** The field $E$ and its algebraic closure are countable.
 Almost every point of the same prefixed 11/12 Bernoulli decimal
 word-avoider lies outside that closure and satisfies the finite-prime
