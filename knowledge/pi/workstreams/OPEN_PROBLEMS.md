@@ -47,6 +47,16 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+**Moving lags** (`proof sketch`). Under the cited preprint input,
+[the four-pair count](../results/intermediate/20261227-many-lags.md)
+reaches $\gg_{\delta,\beta}(\log N)^3/(\log\log N)^2$ distinct
+lags in $[N^\delta,N^\beta]$ for every $0<\delta<\beta<1$. A strictly
+convex function of the digit difference gives a fourth independent
+column at many such lags. A [sparse decimal](../results/intermediate/20261227-distinct-differences.md)
+attains both the lag count and the squared-jump determinant orders
+with only one occurrence of `11` at each successful lag. We still need
+the fourth pair at **lag one**, arbitrarily late.
+
 After a cutoff, three recurrent pairs would leave just two digits,
 one of which is always isolated. The table collects sufficient tests
 for excluding this possibility. Each implication is a `proof sketch`.

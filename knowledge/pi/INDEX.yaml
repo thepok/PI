@@ -1291,6 +1291,22 @@ results:
     statement: The J2 conjecture would give a signed box count with exponential error and force the fourth decimal pair count to grow faster than log N. The metric proof applies to independent identically distributed digits.
     does_not_show: Not-proved:J2 or even rational independence of 1, pi and its squared-jump value. No fourth recurrent pair is proved for pi.
     source: knowledge/pi/results/intermediate/20261227-joint-jump.md
+  - id: PI-DISTINCT-DIFFERENCES
+    title: A sparse decimal attaining the lag and determinant orders
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-distinct-differences.md
+    statement: A binary-valued decimal with all positive support differences distinct can meet the repeated-coefficient estimates and all band tests in every fixed base. The lag and Gram orders are attained while no lag has two 11 pairs. The repeated-coefficient estimate alone admits any prescribed free support with sublinear maximal gap.
+    does_not_show: Not-proved:an estimate uniform over unrestricted bases for this control, a curve-period identity, or a digit restriction on pi.
+    source: knowledge/pi/results/intermediate/20261227-distinct-differences.md
+  - id: PI-MANY-LAGS
+    title: Four distinct ordered pairs at many lags of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-many-lags.md
+    statement: Conditional on the exceptional-band estimate, every polynomial lag range has at least a constant times (log N)^3/(log log N)^2 lags exhibiting four ordered pairs in the late digits of pi. For fixed base a strictly convex jump column gives rank four at this order of lags.
+    does_not_show: Not-proved:four recurrent pairs for any fixed lag, including lag one, two occurrences of every pair at the chosen lags, or V1.
+    source: knowledge/pi/results/intermediate/20261227-many-lags.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1618,5 +1634,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 9411
+  index_estimated_tokens: 9666
   generated_by: workflows/verification/build_knowledge.py
