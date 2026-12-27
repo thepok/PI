@@ -1451,6 +1451,14 @@ results:
     statement: If all late sufficiently separated ten-term sums lie in U, every ergodic invariant probability on the symbolic decimal orbit closure has minimal support. The lifted system has at most 10^9 points over almost every Kronecker phase in the topological support of its graph law.
     does_not_show: An infinite minimal subsystem is not excluded. The hypothesis is not proved for π, and a ten-term escape alone would not force four recurrent pairs.
     source: knowledge/pi/results/intermediate/20261227-minimal-supports.md
+  - id: PI-ELEVEN-SHIFTS
+    title: A sharp eleven terms for a varying gap and the fixed-gap exceptions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-eleven-shifts.md
+    statement: Conditional on the integer tests, eleven is the least count guaranteeing arbitrarily late, widely spaced sums of decimal shifts outside U for every irrational. At exactly eleven, a single fixed gap per input fails precisely for signed sparse markers of coefficient 1, 3 or 6 with diverging gaps, up to a terminating decimal.
+    does_not_show: The gap may shrink towards U. This is compatible with three recurrent pairs and gives no nine-term escape for π.
+    source: knowledge/pi/results/intermediate/20261227-eleven-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1778,5 +1786,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 12109
+  index_estimated_tokens: 12249
   generated_by: workflows/verification/build_knowledge.py

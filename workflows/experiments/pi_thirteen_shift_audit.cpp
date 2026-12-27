@@ -1,7 +1,7 @@
 /*
-Thirteen and twelve positive decimal shifts. Label — experiment.
+Thirteen, twelve and eleven positive decimal shifts. Label — experiment.
 C++17. Example: g++ -std=c++17 -O3 pi_thirteen_shift_audit.cpp -o thirteen
-Compile a second time with -DTERMS=12 to audit the twelve-term classification.
+Use -DTERMS=12 for the twelve-term classification, -DTERMS=11 for eleven terms.
 No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 */
 #include <array>
@@ -14,7 +14,7 @@ No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 #define TERMS 13
 #endif
 constexpr int Q = TERMS;
-static_assert(Q == 12 || Q == 13);
+static_assert(11 <= Q && Q <= 13);
 
 using I = std::int64_t;
 constexpr int P = 100000000;
@@ -191,9 +191,51 @@ struct Paths {
         return false;
     }
 
+    // Eleven terms, assuming z>0. Test ten terms on code c and
+    // one at depth k on the other path with current code b.
+    void other_path(I c, int k, I b) const {
+        I d = power[6-k];
+        for (int l = 1; l <= 6; ++l)
+            for (auto w : words[l]) if (w.extra == 1) {
+                I j = w.j * power[6-l];
+                I base = 100*((c*j+b*d) % power[6]);
+                I t = j+d;
+                // At i=0 the scaled value is strictly above base.
+                I lo = (i == 0 ? 0 : (i*t-1)/P);
+                I hi = ((i+1)*t)/P;
+                if (distance_to_allowed[1][(base+lo)%P] > hi-lo) return;
+            }
+        if (k == 6) {
+            check((c == 3 || c == 6) && i+1 <= 10000);
+            bool ok = b == 0;
+            for (int l = 1; l <= 5; ++l)
+                if (b == c*power[l]) ok = true;
+            if (c == 6 && (b == 66000 || b == 660000)) ok = true;
+            check(ok);
+        } else {
+            for (int a = 0; a < 10; ++a)
+                other_path(c,k+1,b+a*power[k]);
+        }
+    }
+
+    void eleven(I c) const {
+        check(i+1 <= 100000);
+        if (i == 0)
+            check(c == 1 || c == 2 || c == 3 || c == 6 ||
+                  c == power[7]-1 || c == power[7]-2 ||
+                  c == power[7]-3 || c == power[7]-6);
+        if (c == 3 || c == 6 || c == 6000006) {
+            for (int d = 0; d < 10; ++d)
+                if (d != c%10) other_path(c,1,d);
+        } else if (c == power[7]-1) check(i == 0);
+        else check(c == 1 || c == 1000001 || c == 2 ||
+                   c == power[7]-2 || c == power[7]-3 || c == power[7]-6);
+    }
+
     void verify_code(int k, I c, I center) const {
         if (!test(k,c)) return;
         if (k == 7) {
+            if (Q == 11) { eleven(c); return; }
             I residue = (c-center+power[7]) % power[7];
             check(residue == 1 || residue == power[7]-1);
             return;
@@ -203,6 +245,10 @@ struct Paths {
     }
 
     void classify() const {
+        if (Q == 11) {
+            for (int d = 1; d < 10; ++d) verify_code(1,d,0);
+            return;
+        }
         I a = (i < N/6 ? 0 : 1);
         // Entire interval [i,i+1]/N is within 10^-6 of a/3.
         check(3*i >= a*N-30000 && 3*(i+1) <= a*N+30000);
@@ -247,6 +293,77 @@ void tail_cells() {
     check(count == 25);
 }
 
+// Include the zero offset. Permute the rest for early rejection.
+std::vector<int> shifts(int c, int m) {
+    std::vector<int> a{0};
+    for (int k = 1; k <= 7; ++k)
+        for (auto w : words[k]) if (w.extra >= m)
+            a.push_back((c*w.j*(P/power[k]))%P);
+    auto raw = a;
+    check(a.size() < 65537);
+    for (std::size_t j = 0; j < a.size(); ++j)
+        a[j] = raw[(j*65537ULL) % a.size()];
+    return a;
+}
+
+// At m=1, skip all starts before the first possible allowed cell.
+std::vector<int> intersect(int c, int first, int last, int slack) {
+    std::vector<int> result;
+    auto offsets = shifts(c,1);
+    for (int i = first; i <= last; ) {
+        int step = 0;
+        for (int t : offsets) {
+            int d = distance_to_allowed[1][(i+t+P-slack)%P];
+            if (d > 2*slack) { step = d-2*slack; break; }
+        }
+        if (step) i += step;
+        else { result.push_back(i); ++i; }
+    }
+    return result;
+}
+
+void recurrent_cells(int c, int expected) {
+    auto cells = intersect(c,0,P-1,0);
+    for (int m = 2; m <= 11; ++m) {
+        auto offsets = shifts(c,m);
+        std::vector<int> next;
+        for (int i : cells) {
+            bool yes = true;
+            for (int t : offsets)
+                if (distance_to_allowed[1][(m*i+t)%P] >= m) { yes = false; break; }
+            if (yes) next.push_back(i);
+        }
+        cells.swap(next);
+    }
+    check(!cells.empty() && cells.front() == 0 && cells.back() != P-1);
+    auto reach = [&](bool reverse) {
+        std::vector<int> a{0};
+        std::vector<bool> seen(cells.size());
+        seen[0] = true;
+        for (std::size_t k = 0; k < a.size(); ++k)
+            for (std::size_t h = 0; h < cells.size(); ++h) if (!seen[h]) {
+                int i = reverse ? cells[h] : a[k];
+                int j = reverse ? a[k] : cells[h];
+                if (i%power[7] == j/10) {
+                    seen[h] = true;
+                    a.push_back(cells[h]);
+                }
+            }
+        return seen;
+    };
+    auto from = reach(false), to = reach(true);
+    int count = 0;
+    for (std::size_t k = 0; k < cells.size(); ++k) if (from[k] && to[k]) {
+        ++count;
+        bool legal = cells[k]/10 == 0;
+        for (int j = 0; j < 7; ++j)
+            if (cells[k]/10 == c*power[j]) legal = true;
+        check(legal);
+    }
+    std::cout << "Coefficient " << c << ", cells in component " << count << std::endl;
+    check(count == expected);
+}
+
 int main() {
     check(hole9(1479999) && hole9(1480000));
     setup();
@@ -262,7 +379,7 @@ int main() {
                 ++count[3];
                 if (Paths(i).two()) {
                     ++count[4];
-                    if (Q == 12) Paths(i).classify();
+                    if (Q <= 12) Paths(i).classify();
                 }
             }
         }
@@ -271,8 +388,15 @@ int main() {
     std::cout << std::endl;
     if (Q == 13)
         check(count == std::array<I,5>{6413850,3137624,17795,7881,0});
-    else {
+    else if (Q == 12) {
         check(count == std::array<I,5>{10472659,14529058,53531,22991,52});
         tail_cells();
+    } else {
+        check(count == std::array<I,5>{16335744,48574408,28079,11320,63});
+        check(intersect(1,90000000,99000000,1).empty());
+        recurrent_cells(1,10);
+        recurrent_cells(2,1);
+        recurrent_cells(3,9);
+        recurrent_cells(6,10);
     }
 }
