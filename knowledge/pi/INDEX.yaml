@@ -1107,6 +1107,30 @@ results:
     statement: Proposed proof of P1-FD-loc for all lengths via a local second moment over continued-fraction cylinders. For each fixed density-zero position set and s below the avoidance dimension, one positive BA constant works across compatible assignments.
     does_not_show: Not-proved:general P1 prime, full dimension at a single constant, or digit recurrence for pi. No Lean verification.
     source: knowledge/pi/results/intermediate/20261227-p1-all-lengths.md
+  - id: PI-AFFINE-SPAN
+    title: Affine span of digit windows of pi at cubic logarithmic lengths
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-pi-affine.md
+    statement: Using the marked-scale estimate, in any fixed base, many disjoint late intervals have full affine span simultaneously up to length c_b (log N)^3/(log log N)^2.
+    does_not_show: Not-proved:rounded or nonlinear prediction bounds, prescribed hits or V1.
+    source: knowledge/pi/results/intermediate/20261227-pi-affine.md
+  - id: PI-GROWING-RANK
+    title: Late windows and frequent words of growing length in pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-pi-growing-rank.md
+    statement: Using Darling Proposition 3, for Y=N/b^k sufficiently large, the rank k+1 count on starts from ceil(sqrt(N b^k)) to N-1 is at least a constant times F(Y)/(bk).
+    does_not_show: Not-proved:specified word recurrence, four recurring pairs or V1.
+    source: knowledge/pi/results/intermediate/20261227-pi-growing-rank.md
+  - id: PI-QUADRATIC-LIFT
+    title: A two-harmonic separator for three recurrent digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-quadratic-lift.md
+    statement: Two digits in all first and second positions force energy greater than 0.3418. Arbitrarily late low-energy windows would prove three recurrent decimal digits.
+    does_not_show: Not-proved:arbitrarily late low energy for pi, three recurrent digits, or V1.
+    source: knowledge/pi/results/intermediate/20261227-quadratic-lift.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1434,5 +1458,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 7102
+  index_estimated_tokens: 7347
   generated_by: workflows/verification/build_knowledge.py

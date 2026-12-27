@@ -1059,3 +1059,11 @@ not a stronger estimate on the same three modes alone.
 For every audited turn merge duplicates into one row and retain only the
 strongest new lemma, first fatal line or surviving step, and genuinely new
 input required to reopen.
+
+## 2026-12-27 · Digit windows and sparse prescriptions
+
+| Approach | What survived | Obstruction and reopening condition |
+|---|---|---|
+| Marked scales and polynomial lifting | [Frequent words](../results/intermediate/20261227-pi-growing-rank.md) and [full affine span](../results/intermediate/20261227-pi-affine.md) over growing lengths, both `proof sketch`. | Independent blocks 11/12 have only three recurrent pairs and still pass both conclusions. A target needs an estimate that fails for this example. |
+| Two Fourier modes | [A quadratic inequality](../results/intermediate/20261227-quadratic-lift.md) excludes every two-digit tail under LIFT64. | Finite checks do not control late windows. The December polynomial cost drops constant terms. Smooth positive interpolation cannot simply take the point mass at π as input. Reopen with the signed correlation estimate or a verified substitute that preserves the actual decimal shifts. |
+| Bounded partial quotients with sparse decimal constraints | [Averaging complete cylinders](../results/intermediate/20261227-p1-all-lengths.md) suggests full dimension for each single forbidden word, including one digit. | The mean square and the short frequency range must work together. The dimension test does not cover general P1′. These examples intentionally omit a word, so they cannot prove V1. |

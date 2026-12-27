@@ -576,6 +576,23 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+**2026-12-27 update** (`proof sketch`). Write
+$F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}$. Using Darling's marked-scale
+bound, the [growing-length argument](../results/intermediate/20261227-pi-growing-rank.md)
+gives at least $k+1$ decimal words occurring $\gg_\epsilon F(N)/k$
+times each among starts from $\lceil N^{1-\epsilon/2}\rceil$ to $N-1$,
+uniformly for $1\le k\le(1-\epsilon)\log_{10}N$ and fixed $0<\epsilon<1$.
+A [polynomial lift](../results/intermediate/20261227-pi-affine.md)
+gives a separate exact affine prediction bound up to
+$c(\log N)^3/(\log\log N)^2$ digits. Both allow a three-pair model.
+
+The [quadratic separator](../results/intermediate/20261227-quadratic-lift.md)
+gives a concrete sufficient input for three recurrent digits. In a
+64-start window put $M_j=\operatorname{avg}_n e^{2\pi i j10^n\pi}$.
+Arbitrarily late windows with $|M_1|^2+|M_2|^2/2\le .3418$
+would suffice (LIFT64, `conjecture`). The finite audit of the tracked
+digits leaves this quantifier open.
+
 The finite length-two baseline is visible in [Bellard's digits](https://bellard.org/pi/pi2700e9/pidigits.html): there are 99 distinct pairs through fractional digit 605, and `68` completes the list at digit 606. An independent exact Machin interval check gives the same prefix. This is finite evidence, not recurrence. Keep the open target at a single fixed length: recurrence at **every** length is equivalent to V1 (apply V1 to a word preceded by an arbitrarily long zero prefix).
 
 **`proof sketch`.** For every fixed $k\ge1$, the $(k+1)$-st largest
