@@ -1379,6 +1379,22 @@ results:
     statement: Under Anderson's input, every progression of lags q through Hq has at least floor(H/(b−1)) lags with many equal digit pairs. In decimal some fixed lag at most nine has all three comparison signs often on a subsequence. A sufficiently low equality-lag count would force all ordered pairs of distinct digits at many lags.
     does_not_show: The selected lag need not be one. No density upper bound for equality lags of π or fourth adjacent pair is obtained.
     source: knowledge/pi/results/intermediate/20261227-equality-lags.md
+  - id: PI-COMMON-GAP
+    title: Obstructions to prescribing a single common gap
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-common-gap.md
+    statement: Conditional on the finite sieve, one open gap of U working for all irrationals requires at least 27 terms at fixed count or budget at least 22 if counts may vary. Both thresholds are attained over the 90 sparse controls.
+    does_not_show: The upper witnesses cover only the control family. The lower bounds are not claims about π alone.
+    source: knowledge/pi/results/intermediate/20261227-common-gap.md
+  - id: PI-THIRTEEN-SHIFTS
+    title: A sharp universal count for an input-dependent gap
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-thirteen-shifts.md
+    statement: Conditional on an integer enumeration, every irrational admits arbitrarily late and widely spaced sums of thirteen decimal shifts in one fixed open nine-digit cell disjoint from U. Sparse unit-marker decimals rule out any fixed open gap with at most twelve terms.
+    does_not_show: The cell may depend on the input. This does not rule out hits in varying gaps with fewer terms or prove the nine-term criterion for π.
+    source: knowledge/pi/results/intermediate/20261227-thirteen-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1706,5 +1722,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 10893
+  index_estimated_tokens: 11130
   generated_by: workflows/verification/build_knowledge.py
