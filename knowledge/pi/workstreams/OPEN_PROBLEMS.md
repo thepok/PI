@@ -671,6 +671,11 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [Hamming distance test](../results/intermediate/20261227-sparse-projections.md)
+would give V1 and ordered patterns at growing offsets from one
+affine energy bound. It permits nonzero digits of density zero.
+The three finite scales pass for π and two explicit avoiders.
+
 The [coverage threshold](../results/intermediate/20261227-word-threshold.md)
 for integer multiples depends sharply on the original word entropy.
 The [short-multiplier test](../results/intermediate/20261227-short-coverage.md)

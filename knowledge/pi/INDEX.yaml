@@ -1891,6 +1891,14 @@ results:
     statement: Unboundedly many distinct labels in one class suffice for V1 even with radius one. At the specified smaller radius the test is strictly weaker than unbounded relative return depth. No fixed label count suffices.
     does_not_show: For pi the count reaches nine at level 21. Its unboundedness and the stronger finite-falsification conjecture are open.
     source: knowledge/pi/results/intermediate/20261227-repeated-residues.md
+  - id: PI-SPARSE-PROJECTIONS
+    title: Sparse projections of moving windows via Hamming distances
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-sparse-projections.md
+    statement: An affine energy bound in a space of digit projections implies V1 and simultaneous coverage on growing offset sets in residue classes. A forbidden word forces an exponential cost sharp in order. A distance histogram certifies at least 43573 copies of each pair and 353 of each triple in the tracked pi prefix.
+    does_not_show: The asymptotic input is unproved. Controls missing 37 or 002 pass all three tested scales, and disjunctivity alone need not imply the bound.
+    source: knowledge/pi/results/intermediate/20261227-sparse-projections.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2218,5 +2226,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18616
+  index_estimated_tokens: 18754
   generated_by: workflows/verification/build_knowledge.py
