@@ -1163,6 +1163,14 @@ results:
     statement: Conditional on Anderson Theorem 4, every fixed beta below 1 allows simultaneous full affine span through N^beta on at least a constant times (log N)^(3/2)/log log N disjoint late intervals. Each interval also forces a phase escape for each small multiplier. A separate range uses Darling alone.
     does_not_show: Not-proved:prescribed words, cancellation for the intervening phase, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261227-common-multiplier.md
+  - id: PI-OCCURRENCE-STREAMS
+    title: Occurrences of words in pi as separate binary streams
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-occurrence-streams.md
+    statement: Conditional on the curve-period disjointness argument, words whose occurrence streams resist linear-complexity approximation affinely span the digit space, even after deleting an initial segment. This includes fixed arithmetic progressions of positions, any three offsets and sufficiently separated positions.
+    does_not_show: Not-proved:prescribed words, a fourth recurrent decimal pair or V1. Independent blocks 11/12 pass all three tests.
+    source: knowledge/pi/results/intermediate/20261227-occurrence-streams.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1490,5 +1498,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 7736
+  index_estimated_tokens: 7846
   generated_by: workflows/verification/build_knowledge.py

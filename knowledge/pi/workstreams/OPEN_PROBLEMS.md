@@ -590,6 +590,14 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [occurrence stream argument](../results/intermediate/20261227-occurrence-streams.md)
+(`proof sketch`) examines *where* each word appears. For fixed $k$,
+words whose occurrence streams require more than $A\log(M/u)$ changes
+on $[u,M)$ to have linear factor complexity span the digit space
+affinely for large $M/u$. The complexity constant and $A$ are fixed.
+The words can vary with the interval. This uses a preprint and an
+extension of its scale argument.
+
 The [common multiplier argument](../results/intermediate/20261227-common-multiplier.md)
 (`proof sketch`) improves the interval count below to order
 $(\log N)^{3/2}/\log\log N$ for fixed word lengths, conditional
