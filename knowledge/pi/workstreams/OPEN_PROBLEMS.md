@@ -54,7 +54,11 @@ lags in $[N^\delta,N^\beta]$ for every $0<\delta<\beta<1$. A strictly
 convex function of the digit difference gives a fourth independent
 column at many such lags. A [sparse decimal](../results/intermediate/20261227-distinct-differences.md)
 attains both the lag count and the squared-jump determinant orders
-with only one occurrence of `11` at each successful lag. We still need
+with only one occurrence of `11` at each successful lag. The
+[same example](../results/intermediate/20261227-sparse-subspace.md)
+can even satisfy the full integer Subspace Theorem with coefficients
+in the indicated enlarged field, retaining only $k+1$ recurrent words
+at each length. We still need
 the fourth pair at **lag one**, arbitrarily late. For the
 [squared-jump phase](../results/intermediate/20261227-jump-lags.md),
 many lags pass a simultaneous multiplier test, and every fixed

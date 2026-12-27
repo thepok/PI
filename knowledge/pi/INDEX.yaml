@@ -1347,6 +1347,14 @@ results:
     statement: Using transcendence of π alone, in every base and length one can select an affine basis of words simultaneously so that all nonempty mixed products of their base-valued position sums are transcendental, even after finite edits. For powers of one base the corresponding weighted additive counts have a natural boundary by Pólya–Carlson.
     does_not_show: The words are not specified and can depend on the input. This permits linear relations and three-pair tails. It proves neither joint independence of all selected values nor V1.
     source: knowledge/pi/results/intermediate/20261227-position-products.md
+  - id: PI-SPARSE-SUBSPACE
+    title: A sparse decimal satisfying the integer Subspace Theorem
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-sparse-subspace.md
+    statement: Conditional on the integer Subspace Theorem at the original curve-period coefficients, almost every path of the sparse distinct-differences construction satisfies its full integer conclusion over F(x)[i] for a fixed countable real curve-period field F. Existence with prescribed allowed sites alone is equivalent to sublinear maximal gaps.
+    does_not_show: The extension is an obstruction to arguments based only on the stated estimates. It neither puts the sparse decimal in the curve-period field nor produces the defining exponential identity of π. No fourth recurrent pair follows.
+    source: knowledge/pi/results/intermediate/20261227-sparse-subspace.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1674,5 +1682,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 10352
+  index_estimated_tokens: 10499
   generated_by: workflows/verification/build_knowledge.py
