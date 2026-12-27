@@ -1715,6 +1715,22 @@ results:
     statement: One primitive near-integer with a multiplier of decimal order T=o(k) supplies all words of length up to half log10(k/T) minus an absolute constant in the original orbit. A metric estimate allows a smaller radius than the finite test.
     does_not_show: No such sequence of returns is known for pi. The calibrated search misses level eleven.
     source: knowledge/pi/results/intermediate/20261227-short-period.md
+  - id: PI-INITIAL-MULTIPLIERS
+    title: Initial multiplier ranges for primitive returns
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-initial-multipliers.md
+    statement: For actual pi under the cited separation, an initial range of ceiling 10N/(3k) multipliers supplies a primitive return. Allowing three consecutive powers of three or one power of eleven needs only ceiling N/k.
+    does_not_show: The multiplier may have long decimal period. Sharpness for the general irrational lemma does not settle the optimum for pi.
+    source: knowledge/pi/results/intermediate/20261227-initial-multipliers.md
+  - id: PI-MIXED-POWERS
+    title: Short windows of mixed powers of three and ten
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-mixed-powers.md
+    statement: Under the cited separation and gap estimates, in one H-term interval the mixed orbit of pi hits every arc of length (log H)^(-c) for c<1/4 at H^(1-o(1)) distinct exponents in each coordinate, with the multipliers in a common short relative range.
+    does_not_show: The ternary exponent varies. The primitive returns are much less accurate than the timed test requires.
+    source: knowledge/pi/results/intermediate/20261227-mixed-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2042,5 +2058,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 16108
+  index_estimated_tokens: 16325
   generated_by: workflows/verification/build_knowledge.py

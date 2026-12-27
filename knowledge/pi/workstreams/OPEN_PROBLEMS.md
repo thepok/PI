@@ -856,6 +856,14 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+Under the cited arithmetic inputs two estimates reach different
+parts of the timed test. [Mixed powers](../results/intermediate/20261227-mixed-powers.md)
+give primitive returns of π with variable $q\le 2k$ and error
+$O((\log\log k)^{-c})$, $0<c<1/4$. The much smaller error $k/2^k$
+is available for some [initial multiplier](../results/intermediate/20261227-initial-multipliers.md)
+through $\lceil 2^k/k\rceil$ with three denominator options.
+No single result supplies both requirements.
+
 The [short-period test](../results/intermediate/20261227-short-period.md)
 allows a different multiplier at each level and still gives words
 of the original input. It would suffice to find infinitely many
