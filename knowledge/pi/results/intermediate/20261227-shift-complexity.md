@@ -180,3 +180,88 @@ exponential times a polynomial preserves its degree.
 Finally multiplying a length-$n$ cylinder by 2520 hits at most 2520
 half-open cells at that depth by grid alignment. Restoring the
 discarded starts gives both bounds for $x$.
+
+## Topological weak mixing under a ten-shift miss
+
+**Label** — `proof sketch`. Use the sets $D,U$, decimal map $T$, and
+the ten-shift hypothesis of the word-complexity argument. Let $X$
+be the one-sided subshift of digit sequences all of whose prefixes
+occur arbitrarily late in the decimal expansion of $x$. Write
+$\sigma$ for the left shift and $\rho(z)=\sum_{j\ge1}z_j10^{-j}$
+for the real value of a sequence, allowing both spellings at endpoints.
+
+Then $X$ contains no infinite closed shift-invariant subsystem $Z$
+with the **simultaneous hitting property**. This property says that
+for any finite list of pairs $(P_i,Q_i)$ of nonempty relatively
+open subsets of $Z$, there is one $t\ge0$ such that
+$P_i\cap\sigma^{-t}Q_i\ne\varnothing$ for every $i$.
+
+This hitting property is equivalent to topological weak mixing, meaning that
+$\sigma\times\sigma$ is topologically transitive on $Z^2$.
+Indeed rectangles form a basis, so weak mixing is the two-pair
+case. To combine two pairs choose $s$ with
+$P_1\cap\sigma^{-s}P_2$ and $Q_1\cap\sigma^{-s}Q_2$ both nonempty
+by the two-pair case. A hitting time for these two intersections
+as source and target works for both original pairs, by commuting
+the shifts. Repetition combines any finite list.
+
+### Fixing the colors
+
+For any ten points $z_i\in X$, even with repetitions, put
+$w_i=\rho(z_i)/2520$. Define on the circle
+$$
+ S_u=\sum_{i=1}^9 T^u w_i+T^{u-1}w_{10}.
+$$
+Then $2520 S_1\in U$. Indeed approximate the ten points by actual
+digit tails, one at a time with spacings at least $G+1$ beyond
+the cutoff. Staggering the first nine starts by one preserves the
+required spacing. Pass to the limit by continuity on the circle
+and closedness of $U$. As in the word-complexity proof some color
+$(A,c)$ among its 54 satisfies
+$$
+ A S_u+10^{u-4}c\in D\pmod1\qquad(u\ge4).
+$$
+For each fixed color these are closed conditions on the tuple.
+
+Suppose such an infinite $Z$ exists. Choose $m\ge17$ so that
+more than $2\cdot2520\cdot10^{16}$ distinct length-$m$ cylinders
+meet $Z$, possible since prefix counts are unbounded on an infinite
+set. Choose an integer $K>9m\,10^{19}$. On $Z^K$ fix a color for
+every ordered selection of ten distinct coordinates, requiring
+the displayed conditions for each selection. As the assignments
+vary the resulting finitely many closed sets cover $Z^K$. One has
+nonempty interior, since a finite intersection of dense open sets
+is dense. Take a nonempty open rectangle $\prod_i P_i$ there.
+
+### A synchronized split
+
+Use simultaneous hitting on every pair consisting of a $P_i$
+and one of the chosen cylinders. At the common time $t$ each
+coordinate can independently reach every one of those cylinders,
+with its initial point in $P_i$. The lifted values
+$$
+ T^t(\rho(z_i)/2520),\qquad z_i\in P_i ,
+$$
+have more than $10^{16}$ canonical length-$m$ prefixes per
+coordinate. Indeed multiplying a half-open grid cell by 2520
+meets at most 2520 cells of that depth modulo one. Each such
+cell can account for at most two symbolic prefixes, its own and
+the preceding one at its left endpoint, including wraparound.
+Here $2520T^t(\rho(z_i)/2520)=\rho(\sigma^t z_i)$ modulo one.
+
+In each coordinate two lifted prefixes therefore agree on the first
+seven and last nine digits but differ somewhere. At their rightmost
+difference $b$ record the two five-digit blocks ending at $b$,
+ordered by the last digit, and the nine common digits following
+$b$. Including $b$, there are at most $m\,10^{19}$ labels.
+Ten coordinates share a label. Their color was fixed on the whole
+rectangle, so after shifting by $t$ the color $(A,10^tc\bmod1)$
+must pass every choice from these ten pairs. The split in
+[the ten-shift argument](#two-choices-and-their-tails) occurs at
+$8\le b\le m-9$. The same truncation error bound applies to these
+infinite expansions since the nine following digits are fixed.
+One of the twenty choices rules out the common color, a contradiction.
+
+The conclusion excludes weakly mixing minimal components of more
+than one point. It does not show that every minimal component is
+periodic or that $X$ contains a periodic point.

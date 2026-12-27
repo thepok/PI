@@ -1400,7 +1400,7 @@ results:
     label: proof sketch
     lean: []
     file: knowledge/pi/results/intermediate/20261227-shift-complexity.md
-    statement: If all sufficiently late, sufficiently spaced sums of q decimal shifts belong to U, length-n word complexity is O(n^26 φ^n) for q=9 and O(n^24) for q=10. Here φ is the golden ratio. The exponential rate for nine is sharp.
+    statement: If all sufficiently late, sufficiently spaced sums of q decimal shifts belong to U, length-n word complexity is O(n^26 φ^n) for q=9 and O(n^24) for q=10. Here φ is the golden ratio. The exponential rate for nine is sharp. At ten, the recurrent digit system has no infinite topologically weakly mixing subsystem.
     does_not_show: Neither a sufficient complexity lower bound for π nor a nine-shift escape for π is proved.
     source: knowledge/pi/results/intermediate/20261227-shift-complexity.md
   - id: PI-SPARSE-SHIFTS
@@ -1770,5 +1770,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 11963
+  index_estimated_tokens: 11981
   generated_by: workflows/verification/build_knowledge.py
