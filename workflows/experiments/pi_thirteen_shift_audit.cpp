@@ -1,6 +1,7 @@
 /*
-Thirteen positive decimal shifts. Label — experiment.
+Thirteen and twelve positive decimal shifts. Label — experiment.
 C++17. Example: g++ -std=c++17 -O3 pi_thirteen_shift_audit.cpp -o thirteen
+Compile a second time with -DTERMS=12 to audit the twelve-term classification.
 No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 */
 #include <array>
@@ -8,6 +9,12 @@ No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+
+#ifndef TERMS
+#define TERMS 13
+#endif
+constexpr int Q = TERMS;
+static_assert(Q == 12 || Q == 13);
 
 using I = std::int64_t;
 constexpr int P = 100000000;
@@ -72,10 +79,10 @@ inline bool possible(I start, I width) {
 // For r >= g-1 their choices contain a complete order-g fiber.
 template<int g, int den>
 bool projected(I i, int d) {
-    for (int r = 13; r >= g-1; --r) {
+    for (int r = Q; r >= g-1; --r) {
         I shift = I(P) * ((r*d)%10 + 10) * (den/10);
-        for (int m = 0; m <= 13-r; ++m) {
-            I A = 130-9*r+90*m;
+        for (int m = 0; m <= Q-r; ++m) {
+            I A = 10*Q-9*r+90*m;
             if (!possible<g,den>(A*i+shift, A)) return false;
         }
     }
@@ -95,10 +102,10 @@ bool coarse(I i) {
 template<int den>
 bool forward(I i, int r, int s) {
     I shift = I(P)*(s+10)*(den/10);
-    for (int h = 0; h <= (den == 100 ? 0 : 13-r); ++h)
-        for (int j = 0; j <= 13-r-h; ++j)
-            for (int m = 0; m <= 13-r-h-j; ++m) {
-                I A = 130-9*r+90*m+990*j+9990*h;
+    for (int h = 0; h <= (den == 100 ? 0 : Q-r); ++h)
+        for (int j = 0; j <= Q-r-h; ++j)
+            for (int m = 0; m <= Q-r-h-j; ++m) {
+                I A = 10*Q-9*r+90*m+990*j+9990*h;
                 if (!possible<1,den>(A*i+shift, A)) return false;
             }
     return true;
@@ -110,13 +117,13 @@ bool first_pair(I i) {
     bool ok[10] = {};
     for (int d = 0; d < 10; ++d) {
         ok[d] = true;
-        for (int r = 13; r >= 1; --r)
+        for (int r = Q; r >= 1; --r)
             if (!forward<den>(i,r,r*d)) { ok[d] = false; break; }
     }
     for (int d = 1; d < 10; ++d) if (ok[d])
         for (int e = 0; e < d; ++e) if (ok[e]) {
             bool yes = true;
-            for (int r = 13; r >= 2 && yes; --r)
+            for (int r = Q; r >= 2 && yes; --r)
                 for (int u = 1; u < r; ++u)
                     if (!forward<den>(i,r,u*d+(r-u)*e)) { yes = false; break; }
             if (yes) return true;
@@ -176,12 +183,32 @@ struct Paths {
 
     bool extend(int k, I c) const {
         // For i=0 and these codes use j=148 at depth five.
-        if (i == 0 && k == 5 && (c == 1 || c == 99999)) return false;
+        if (Q == 13 && i == 0 && k == 5 && (c == 1 || c == 99999)) return false;
         if (!test(k,c)) return false;
         if (k == 7) return true;
         for (int d = 0; d < 10; ++d)
             if (extend(k+1,c+d*power[k])) return true;
         return false;
+    }
+
+    void verify_code(int k, I c, I center) const {
+        if (!test(k,c)) return;
+        if (k == 7) {
+            I residue = (c-center+power[7]) % power[7];
+            check(residue == 1 || residue == power[7]-1);
+            return;
+        }
+        for (int d = 0; d < 10; ++d)
+            verify_code(k+1, c+d*power[k], center);
+    }
+
+    void classify() const {
+        I a = (i < N/6 ? 0 : 1);
+        // Entire interval [i,i+1]/N is within 10^-6 of a/3.
+        check(3*i >= a*N-30000 && 3*(i+1) <= a*N+30000);
+        I center = a*((power[7]-1)/3);
+        for (int d = 0; d < 10; ++d)
+            if (d != center%10) verify_code(1,d,center);
     }
 
     bool two() const {
@@ -192,10 +219,38 @@ struct Paths {
     }
 };
 
+// Add every sum of eleven powers 10^-k, 1 <= k <= 7, or zeros.
+// Iterate the offsets cyclically in a permuted order for early rejection.
+void tail_cells() {
+    std::vector<int> offsets{0};
+    for (int k = 1; k <= 7; ++k)
+        for (auto w : words[k]) if (w.extra >= 1)
+            offsets.push_back(w.j * (P/power[k]));
+    check(offsets.size() == 31768);
+    auto raw = offsets;
+    for (std::size_t j = 0; j < raw.size(); ++j)
+        offsets[j] = raw[(j*65537ULL) % raw.size()];
+    int count = 0;
+    for (int i = 0; i < P; ++i) {
+        bool ok = true;
+        for (int d : offsets) if (distance_to_allowed[1][(i+d)%P]) {
+            ok = false;
+            break;
+        }
+        if (!ok) continue;
+        ++count;
+        bool legal = (i/10 == 0);
+        for (int j = 0; j < 7; ++j) if (i/10 == power[j]) legal = true;
+        check(legal);
+    }
+    std::cout << "Allowed tail cells " << count << std::endl;
+    check(count == 25);
+}
+
 int main() {
     check(hole9(1479999) && hole9(1480000));
     setup();
-    init_words(0,0,13);
+    init_words(0,0,Q);
     std::array<I,5> count{};
     for (I a = 0; a < P/2; ++a) if (coarse<10>(a)) {
         ++count[0];
@@ -205,11 +260,19 @@ int main() {
             ++count[2];
             for (I i = 10*b; i < 10*b+10; ++i) if (first_pair<1000>(i)) {
                 ++count[3];
-                if (Paths(i).two()) ++count[4];
+                if (Paths(i).two()) {
+                    ++count[4];
+                    if (Q == 12) Paths(i).classify();
+                }
             }
         }
     }
     for (I n : count) std::cout << n << ' ';
     std::cout << std::endl;
-    check(count == std::array<I,5>{6413850,3137624,17795,7881,0});
+    if (Q == 13)
+        check(count == std::array<I,5>{6413850,3137624,17795,7881,0});
+    else {
+        check(count == std::array<I,5>{10472659,14529058,53531,22991,52});
+        tail_cells();
+    }
 }

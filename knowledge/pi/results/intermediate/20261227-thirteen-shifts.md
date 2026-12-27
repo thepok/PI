@@ -11,7 +11,9 @@ of **thirteen** shifts $10^{n_i}x$ belongs to that cell for arbitrarily
 large cutoffs and minimum spacings between starts. Thirteen is optimal
 even when the cell may be replaced by any one fixed open interval
 disjoint from $U$. The lower bound allows hits in varying gaps converging
-to $U$. This improves the [twenty-shift bound](20261227-twenty-shifts.md).
+to $U$. The [twelve-shift classification](20261227-twelve-shifts.md)
+describes every obstruction and gives an escape for all inputs with
+a varying gap. The thirteen-term result improves the [twenty-shift bound](20261227-twenty-shifts.md).
 The [nine-shift sufficient condition](20261227-nine-sums.md) for a
 fourth recurrent pair of $\pi$ remains open. If the **same** interval
 must work across all inputs, [at least 27](20261227-common-gap.md)

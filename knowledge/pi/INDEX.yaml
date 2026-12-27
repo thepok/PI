@@ -1435,6 +1435,14 @@ results:
     statement: Under Darling’s input, for each sufficiently large i and all k up to a fixed small multiple of i there is an affine basis of k-digit words of π whose individual binary occurrence windows have full affine span at length at least a constant times max(√i, i/10^k, k). At each fixed k the basis can be kept along a subsequence and each selected mask has full recurrent affine span at every length.
     does_not_show: The basis is selected, not prescribed. A sparse three-pair control also has the property. The multiplier statement is marginal, with no joint equidistribution asserted.
     source: knowledge/pi/results/intermediate/20261227-occurrence-masks.md
+  - id: PI-TWELVE-SHIFTS
+    title: Which irrationals require thirteen terms for a fixed gap?
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-twelve-shifts.md
+    statement: Conditional on the integer tests, the only irrationals missing every fixed gap of U at twelve shifts are signed sparse unit-marker decimals with diverging gaps, up to a terminating decimal and a multiple of one third. Even these inputs escape U at twelve terms when the gap can vary.
+    does_not_show: This does not decide which case holds for π, or prove that nine shifts suffice for it.
+    source: knowledge/pi/results/intermediate/20261227-twelve-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1762,5 +1770,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 11837
+  index_estimated_tokens: 11963
   generated_by: workflows/verification/build_knowledge.py
