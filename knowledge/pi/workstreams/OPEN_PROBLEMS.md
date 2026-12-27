@@ -76,8 +76,9 @@ every strictly convex function of digit differences.
 For fixed adjacent pairs, [decimal carries](../results/intermediate/20261227-mask-translations.md)
 give a conditional translation acting on just two of the 100 pair
 masks, averaged over a long interval of multipliers. Under Darling's
-input, three noncollinear recurrent pairs have [occurrence sequences](../results/intermediate/20261227-occurrence-masks.md)
-whose recurrent windows span the full affine space at every length.
+input, three noncollinear pair labels have [occurrence sequences](../results/intermediate/20261227-occurrence-masks.md)
+whose windows of length proportional to the starting offset already
+span the full affine space in a proportional interval.
 Both properties still allow an isolated digit on a two-digit tail.
 
 After a cutoff, three recurrent pairs would leave just two digits,

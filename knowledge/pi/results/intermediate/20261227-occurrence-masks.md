@@ -10,7 +10,7 @@ All norms of scalars below denote distance to the nearest integer.
 Fix $0<\rho\le1/8$ and let $c=\rho/1000$. For every sufficiently large
 $i$, simultaneously for $1\le k\le ci$, put
 $$
- a=\left\lfloor\max\{c\sqrt i,ci/10^k,k/2\}\right\rfloor,\qquad
+ a=\left\lfloor\max\{c\sqrt i,ci/10^k,k\}\right\rfloor,\qquad
  r=\lfloor a/100\rfloor,\qquad N=\lceil4\rho i\rceil .
 $$
 There is an affine basis of length-$k$ words $w$ with **all** the
@@ -30,8 +30,10 @@ following properties, for each of its $k+1$ members.
   words arise there even after identifying those with identical
   occurrence patterns of $w$.
 
-With $a=\lfloor k/2\rfloor$ the same tests hold for every word with
-a start in $[i+\lceil\rho i\rceil,i+\lfloor2\rho i\rfloor]$.
+With $a=k$ the same tests hold for every word with
+a start in $[i+\lceil\rho i\rceil,i+\lfloor2\rho i\rfloor]$,
+with (1) valid even for $1\le h<9(10^k+1)$. The inner span test
+is understood for $r\ge1$.
 For any fixed $\epsilon>0$, throughout $\epsilon i\le k\le ci$
 one can use $a=\lfloor\rho i/2\rfloor$ for every such word. The first two
 assertions concern individual coordinates simultaneously. They
@@ -113,6 +115,17 @@ Summing against $10^{-t-1}$ telescopes the potential to an integer,
 and the digit term gives $q10^\ell x$ modulo one. Adjust signs for
 $Q=|q|10^\ell$. This proves (2).
 
+In fact the qualitative fixed-length conclusion above needs only
+irrationality. Let $\mathcal G$ consist of words whose masks are
+not eventually periodic. If their span were deficient, every mask
+on the right of (2) would be rational, forcing $x$ rational. Each
+selected mask must itself have recurrent windows of full affine span
+at every fixed length. Otherwise apply (2) to this mask with its
+recurrent windows as the allowed family. Excluded windows occur
+only finitely often and give rational mask values, again impossible.
+The arithmetic input below gives the **finite scales** and frequency
+bounds simultaneously for growing $k$.
+
 ## Selecting good words
 
 For all sufficiently large $i$ we have
@@ -166,22 +179,65 @@ $k\ge\epsilon i$ every word $w$ in the indicated late collection has
 $10^{-2\rho i-1}\le Y_w(i)\le10^{-\rho i}/9$ and passes (1) with
 $a=\lfloor\rho i/2\rfloor$.
 
-For general $k$ use $a=\lfloor k/2\rfloor$. Suppose a word in the late
-collection fails (1) with witness $h$. Fix its late occurrence at $i+v$.
-For each $0\le u\le v$ we have
+For general $k$ suppose a word in the late collection fails the norm
+bound with $1\le h\le9\cdot10^k+8$. Fix its late occurrence at $i+v$.
+Write $C_u$ for the nearest integer to $hY_w(i+u)$. For $0\le u\le v+k$
+we have
 $$
- \|hY_w(i+u)\|\le10^{u-3\rho i}.
+ |hY_w(i+u)-C_u|\le10^{u-3\rho i}\le10^{k-\rho i}.
 $$
-If its next occurrence at or after $i+u$ is at distance at least $a$,
-then $10^{u-v-1}\le hY_w(i+u)\le1/9$, contradicting this inequality.
-Thus the first occurrence is before relative position $a$ and consecutive
-gaps through $v$ are at most $a$, by taking $u$ just after a hit.
-This already rules out $a=0$. Otherwise there are at least two hits.
-Their first gap $p$ is a period of $w$, and successive copies overlap
-in at least $k-a\ge p$ positions. Their union is therefore $p$-periodic,
-since the overlaps fix every residue modulo $p$. This gives identical
-blocks of length at least $\rho i/2$ at the first two hits, contrary
-to the preceding two-coefficient estimate.
+In particular $C_u\le10^k$ as $hY_w(i+u)\le h/9\le10^k+8/9$.
+Equality requires $h\ge9\cdot10^k$ and the first $k+1$ mask bits there
+all one, since a zero would cost at least $h10^{-k-1}\ge9/10$.
+Then
+$$
+ 0\le h/9-10^k\le(10^k+8/9)10^{-k-1}+10^{k-\rho i}<1/9
+$$
+for large $i$, forcing $h=9\cdot10^k$. This makes the mask agree
+with all ones for at least $\lfloor\rho i/2\rfloor$ bits by the same
+error estimate, giving a constant digit block that contradicts the
+two-coefficient estimate (use the adjacent starts, whose relative
+indices are at most $3\rho i$, with the same height bound).
+
+Thus $C_u<10^k$. Also $C_u\ge1$ for $u\le v$, because
+$hY_w(i+u)\ge10^{u-v-1}>10^{u-3\rho i}$. The exact identity
+$C_{u+1}=10C_u-he_w(i+u)$ follows by rounding the shift identity,
+as the error is less than one for $u<v+k$. Consequently $k$ zero
+bits starting at $u\le v$ are impossible, since they would give
+$C_{u+k}=10^k C_u$. The first hit is before relative position $k$
+and consecutive gaps through $v$ are at most $k$.
+
+Let $p$ be the least period of $w$, allowing $p=k$. List the relative
+hit positions $t_j$ through $v$, and write $g_j=t_{j+1}-t_j$.
+Every gap is at least $p$ by overlap. Write $c_j=C_{t_j+1}$. The
+next hit cannot be earlier than $t_j+p$, so
+$$
+ 0\le c_j=10^{1-p}C_{t_j+p}<10^{k-p+1}.
+$$
+Between consecutive hits we have exactly
+$$
+ 10^{g_j}c_j=h+c_{j+1}.
+$$
+This follows by iterating the same identity for $C_u$.
+Hence every gap $g_j>k-p$ forces the same $c_{j+1}$, the least
+nonnegative residue of $-h$ modulo $10^{k-p+1}$.
+
+If two such gaps end at positions $t<t'\le\rho i/2$, the two mask
+tails just after them differ by at most $2\cdot10^{1-5\rho i/2}$.
+Their first $\lfloor\rho i/4\rfloor$ bits agree, since a differing
+bit at place $l$ creates separation at least $(8/9)10^{-l}$.
+There is a hit at both $t,t'$ and gaps to subsequent hits are at
+most $k$ through $v$. Thus the common hit pattern places identical
+copies of $w$ covering the two digit blocks of this length at $t,t'$.
+This contradicts the preceding two-coefficient estimate.
+
+Otherwise the hits through $\lfloor\rho i/2\rfloor$ split into at
+most two chains with successive gaps at most $k-p$. Copies along a
+chain overlap in at least $p$ places, so their union is $p$-periodic.
+The chains together cover $[k,\lfloor\rho i/2\rfloor]$ in relative
+positions since gaps are at most $k$. One has length at least
+$\rho i/5$, again giving equal blocks of length at least $\rho i/6$
+by a shift of $p\le k$. This is the same contradiction.
 
 Taking the largest of the applicable frequency ranges proves the
 assertions about (1), with a basis chosen for that range.
@@ -208,3 +264,14 @@ can satisfy these conclusions while retaining only three recurrent
 decimal pairs, by the repeated-coefficient estimates used in (4)
 and in the two-shift refinement. Thus the results do not prescribe a
 specific word or force a fourth recurrent pair.
+
+## Sharpness
+
+The strict cutoff $9(10^k+1)$ for **every** late word is sharp under
+these arithmetic inputs, for each fixed $k$. Take allowed sites
+$A=\{2kj-1:j\ge1\}$ in the prescribed-site part of the linked control
+and add the rational $\sum_{j\in A}10^{-j-1}$ to its decimal. The
+coefficient field is unchanged. The resulting digits are zero outside
+$A$ and either 1 or 2 on $A$. The word $0^k$ now has the periodic mask
+$(1^k0^k)^\infty$ of value $10^k/(9(10^k+1))$ at zero, so this multiplier
+kills the phase at every shift. Every fixed $k$ has its own example.
