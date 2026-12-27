@@ -225,7 +225,7 @@ fixed choices of $S$:
 
 * an arithmetic progression of any finite length and positive step,
 * any three offsets,
-* four positions of the form $a,a+h,a+l,a+h+l$ with $0<h<l$,
+* [any four offsets](20261227-four-offsets.md), including the parallelograms proved below,
 * $k\ge2$ offsets of minimum gap $g$ with
   $b^g>(k-1)!(b-1)^{k-1}$.
 

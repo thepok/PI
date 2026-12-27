@@ -617,6 +617,10 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [ordinary occurrence argument](../results/intermediate/20261227-four-offsets.md)
+(`proof sketch`) covers all four-offset shapes. A seven-offset binary
+example limits what the shift and projection identities imply.
+
 The [strict comparison result](../results/intermediate/20261227-strict-comparisons.md)
 (`proof sketch`) covers arbitrary sublinear lag ranges. In many
 disjoint late blocks a single direction works for all those lags.

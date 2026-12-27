@@ -382,6 +382,78 @@ and the margin bound hold for all fixed degrees in this control
 while $R_k=k+1$ eventually.
 The missing local dimension cannot follow from these rank inputs alone.
 
+### Sharpness at the Fibonacci scale under the rank inputs
+
+**Label** — `proof sketch`. A single irrational decimal can satisfy
+both arithmetic estimates needed for the polynomial ranks and have,
+in the notation of (6),
+$$
+                 \rho\asymp\varphi^L,\qquad Q=N+1
+$$
+for every sufficiently large $L$. Thus the exponent at which the
+extra local columns first become unavoidable cannot be decreased
+using those inputs alone.
+
+Use the decimal digits 0 and 1, starting from a fictitious preceding
+zero, with Markov transition probabilities
+$$
+ A=\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+ v=(\varphi,1)^t,\qquad P_{ij}=\frac{A_{ij}v_j}{\varphi v_i}.
+$$
+Since $Av=\varphi v$, the rows sum to one. The conditional probability
+of a prescribed length-$r$ word given the preceding digit $i$ is zero
+if forbidden, and otherwise $v_j/(\varphi^r v_i)$ with $j$ its final
+digit. In particular every allowed initial cylinder has mass
+comparable to $\varphi^{-r}$. The law $\nu$ of the decimal is Ahlfors
+regular of dimension $s=\log_{10}\varphi$. At radius
+$10^{-r}\le R<10^{1-r}$ a ball centered on the support contains one
+such cylinder and meets at most 22. The law has no atoms, so the
+decimal is almost surely irrational. Only pairs 00, 01 and 10 recur.
+
+**Rank inputs.** Here are direct checks of the two instances of
+separation used in the polynomial rank proof. Fix $C_0,\epsilon>0$.
+First, for every integer $T\ne0$ and $0<v<1/4$,
+$\nu\{x:\|Tx\|<v\}\ll v^s$. The intervals of radius $v/|T|$ about
+the rational grid $j/|T|$ that meet the support number $O(|T|^s)$
+by packing support points separated by at least $1/(2|T|)$.
+Each interval has mass $O((v/|T|)^s)$. For a fixed number of terms
+and bounded integer coefficients, the sums $T=\sum a_j10^{s_j}$
+with $0\le s_j\le C_0 k$ have only polynomially many possibilities.
+Summing the bound with $v=10^{-\epsilon k}$ shows that almost surely
+all the nonzero sums satisfy $\|Tx\|>10^{-\epsilon k}$ eventually.
+Boundary equalities have measure zero.
+
+Second, almost surely for all large $k$,
+$$
+      D\|D10^i x\|>10^{-\epsilon k}
+      \qquad(0\le i\le C_0k,\quad 1\le D\le10^k).
+$$
+For fixed $i$ group the integers $D$ dyadically into $B\le D<2B$.
+A failure puts $x$ within $10^{-\epsilon k}/(B^2 10^i)$ of a
+rational $p/(D10^i)$. Distinct centers are separated by at least
+$1/(4B^2 10^i)$, so the same packing gives mass $O(10^{-s\epsilon k})$
+per group. There are $O_{C_0}(k^2)$ choices of group and offset,
+again summable after this bound. Borel–Cantelli and countable
+choices of the parameters give both estimates together. These
+suffice respectively for bounded sets of rows and consecutive
+rows, hence for the polynomial rank conclusions. In particular
+the affine rank is $N+1$. The local squares duplicate digits and
+the adjacent products vanish, so $Q=N+1$.
+
+**Fourier rank.** For a fixed length-$L$ word, partition the starts
+in $[N,2N)$ by residue modulo $L$. In a class of size $h$ the words
+are disjoint, and the conditional probability of a hit given all
+earlier digits is at most $p=\varphi^{1-L}$. Thus the hit count $Z$
+satisfies $\mathbb E 2^Z\le(1+p)^h$ by successive conditioning.
+The chance of $Z>3ph$ is at most
+$\exp(-(3\log 2-1)ph)$. Since $h\ge\lfloor10^L/L\rfloor$,
+the union bound over $L$ classes and at most $2^L$ words is
+summable in $L$. Almost surely every count on $[N,2N)$ is eventually
+at most $3pN$. The collision probability is therefore at most $3p$.
+The Fourier collision comparison gives $\rho\ge1/(12p)$, while the
+Fibonacci word count gives $\rho\le5F_{L+2}$. This proves the
+claimed order simultaneously with the rank inputs.
+
 ## Finite calibration
 
 **Label** — `experiment`. Run `python workflows/experiments/pi_nonlinear_audit.py`
