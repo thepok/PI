@@ -661,6 +661,10 @@ problem.
 For a test on the original digits, the [90 local quadratic
 observables](../results/intermediate/20261227-jump-phases.md#a-simultaneous-test-for-all-three-pair-tails)
 leave at most one possible affine rank failure below width ratio $1/3$.
+A persistent failure forces [one periodic observable](../results/intermediate/20261227-periodic-tests.md).
+That can coexist with four recurrent pairs. With a [truncated digit
+filter](../results/intermediate/20261227-filtered-rank.md) a single central
+departure from a triple forces full rank for its test.
 A [sparse fourth pair](../results/intermediate/20261227-fourth-rank.md)
 in the interior can force a gain of $k-1$ dimensions at once.
 
