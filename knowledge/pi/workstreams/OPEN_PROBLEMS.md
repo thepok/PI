@@ -64,6 +64,10 @@ the fourth pair at **lag one**, arbitrarily late. For the
 many lags pass a simultaneous multiplier test, and every fixed
 proportional interval contains a lag giving an extra dimension for
 every strictly convex function of digit differences.
+For fixed adjacent pairs, [decimal carries](../results/intermediate/20261227-mask-translations.md)
+give a conditional translation acting on just two of the 100 pair
+masks, averaged over a long interval of multipliers. This still
+allows an isolated digit on a two-digit tail.
 
 After a cutoff, three recurrent pairs would leave just two digits,
 one of which is always isolated. The table collects sufficient tests
