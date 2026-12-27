@@ -1491,6 +1491,14 @@ results:
     statement: Under the cited arithmetic input every length-k decimal cylinder is reached by 9k distinct mutually G-spaced shifts of π in [N,2N) for k up to twice log base ten of N minus eleven times its iterated logarithm. Below any fixed factor less than two a common set of O(k) possible starts suffices.
     does_not_show: The linear bound is not uniform as the factor approaches two. The statement concerns sums with a growing number of terms and does not provide a word in π itself.
     source: knowledge/pi/results/intermediate/20261227-adaptive-grid.md
+  - id: PI-TEN-SHIFTS
+    title: Ten positive shifts and the exact exceptional tails
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-ten-shifts.md
+    statement: Conditional on the integer tests, four recurrent pairs imply a fixed eight-digit escape at ten terms. For irrational inputs, failure of every fixed gap at ten terms amounts to signed markers of coefficient 1, 2, 3 or 6 with diverging gaps up to a terminating decimal. Persistent containment further requires coefficient 3 or 6 and the corresponding separation of all positive marker differences on a tail.
+    does_not_show: The implication from four pairs to escape need not reverse. This classification does not exclude any exceptional tail for π or supply the sufficient nine-term hit.
+    source: knowledge/pi/results/intermediate/20261227-ten-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1818,5 +1826,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 12782
+  index_estimated_tokens: 12943
   generated_by: workflows/verification/build_knowledge.py

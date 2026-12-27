@@ -1,10 +1,15 @@
 /*
-Thirteen, twelve and eleven positive decimal shifts. Label — experiment.
+Thirteen, twelve, eleven and ten positive decimal shifts. Label — experiment.
 C++17. Example: g++ -std=c++17 -O3 pi_thirteen_shift_audit.cpp -o thirteen
-Use -DTERMS=12 for the twelve-term classification, -DTERMS=11 for eleven terms.
+Use -DTERMS=10 for recurrent pairs, -DTERMS=12 for the twelve-term classification, -DTERMS=11 for eleven terms.
 No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 */
 #include <array>
+#include <algorithm>
+#include <map>
+#include <set>
+#include <unordered_set>
+#include <utility>
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
@@ -14,7 +19,7 @@ No inputs. Uses about 390 MB. All interval endpoints are integers after scaling.
 #define TERMS 13
 #endif
 constexpr int Q = TERMS;
-static_assert(11 <= Q && Q <= 13);
+static_assert(10 <= Q && Q <= 13);
 
 using I = std::int64_t;
 constexpr int P = 100000000;
@@ -364,7 +369,258 @@ void recurrent_cells(int c, int expected) {
     check(count == expected);
 }
 
+// Each depth-ten interval [i,i+1]/N is grouped with the other cases
+// having the same depth-eight parent and the same last five code digits.
+using Cases = std::vector<std::pair<I,I>>;
+std::map<std::pair<I,I>, Cases> groups;
+
+void record_paths(const Paths& p, int k, I c) {
+    if (!p.test(k,c)) return;
+    if (k == 7) {
+        groups[{p.i/100,c%power[5]}].push_back({p.i,c});
+        return;
+    }
+    for (int d = 0; d < 10; ++d)
+        record_paths(p,k+1,c+d*power[k]);
+}
+
+void record_paths(I i) {
+    Paths p(i);
+    for (int d = 1; d < 10; ++d) record_paths(p,1,d);
+}
+
+using Cells = std::vector<int>;
+using Offsets = std::vector<std::pair<int,int>>;
+
+// m copies from the same recurrent cell, other terms from the path
+// or z, with lo/N <= z <= hi/N. Return the first possible cell
+// relative to m times the input index, and the number of possibilities.
+Offsets ten_offsets(I lo, I hi, I c, int m, int depth) {
+    Offsets a;
+    const std::vector<Word> zero{{0,Q}};
+    for (int k = 0; k <= depth; ++k)
+        for (auto w : (k ? words[k] : zero)) if (w.extra >= m) {
+            I p = power[k], den = 100*p;
+            I A = w.j + (w.extra-m)*p;
+            I start = (P/p)*((c*w.j)%p);
+            I left = lo*A/den, right = (hi*A+den-1)/den;
+            a.push_back({int((start+left)%P),int(m+right-left)});
+        }
+    auto raw = a;
+    check(a.size() < 65537);
+    for (std::size_t j = 0; j < a.size(); ++j)
+        a[j] = raw[(j*65537ULL) % a.size()];
+    return a;
+}
+
+int skip(int i, int m, const Offsets& a) {
+    for (auto [start,length] : a) {
+        int d = distance_to_allowed[1][(m*i+start)%P];
+        if (d >= length) return d-length+1;
+    }
+    return 0;
+}
+
+Cells first_pass(I lo, I hi, I c) {
+    auto a = ten_offsets(lo,hi,c,1,5);
+    Cells cells;
+    for (int i = 0; i < P; ) {
+        int k = skip(i,1,a);
+        if (k) i += k;
+        else cells.push_back(i++);
+    }
+    return cells;
+}
+
+Cells filter(Cells cells, I lo, I hi, I c, int k) {
+    for (int m = Q; m >= 1 && !cells.empty(); --m) {
+        auto a = ten_offsets(lo,hi,c,m,k);
+        Cells next;
+        for (int i : cells) if (!skip(i,m,a)) next.push_back(i);
+        cells.swap(next);
+    }
+    return cells;
+}
+// Strongly connected component of a specified eight-digit cell
+// under overlap by seven digits. Reachability includes the root.
+Cells component(const Cells& cells, int root) {
+    std::unordered_set<int> all(cells.begin(),cells.end());
+    if (!all.count(root)) return {};
+    auto reach = [&](bool reverse) {
+        std::unordered_set<int> seen{root};
+        Cells a{root};
+        for (std::size_t h = 0; h < a.size(); ++h)
+            for (int d = 0; d < 10; ++d) {
+                int i = reverse ? a[h]/10+d*power[7] : (10*a[h]+d)%P;
+                if (all.count(i) && seen.insert(i).second) a.push_back(i);
+            }
+        return seen;
+    };
+    auto from = reach(false), to = reach(true);
+    Cells result;
+    for (int i : cells) if (from.count(i) && to.count(i)) result.push_back(i);
+    return result;
+}
+
+// The anchor may be a cell boundary. Keep both possible components.
+Cells retain(const Cells& cells, I lo, I hi, I c, int k) {
+    I p = power[k], base = (P/p)*(c%p);
+    I left = (N*base+lo*(P/p)+N*P-1)/N;
+    I right = (N*base+hi*(P/p)+N*P)/N;
+    Cells a;
+    for (I l = left; l <= right; ++l) {
+        auto b = component(cells,int(l%P));
+        a.insert(a.end(),b.begin(),b.end());
+    }
+    std::sort(a.begin(),a.end());
+    a.erase(std::unique(a.begin(),a.end()),a.end());
+    return a;
+}
+
+void sparse_shape(const Cells& cells) {
+    for (bool reflect : {false,true})
+        for (int d = 1; d <= 9; ++d) {
+            bool yes = true;
+            for (int i : cells) {
+                int v = reflect ? P-1-i : i;
+                int gap = 8;
+                for (int k = 0; k < 8; ++k, v /= 10) {
+                    if (v%10) {
+                        if (v%10 != d || gap < 4) yes = false;
+                        gap = 0;
+                    }
+                    ++gap;
+                }
+            }
+            if (yes) return;
+        }
+    check(false);
+}
+
+void ten_terms() {
+    int paths = 0, nonempty = 0, triples = 0;
+    for (const auto& entry : groups) {
+        const auto& cases = entry.second;
+        I c = entry.first.second;
+        I lo = N, hi = 0;
+        for (auto point : cases) {
+            ++paths;
+            lo = std::min(lo,point.first);
+            hi = std::max(hi,point.first+1);
+        }
+        auto cells = retain(first_pass(lo,hi,c),lo,hi,c,5);
+        cells = retain(filter(cells,lo,hi,c,5),lo,hi,c,5);
+        for (auto [i,d] : cases) {
+            auto a = retain(cells,i,i+1,d,7);
+            a = retain(filter(a,i,i+1,d,7),i,i+1,d,7);
+            if (a.empty()) continue;
+            ++nonempty;
+            std::set<int> pairs;
+            for (int w : a) pairs.insert(w/power[6]);
+            if (pairs.size() == 3) {
+                ++triples;
+                sparse_shape(a);
+            } else check(pairs.size() == 1);
+        }
+    }
+    std::cout << "Paths " << paths << ", groups " << groups.size()
+              << ", nonempty " << nonempty << ", triples " << triples << std::endl;
+    check(paths == 805 && groups.size() == 60 && nonempty == 331 && triples == 290);
+}
+
+// Division of a prefix and a scaled tail, avoiding large powers.
+struct Division {
+    int a, r, h;
+    bool step(int d) {
+        int b = (10*r+d)/h;
+        r = (10*r+d)%h;
+        if (a+b > 9) return false;
+        a = b;
+        return true;
+    }
+
+    bool head(int v, int width, int zeros, bool reflect) {
+        int scale = 1;
+        for (int j = 1; j < width; ++j) scale *= 10;
+        while (scale) {
+            int d = (v/scale)%10;
+            if (!step(reflect ? 9-d : d)) return false;
+            scale /= 10;
+        }
+        for (int j = 0; j < zeros; ++j)
+            if (!step(reflect ? 9 : 0)) return false;
+        return true;
+    }
+
+    bool possible(I lo, I hi, I den) {
+        lo += r*den;
+        hi += r*den;
+        den *= h;
+        for (int j = 0; j < 40; ++j) {
+            lo *= 10;
+            hi *= 10;
+            if (a+lo/den > 9) return false;
+            if (lo/den != hi/den) return true;
+            a = int(lo/den);
+            lo %= den;
+            hi %= den;
+        }
+        return true;
+    }
+};
+
+void marker_gaps() {
+    // Additional zeros or nines do not change a surviving state.
+    for (int h = 1; h <= 9; ++h)
+        for (int r = 0; r < h; ++r)
+            for (int a = 0; a <= 9; ++a)
+                for (int d : {0,9}) {
+                    Division state{a,r,h};
+                    bool alive = true;
+                    for (int j = 0; j < 7; ++j)
+                        if (!state.step(d)) { alive = false; break; }
+                    if (alive) {
+                        auto prev = state;
+                        check(state.step(d) && prev.a == state.a && prev.r == state.r);
+                    }
+                }
+    const int w[] = {0,37,37,73,19,19,64,19,46,46};
+    const int v[] = {0,31,11,43,11,1,20,11,41,43};
+    for (int c = 1; c <= 9; ++c) {
+        check(w[c]/10+w[c]%10 == 10);
+        check(v[c]/10 <= w[c]/10 && v[c]%10 <= w[c]%10);
+        for (int g = 4; g <= 10; ++g)
+            for (int t : {10,100}) {
+                int extra = w[c]-v[c];
+                I den = 1000LL*9999*t;
+                I lo = c*9999LL*(v[c]*t+(t == 10 ? extra : 0));
+                I hi = c*10000LL*(v[c]*t+extra);
+                check(0 < lo && lo <= hi && hi < den);
+                for (bool reflect : {false,true})
+                    for (int h = 1; h <= 9; ++h)
+                        for (int r = 0; r < h; ++r) {
+                            Division state{0,r,h};
+                            if (!state.head(c*w[c],4,g-3,reflect)) continue;
+                            check(!state.possible(reflect ? den-hi : lo,
+                                                  reflect ? den-lo : hi,den));
+                        }
+            }
+    }
+    const int target[] = {0,0,0,0,37,19,0,55,73,55};
+    for (int c : {4,5,7,8,9}) {
+        check(target[c]/10+target[c]%10 == 10);
+        for (bool reflect : {false,true})
+            for (int h = 1; h <= 9; ++h)
+                for (int r = 0; r < h; ++r) {
+                    Division state{0,r,h};
+                    check(!state.head(c*target[c],10,10,reflect));
+                }
+    }
+    std::cout << "Excluded 126 gap intervals and five one-sided cells" << std::endl;
+}
+
 int main() {
+    if (Q == 10) marker_gaps();
     check(hole9(1479999) && hole9(1480000));
     setup();
     init_words(0,0,Q);
@@ -379,14 +635,18 @@ int main() {
                 ++count[3];
                 if (Paths(i).two()) {
                     ++count[4];
-                    if (Q <= 12) Paths(i).classify();
+                    if (Q == 10) record_paths(i);
+                    else if (Q <= 12) Paths(i).classify();
                 }
             }
         }
     }
     for (I n : count) std::cout << n << ' ';
     std::cout << std::endl;
-    if (Q == 13)
+    if (Q == 10) {
+        check(count == std::array<I,5>{24743521,130282564,42374,15017,135});
+        ten_terms();
+    } else if (Q == 13)
         check(count == std::array<I,5>{6413850,3137624,17795,7881,0});
     else if (Q == 12) {
         check(count == std::array<I,5>{10472659,14529058,53531,22991,52});
