@@ -1691,6 +1691,14 @@ results:
     statement: Either timed primitive-return conjecture on infinitely many scales suffices for V1. For the shorter full-period denominator each success forces every word through length log base ten of k minus a constant. Under the separation input a common start works somewhere in every interval of ceil(24N/k) multipliers of π.
     does_not_show: The step selecting multiplier one is open. Successes on the tracked digits are finite and even normality need not imply these timed tests.
     source: knowledge/pi/results/intermediate/20261227-primitive-return.md
+  - id: PI-PRIME-MASK
+    title: Prime dilations and low empirical entropy
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-prime-mask.md
+    statement: Under the cited irrationality exponent input almost all primes in the indicated intervals recover all genuine centers with no false offsets. A sublinear mean over primes would force conditional entropy above one bit per digit uniformly over growing orders and multiplier ranges.
+    does_not_show: The diagonal count is open. The finite cutoff was calibrated on the same nine levels.
+    source: knowledge/pi/results/intermediate/20261227-prime-mask.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2018,5 +2026,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 15799
+  index_estimated_tokens: 15908
   generated_by: workflows/verification/build_knowledge.py
