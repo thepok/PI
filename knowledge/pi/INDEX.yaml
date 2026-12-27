@@ -1547,6 +1547,14 @@ results:
     statement: For irrational x, at least four recurrent decimal pairs are equivalent to an eight-shift hit in a one-sided arc for each of 186 rational affine lifts, with arbitrary cutoff and spacing. Under the cited input π has many such hits at each large scale for at least 185 lifts.
     does_not_show: The last lift may fail and may vary with scale. Equally spaced hits for all 186 lifts hold only over the finite sweep so far.
     source: knowledge/pi/results/intermediate/20261227-eight-lifts.md
+  - id: PI-NINE-SHIFTS
+    title: Nine shifts detect three recurrent pairs up to translation
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-nine-shifts.md
+    statement: Conditional on the integer experiment, an irrational admits a fixed eight-digit gap hit by nine shifts with arbitrary cutoff and spacing exactly when each translate by j/9 has at least four recurrent decimal pairs.
+    does_not_show: The original number can have five recurrent pairs and still fail. No such escape has been shown for π.
+    source: knowledge/pi/results/intermediate/20261227-nine-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1874,5 +1882,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 13744
+  index_estimated_tokens: 13852
   generated_by: workflows/verification/build_knowledge.py
