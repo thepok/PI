@@ -671,6 +671,14 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [coverage threshold](../results/intermediate/20261227-word-threshold.md)
+for integer multiples depends sharply on the original word entropy.
+The [short-multiplier test](../results/intermediate/20261227-short-coverage.md)
+instead takes $10^k$ starts at length $k$, with multipliers at most
+$10^{\lfloor\sqrt k\rfloor}$. A mean covered fraction of at least
+$5/8$ at unbounded levels would give V1. Both π and an explicit
+avoider of 99 pass at $k=3,4,5,6$.
+
 For a test on the original digits, the [90 local quadratic
 observables](../results/intermediate/20261227-jump-phases.md#a-simultaneous-test-for-all-three-pair-tails)
 leave at most one possible affine rank failure below width ratio $1/3$.

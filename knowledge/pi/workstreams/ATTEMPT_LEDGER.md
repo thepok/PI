@@ -1144,6 +1144,7 @@ input required to reopen.
 | [Adjacent widths](../results/intermediate/20261227-adjacent-width.md) | Arithmetic separation controls the timing and margin for a simultaneous escape from nine intervals. | Isolated markers show the sign problem. Seek the remaining signed escapes for π. |
 | [Prescribed order](../results/intermediate/20261227-prescribed-order.md) | Under the one-term estimate a two-sided return retains a chosen prime divisor of the period after reduction. | The order alone gives no control of a short numerator orbit. Seek a targeted factor and the deeper approximation required in the period test. |
 | [Finite prefixes](../results/intermediate/20261227-finite-prefixes.md) | Grouping proportional normals controls near-coincident images. The least-height limit holds at any growing precision. For all triples the dyadic liminf formula needs only irrationality. | A Liouville example prevents the full-limit transfer to arbitrary irrationals. At short precision use normalized counts for π as actual hits occur. |
+| [Word threshold](../results/intermediate/20261227-word-threshold.md) and [short coverage](../results/intermediate/20261227-short-coverage.md) | The recurrent threshold follows from a Fourier count. On the finite windows a short multiplier covering a fixed positive fraction forces occurrences of prescribed original words. | The control missing 99 passes all four measured levels. The open input is positive coverage at unbounded levels in π. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

@@ -1867,6 +1867,22 @@ results:
     statement: For all real inputs at every precision the number of distinct binary prefixes of affine images through height H is O(H^0.994533). A least-height statistic converges at arbitrary growing precision. Counting all triples gives the exact-ray liminf for every irrational at 3.489 log10 T digits and a full limit for pi at 10.22 log10 T digits using a classical exponent bound.
     does_not_show: One fixed ray can still contribute. At the shorter precision an all-scale zero test fails for pi already at T=8. Very well approximable inputs can have near-quadratic counts on other scales.
     source: knowledge/pi/results/intermediate/20261227-finite-prefixes.md
+  - id: PI-SHORT-COVERAGE
+    title: Short multipliers with one start per possible word
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-short-coverage.md
+    statement: A positive covered fraction along unbounded levels suffices for V1 on the original input. The five-eighths test would also force quantitative word counts on every fixed rational affine image. It passes through level six for pi.
+    does_not_show: The premise remains conjectural. A control omitting 99 passes the four measured levels despite eventual failure. Even normality need not supply these passes.
+    source: knowledge/pi/results/intermediate/20261227-short-coverage.md
+  - id: PI-WORD-THRESHOLD
+    title: A sharp entropy threshold for word coverage by integer multiples
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-word-threshold.md
+    statement: At length t log10 M, the recurrent word count of most integer multiples through M has exponent min(t,(1+t)h) in M for base-ten recurrent word entropy h. Above the threshold every multiple misses almost all words.
+    does_not_show: The entropy of the original pi stream remains unknown. Coverage by multiples at one fixed exponent does not imply V1.
+    source: knowledge/pi/results/intermediate/20261227-word-threshold.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2194,5 +2210,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18285
+  index_estimated_tokens: 18512
   generated_by: workflows/verification/build_knowledge.py
