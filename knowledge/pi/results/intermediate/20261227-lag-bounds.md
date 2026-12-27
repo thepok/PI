@@ -279,7 +279,7 @@ compare with $r(2-r)D^2$ for $r=.095400218$. Concatenate $v^j0$
 for consecutive $j\ge1$. Extra zeros give longer runs of zeros
 with unbounded gaps, proving irrationality. Only $00,08,80$ recur.
 On the long pieces the numerator and denominator differ from the
-periodic comparison by $O(2)$, by the Lipschitz bounds for these
+periodic comparison by $O(1)$, by the Lipschitz bounds for these
 fixed functions and geometric decay of the tail discrepancy.
 This proves the coefficient obstruction even on arbitrarily late
 intervals with $D\to\infty$.
@@ -287,7 +287,7 @@ intervals with $D\to\infty$.
 The same obstruction is compatible with the all-base approximation
 bounds in the [common multiplier note](20261227-common-multiplier.md).
 Choose independent fair blocks $v^L00$ and $v^L08$ with one fixed
-sufficiently large $L$. Each has only $O(2)$ error in $D$ and $A$
+sufficiently large $L$. Each has only $O(1)$ error in $D$ and $A$
 from $L$ complete periods, uniformly over continuations. Thus each
 has $H/D>.095400218$ by a fixed margin. The triangle inequality
 preserves this lower ratio under concatenation. The two end pieces

@@ -623,6 +623,11 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+In decimal the [four-coefficient argument](../results/intermediate/20261227-longer-shifts.md)
+(`proof sketch`) reaches $(7/6)\log_{10}N$ digits for sums of $9k$ shifts
+from a common set of $O_G(k)$ starts. It allows more than two options
+per summand.
+
 The [finite shift argument](../results/intermediate/20261227-shift-choices.md)
 (`proof sketch`) covers every length-$k$ word by selecting one start
 from each of $(b-1)k$ fixed pairs, for $b^k\le c_{b,G} N$ in $[N,2N)$.
