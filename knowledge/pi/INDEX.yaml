@@ -1483,6 +1483,14 @@ results:
     statement: Under the cited arithmetic input, one multiplier can realize all prescribed prefixes jointly on linearly many first-occurrence masks and the shifted π phase with exponentially small relative count error, when the total target length and the last mask offset are each below the multiplier exponent by a fixed margin.
     does_not_show: The masks come from long actual words chosen by position. This does not prescribe words in π or force the multiplier to equal one.
     source: knowledge/pi/results/intermediate/20261227-simultaneous-masks.md
+  - id: PI-ADAPTIVE-GRID
+    title: Positive decimal shifts through nearly twice the logarithm
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-adaptive-grid.md
+    statement: Under the cited arithmetic input every length-k decimal cylinder is reached by 9k distinct mutually G-spaced shifts of π in [N,2N) for k up to twice log base ten of N minus eleven times its iterated logarithm. Below any fixed factor less than two a common set of O(k) possible starts suffices.
+    does_not_show: The linear bound is not uniform as the factor approaches two. The statement concerns sums with a growing number of terms and does not provide a word in π itself.
+    source: knowledge/pi/results/intermediate/20261227-adaptive-grid.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1810,5 +1818,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 12635
+  index_estimated_tokens: 12782
   generated_by: workflows/verification/build_knowledge.py
