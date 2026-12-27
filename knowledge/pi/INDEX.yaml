@@ -1787,6 +1787,14 @@ results:
     statement: Under the cited two-term separation, nine separated decimal shifts hit every moving open arc of width one tenth on every large proportional window. A common list of candidate starts works simultaneously for every choice of signs.
     does_not_show: A sum of shifts does not yield a prescribed digit of pi. The width cannot be decreased by a fixed amount using only the arithmetic input.
     source: knowledge/pi/results/intermediate/20261227-strict-shift-gaps.md
+  - id: PI-PERIOD-DEPTH
+    title: An exact precision threshold for the short-period test
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-period-depth.md
+    statement: Across all irrational inputs, infinitely many timed primitive returns with order at most sqrt(k) force disjunctivity exactly when required log precision divided by sqrt(k) tends to infinity.
+    does_not_show: No unbounded depth ratio is proved for pi. The necessity example may depend on the bound for a subsequence of scales.
+    source: knowledge/pi/results/intermediate/20261227-period-depth.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2114,5 +2122,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17100
+  index_estimated_tokens: 17199
   generated_by: workflows/verification/build_knowledge.py

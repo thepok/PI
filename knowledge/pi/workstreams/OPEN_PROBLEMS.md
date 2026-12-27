@@ -862,6 +862,13 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [precision threshold](../results/intermediate/20261227-period-depth.md)
+for decimal orders up to $\sqrt k$ is sharp. An unbounded ratio
+of best decimal depth to $\sqrt k$ would give V1. Every fixed
+multiple of $\sqrt k$ permits a word avoider even with successes
+at every late level. The missing estimate concerns the actual π
+depths, computed at levels 9–21 only.
+
 Under the cited arithmetic inputs two estimates reach different
 parts of the timed test. [Mixed powers](../results/intermediate/20261227-mixed-powers.md)
 give primitive returns of π with variable $q\le 2k$ and error
