@@ -1675,6 +1675,14 @@ results:
     statement: Below width ratio 1/3 either all tests pass throughout arbitrarily late proportional scale ranges or one fixed test is eventually periodic. Under the rank input the latter forces a three-pair tail or a fixed digit along a full arithmetic progression.
     does_not_show: A periodic test is compatible with four recurrent pairs. The alternatives do not select a fourth pair for π.
     source: knowledge/pi/results/intermediate/20261227-periodic-tests.md
+  - id: PI-FOUR-SHIFTS
+    title: Four decimal shifts detect a fourth recurrent pair on the original orbit
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-four-shifts.md
+    statement: Conditional on the finite integer tests, an irrational has at least four recurrent decimal pairs exactly when one fixed six-digit cell disjoint from the three-pair sumset admits arbitrarily late and separated four-shift sums. Both the shift count and cell depth are sharp for these tests.
+    does_not_show: The cell depends on the input. No arbitrarily late escape is established for π.
+    source: knowledge/pi/results/intermediate/20261227-four-shifts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2002,5 +2010,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 15550
+  index_estimated_tokens: 15670
   generated_by: workflows/verification/build_knowledge.py
