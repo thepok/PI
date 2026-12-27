@@ -1159,6 +1159,7 @@ input required to reopen.
 | [Signed lifts](../results/intermediate/20261227-signed-lifts.md) | The linear test permits unrelated coarse residues. Rank divided by the number of tails bounds a local entropy rate from below. A strict separation from repeated residues survives the window boundaries. | The one-term estimate gives simultaneous approximations for some common multiple. Select the original orbit to advance. |
 | [Rounded directions](../results/intermediate/20261227-rounded-directions.md) | Allowing a different translation at each direction strictly extends repeated residues. Consecutive sets attain width proportional to the reciprocal score. | Too few directions are guaranteed for π. An unbounded score for the original orbit would suffice. |
 | [One signed difference](../results/intermediate/20261227-signed-difference.md) | A single target difference forces both signs within ten steps and excludes all three-digit menus. A primitive return of depth $\lceil k^{2/5}\rceil$ suffices. | Four-digit controls can pass. Show the difference occurs arbitrarily late for π before seeking stronger targets. |
+| [Translated grids](../results/intermediate/20261227-translated-grids.md) | Universal sufficiency at logarithmic depth needs exponent one, sharply. The metric benchmark is $1-e^{-1}$ uniformly in translation. | The finite sample cannot eliminate a high-entropy avoider under the basic test. Prove a near-full exponent on unbounded levels for π. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
