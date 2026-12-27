@@ -1363,6 +1363,22 @@ results:
     statement: Under the cited arithmetic inputs, exponentially long consecutive multiplier samples admit a common prime-power translation of the π phase with delayed masks fixed. Two actual pair labels also support an order-ten translation of the joint pair law, with opposite shifts of just their two mask coordinates.
     does_not_show: The sampled multiplier is not prescribed. Even three-pair controls can satisfy these estimates. Neither a fourth adjacent pair of π nor the full simultaneous approximation conjecture J2 follows.
     source: knowledge/pi/results/intermediate/20261227-mask-translations.md
+  - id: PI-EQUALITY-LABELS
+    title: Counting repeated digits by label and lag
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-equality-labels.md
+    statement: A nonperiodic tail has at least R−b+2 recurrent digit and equality-lag combinations through R. Minimum asymptotic lag density forces all b digits to recur. For π under Anderson's input, at least H−b+2 combinations in each progression q through Hq have ≫_b G(N/(R+1)) witnesses, simultaneously for qH≤R.
+    does_not_show: No minimum-density hypothesis is proved for π. Different combinations can share a lag or a digit.
+    source: knowledge/pi/results/intermediate/20261227-equality-labels.md
+  - id: PI-EQUALITY-LAGS
+    title: Equalities and both strict signs at a sharp density of lags
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-equality-lags.md
+    statement: Under Anderson's input, every progression of lags q through Hq has at least floor(H/(b−1)) lags with many equal digit pairs. In decimal some fixed lag at most nine has all three comparison signs often on a subsequence. A sufficiently low equality-lag count would force all ordered pairs of distinct digits at many lags.
+    does_not_show: The selected lag need not be one. No density upper bound for equality lags of π or fourth adjacent pair is obtained.
+    source: knowledge/pi/results/intermediate/20261227-equality-lags.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1690,5 +1706,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 10634
+  index_estimated_tokens: 10893
   generated_by: workflows/verification/build_knowledge.py

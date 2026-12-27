@@ -47,6 +47,14 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+**Fixed lags** (`proof sketch`). Under the cited preprint input,
+[some fixed lag at most nine](../results/intermediate/20261227-equality-lags.md)
+has repeated equal digits and both strict signs with growing counts.
+The [label count](../results/intermediate/20261227-equality-labels.md)
+distinguishes digits as well as lags. If the set of recurrent equality
+lags had lower density $1/9$, every digit would recur. That density
+is unknown for $\pi$.
+
 **Moving lags** (`proof sketch`). Under the cited preprint input,
 [the four-pair count](../results/intermediate/20261227-many-lags.md)
 reaches $\gg_{\delta,\beta}(\log N)^3/(\log\log N)^2$ distinct
