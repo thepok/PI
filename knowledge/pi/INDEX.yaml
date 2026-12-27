@@ -1267,6 +1267,14 @@ results:
     statement: Every irrational in base b hits every length-k cylinder by a sum of (b−1)k arbitrarily late separated shifts. The count is sharp. Integer enumerations give additional bounds when one may choose among the nine-sum gaps.
     does_not_show: Not-proved:arbitrarily late hits of a forbidden arc by nine shifts of pi, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261227-positive-shifts.md
+  - id: PI-SHIFT-CHOICES
+    title: A fixed family of two choices for each summand in a finite window
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-shift-choices.md
+    statement: Conditional on two-shift separation, a family of (b−1)k pairs of starts in [N,2N) hits every k-digit cylinder by choosing one start per pair for b^k at most a fixed small multiple of N. A second version allows growing spacings.
+    does_not_show: Not-proved:prescribed words of the unmultiplied pi, a fourth recurrent pair or V1.
+    source: knowledge/pi/results/intermediate/20261227-shift-choices.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1594,5 +1602,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 9087
+  index_estimated_tokens: 9198
   generated_by: workflows/verification/build_knowledge.py

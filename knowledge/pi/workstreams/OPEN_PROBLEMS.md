@@ -623,6 +623,11 @@ problem.
 
 ### Quantitative baseline for fixed-length coverage
 
+The [finite shift argument](../results/intermediate/20261227-shift-choices.md)
+(`proof sketch`) covers every length-$k$ word by selecting one start
+from each of $(b-1)k$ fixed pairs, for $b^k\le c_{b,G} N$ in $[N,2N)$.
+Its arithmetic input only rules out a long periodic block.
+
 The [ordinary occurrence argument](../results/intermediate/20261227-four-offsets.md)
 (`proof sketch`) covers all four-offset shapes. A seven-offset binary
 example limits what the shift and projection identities imply.
