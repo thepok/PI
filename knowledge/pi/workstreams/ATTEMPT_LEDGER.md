@@ -1096,3 +1096,79 @@ input required to reopen.
 | [Integer Subspace Theorem on sparse decimals](../results/intermediate/20261227-sparse-subspace.md) | A rational quotient and a common specialization let the sparse example retain the full integer statement over an enlarged coefficient field while each shape has just the minimum recurrent words. | Need arithmetic information outside that statement and the tested bands, such as a consequence of the actual exponential identity that fails on this example. |
 | [Mixed mask phases](../results/intermediate/20261227-mask-translations.md) | Backward carries give prime-power translations conditional on delayed masks and an order-ten action on two actual adjacent-pair coordinates. A prescribed digit of a multiple can be selected with simultaneous phase restrictions. | The multiplier samples do not fix the unmultiplied digit. Three-pair resonances survive. Need a second direction incompatible with the isolated-digit relation or control at a prescribed multiplier. |
 | [Fixed comparisons](../results/intermediate/20261227-equality-lags.md) and [labels](../results/intermediate/20261227-equality-labels.md) | Affine span and the structure of near-minimal difference sets give many repeated labels on every grid of lags. A sufficiently small number of equality lags would force prescribed digits. | A three-pair control can have equalities at every lag. Need an upper restriction or a labelled result forcing incompatible digits. |
+
+
+### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
+
+The continuation argument in [strong BSD over Q](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex)
+(`def:chart`, `sp:sampling`) uses samples on an entire arithmetic
+progression of Tate weights. Rolle's theorem gives zeros of a
+holomorphic derivative whose Cayley images violate the Blaschke
+condition. Passing instead to decimal powers would lose that
+uniqueness, even on the actual chart and with increasing jet orders.
+
+Indeed the chart $O=\phi(\{\Re t>1/2\})$, with
+$\phi(t)=t-1+\sqrt{1+t}-\sqrt2$, is contained in $\Re z>-1$:
+$\Re\sqrt{1+t}\ge\sqrt{1+\Re t}>1$ there and $\sqrt2<3/2$.
+Put $a_j=10^j$ for $j\ge1$ and define
+$$
+ B(z)=\prod_{j\ge1}\left(\frac{a_j-z}{a_j+z+2}\right)^j,
+ \qquad h(z)=\Re(e^{-z}B(z)).
+$$
+Each factor has modulus below one on $\Re z>-1$. On compact sets
+the unpowered factors differ from one by $O(1/a_j)$; since
+$\sum j/a_j<\infty$, the product converges locally uniformly.
+At zero it is strictly positive by the same convergence.
+Thus $h$ is nonzero, bounded, harmonic on the whole chart, real
+under conjugation and exponentially decaying on the positive ray.
+It vanishes with all real partial derivatives of order $<j$ at
+$a_j$. In particular the growth, symmetry and real-ray decay
+assumptions of the uniqueness argument do not determine a function
+from these sparse samples. This is not a counterexample to the
+arithmetic-progression theorem or a construction of an actual
+section-potential discrepancy.
+
+For the period route in the [four-pair pool](OPEN_PROBLEMS.md#first-active-problem-four-recurrent-adjacent-pairs),
+the [periods and regulators source](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex)
+(`sp:rel:circle-value`) removes $t$ circle factors from $Y_t$ and
+gets the scalar volume correction $t\rho(C)$; the proof explicitly
+allows bounds depending on $t$. This is multiplicative data.
+Restricting the Hodge-test input to the mixed line
+$(10^q,-2m)$ in $Y_2\oplus Y_3$ for $m\ne0$ does not give a stable
+subspace: over $\mathbb Q(i)$ the two cyclotomic powers are distinct.
+For an element acting by $25,125$ (cyclotomic character $5$), a common
+eigenvalue modulo $2^a$ would have to be congruent to both numbers
+modulo 8 when $a>\max(q,v_2(2m))+2$. The code therefore does not
+preserve that ratio under all sectors.
+
+The directly associated nonsplit candidate is the circle Kummer
+extension tensored with $Y_2$. In ordinary period coordinates its
+off-diagonal column divided by $P_2$ is a circle logarithm $\theta$,
+modulo $2\pi$, of an algebraic endpoint. It cannot equal a nonzero
+rational multiple of $10^q\pi-m$ with $m\ne0$: exponentiation with
+$i$ gives a root of unity times the transcendental
+$\exp(-icm)$ for rational $c\ne0$. Conversely, arbitrary approximate
+algebraic circle endpoints without further local restrictions are
+too flexible. For any $\theta\in[0,1]$ choose $u/H$ within
+$1/(2H)$ of $\tan(\theta/2)$. The rational circle point
+$(H+iu)/(H-iu)$ has coordinates of height at most $2H^2$ and
+angle within $1/H$ of $\theta$. This construction is uniform in
+the residual, not evidence that the point is an admissible mark
+with fixed local constraints.
+
+The higher elliptic value theorem (`thm:higher-values` in the
+strong-BSD source) proves independence by moving regulator columns
+while fixing coefficient periods, explicitly including $\pi$.
+It supplies no bound on that fixed period's decimal orbit.
+The [equivariant BSD phase example](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex)
+(`th:quintic`) has $C_j=(8v^4h/121)d_j$ with nonzero algebraic
+$d_j$ and positive real common factor. Its normalized phases are
+algebraic and its argument-independence is not a result on
+preassigned decimal powers of an argument. The general arithmetic
+phase formula remains open in that source.
+
+**Reopen** only with an arithmetic constraint linking the actual
+$\exp(2i\pi^2\,10^q)$ to a selected signed mark or an estimate
+that fixes the exponent $q$ at arbitrarily late positions. Neither
+sparse analytic uniqueness, pure volume powers, nor abstract
+regulator independence provides this link.
