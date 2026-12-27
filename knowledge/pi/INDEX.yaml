@@ -1899,6 +1899,14 @@ results:
     statement: An affine energy bound in a space of digit projections implies V1 and simultaneous coverage on growing offset sets in residue classes. A forbidden word forces an exponential cost sharp in order. A distance histogram certifies at least 43573 copies of each pair and 353 of each triple in the tracked pi prefix.
     does_not_show: The asymptotic input is unproved. Controls missing 37 or 002 pass all three tested scales, and disjunctivity alone need not imply the bound.
     source: knowledge/pi/results/intermediate/20261227-sparse-projections.md
+  - id: PI-TERNARY-ORDER
+    title: Retain the full ternary factor in a short-period return
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-ternary-order.md
+    statement: A unimodular pair retains a prescribed ternary factor and at least the square root of an additional cofactor. For pi, the largest ternary power through 2k and a cofactor of order at most sqrt(k) allow error O(1/sqrt(k)) at least once in every three late scales by the classical measure bound. The cited one-term input gives every scale.
+    does_not_show: The order restriction is on the cofactor. The accuracy falls short of the depth test, and simultaneous diversity in one class is not established.
+    source: knowledge/pi/results/intermediate/20261227-ternary-order.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2226,5 +2234,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 18754
+  index_estimated_tokens: 18901
   generated_by: workflows/verification/build_knowledge.py

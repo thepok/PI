@@ -883,6 +883,13 @@ three-pair language.
 
 ### Short relative waits on finitely many adjacent multiplier rays
 
+The [ternary return](../results/intermediate/20261227-ternary-order.md)
+retains the full prescribed power of three and can impose an
+additional prime period. The radius $O(k^{-1/2})$ with cofactor
+order at most $\sqrt k$ follows at least once every three late
+levels using the classical measure bound for π. This leaves both
+the depth and the label multiplicity questions open.
+
 The [repeated residue test](../results/intermediate/20261227-repeated-residues.md)
 trades a deep return for distinct primitive numerators in one
 residue class. Any unbounded count would give V1. This is strictly
