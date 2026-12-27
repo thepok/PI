@@ -1619,6 +1619,30 @@ results:
     statement: Under the interval rank input, sine jumps with transcendental cosine have full affine rank on adjacent paths. Below width ratio 1/3, at most one of 90 quadratic tests for three-pair tails can be deficient.
     does_not_show: A three-pair tail can realize the exceptional test. No specific fourth pair is obtained.
     source: knowledge/pi/results/intermediate/20261227-jump-phases.md
+  - id: PI-LAG-POSITIONS
+    title: Positions of a distinguished digit in frequent words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-lag-positions.md
+    statement: Under Anderson’s input, if some short lag misses the exceptional-count threshold then frequently occurring words use a common pair of digits. The positive differences of positions of one of them lie in the qualifying lags plus a controlled exceptional set, empty when few lags qualify.
+    does_not_show: The digit identities and a fourth recurrent pair at a prescribed lag are not determined.
+    source: knowledge/pi/results/intermediate/20261227-lag-positions.md
+  - id: PI-LAG-STABILITY
+    title: Stability of fourth-pair lag counts
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-lag-stability.md
+    statement: A matching bound forces long arithmetic progressions of lags near equality of the frequent-word estimate. For a nonperiodic input missing a fourth pair at some lag, entropy above 0.9585 times the lower density of four-pair lags forces every multiple of a fixed step to have four recurrent pairs.
+    does_not_show: The entropy premise is not established for π. The forced step can exceed one.
+    source: knowledge/pi/results/intermediate/20261227-lag-stability.md
+  - id: PI-SIGNED-DEPTH
+    title: Sharp universal depth for comparison with an adjacent pair
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-signed-depth.md
+    statement: The optimal lower bounds on ordinary relative midpoint depth are 101/4591 for irrationals, 1/45 with exactly three recurrent digits and 10/109 with two. Under the separation input the universal estimate holds up to arbitrary losses in each proportional π window with a relaxed width cutoff.
+    does_not_show: One orientation of the adjacent pair suffices for the bound. Simultaneous depth above 1/90 in the two directions remains open.
+    source: knowledge/pi/results/intermediate/20261227-signed-depth.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1946,5 +1970,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 14753
+  index_estimated_tokens: 15109
   generated_by: workflows/verification/build_knowledge.py
