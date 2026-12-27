@@ -1819,6 +1819,14 @@ results:
     statement: Exact binary image slopes permit a common signed decimal scaling on every finite family. For arbitrary rational translates of dyadic multiples only zero, one, two or five consecutive exponents can have two-digit tails. Under the common multiplier input related restrictions hold in finite windows for pi.
     does_not_show: The first exact binary image of pi is neither proved nor ruled out. Exceptional dyadic runs may contain exponent zero.
     source: knowledge/pi/results/intermediate/20261227-binary-slopes.md
+  - id: PI-ADJACENT-MOMENTS
+    title: Gram moments for adjacent digit products
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-adjacent-moments.md
+    statement: Unbounded effective rank forces four recurrent pairs. Linear effective rank supplies a lower count on every sufficiently long subinterval. Unbounded excess above k implies full adjacent gain for pi. An exact computation at k=524288 certifies rank at least 697785.
+    does_not_show: Finite tests do not establish growth for pi. A fair two-digit source can meet even the strongest threshold and miss eight digits.
+    source: knowledge/pi/results/intermediate/20261227-adjacent-moments.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2146,5 +2154,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17546
+  index_estimated_tokens: 17661
   generated_by: workflows/verification/build_knowledge.py
