@@ -68,6 +68,94 @@ More generally, induction from $R(2)\ge4$ with the same checked
 increment gives $R(k)\ge k+2$ for all $k\ge2$ (conditional deduction,
 not a new machine-checked theorem or a proof of the hypothesis).
 
+**A single short first-harmonic window suffices (`proof sketch`).**
+For any irrational real $x$, put $e(t)=\exp(2\pi it)$ and
+$M(N,L)=L^{-1}\sum_{n=N}^{N+L-1}e(10^n x)$.
+If $|M(N,256)|\le 1/10$ for arbitrarily late $N$, at least
+four decimal pairs recur in $x$. The same conclusion follows from
+$\liminf |M(N,L)|\le 1/10$ on growing windows with late starts,
+or on growing prefixes.
+
+Indeed the eventual recurrent-pair graph is strongly connected.
+With at most three edges, one vertex is eventually constant, and three
+vertices force a directed cycle and eventual periodicity. Irrationality
+therefore leaves two vertices, requiring both crosses and,
+by irrationality, exactly one loop. Reflect $x$ to $-x$ if needed,
+which conjugates $M$ and makes the upper digit isolated. With digits
+$a,b$ and gap $h=b-a$, rotate each phase by $e(-a/9)$; its argument in
+turns is $h\,0.\varepsilon_1\varepsilon_2\ldots$ in bit notation.
+For $h\le4$ the arguments occupy an arc of length at most $4/9$ turns;
+for $h\ge6$ they lie in $[0,h/90]\cup[h/10,h/9]$, contained across
+the wrap in an arc of length at most $7/15$. The respective projections
+toward the arc centers are at least $\cos(4\pi/9)>0.17$ and
+$\cos(7\pi/15)>0.104$.
+
+For $h=5$, pair each $01$ start with its immediately following $10$
+start, except at the window boundaries. Their phase arguments $u,v$
+lie in $[1/20,1/20+1/180]$ and $[1/2,1/2+1/180]$.
+The mean of their projections toward $1/5$ turn is
+$\cos(\pi(v-u))\cos(2\pi((u+v)/2-1/5))\ge
+\sin(2\pi/45)\cos(\pi/6)>0.11$.
+An unpaired $00$ start has projection at least $\cos(2\pi/5)>0.3$.
+At most two boundary terms can project as low as $-1$.
+Hence $|M(N,L)|\ge 0.11-2.22/L>0.10$ for $L=256$.
+The strict trigonometric bounds follow from $\sin t\ge t-t^3/6$,
+$3.14<\pi<22/7$ and $\cos(\pi/6)>5/6$. A finite transient prefix
+changes growing-prefix means by $o(1)$. This contradicts the premise.
+The criterion is specifically for four pairs, not three digits:
+the [one-low-harmonic separator](../results/negative/20261213-ridout-decimal-separator.md#one-low-harmonic-can-vanish-under-the-same-ridout-bounds)
+allows both loops.
+
+**Period test and its present obstruction (`proof sketch`).**
+For actual $\pi$, $e(10^n\pi)=\exp(12i\,10^n\zeta(2))
+=\exp(-i\,10^n(2\pi i)^2/2)$.
+Thus a first-harmonic cancellation bound on the specific second Tate
+period over arbitrarily late 256-term windows would suffice.
+The [December 25 synthetic cohomology III source](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex)
+defines the real marked Dirichlet samples (labels `vol:dir` and
+`sp:dirichlet:period`) whose signed entries for weights 2 and 3
+are $P_2=-4\pi^2$ and $P_3=-8\pi^3$. In particular
+$10^nP_3-2mP_2=-8\pi^2(10^n\pi-m)$.
+
+Even granting the corresponding linear row on the sum of the two
+negative Tate coefficient lines (whose $\mathrm{Fil}^0$ vanishes),
+the source's integral approximation of a Hodge equation
+(`cl:38`, `lift:leakage`) does not yet bound this phase or
+the oriented remainder. Its $W_j$ consists of integer labels modulo
+quiet labels; the definition `lift:label-box` explicitly makes every
+integer interval of the same side identical in the quotient, since
+constants are quiet. Thus a prescribed **constant** label vector
+$(10^n,-2m)$ has class zero, just like every other constant vector.
+Choosing the box center cannot pin this pair, and all the displayed
+box conditions on the zero source and zero recipient are vacuous.
+The same applies to a constant 256-vector of successive powers.
+Access to a large-entropy family of nonconstant codeword sections is
+not an estimate on these constants. Nor can the phase of a single
+integer label be read from its class: adding the constant $1$
+preserves the class but multiplies the second-period exponential by
+$\exp(2i\pi^2)\ne 1$ (irrationality of $\pi$).
+The proof of row transfer (`pr:transfer`) explicitly uses diameters
+of labels and then shows that the image of the induced row on a
+filtered quotient has dimension zero. It does not repair the missing
+absolute labels. Moreover, the period-column theorem (`pr:column`)
+does preserve the actual marked periods, but in their distinct Lie
+coordinates. In the split sum of the two Tate lines, any integer
+matrix $A$ of combinations of the two marked columns gives
+$\operatorname{diag}(P_2,P_3)A$. Each square minor is a product of the
+selected row periods and an integer minor of $A$; in particular a
+full determinant cannot produce the cross-weight difference above.
+Adding the two Lie coordinates is an ordinary real-linear row, not
+a morphism of the two different pure Hodge weights. The marked
+determinant/independence result (`pt:period`) cannot simply be
+applied to that projected scalar.
+
+This is a loss of label information, not a contradiction to the
+source theorem. Reopen this transfer only with a comparison retaining
+the specified absolute integer labels, or a separately proved
+quiet-invariant difference/interpolation estimate at the prescribed
+powers of ten. Neither the period identities nor the Hodge
+approximation gives the needed cancellation.
+
 **A pair of recurrent doubles suffices (`machine-checked` implication).**
 [T32](../../../TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean#L242-L272)
 now proves that if $aa$ and $bb$ recur for distinct decimal digits
