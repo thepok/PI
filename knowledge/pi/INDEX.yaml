@@ -1643,6 +1643,14 @@ results:
     statement: The optimal lower bounds on ordinary relative midpoint depth are 101/4591 for irrationals, 1/45 with exactly three recurrent digits and 10/109 with two. Under the separation input the universal estimate holds up to arbitrary losses in each proportional π window with a relaxed width cutoff.
     does_not_show: One orientation of the adjacent pair suffices for the bound. Simultaneous depth above 1/90 in the two directions remains open.
     source: knowledge/pi/results/intermediate/20261227-signed-depth.md
+  - id: PI-DILATED-RESIDUES
+    title: Counting dilated five-adic residues with carries
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-dilated-residues.md
+    statement: For the unrestricted two-letter sieve with dilations and their carries, the mean count for π is at most K^(0.416601) eventually under the cited arithmetic input. A tail using only two digits forces a positive fraction of nonempty dilations.
+    does_not_show: The estimate permits a positive fraction and gives no improvement at the prescribed dilation one.
+    source: knowledge/pi/results/intermediate/20261227-dilated-residues.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -1970,5 +1978,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 15109
+  index_estimated_tokens: 15212
   generated_by: workflows/verification/build_knowledge.py
