@@ -1155,6 +1155,7 @@ input required to reopen.
 | [Primitive labels](../results/intermediate/20261227-primitive-class.md) | At radius $1/J$ one class contains $\gg\sqrt{B/J^3}$ primitive labels with the same small cofactor and adjustable ternary denominator. | To use the long-shift cancellation estimate, improve the precision or constrain the larger cofactor. |
 | [Simultaneous tails](../results/intermediate/20261227-simultaneous-tails.md) | Joint translation of arbitrary $s$ points gives sharp entropy exponent $1-1/s$. One fixed configuration of $10^\ell$ points already forces the full level. | Nine points allow a missing digit. Prove a grid and a primitive extra difference at growing precision for π. |
 | [Full differences](../results/intermediate/20261227-difference-rigidity.md) | Equality at lower limit two forces alternating alphabets tiling by subtraction. A [finite enumeration](../results/intermediate/20261227-fifteen-pairs.md) raises the adjacent pair count to fifteen, sharply. | To apply either result to π prove full difference coverage, for example via the two-tail test. |
+| [One return, three tails](../results/intermediate/20261227-one-return-triple.md) | Outside $O(H^{3/4})$ excluded orders, one primitive return in the indicated range gives joint distribution of the two differences. Under avoidance, Host's theorem gives a bounded ternary multiplier for simultaneous targets. | Sharp controls omit words. Removing the multiplier or supplying actual returns remains open. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
