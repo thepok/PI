@@ -1987,6 +1987,14 @@ results:
     statement: Nonresonant ternary approximations to r independent linear combinations of d tails force entropy at least r/d on one short interval at each late successful level, in the fixed-block limit. This family strictly extends repeated residues. A four-start test passes on pi for levels 17 through 21.
     does_not_show: The measurements do not establish arbitrarily late successes. The conditional approximation theorem for pi allows a common extra multiplier that can depend on the target.
     source: knowledge/pi/results/intermediate/20261227-signed-lifts.md
+  - id: PI-ROUNDED-DIRECTIONS
+    title: Translated sets of rounded labels at logarithmic depth
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-rounded-directions.md
+    statement: An unbounded score counting affine copies of one set on a ternary grid forces all words and strictly extends repeated residues. For pi one of every three consecutive large levels supplies a growing set and at least order log log k consecutive powers of ten as directions.
+    does_not_show: The fraction of directions supplied is too small to force a growing score. The stronger consequence for a moving multiple does not select pi itself.
+    source: knowledge/pi/results/intermediate/20261227-rounded-directions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2314,5 +2322,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20167
+  index_estimated_tokens: 20300
   generated_by: workflows/verification/build_knowledge.py
