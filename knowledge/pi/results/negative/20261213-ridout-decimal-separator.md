@@ -806,3 +806,66 @@ any moment or recurrence in actual $\pi$. A viable use of
 the new interpolation tools needs an independent estimate
 on the point mass at $\pi$ or a target-dependent mass/support
 constraint, not just a stronger null-packet construction.
+
+
+### Radix-log samples do not reconstruct an Artin-null test
+
+A second direct calibration of the same December 25 paper
+(`proof sketch`, not Lean). Its §6 proposition "Reconstruction
+from the samples", following Bondarenko--Radchenko--Seip, uses
+samples at $(\log n)/2$ for **all** positive integers $n$.
+One cannot replace those samples by just the decimal scales,
+even if the samples at the actual $\pi$-shifted scales are added.
+
+Put $T=(\log10)/2$, $\omega=2\pi/T$, $a=(\log\pi)/2$ and let
+$\Gamma$ be the ordinates of the nontrivial zeta zeros, with
+multiplicity. Enlarge it to $\Gamma'=\bigcup_{|j|\le3}(\Gamma+j\omega)$,
+retaining maximum multiplicity at overlaps. This is symmetric
+and has local multiplicity $O(\log(2+|u|))$ on unit intervals.
+It avoids zero: $24/5<\omega<44/7$, so $\omega,2\omega$ lie below
+the first positive ordinate, and $3\omega$ is between the first two.
+The bounds on the ordinates are certified in the
+[FLINT zero-isolation example](https://github.com/flintlib/flint/blob/4c9eadc8e339976c04b8dde1d774aceb4b47ec50/doc/src/acb_dirichlet/zeta-zeros.md)
+(first two enclosures with certified indexing). The inequalities
+for $\omega$ follow from $3<\pi<22/7$ and $2<\log10<5/2$.
+
+For any $b>1/2$, construct an even smooth function $q>0$ of
+exponential decay $b$ with Fourier zeros of the required
+multiplicities at $\Gamma'$. This is the positive-majorant lemma
+of the Artin paper, but also follows directly: sum independent
+fair signs times $\pi/(2\gamma)$ for each positive node
+$\gamma\in\Gamma'$, repeated according to its multiplicity.
+The squared shifts are summable, so the sum exists almost surely
+and in $L^2$. The inequality $\cosh(t)\le e^{t^2/2}$ and Fatou's
+lemma give all exponential moments of its law. Convolve with
+$e^{-b\sqrt{1+x^2}}$: every derivative decays at rate $b$ by the
+exponential moment bound. Splitting off the finitely many signs
+for any given node gives the corresponding Fourier cosine
+factor to its full multiplicity, with an analytic remainder.
+
+Now multiply by the even nonnegative mask
+$$
+ M(t)=(1-\cos\omega t)(1-\cos\omega(t-a))(1-\cos\omega(t+a)).
+$$
+The result $h=Mq$ is nonzero and smooth, and has the same decay
+with all derivatives. Its Fourier transform is a linear
+combination of translates by $j\omega$, $|j|\le3$, of the
+transform of $q$, so all zeta-ordinate jets still vanish.
+But $h(nT)=h(nT+a)=h(nT-a)=0$ for every integer $n$.
+
+This nonuniqueness persists at fixed positive total mass:
+replace $q(t)$ by $(q(t-s)+q(t+s))/2$ for any $s\ne0$, which
+keeps all the needed zeros. If the two resulting masked functions
+were proportional, division off the discrete zero set of $M$
+and continuity would make the two $q$'s proportional everywhere.
+Their equal integrals force equality, contradicting the different
+Fourier transforms near zero (where $\widehat q$ is nonzero).
+Normalize the two masked functions separately.
+
+Thus even on positive normalized tests with every zeta-ordinate
+jet fixed to zero, the samples at $10^n$ and $10^n\pi$ on the
+logarithmic sampling scale do not determine the function.
+This does not contradict the all-integer reconstruction theorem,
+nor imply anything about the actual digits of $\pi$. It closes
+only the direct sparse-sample replacement; an additional
+target-dependent restriction on the test family is needed.
