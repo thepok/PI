@@ -1141,6 +1141,7 @@ input required to reopen.
 | [Binary slopes](../results/intermediate/20261227-binary-slopes.md) | A common signed decimal scaling characterizes feasible finite families over irrational inputs. At most five consecutive dyadic exponents can be exceptional even with independent rational translates. | Zero can still be in the exceptional run. Determine a slope or restrict the run using an independent property of π. |
 | [Two Gram moments](../results/intermediate/20261227-adjacent-moments.md) | An exact integer test bounds rank, edits and off-menu counts from two traces. A stationary chain separates the weak test from full adjacent gain. | A fair two-digit source passes even the strong test. Seek unbounded effective rank for π for the four-pair question only. |
 | [Opposite shifts](../results/intermediate/20261227-opposite-shifts.md) and [triadic differences](../results/intermediate/20261227-triadic-cost.md) | Carry weights give sharp histogram tests and a two-state cost computation restricts simultaneous three-digit exceptions to one coset. | Neither decides the original stream. Seek an unbounded histogram surplus or an exception outside the subgroup of order 81. |
+| [Adjacent widths](../results/intermediate/20261227-adjacent-width.md) | Arithmetic separation controls the timing and margin for a simultaneous escape from nine intervals. | Isolated markers show the sign problem. Seek the remaining signed escapes for π. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

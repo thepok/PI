@@ -1843,6 +1843,14 @@ results:
     statement: Subject to finite integer checks, for every irrational x all triadic translates with at most three recurrent digits lie in one coset of the subgroup of order 81. Linear finite-interval bounds hold away from specified small differences. The rare-defect version for pi also uses the cited band estimate.
     does_not_show: The order of the containing subgroup is sharp. Membership of zero for pi remains open.
     source: knowledge/pi/results/intermediate/20261227-triadic-cost.md
+  - id: PI-ADJACENT-WIDTH
+    title: A sharp width threshold for four recurrent pairs
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261227-adjacent-width.md
+    statement: For irrational x the two signed scores for differences of adjacent decimal tails are each zero or at least 9/11000. Reaching that threshold on both sides characterizes four recurrent pairs. Every irrational has simultaneous escapes of one unspecified sign.
+    does_not_show: For pi the two signs are not established. The proportional window and packed counts also use the stated arithmetic hypotheses.
+    source: knowledge/pi/results/intermediate/20261227-adjacent-width.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2170,5 +2178,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 17885
+  index_estimated_tokens: 18000
   generated_by: workflows/verification/build_knowledge.py
