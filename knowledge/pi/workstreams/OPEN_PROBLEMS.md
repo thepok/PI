@@ -47,6 +47,11 @@ what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
 ### First active problem: four recurrent adjacent pairs
 
+The [J2 test](../results/intermediate/20261227-joint-jump.md)
+(`conjecture` for π) studies simultaneous approximation of π and the
+series of squared neighboring digit differences. An eventual three-pair
+tail would give an explicit rational relation.
+
 The [positive shift bound](../results/intermediate/20261227-positive-shifts.md)
 (`proof sketch`) gives every $k$-digit word using $9k$ summands.
 Even the two widest common nine-sum gaps are accessible with 37 shifts.
