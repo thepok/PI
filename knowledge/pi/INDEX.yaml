@@ -2603,6 +2603,22 @@ results:
     statement: Three recurrent pairs in pi would place the last floor(3.2n) decimal digits of an explicit integer coefficient in lists of size at most 10^(3.114n) eventually. Two consecutive coefficients give a sparse tuple list for two recurrent digits without any prescribed fractional prefix.
     does_not_show: Not-proved:escape for the actual coefficients, or a fourth recurrent pair. The exact small-index experiment uses a different, fixed-lift test.
     source: knowledge/pi/results/intermediate/20261228-denominator-sieve.md
+  - id: PI-GRID-RIGIDITY
+    title: Rigidity of simultaneous Salikhov grids
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-grid-rigidity.md
+    statement: Take g_n = F_n u_n from the explicit denominator formula. For all sufficiently large N, every x in [3,4] with distance from g_n x / 8 to an integer at most N^(-18) for N through 20N lies within 10^(-88N) of pi. Pi passes eventually. On bounded intervals the fixed reals passing at arbitrarily late scales are exactly the integer multiples of pi.
+    does_not_show: Not-proved:which decimal words occur in the surviving interval, or any digit recurrence statement. The threshold is asymptotic.
+    source: knowledge/pi/results/intermediate/20261228-grid-rigidity.md
+  - id: PI-SALIKHOV-GCD
+    title: Common divisors of the Salikhov numerators
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-salikhov-gcd.md
+    statement: The integer numerators P_n/4^n of the modified Salikhov forms have gcd exactly 8 on every interval N through 20N. The two-adic valuation for odd n is floor(log2 n) + 4 minus the number of binary ones. An odd-prime transport formula and backward recurrence remove all odd common factors.
+    does_not_show: Not-proved:the shorter interval N to 2N observed numerically, or any frequency statement about digits of pi.
+    source: knowledge/pi/results/intermediate/20261228-salikhov-gcd.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2930,5 +2946,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 30192
+  index_estimated_tokens: 30450
   generated_by: workflows/verification/build_knowledge.py
