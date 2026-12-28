@@ -74,6 +74,48 @@ The open intervals of unit length overlap strictly and cover both
 ends. Thus no $z$ survives step 9. Take $d=1$ for $\ell=2$ and
 $d=K/100+1$ otherwise, using a subarc of $dI$ when necessary.
 
+### Exact rational certificate for decimal pairs
+
+For $J=(A/100,(A+1)/100)$, $0\le A<100$, the generic tail
+choice can be pinned explicitly. Take $D=101\cdot10^{11}$,
+$S=D/100$ and initialize $\beta_i=B_i/D$, $B_i=i$
+($1\le i\le71$). At each stage $t$, $r=10-t$, allocate the
+lowest $r(12-r)$ indices not used at the previous stage.
+Split them into groups of $12-r$; group $h=0,\ldots,r-1$ covers
+$[a,b]=[10h+r-1,10h+10]$ in units of $1/100$.
+
+Process the stages backwards. Compute
+$L_i=(AS-10^tB_i)\bmod D$ in $[0,D)$ and sort each group
+by decreasing $L_i\bmod S$. For its $j$th index
+($j=0,\ldots,b-a$), set $p=a-1+j$ and replace
+$$
+B_i\leftarrow B_i+
+\big((\lfloor L_i/S\rfloor-p)\bmod100\big)S/10^t.
+$$
+This gives the prescribed left cell and keeps the fractional
+remainder. Every added integer is divisible by 101;
+$L_i\bmod S\equiv-10^ti\pmod{101}$, so remainders are
+distinct and nonzero. Earlier stages at distance at least
+two do not change the already fixed endpoints modulo $D$.
+Lift cell 99 to cell $-1$ when $a=0$.
+
+**Label** — `experiment`. Two independent exact-integer
+implementations constructed offsets for all 100 target cells
+and checked 5500 local covers (33000 strict endpoint and
+overlap comparisons); the minimum local slack was $10000/D$.
+This is not a bound on the actual-$\pi$ tail error.
+
+**Stop rule.** A direct shrink from $r/10$ to $r'/10$,
+$0\le r'<r$, costs $r(11-r')$ indices in the same interval
+allocation. Enumerating all 512 decreasing integer paths
+from 10 to 0 shows the smallest maximum of consecutive
+stage totals is still 71 (18 paths attain it). Skipping levels
+alone does not lower this bound with disjoint consecutive
+stages. This is not a lower bound for other constructions.
+No recurrence for $\pi$ is proved.
+
+Research funded by Marcel Richter (thepok).
+
 ## Sweeping a digit count
 
 Here is a covering estimate for a projected arc $J$ with center
