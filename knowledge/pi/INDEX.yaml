@@ -2571,6 +2571,22 @@ results:
     statement: For fixed positive d, a nonzero polynomial P(z,Y) of Y-degree at most d annihilating the digit series of pi modulo z^N needs z-degree at least N/(d+1)-o(N), uniformly at starts up to CN. Counting matches this order. A common exceptional set of primes of log weight O(log N) suffices for the fixed-slack lower bound.
     does_not_show: Not-proved:pointwise digit constraints, a fourth recurrent pair, a prescribed word, or the same sharp asymptotic in fixed positive characteristic.
     source: knowledge/pi/results/intermediate/20261228-cauchy-rank.md
+  - id: PI-BLOCK-PRODUCTS
+    title: Products of overlapping digit blocks of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-block-products.md
+    statement: For every fixed k, sufficiently long blocks of pi with nonzero final digit in the first C times their length have unique k-fold products, even allowing repeats and arbitrary overlaps. Arbitrary collisions require paired radix shifts with zero runs at both edges. A polynomial relation below the stated height bound lifts to a formal identity on an affine image of the plane.
+    does_not_show: Not-proved:prescribed words of pi, a uniform threshold growing in k or an effective first length.
+    source: knowledge/pi/results/intermediate/20261228-block-products.md
+  - id: PI-PREFIX-PRODUCTS
+    title: Products of integer prefixes of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-prefix-products.md
+    statement: For any fixed k, products of at most k sufficiently late integer prefixes of pi ending in a nonzero digit determine their factors without a bound on the ratio of index sizes. A sharp separation exponent applies to boundedly many logarithms of normalized prefixes even with growing integer weights.
+    does_not_show: Not-proved:prescribed words of pi or unrestricted multiplicative independence of all the prefixes.
+    source: knowledge/pi/results/intermediate/20261228-prefix-products.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2898,5 +2914,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 29687
+  index_estimated_tokens: 29940
   generated_by: workflows/verification/build_knowledge.py
