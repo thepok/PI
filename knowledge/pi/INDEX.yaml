@@ -2459,6 +2459,22 @@ results:
     statement: Every fixed word occurs at least on the order of N(log log N)^k/log N times for each fixed positive k in a rational quadratic image of an irrational degree-two polynomial-growth morphic expansion, even with the stated sparse edits. A fixed lag has disagreement density zero.
     does_not_show: Not-proved:that pi has such an expansion, that pi avoids all such expansions, or that pi or its square is disjunctive without hypotheses.
     source: knowledge/pi/results/intermediate/20261228-quadratic-words.md
+  - id: PI-FIBONACCI-ROTATIONS
+    title: A nonlinear coding of two circle rotations excluded for pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-fibonacci-rotations.md
+    statement: The four-shift test excludes an uncountable family of three-pair words with quadratic recurrent complexity and no length-L repeats within any fixed multiple of L at sufficiently large lengths.
+    does_not_show: Not-proved:exclusion of every three-pair word or any prescribed occurrence.
+    source: knowledge/pi/results/intermediate/20261228-fibonacci-rotations.md
+  - id: PI-PRESCRIBED-ROTATION
+    title: An exclusion with one prescribed rotation, including rotation by pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-prescribed-rotation.md
+    statement: For each finite-exponent irrational slope, including pi, a dense null G-delta set of second slopes precludes rectangular two-rotation codings of real irrational curve periods. The XOR examples have quadratic complexity and quantitative separation on selected scales.
+    does_not_show: Not-proved:arbitrary pairs of slopes, arbitrary binary affine images, or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261228-prescribed-rotation.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2786,5 +2802,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 28042
+  index_estimated_tokens: 28232
   generated_by: workflows/verification/build_knowledge.py
