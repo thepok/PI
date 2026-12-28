@@ -2539,6 +2539,14 @@ results:
     statement: Under interval rank, the edit count plus the number of copy phrases describing the first N digits of pi grows faster than log(N/R), even allowing real filters on boundedly many groups of R earlier sources and a correction of Hankel rank R=o(N).
     does_not_show: Not-proved:an explicit growth rate, the conjectured quantitative two-power bound, or a prescribed word in pi.
     source: knowledge/pi/results/intermediate/20261228-edited-copies.md
+  - id: PI-GEOMETRIC-MULTIPLIERS
+    title: Three recurrent pairs along geometric multipliers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-geometric-multipliers.md
+    statement: For integer g at least two other than powers of ten, O(H^(log10(1+sqrt(2))-1/2000)) of the first H powers times any irrational can have a rational translate with only three recurrent decimal pairs. In common windows of pi, four pairs each occur at least logarithmically often outside this exceptional count in the specified range.
+    does_not_show: Not-proved:that pi itself is outside the exceptional set or that any prescribed pair recurs.
+    source: knowledge/pi/results/intermediate/20261228-geometric-multipliers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2866,5 +2874,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 29151
+  index_estimated_tokens: 29273
   generated_by: workflows/verification/build_knowledge.py
