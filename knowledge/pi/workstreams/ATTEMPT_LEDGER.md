@@ -1066,6 +1066,68 @@ without a target-directed consequence.
 External Beukers proof: Jon-Ingvar-Skanoy / Left to Solve.
 PI adaptation: Research funded by Marcel Richter (thepok).
 
+2026-12-28, a lacunary digit-tail field obstruction (`proof sketch`).
+[Bhat, 2612.40904v1](https://arxiv.org/abs/2612.40904) studies
+lacunary products via moving algebraic targets; its stated product
+results require an algebraic base and do not apply directly to
+powers of $\pi$. A fixed-dimensional additive adaptation instead
+uses the curve-period cofactor bound. Let $\mathcal C$ be the
+real curve-period field, and set
+$$
+E_n=\pi-10^{-n}\lfloor10^n\pi\rfloor,\qquad
+Y_r=\sum_{k\ge1} k^r E_{2^k}\quad(r=0,1,\ldots).
+$$
+The cosets $Y_r+\mathcal C$ are linearly independent over
+$\mathbb Q$. In particular no nonzero rational polynomial
+weight on these lacunary truncation errors produces a curve
+period. This is a restriction on exact period representations
+of digit-tail aggregates, not on their digit distribution.
+
+Indeed for a nonzero polynomial $P\in\mathbb Z[X]$ (clear
+rational denominators), suppose $y=\sum_{k\ge1}P(k)E_{2^k}$ is
+in $\mathcal C$. For a cutoff $j$ write $n=2^j$, $q=10^n$,
+$R_j=\sum_{k\le j}P(k)$ and
+$p_j=\sum_{k\le j}P(k)10^{n-2^k}\lfloor10^{2^k}\pi\rfloor$.
+Then $p_j$ is integral, $R_j$ is a nonzero polynomial in $j$
+of degree $\deg P+1$, eventually nonzero, and
+$$
+L_j=R_j q\pi-qy-p_j=-q\sum_{k>j}P(k)E_{2^k}.
+$$
+By irrationality all $E_n$ are positive and less than $10^{-n}$.
+The tail has a fixed nonzero sign for sufficiently large $j$
+because $P(k)$ does, and $|L_j|=O_P(j^{\deg P}10^{-n})$.
+Apply [Darling, Theorem B(1)](https://hexagonmath.org/2612.03455v1)
+with fixed coefficients $\pi,y$, nonzero multipliers $R_jq,-q$
+and primes $2,5$. Their cofactors have product at most $|R_j|$,
+and the height $H_j$ lies between $q$ and $O_P(j^{\deg P+1}q)$.
+Thus $0<|L_j|c_S(|R_jq|)c_S(q)<H_j^{-1/2}$ eventually,
+contradicting the theorem. No independence of $\pi,y$ was
+assumed. This uses the genuine curve-period input and
+positivity, not a local Lean proof.
+
+Equivalently $y$ is the decimal series weighted at position
+$i\ge1$ by $\sum_{2^k<i}P(k)$ times the digit at $i$.
+The two finite identities (integer prefix subtraction and
+interchanging the weighted digit sums) were checked exactly
+at all thirteen dyadic cutoffs through 8192 within the T173
+certificate, for $P(k)=1,k,k^2,k^2-7k+3$ (104 comparisons).
+This check is not the infinite proof.
+
+**Separator and stop.** The same cofactor descent applies
+under the full integer subspace input at $F(x)[i]$ in the
+[existing sparse three-pair control](../results/intermediate/20261227-sparse-subspace.md);
+replace $\pi$ by $x$ and $\mathcal C$ by $F(x)$ (the proof of
+Theorem B uses exactly that input and rational descent).
+All its lacunary tail sums have the analogous independence
+modulo $F(x)$ although only three pairs recur. Thus the
+actual-$\pi$ field obstruction supplies no prescribed hit:
+the missing input is a period relation for one such aggregate
+forced by a specific digit avoidance condition, and independent
+of generic subspace estimates. No further weighted-tail or
+lacunary-growth variants without such a relation.
+
+Research funded by Marcel Richter (thepok).
+
 2026-12-21, three low harmonics do not detect a prescribed digit
 (`proof sketch`). There is an irrational decimal $x$ omitting 7
 with $\Theta(\sqrt N)$ adjacent changes and all three sums
