@@ -2515,6 +2515,22 @@ results:
     statement: A sign asymmetry or a nonvanishing full-plane coefficient forces every word in these quadratic combinations, even with sparse errors. The remaining case reduces to bilateral unary sums. Under the algebraic-nome input any representation of pi in the stated class would give V1 in base ten.
     does_not_show: Not-proved:any identity of this type for pi, the algebraic-nome input or a prescribed occurrence for pi.
     source: knowledge/pi/results/intermediate/20261228-multiple-scales.md
+  - id: PI-FIXED-CHARACTERISTIC
+    title: Lifting a histogram collision in one fixed characteristic
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-fixed-characteristic.md
+    statement: For pi on [T,8T) a collision of comparisons with four distinct offsets including consecutive positions and binomial(m+1,2) at most 7T forces two distinct doubles. Thus a three-pair tail forbids even one such four-term recurrence over F2. A histogram version works at every fixed prime.
+    does_not_show: Not-proved:that the required collisions arise in pi or that four adjacent pairs recur.
+    source: knowledge/pi/results/intermediate/20261228-fixed-characteristic.md
+  - id: PI-TAIL-POLYNOMIALS
+    title: Integer polynomials in arbitrarily many decimal tails
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-tail-polynomials.md
+    statement: An integer polynomial of degree at most d in any number of normalized three-pair tails either vanishes by the digit relations or has absolute value at least 10^(-d(5d+7)/2) on a string with at most d ones. The bound is independent of coefficient heights.
+    does_not_show: Not-proved:that any witnessing string occurs in pi under the three-pair hypothesis, or a lower bound restricted to a single orbit.
+    source: knowledge/pi/results/intermediate/20261228-tail-polynomials.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2842,5 +2858,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 28809
+  index_estimated_tokens: 29040
   generated_by: workflows/verification/build_knowledge.py
