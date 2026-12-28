@@ -2,7 +2,7 @@
 
 **Label** — `proof sketch`. The input is the
 [integer Subspace Theorem for curve periods](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L184-L200)
-([external verification record](https://math.mit.edu/`drew/leopoldt/#CurvePeriodSubspace)).
+([external verification record](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)).
 The deductions here have no local formalization. They extend
 [interval rank](20261227-interval-rank.md) to several streams at
 once, including the case of more columns than rows.
