@@ -2299,6 +2299,14 @@ results:
     statement: For every fixed k and D, in each large polynomial window of pi there are k+1 affinely independent k-words whose individual occurrence indicators have affine dimension above D in every phase at all but T^o(1) lengths through a small power of T. All real codes detecting a common branching pair share the bound. One pair of limiting sequences gives growing dimensions along a subsequence.
     does_not_show: The words are selected from the data. A fixed length can remain exceptional, and neither a prescribed digit nor more than three recurrent pairs are guaranteed.
     source: knowledge/pi/results/intermediate/20261228-branch-grids.md
+  - id: PI-BRANCH-LAGS
+    title: Branching at almost every translated lag
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-branch-lags.md
+    statement: On a band [N,8N), two starts in pi can differ in the first digit while agreeing in m following digits and in a translated label of R possible values, with at most a constant depending on m,R excluded lags per interval of span N/64. With m zero, R minus one is sharp under the stated input.
+    does_not_show: The branch can vary with the lag and the band. The estimates give no prescribed digit or third recurrent digit.
+    source: knowledge/pi/results/intermediate/20261228-branch-lags.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2626,5 +2634,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 25397
+  index_estimated_tokens: 25533
   generated_by: workflows/verification/build_knowledge.py
