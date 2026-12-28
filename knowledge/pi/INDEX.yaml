@@ -2123,6 +2123,14 @@ results:
     statement: A local condition on residue classes gives a rational-or-transcendental dichotomy for some nonlinear combinations of automatic sequences. For one explicit pair with no constant windows, every nonconstant output gives a transcendental value. The pi mismatch estimate applies under the cited arithmetic input.
     does_not_show: This covers a subclass of the cited Problem 9.7. The example without its leading-digit modification obstructs the same proof. No pi recurrence claim follows.
     source: knowledge/pi/results/intermediate/20261228-nonlinear-automata.md
+  - id: PI-WORD-ENERGY
+    title: Additive energy, approximate progressions and sharp word counts
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-word-energy.md
+    statement: One constrained input gives a sharp-order power saving for weighted additive configurations. Frequent approximate relations force repeated occurrences with sharp leading count for fixed targets. The primitive class witnesses for pi have unique equal-length sums when each multiplicity is at most nine.
+    does_not_show: These particular pi witnesses cannot meet the high-energy test. Larger classes or other choices of starts still require a lower bound for the relevant relations.
+    source: knowledge/pi/results/intermediate/20261228-word-energy.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2450,5 +2458,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 22442
+  index_estimated_tokens: 22568
   generated_by: workflows/verification/build_knowledge.py
