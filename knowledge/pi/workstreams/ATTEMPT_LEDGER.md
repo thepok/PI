@@ -1012,6 +1012,60 @@ It supplies neither a late occurrence nor a phase estimate
 on the Bernoulli numerator. No further carrier-depth sweeps
 without new target-oriented arithmetic input.
 
+2026-12-28, effective companion to the Bernoulli prefix bound
+(`proof sketch`). The above ratio is asymptotically sharper, but
+has an unknown threshold. For the four-factor correction
+$F=\{2,3,5,7\}$, the checked Beukers machinery in
+[Left to Solve's A047872 proof](https://github.com/lefttosolve2/open-math-agents/pull/12233)
+gives an explicit (conservative) sufficient even index for every
+desired decimal depth $N\ge0$:
+$$
+t=\max(256,44N+31),\qquad m\ge4t+2N+4
+\quad\Longrightarrow\quad
+\lfloor10^N a_m\rfloor=\lfloor10^N\pi\rfloor .
+$$
+The external result is a different Bernoulli floor identity.
+Its reusable ingredients are
+[`linearFormGap`](https://github.com/lefttosolve2/open-math-agents/blob/2a04da9/proofs/oeis-a047872.lean#L352-L405)
+and the forms property at $z=\pi^2/6$, discharged by the
+[final proof](https://github.com/lefttosolve2/open-math-agents/blob/2a04da9/proofs/oeis-a047872.lean#L1388-L1405)
+using Beukers' moment identity and Hanson's lcm bound.
+The submitted proof by Jon-Ingvar-Skanoy was
+[accepted and statement-reviewed](https://lefttosolve.com/p/oeis-a047872);
+the following PI adaptation has not been locally machine-checked.
+
+Put $B=10^N$, $q=6B^2$. The forms property supplies integers
+$a,b$ with $|a|\le144^t$ and
+$1/(16\cdot32^t)\le az+b\le2(9/10)^t$.
+The exact inequalities $10^{44}>100\cdot9^{44}$ and
+$10^{31}>24\cdot9^{31}$ ensure $q(az+b)<1/2$.
+The gap lemma with integer numerator $p^2$ yields
+$|qz-p^2|\ge1/(16\cdot4608^t)$ for every integer $p$.
+For $0\le p/B\le4$, divide the difference of squares by
+$B^2(\pi+p/B)<8B^2$:
+$$
+|\pi-p/B|>1/(128 B^2\,4608^t).
+$$
+The integral-test estimate above, together with the derivative
+bound $|(D^{-1/m})'|\le1/m$ for $D\ge1$, gives
+$0<\pi-a_m<8\cdot11^{-m}$ for $m\ge12$.
+If $m\ge4t+2N+4$, the inequalities $11^4>4608$,
+$11^4>1024$, and $11^2>100$ ensure that this error is
+less than the boundary gap. Since $0<a_m<\pi<4$,
+no boundary at any relevant $p/B$ can intervene.
+All two main integer comparisons were additionally replayed
+exactly for $0\le N\le256$; the argument for all $N$ is the
+displayed elementary power inequalities, not that finite test.
+
+This enables certified depths without an ineffective cutoff, but
+does not give $m$ digits at index $m$, improve on Machin as a
+practical prefix generator, or produce a recurrent digit.
+The sharper ratio above remains valid. No more depth optimization
+without a target-directed consequence.
+
+External Beukers proof: Jon-Ingvar-Skanoy / Left to Solve.
+PI adaptation: Research funded by Marcel Richter (thepok).
+
 2026-12-21, three low harmonics do not detect a prescribed digit
 (`proof sketch`). There is an irrational decimal $x$ omitting 7
 with $\Theta(\sqrt N)$ adjacent changes and all three sums
