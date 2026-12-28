@@ -2059,6 +2059,22 @@ results:
     statement: For arbitrary sets of d-digit words omitting one length-l block, their modular sumset exceeds a constant times the geometric mean of their sizes raised to 1+c/10^l. This exponent gain is sharp in order. A full progression of approximating labels of length proportional to 100^l forces every length-l word, with this scale optimal.
     does_not_show: A small-doubling bound for arbitrarily large classes of actual pi labels remains open. The count alone gives no such control.
     source: knowledge/pi/results/intermediate/20261228-word-sumsets.md
+  - id: PI-CYCLIC-RIGIDITY
+    title: Sharp recurrent word counts and cyclic digit restrictions for simultaneous tails
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-cyclic-rigidity.md
+    statement: If the limiting tails contain translates of every s-point configuration, the sharp lower limit of recurrent n-word counts normalized by 10^(n(1−1/s)) is s. Equality forces a cyclic pattern of digit alphabets. Near equality already forces all words through length floor((s−1)/2).
+    does_not_show: The configuration premise is not established for pi. At equality additional sequences may occur outside the cyclic subsystem. The extremizers can omit longer words.
+    source: knowledge/pi/results/intermediate/20261228-cyclic-rigidity.md
+  - id: PI-FEWER-TAILS
+    title: Fewer simultaneous translates force a whole decimal level
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-fewer-tails.md
+    statement: The number of simultaneous translates sufficient for every word of length l is O(10^l/l^(1/4)), with a lower bound of order 10^l/l. The exact minimum for pairs lies between 26 and 71 inclusive.
+    does_not_show: The simultaneous configuration hypothesis is still open for pi. The upper and lower bounds do not match in general.
+    source: knowledge/pi/results/intermediate/20261228-fewer-tails.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2386,5 +2402,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 21413
+  index_estimated_tokens: 21643
   generated_by: workflows/verification/build_knowledge.py
