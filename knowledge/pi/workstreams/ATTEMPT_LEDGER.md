@@ -1281,6 +1281,7 @@ input required to reopen.
 | [Joint ranks](../results/intermediate/20261228-joint-ranks.md) | One common filter is charged only once in the simultaneous estimate. Convolutions retain full affine rank after discarding a moving prefix with an explicit width cost. | The sums mix distant and nearby positions. A local projection retaining extra rank would be needed for the fourth adjacent pair. |
 | [First exclusion of 99-avoiders](../results/intermediate/20261228-grid-99.md) | Fitting half-cell intervals works to level 64. A six-term inclusion-exclusion estimate with integer lattice bounds rules out every translation from level 65. | These are extremal comparison results. They supply no new π pass. |
 | [Fixed ternary level](../results/intermediate/20261228-fixed-ternary.md) | Sparse divisibility lifts boundedly many repeated residues to exact rational evolution. Bounded counts then force deep returns at a nearby power. | A comparison with sparse markers after scaling makes the window threshold sharp. More precision or structure is needed in the original orbit. |
+| [Word sumsets](../results/intermediate/20261228-word-sumsets.md) | Overlapping entropy bounds account for carries. Avoiding a fixed length-$\ell$ word forces a power gain in the sumset exponent of order $10^{-\ell}$ even at arbitrary sparsity. | A fixed positive power allowance on doubling permits avoiders. Obtain subpower doubling on growing classes of π labels or find growing progressions. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
