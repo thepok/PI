@@ -2207,6 +2207,79 @@ target. One possible route to eventual exclusion would need a stronger
 lower bound on the actual one-sided fractional parts of
 $10^j\sqrt{\pi}$ and $10^j\sqrt{10\pi}$, not another finite scan.
 
+**Moving exponents via abc (2026-12-28, `proof sketch`).**
+The fixed-$k$ result extends to the union over **all** integers $k\ge2$,
+even when the exponent is chosen separately at each index:
+$$
+\#\{0\le n\le N:a_n=u^k\text{ for some integers }u,k\ge2\}=o(N).
+$$
+Use the independently checked OpenAI theorem
+[`abc.variants.lt_constant_mul`](https://github.com/openai/math/blob/d8a83e95f278/lean/ComparatorChallenges/ClassicalABC.lean)
+([verification, ClassicalABC](https://math.mit.edu/~drew/abc/#ClassicalABC)):
+for each $\epsilon>0$, coprime positive $A+B=C$ satisfy
+$C<K_\epsilon\operatorname{rad}(ABC)^{1+\epsilon}$.
+The following application is a paper proof sketch, not a local Lean replay.
+
+Suppose $a_n=u^k$, $a_m=v^\ell$, $m=n+d>n$, $w=a_m-10^d a_n$.
+Then $0\le w<10^d$. If $w>0$, take $g=\gcd(10^d u^k,w)$
+and divide the identity $10^d u^k+w=v^\ell$ by $g$.
+The resulting three positive integers are pairwise coprime;
+$g\le w<10^d$, so their largest entry exceeds $10^n$.
+Their radical is at most
+$$
+10uv w <40\,10^{n/k+m/\ell+d},
+$$
+using $10^j<a_j+1\le4\cdot10^j$ and $a_j\ge10^j$.
+Consequently abc gives
+$$
+10^n < K_\epsilon(40\,10^{n/k+(n+d)/\ell+d})^{1+\epsilon}.
+$$
+
+* If $k,\ell\ge3$ and $d\le n/5$, the exponent inside
+  the parentheses is at most $14n/15$. Take $\epsilon=1/30$;
+  the resulting exponent $434n/450<n$ contradicts the inequality
+  for sufficiently large $n$, uniformly in both exponents.
+* If $k,\ell\ge2$ and at least one is $\ge3$, then for
+  $d\le n/20$ the exponent is at most $5n/6+3d/2\le109n/120$.
+  With $\epsilon=1/20$, the exponent after abc is at most
+  $2289n/2400<n$. Thus a square and a higher power also cannot
+  occur that close at sufficiently late indices unless $w=0$.
+
+For the first case, group the union of the higher-power indices
+by their last nonzero decimal place (two indices are in the same
+group precisely when the intervening digits are all zero).
+Choose the first higher-power index of each group. Consecutive
+representatives $n,m$ of different groups have $w>0$ and, eventually,
+$m>6n/5$. Hence there are $O(\log N)$ representatives through $N$
+and their sum is $O(N)$. The rest of each group is confined to
+the zero extensions from its representative. The same actual-$\pi$
+Yu bound used above makes each such extension $o(n)$; summing
+$\epsilon n+1$ for sufficiently late representatives and letting
+$\epsilon\downarrow0$ gives density zero **uniformly over the union**
+$k\ge3$. The already proved fixed-square case covers $k=2$.
+No assertion of finitely many perfect powers or a new digit
+occurrence follows.
+
+Exact finite sanity check: enumerate powers $u^k<4{,}000{,}000$,
+$2\le k\le8$, and pair their decimal truncations when these are
+also powers with one leading digit 2 or 3. Of 349 exponent-labeled
+pairs, 239 have nonzero $w$. In all 239, exact gcd division,
+pairwise coprimality, the lower bound on $C/g$, and the radical
+bound above pass. The exponent comparisons are exact rational
+inequalities. These checks are not a proof of abc or of the
+infinite assertion.
+
+Separator first: the earlier 22/23 iid block family has no zeros,
+only three recurrent adjacent pairs, and shares the smooth
+denominator bound almost surely. The same argument applies to
+that family with its seed in place of $\pi$. The moving-exponent
+statement therefore cannot force a fourth pair. Retain the
+stronger adjacent sparsity conclusion; do not repeat it or expand
+the finite search without a new bound excluding individual
+higher-power prefixes or a target-directed decimal implication.
+
+Research funded by Marcel Richter (thepok).
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
