@@ -2619,6 +2619,14 @@ results:
     statement: The integer numerators P_n/4^n of the modified Salikhov forms have gcd exactly 8 on every interval N through 20N. The two-adic valuation for odd n is floor(log2 n) + 4 minus the number of binary ones. An odd-prime transport formula and backward recurrence remove all odd common factors.
     does_not_show: Not-proved:the shorter interval N to 2N observed numerically, or any frequency statement about digits of pi.
     source: knowledge/pi/results/intermediate/20261228-salikhov-gcd.md
+  - id: PI-GRID-NEIGHBORS
+    title: Long runs of Salikhov grids without near neighbors
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-grid-neighbors.md
+    statement: On arbitrarily long runs of actual Salikhov grids, distinct rational candidates for a three-pair tail cannot differ by a bounded number of grid steps, even allowing different initial digits. A second phase restricts the leading digits of shifted numerator residues on the same runs.
+    does_not_show: Not-proved:absence of all candidates or a fourth recurrent pair. A separated set can still contain the actual approximant.
+    source: knowledge/pi/results/intermediate/20261228-grid-neighbors.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2946,5 +2954,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 30450
+  index_estimated_tokens: 30569
   generated_by: workflows/verification/build_knowledge.py
