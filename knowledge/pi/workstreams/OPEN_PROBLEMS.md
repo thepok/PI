@@ -45,6 +45,26 @@ input for π, a counterexample to any proposed generic premise, and what
 the result would unlock. The [attempt ledger](ATTEMPT_LEDGER.md) records
 what not to repeat. A finite hit can calibrate a method, never show recurrence.
 
+
+**External cross-check (2026-12-28).** The live Left to Solve catalogue has
+independent versions of several pool questions:
+[recurrent digit 1](https://lefttosolve.com/p/mo-421375),
+[infinitely many pandigital ten-digit blocks](https://lefttosolve.com/p/oeis-a280183),
+[arbitrarily nearly uniform prefix digit proportions, never exactly uniform](https://lefttosolve.com/p/oeis-a394263),
+and [two recurrent digits in every base for one irrational](https://lefttosolve.com/p/mo-484996).
+All four are open there as of this check; the last has a proved
+substep for powers of 3 for a Liouville witness, not the other bases
+and not π. The first is exactly the named-digit rung above.
+A purported [digit-extraction solution](https://lefttosolve.com/p/mo-128882)
+only proves the digits of a specially constructed binary series, not
+an algorithm or randomness theorem about π. The [digit-mixing result](https://lefttosolve.com/p/arxiv-2606.08325)
+is explicitly flagged as a mis-stated version. The
+[Springer-number ratio theorem](https://lefttosolve.com/p/oeis-a003881)
+is a Lean formalization of a known limit, not a recurrence result.
+Check the exact accepted declaration and its assumptions before
+importing an external result; a proof checker alone cannot establish
+the intended statement.
+
 ### First active problem: four recurrent adjacent pairs
 
 **Fixed lags** (`proof sketch`). Under the cited preprint input,
@@ -2081,6 +2101,69 @@ endpoint. To prove CW0 or CW9 for actual π by this approach one
 must select the correct preimage, not merely an endpoint of $9\pi$.
 
 
+**Adjacent partial result: perfect-power prefixes (2026-12-28, `proof sketch`).**
+[Left to Solve / OEIS A011545](https://lefttosolve.com/p/OeisA11545.conjecture1)
+asks whether any $a_n=\lfloor10^n\pi\rfloor$ is a square
+(the answer is still open). Its available reductions concern
+approximations to $\sqrt{\pi}$ or $\sqrt{10\pi}$; membership of
+these square roots in the curve-period field is not established by
+the fact that $\pi$ is in that field.
+
+For every fixed integer $k\ge2$ the indices at which $a_n$ is a
+perfect $k$th power have natural density zero. More precisely, call
+such an index primitive if $n<k$ or its positive integer root is
+not divisible by 10. For each residue class modulo $k$, consecutive
+primitive indices $n<m$ satisfy $m>kn$, so there are $O_k(\log N)$
+primitive indices up to $N$. The others belong to runs of zero
+extensions of these primitive prefixes, of length $o(n)$ starting
+at a primitive index $n\to\infty$.
+
+Indeed, if $a_n=u^k$, $a_m=v^k$, $d=m-n>0$ is divisible by $k$,
+and $d\le(k-1)n$, then
+$$
+a_n10^d\le a_m<(a_n+1)10^d,\qquad
+t=u10^{d/k},\qquad (t+1)^k-t^k\ge k t^{k-1}>10^d
+$$
+because $u^k=a_n\ge10^n$ and $(k-1)(n+d)/k\ge d$.
+Consequently $v=t$, the intervening $d$ digits are all zero, and
+$m$ is not primitive. If $10\mid v$ and $m\ge k$, then
+$a_{m-k}=(v/10)^k$ by decimal truncation, so every nonprimitive
+index is obtained from a primitive one by repeatedly appending
+$k$ zeros. For an extension of length $d$, the actual
+$\{10^n\pi\}$ is less than $10^{-d}$. Yu's
+[Theorem 1.1](https://arxiv.org/abs/2612.11441v1), with
+denominators $10^n$ and $\varepsilon>0$, gives
+$\{10^n\pi\}>10^{-\varepsilon n}$ eventually, hence
+$d<\varepsilon n$. No run can be infinite by irrationality.
+The sum of primitive start indices in each residue class up to $N$
+is at most $kN/(k-1)$ by the geometric gap, so the extension count
+is $O_k(\varepsilon N+\log N)$ plus finitely many early indices.
+Letting $\varepsilon$ decrease proves density zero. Even infinitely
+many isolated square prefixes are not excluded.
+
+**Bounded check (`experiment`).** The existing T173 certified decimal
+interval supplies $a_0,\ldots,a_{10015}$ exactly. All 10,016
+prefixes were independently checked to be nonsquares by integer
+square-root brackets $r_n^2<a_n<(r_n+1)^2$. Reuse the previous
+root in the same parity: $10r_{n-2}\le r_n<10r_{n-2}+10$,
+so a binary search of ten integers suffices after the first two
+indices. This uses the already certified interval, not a new
+Lean proof of the consumer. In addition, 255 exact gap inequalities
+for $2\le k\le6$, $1\le n\le12$ and positive multiples
+$d$ of $k$ with $d\le(k-1)n$ were checked at the least integer
+$u$ with $u^k\ge10^n$ (the gap increases with $u$).
+
+The result does not select a recurring word of π: a number with
+integer part 2 and independent decimal blocks 22 and 23 has no
+square prefix at all, since squares cannot end in 2 or 3. Almost
+every such number shares the finite-prime approximation bounds
+by the existing [packing argument](../results/negative/20261213-ridout-decimal-separator.md#packing-argument)
+and has only three recurrent pairs. Keep the remaining
+all-indices square question separate from the digit-recurrence
+target. One possible route to eventual exclusion would need a stronger
+lower bound on the actual one-sided fractional parts of
+$10^j\sqrt{\pi}$ and $10^j\sqrt{10\pi}$, not another finite scan.
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
@@ -2089,6 +2172,8 @@ for all sufficiently large $n$. This eventual equality follows
 from the new fixed-base approximation theorem
 [Yu, Theorem 1.1](https://arxiv.org/abs/2612.06532v1).
 It is not the stronger all-$n$ conjecture in the same section.
+[Left to Solve's identical formal target](https://lefttosolve.com/p/mo-264572)
+is still listed as open (2026-12-28).
 
 For an integer $q\ge2$ write $C(q)=\lfloor\pi/\arctan(1/q)\rfloor$.
 The alternating arctangent series gives
