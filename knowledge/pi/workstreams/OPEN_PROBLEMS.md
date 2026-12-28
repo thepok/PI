@@ -65,6 +65,24 @@ Check the exact accepted declaration and its assumptions before
 importing an external result; a proof checker alone cannot establish
 the intended statement.
 
+### Left to Solve contributions
+
+Research funded by Marcel Richter (thepok).
+
+Two partial results were shared on 28 December 2026 in the LTS Wiki's mathematical
+salvage reports. The platform acknowledged both reports; public
+display of the square report has not yet been confirmed. These are not
+accepted solutions of the original Lean targets.
+
+| Exact external target | PI contribution and remaining gap |
+| --- | --- |
+| [mo-421375: infinitely many 1s](https://lefttosolve.com/p/mo-421375) | Rotate the [named-digit zero-mean test](#a-zero-mean-test-for-a-specified-recurrent-digit) from 7 to 1. Its signed Fourier comparison would prove recurrence; the actual comparison for π remains open. See the [shared Wiki report](https://wiki.lefttosolve.com/api/failures?target=mo-421375). |
+| [OeisA11545.conjecture1: no square prefix](https://lefttosolve.com/p/OeisA11545.conjecture1) | [Perfect-power prefixes](#perfect-power-prefixes): density-zero proof sketch, 10,016 exact nonsquare-prefix checks, and corresponding bounded R1 margins. Isolated square prefixes are not excluded. |
+
+The Wiki omits names in its mathematical archive, so this repository
+records the funding credit and durable provenance of our contributions.
+The distinct authorship of external results is preserved below.
+
 ### First active problem: four recurrent adjacent pairs
 
 **Fixed lags** (`proof sketch`). Under the cited preprint input,
@@ -2101,7 +2119,9 @@ endpoint. To prove CW0 or CW9 for actual π by this approach one
 must select the correct preimage, not merely an endpoint of $9\pi$.
 
 
-**Adjacent partial result: perfect-power prefixes (2026-12-28, `proof sketch`).**
+### Perfect-power prefixes
+
+**Adjacent partial result (2026-12-28, `proof sketch`).**
 [Left to Solve / OEIS A011545](https://lefttosolve.com/p/OeisA11545.conjecture1)
 asks whether any $a_n=\lfloor10^n\pi\rfloor$ is a square
 (the answer is still open). Its available reductions concern
@@ -2152,6 +2172,29 @@ Lean proof of the consumer. In addition, 255 exact gap inequalities
 for $2\le k\le6$, $1\le n\le12$ and positive multiples
 $d$ of $k$ with $d\le(k-1)n$ were checked at the least integer
 $u$ with $u^k\ge10^n$ (the gap increases with $u$).
+
+**Exact bounded R1 implication (`proof sketch`).** This same certificate
+covers the two open Left to Solve reduction hypotheses
+[H1](https://lefttosolve.com/p/OeisA11545.conjecture1.R1.H1) and
+[H2](https://lefttosolve.com/p/OeisA11545.conjecture1.R1.H2)
+on $511\le n\le10015$. Write
+$r=n\bmod2$, $B=10^{\lfloor n/2\rfloor}$,
+$a=\sqrt{\pi\,10^r}$, $y=\lfloor aB\rfloor$ and $z=aB-y$.
+Then $y=\lfloor\sqrt{a_n}\rfloor$, since
+$y^2\le\pi10^n<(y+1)^2$ and both squared endpoints are integers.
+The checked nonsquare property gives
+$y^2+1\le a_n\le\pi10^n$, the H2 conclusion without its
+additional hypotheses. Also
+$1\le (aB)^2-y^2=z(2aB-z)\le2aBz$,
+so $Bz\ge1/(2a)$. For the H1 constants
+$c_0=0.2820947$, $c_1=0.0892062$, one has
+$4c_r^2\cdot3.1415927\cdot10^r<1$ by exact integer
+multiplication (positive differences from $10^{21}$ in the
+integer numerators: $635886931052228$ and $115434222424480$).
+The certified prefix gives $\pi<3.1415927$, hence
+$Bz>c_r$, as required by H1 in this finite range.
+Neither unbounded hypothesis has been proved; this is a bounded
+consumer of existing checks, not a local Lean formalization.
 
 The result does not select a recurring word of π: a number with
 integer part 2 and independent decimal blocks 22 and 23 has no
