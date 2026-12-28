@@ -2035,6 +2035,14 @@ results:
     statement: Using the cited integer Subspace Theorem, the Hankel matrix for several subexponential integer streams with jointly independent curve-period values and one has full rank on either side of the sum-of-widths threshold with a proportional margin. Both the digit streams of the first r positive powers of pi and the first r convolution powers of the pi digits have common recurrence order (r/(r+1)+o(1))N.
     does_not_show: The joint and convolution ranks persist on a sparse control with no positive-lag products at any prescribed sublinear scale. No new recurrent digit or fourth pair follows.
     source: knowledge/pi/results/intermediate/20261228-joint-ranks.md
+  - id: PI-GRID-99
+    title: Exact first level excluding 99-avoiders in translated grids
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-grid-99.md
+    statement: Conditional on the finite integer bounds, one irrational omitting 99 can pass the translated-grid tests through level 64. Every pass from level 65 forces at least 1.2 times 10^(-7) q starts each of 99 and 00.
+    does_not_show: No claim that pi passes an untested level. The proof uses a finite lattice computation, without local Lean verification.
+    source: knowledge/pi/results/intermediate/20261228-grid-99.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2362,5 +2370,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 21024
+  index_estimated_tokens: 21133
   generated_by: workflows/verification/build_knowledge.py
