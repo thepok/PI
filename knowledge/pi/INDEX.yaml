@@ -2099,6 +2099,14 @@ results:
     statement: For one of every three large levels k, a row of pi supplies order at least (log k)^2 translated directions for one fixed pair on all permitted grids. For a fixed number h of summands the exponent improves to 2h, sharp under the integer Subspace Theorem input.
     does_not_show: This does not give a positive fraction of directions. The additional arithmetic estimates still admit a control with just three recurrent pairs.
     source: knowledge/pi/results/intermediate/20261228-row-directions.md
+  - id: PI-MIXED-AUTOMATA
+    title: Local errors of mixed automatic predictors and simultaneous vanishing windows
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-mixed-automata.md
+    statement: Under a curve-period estimate, bounded-state additive mixtures of automatic sequences in fixed index bases with arbitrary real outputs and shifts incur diverging errors on every proportional interval of pi digits. A separate application of Schanuel removes the prime cap in Problem 9.8 of Castronuovo, Dennunzio and Margara.
+    does_not_show: These are proof sketches relying on external inputs. General nonlinear mixtures remain outside the first argument. Sparse three-pair controls retain the arithmetic exclusion, so it supplies no new recurrent pattern.
+    source: knowledge/pi/results/intermediate/20261228-mixed-automata.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2426,5 +2434,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 22036
+  index_estimated_tokens: 22179
   generated_by: workflows/verification/build_knowledge.py
