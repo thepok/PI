@@ -2387,6 +2387,22 @@ results:
     statement: For every real input the number of distinct binary decimal prefixes at any depth from rational affine images of height at most H is O(H^(3 log10 2)). For irrational input, among primitive transforms with denominators coprime to ten, at most this many have fewer than six recurrent pairs. For pi, six pairs occur frequently on shared short samples of almost all transforms.
     does_not_show: The original stream may be exceptional. The common short sample placements for pi use the varying-cofactor argument.
     source: knowledge/pi/results/intermediate/20261228-separated-planes.md
+  - id: PI-PRIME-WINDOWS
+    title: Prescribed words across prime multiples of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-prime-windows.md
+    statement: Outside the stated exceptional bands in each fixed base, prescribed words through length (1/4−ε) log_b M occur with asymptotically uniform proportions at each fixed start i across M < p ≤ 2M, for b^(i/h) ≤ M ≤ b^i. Almost every such prime at a common size has near-normal counts for shorter words simultaneously across long windows in a band.
+    does_not_show: The multiplier varies. Nothing about multiplier one or a fixed prime follows. The sharper scale count uses the varying-cofactor argument.
+    source: knowledge/pi/results/intermediate/20261228-prime-windows.md
+  - id: PI-AFFINE-PRECISION
+    title: Sharp precision for counting all affine lifts
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-affine-precision.md
+    statement: For irrationality exponent two, the binary decimal prefix count with multiplicity, divided by T, converges to the exact image series if precision exceeds c* log10 T by any fixed proportion, c*=2/(1−log10 2). For 2<c≤c* even primitive hits have exponent 3−c(1−log10 2). At equality the normalized count has liminf 1/10 and limsup 1/2 almost everywhere.
+    does_not_show: For pi this relies on the cited exponent-two input. The counts at lower precision do not force any exact binary image. Vanishing of the exact series is open.
+    source: knowledge/pi/results/intermediate/20261228-affine-precision.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2714,5 +2730,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26877
+  index_estimated_tokens: 27164
   generated_by: workflows/verification/build_knowledge.py
