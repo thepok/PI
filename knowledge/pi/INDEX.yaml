@@ -2563,6 +2563,14 @@ results:
     statement: For t blocks of L digits of pi beginning within CL, the sharp exponents per degree for injectivity and surjectivity of the Taylor residue map agree at L/(t+1) up to o(L) if adjacent starts are at least L/(t+1) apart. A formula in the gaps gives both exponents otherwise, uniformly even in growing degree.
     does_not_show: Not-proved:prescribed words of pi, effective onset, or exact finite thresholds in general.
     source: knowledge/pi/results/intermediate/20261228-block-interpolation.md
+  - id: PI-CAUCHY-RANK
+    title: Sharp order of polynomial relations on a window of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-cauchy-rank.md
+    statement: For fixed positive d, a nonzero polynomial P(z,Y) of Y-degree at most d annihilating the digit series of pi modulo z^N needs z-degree at least N/(d+1)-o(N), uniformly at starts up to CN. Counting matches this order. A common exceptional set of primes of log weight O(log N) suffices for the fixed-slack lower bound.
+    does_not_show: Not-proved:pointwise digit constraints, a fourth recurrent pair, a prescribed word, or the same sharp asymptotic in fixed positive characteristic.
+    source: knowledge/pi/results/intermediate/20261228-cauchy-rank.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2890,5 +2898,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 29551
+  index_estimated_tokens: 29687
   generated_by: workflows/verification/build_knowledge.py
