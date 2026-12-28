@@ -2172,8 +2172,18 @@ for all sufficiently large $n$. This eventual equality follows
 from the new fixed-base approximation theorem
 [Yu, Theorem 1.1](https://arxiv.org/abs/2612.06532v1).
 It is not the stronger all-$n$ conjecture in the same section.
+**Earlier external formalization (discovered 2026-12-28).** Although
 [Left to Solve's identical formal target](https://lefttosolve.com/p/mo-264572)
-is still listed as open (2026-12-28).
+is listed as open, its [agent brief](https://lefttosolve.com/p/mo-264572/agent.txt)
+links AttaQ's [exact Lean theorem `AttaQ.mo264572`](https://github.com/AttaQ/open-math-agents/blob/b0d487b82f476e17f2167efa9936a4d09c11c744/research/curve-periods/MO264572.lean#L185-L204),
+published on 2026-12-19, before the sketch here. It uses the curve-period
+subspace theorem at infinity and the prime 5, with rational-line avoidance
+as below. The author [reports kernel replay and standard axioms](https://github.com/AttaQ/open-math-agents/blob/b0d487b82f476e17f2167efa9936a4d09c11c744/research/curve-periods/README.md)
+with pinned OpenAI dependencies; the exact declaration and report were
+inspected, not independently replayed here. The external imports are
+not available in the standard Left to Solve checker. This is not a
+claim of platform acceptance, an effective cutoff, or a new digit result.
+Do not duplicate this formalization merely to change the catalogue status.
 
 For an integer $q\ge2$ write $C(q)=\lfloor\pi/\arctan(1/q)\rfloor$.
 The alternating arctangent series gives
