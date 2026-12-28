@@ -2483,6 +2483,14 @@ results:
     statement: On the unmarked dyadic bands a fixed number of finite arithmetic progressions cannot track pi up to few edits. Under two-term separation, morphic pi with near-linear recurrent complexity would have eventually affine recurrent counts and polynomially located lag disagreements.
     does_not_show: Not-proved:general exclusion of sparse digit supports, a morphic exclusion at every growth rate, or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261228-sparse-progressions.md
+  - id: PI-ROTATION-RIGIDITY
+    title: Two rotation slopes shared by the affine images of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-rotation-rigidity.md
+    statement: In each base every exact rectangular rotation coding of a rational affine image of pi shares one normalized pair of slopes, up to signs and exchange. Given an irrational first slope, almost every second slope saves only a vanishing fraction of errors under the stated partition limits.
+    does_not_show: Not-proved:that any normalized pair works, that none works, or that a fourth pair of digits recurs.
+    source: knowledge/pi/results/intermediate/20261228-rotation-rigidity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2810,5 +2818,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 28344
+  index_estimated_tokens: 28468
   generated_by: workflows/verification/build_knowledge.py
