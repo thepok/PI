@@ -2371,6 +2371,14 @@ results:
     statement: An irrational with at most three recurrent pairs has |S_N|−cN tending to infinity for the first-harmonic sum, c=0.13551111549… . Under the cofactor estimate the excess for pi would have order at least (log N)^(3/2)/log log N. The constant and the order along dyadic prefixes are sharp.
     does_not_show: Finite prefix and sliding interval enclosures for pi do not give the needed asymptotic upper bound. Even the conjectured inequality would allow just two digits.
     source: knowledge/pi/results/intermediate/20261228-first-harmonic.md
+  - id: PI-SIGNED-QUARTETS
+    title: Four remote rows and a signed test for a prescribed digit
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-signed-quartets.md
+    statement: One local branch anchor has many triples of partners on the other branch. In each prescribed lag progression, the remote four-row laws approach mixtures of independent samples from a common law. A signed upper-tail condition for one word would force arbitrarily late hits of that word.
+    does_not_show: The condition is unproved for pi. The single-digit experiment covers levels four through seven only.
+    source: knowledge/pi/results/intermediate/20261228-signed-quartets.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2698,5 +2706,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26611
+  index_estimated_tokens: 26733
   generated_by: workflows/verification/build_knowledge.py
