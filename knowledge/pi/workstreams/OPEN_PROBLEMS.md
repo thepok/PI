@@ -1608,12 +1608,20 @@ Theorems C and D are not an implication chain: C is target-side, whereas D is co
 
 ### P1$^{\prime}$. Sparse forced blocks in finite-type subshifts
 
+**2026-12-28 update** (`proof sketch`). The [lattice argument](../results/intermediate/20261228-p1-lattices.md)
+addresses all of P1′, including arbitrary positive dimensions and
+reducible graphs. It transfers a nonnegative test from Haar measure
+to prefixes using first-return paths, then averages over translations
+and dilations of the continued-fraction measure. The main checks
+are (2), (3) and (5). The original question retains its open label
+pending verification. These comparison numbers give no digit of π.
+
 The [Fourier criterion](../results/intermediate/20261227-p1-extension.md)
 (`proof sketch`) covers arbitrary compatible sparse prescriptions
 with up to three forbidden decimal words of length at least two or eight
 of length at least three. In every base it also applies to entropy-neutral
 prescriptions for at most $c_b b^{m/2}$ forbidden words of lengths at
-least $m$, for sufficiently large $m$. General P1′ remains open.
+least $m$, for sufficiently large $m$. That criterion alone misses every dimension at most $5/6$.
 
 For $b\in\mathbb N$ with $b\ge2$, let $\mathrm{SFT}_b$ be the set of one-sided SFTs in $\mathcal D_b^{\mathbb N_+}$, and define
 $$

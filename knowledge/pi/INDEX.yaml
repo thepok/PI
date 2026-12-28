@@ -2435,6 +2435,14 @@ results:
     statement: On any sufficiently rich family of digit intervals, all real codes outside one subspace of codimension at least k have a common polynomial bound on the lcm of low-dimensional aligned lengths through a constant fraction of the interval scale. This applies to every short window in the stated good pi bands.
     does_not_show: The subspace, basis words and branch can change between windows. The single branching pair allows an extra exceptional set of multiples.
     source: knowledge/pi/results/intermediate/20261228-long-grids.md
+  - id: PI-P1-LATTICES
+    title: Sparse prescriptions in arbitrary finite-type shifts via the space of lattices
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-p1-lattices.md
+    statement: For all bases and finite-type shifts the proposed argument gives P1′ with every sparse entropy-neutral prescription, using effective equidistribution of unconstrained return loops and a smoothed bounded-quotient measure.
+    does_not_show: Not-proved:full dimension at one fixed BA constant, formal verification or any occurrence in pi.
+    source: knowledge/pi/results/intermediate/20261228-p1-lattices.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2762,5 +2770,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 27716
+  index_estimated_tokens: 27811
   generated_by: workflows/verification/build_knowledge.py
