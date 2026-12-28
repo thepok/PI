@@ -129,9 +129,9 @@ depth. A common reindexing only adds fixed copies to the $U_j$.
 
 ### Computing the test
 
-Write $[W](z)=\sum_{i=0}^{|W|-1}W_i z^i$. For a single row expand
+Write $D_W(z)=\sum_{i=0}^{|W|-1}W_i z^i$. For a single row expand
 its polynomial as $\sum_{j=0}^A R_j(z) z^{jn}$ by concatenation
-and $[V^n]=[V](1-z^{n|V|})/(1-z^{|V|})$. Only the cumulative
+and $D_{V^n}(z)=D_V(z)(1-z^{n|V|})/(1-z^{|V|})$. Only the cumulative
 lengths $j=0,|V_1|,\ldots,A$ can contribute. Put
 $$
  \gamma=A/2,\qquad t_j=(C+j)/A-1/2,\qquad
