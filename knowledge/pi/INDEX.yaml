@@ -2363,6 +2363,14 @@ results:
     statement: In base b, outside O_ε(h² log² h) dyadic bands, every window of C_ε n starts in the band contains at least (2.004−ε)n length-n words up to invertible affine changes of digit values, for P/h ≤ n ≤ P/8. Starts of affine near-squares lie in a small union of intervals.
     does_not_show: Uses the varying-cofactor argument. The estimate leaves the specific word and the fourth recurrent pair open.
     source: knowledge/pi/results/intermediate/20261228-short-complexity.md
+  - id: PI-FIRST-HARMONIC
+    title: The sharp first harmonic threshold for a fourth decimal pair
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-first-harmonic.md
+    statement: An irrational with at most three recurrent pairs has |S_N|−cN tending to infinity for the first-harmonic sum, c=0.13551111549… . Under the cofactor estimate the excess for pi would have order at least (log N)^(3/2)/log log N. The constant and the order along dyadic prefixes are sharp.
+    does_not_show: Finite prefix and sliding interval enclosures for pi do not give the needed asymptotic upper bound. Even the conjectured inequality would allow just two digits.
+    source: knowledge/pi/results/intermediate/20261228-first-harmonic.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2690,5 +2698,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26477
+  index_estimated_tokens: 26611
   generated_by: workflows/verification/build_knowledge.py
