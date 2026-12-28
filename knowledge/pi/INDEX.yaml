@@ -2187,6 +2187,22 @@ results:
     statement: Uniformly in b, every sufficiently large window [T,256T) of pi has three distinct aligned blocks of some size at most (1+epsilon) log T, even testing only 1, 2 and odd primes. This cutoff is sharp in leading order at finite irrationality exponent. A wider polynomial window gives logarithmically many exceptions to every two-symbol menu at one size.
     does_not_show: The base power may grow with the window. No single base is proved to have three recurrent digits. Shorter proportional intervals use a further external arithmetic estimate.
     source: knowledge/pi/results/intermediate/20261228-power-windows.md
+  - id: PI-CLOSE-TAILS
+    title: A sharp expansion test on two close tails for three recurrent digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-close-tails.md
+    statement: On every two-digit tail the modulus 10^L+53 expands ordinary differences of size through 2/375 by at least 27 in circle distance. Both constants are sharp. Pi supplies independent collisions, and the prescribed two-start test sees violations at levels 13 through 21.
+    does_not_show: The lower bound on original diameter is open at unbounded levels for pi. The calibrated conjecture and the random-input estimate do not prove three recurrent digits.
+    source: knowledge/pi/results/intermediate/20261228-close-tails.md
+  - id: PI-FIVE-IMAGES
+    title: A sharp five-point test for three recurrent digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-five-images.md
+    statement: Under a two-digit restriction, five images under 17 times a power of ten plus one in an arc of width delta through 1/32768 force two original tails within (25/9) times delta. Neither four points nor a smaller factor works universally.
+    does_not_show: The sharp global constant in the auxiliary exceptional-set bound need not be sharp at each individual digit gap. The pi experiment gives no arbitrarily late five-point conclusion.
+    source: knowledge/pi/results/intermediate/20261228-five-images.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2514,5 +2530,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 23486
+  index_estimated_tokens: 23744
   generated_by: workflows/verification/build_knowledge.py
