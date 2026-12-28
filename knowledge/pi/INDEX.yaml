@@ -2491,6 +2491,22 @@ results:
     statement: In each base every exact rectangular rotation coding of a rational affine image of pi shares one normalized pair of slopes, up to signs and exchange. Given an irrational first slope, almost every second slope saves only a vanishing fraction of errors under the stated partition limits.
     does_not_show: Not-proved:that any normalized pair works, that none works, or that a fourth pair of digits recurs.
     source: knowledge/pi/results/intermediate/20261228-rotation-rigidity.md
+  - id: PI-POLYNOMIAL-COLLISIONS
+    title: Collisions among four cubic or quartic polynomial values
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-polynomial-collisions.md
+    statement: For four rational polynomials of degree three or four with common leading coefficient the proposed mixed estimate saves a power of log X uniformly in the shift outside translated diagonal solutions.
+    does_not_show: Not-proved:general unequal leading coefficients, formal verification of the signed quartic adaptation or any prescribed occurrence for pi.
+    source: knowledge/pi/results/intermediate/20261228-polynomial-collisions.md
+  - id: PI-POLYNOMIAL-VOLUME
+    title: Quadratic images of sparse polynomial positions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-polynomial-volume.md
+    statement: A finite digit statistic has a transcendental leading constant for quadratic images of sparse polynomial expansions of degree d at least three. They differ from every fixed morphic output in at least order N^(2/d) edits. Under two-term separation, morphic pi with near-linear recurrent complexity would have nonmorphic square.
+    does_not_show: Not-proved:that pi is morphic, that it has near-linear recurrent complexity or that pi or its square contains every word.
+    source: knowledge/pi/results/intermediate/20261228-polynomial-volume.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2818,5 +2834,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 28468
+  index_estimated_tokens: 28690
   generated_by: workflows/verification/build_knowledge.py
