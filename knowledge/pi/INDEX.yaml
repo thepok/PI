@@ -2283,6 +2283,14 @@ results:
     statement: A prime-power weighted reciprocal sum controls the minimum aligned rank over all phases and all multiples, with variable deletion budgets. The normalized rank gains an iterated logarithm on many intermediate scales. For fixed D only T^o(1) lengths through T^c(D) can drop to dimension D after a small logarithmic number of deletions.
     does_not_show: Neither any one prescribed length nor a particular value is guaranteed. Larger deletion budgets depend on the additional preprint.
     source: knowledge/pi/results/intermediate/20261228-rank-sum.md
+  - id: PI-LOCAL-ENCODING
+    title: Aligned rank after arbitrary local changes of digit values
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-local-encoding.md
+    statement: Many common prime lengths force growing affine dimension in every phase of pi simultaneously for all real local encodings from which the current digit can be recovered. The memory may grow. For fixed memory, base and dimension bound, only T^o(1) lengths through a small power of T can fail.
+    does_not_show: The codes must retain the current digit. The theorem gives neither a prescribed sign on any one coordinate nor coverage of particular words.
+    source: knowledge/pi/results/intermediate/20261228-local-encoding.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2610,5 +2618,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 25102
+  index_estimated_tokens: 25236
   generated_by: workflows/verification/build_knowledge.py
