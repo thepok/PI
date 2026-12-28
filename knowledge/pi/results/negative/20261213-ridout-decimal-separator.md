@@ -79,6 +79,55 @@ can be discarded. Fixing a finite decimal prefix preserves regularity;
 the packing argument applies to the resulting translated and scaled
 measure, rather than assuming prime parts are translation invariant.
 
+## Exact additive decomposition of π into two arithmetic word-avoiders
+
+**Proof sketch (2026-12-28).** Even keeping an exact additive
+relation with the distinguished period does not force either
+component to meet a prescribed decimal target. There are
+uncountably many pairs $u,v$ with $u+v=\pi$ such that both
+fractional decimal expansions omit **0, 7 and 9 everywhere**, while
+each separately satisfies all finite-prime inequalities (1.1)
+and the [uniform all-base estimate](../intermediate/20261227-common-multiplier.md#an-all-base-control-with-no-exceptional-exponents).
+In particular both have irrationality exponent two, no late 7,
+and neither endpoint-run property.
+
+Write $x=\pi-2-4/9\in(0,1)$ and let $d_n$ be its canonical
+decimal digits. Let $A=\{1,2,3,4,5,6,8\}$. For each $d=0,\ldots,9$
+there are at least two ordered pairs $(a,b)\in A^2$ with
+$a+b=d+4$; the exact counts in order are
+$(3,4,5,6,5,6,5,4,3,2)$. Keep two distinct pairs for each
+$d_n$ and choose independently and equiprobably between them at
+each index. Set $u=1+\sum a_n10^{-n}$ and
+$v=1+\sum b_n10^{-n}$, with indices starting at one. Then
+$$
+ u+v=2+x+4/9=\pi .
+$$
+No decimal normalization ambiguity occurs since all digits lie in
+$A$. Both marginal laws are Ahlfors regular with dimension
+$\log 2/\log 10$: every allowed length-$n$ cylinder has mass
+$2^{-n}$ (the two options differ in both coordinates), and the
+usual comparison with decimal grid cells bounds support-centered
+balls above and below. This does not require the menus to be
+stationary. Apply the packing argument above and the uniform
+all-base packing argument to each marginal, and intersect the
+two full-probability events on the common choice space. The
+[repeated-coefficient estimate](../intermediate/20261227-shifted-blocks.md#a-three-pair-control-for-the-full-repeated-coefficient-estimate)
+also applies separately: its measure and nondivergence proof only
+uses compact support bounded away from zero and Ahlfors regularity
+of the reciprocal law (here $1<u,v<2$, so use the clipping interval
+$[1/4,1]$ in its lattice frame, changing only fixed constants).
+Any fixed countable set
+of forbidden values for either component, including the algebraic
+closure of $\mathbb Q(\pi)$, can be removed by nonatomicity.
+
+This is an exact relation with π, not a random replacement for
+π itself, and not a claim about joint independence or joint
+approximation of $(u,v)$. The individual inequalities and even
+the exact sum do not choose a decimal digit of either summand.
+It gives no recurrence statement about their sum. Reopen additive
+transfer only with additional digit-sensitive restrictions on the
+particular operands and their carries.
+
 ## One low harmonic can vanish under the same Ridout bounds
 
 **Proof sketch.** For either $m=1$ or $m=2$, there is a transcendental
