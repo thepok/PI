@@ -70,6 +70,53 @@ allowing $j$ to vary gives infinitely many good windows for
 arbitrarily large word lengths. The result gives no prescribed
 word for $\pi$ itself.
 
+### Stronger arithmetic separator for the original row
+
+Conditional on the [integer Subspace Theorem input used for sparse
+decimals](20261227-sparse-subspace.md), there is a **single** irrational
+$x$ for which every nonconstant rational affine image $y=ux+v$
+($u,v\in\mathbb Q$, $u\ne0$) fails decimal disjunctivity, even though
+the geometric-multiplier window conclusion holds and the full
+integer Subspace Theorem holds over $\mathbb Q(\pi,x)[i]$.
+Indeed take the prescribed allowed sites to be the positive squares;
+their longest gap through $N$ is $O(\sqrt N)=o(N)$. The sparse
+construction supplies $x=3+\sum_j 10^{-p_j}$ with occupied positions
+among those squares (with an immaterial indexing shift), infinitely
+many occupied positions, and $p_{j+1}-p_j\to\infty$.
+In particular $\mu(x)=2$ by the two-row archimedean specialization
+with forms $X_1,xX_1-X_2$ and Dirichlet approximation.
+The coefficient field is identical for every such $y$, so the same
+Subspace Theorem and irrationality exponent hold there as well.
+
+For $u>0$ write $y=(Mx+C)/Q$ with integers $M,Q\ge1$ and $C$.
+Set $\ell=1+\lfloor\log_{10} M\rfloor$. Beyond a finite prefix,
+the decimal digits of $Mx+C$ consist of disjoint copies of the
+$\ell$ digits of $M$ separated by zero gaps tending to infinity:
+split off an initial terminating prefix so all subsequent
+$p_j$ are more than $\ell$ apart. The summands then have disjoint
+decimal supports with no carry between copies. For a fixed $k$,
+every sufficiently late length-$k$ input word intersects at most
+one copy and is determined by the relative offset or is all
+zero, giving at most $k+\ell$ possibilities. Long division by $Q$
+determines the corresponding output word from the input word
+and its entering remainder in $\{0,\ldots,Q-1\}$. Thus the number
+of **recurrent** length-$k$ words of $y$ satisfies
+$$
+                      R_y(k)\le Q(k+\ell).
+$$
+For $u<0$, apply the positive case to $-y$ and complement digits
+(the expansion is irrational). A disjunctive stream must have
+every finite word recurrent, so the bound excludes disjunctivity
+of every fixed rational affine image. On the other hand, the
+infinite-window assertion above applies to each of those images,
+as it does to any irrational. This strengthens the square-site
+control without assuming any unproved estimate about actual
+$\pi$. It does not show that the stronger Anderson packet count
+extends to this $x$; the missing input for the original row is
+still arithmetic information beyond the shared hypotheses.
+
+Research funded by Marcel Richter (thepok).
+
 ## Finite statement
 
 Write $\alpha=\log_a b$. Let $z$ be real and take two nonnegative
