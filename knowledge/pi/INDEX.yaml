@@ -2315,6 +2315,22 @@ results:
     statement: A single branching pair in pi achieves agreement at least 1/K minus a vanishing loss across any fixed list of long lag progressions for K recurrent words. At a fixed tolerance many partners can share one anchor. A calibrated bound in the opposite direction would force 13 recurrent adjacent pairs.
     does_not_show: The upper bound is experimental at eight levels. The proved lower bound does not even force a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261228-lag-partners.md
+  - id: PI-CLUSTERED-MENUS
+    title: Three recurrent values in every power with growing clusters
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-clustered-menus.md
+    statement: One decimal with three recurrent aligned values at every block size realizes log-star many nonzeros on the richest recurrent windows. Another with at most four realizes exponential growth in log-star and has an uncountable recurrent shift. The two can retain joint arithmetic controls under the specialization hypothesis.
+    does_not_show: These are examples, not representations of pi. With three templates the sharp upper bound requires a nonzero finitely supported point in the recurrent shift.
+    source: knowledge/pi/results/intermediate/20261228-clustered-menus.md
+  - id: PI-MORPHIC-POWERS
+    title: Recurrent digits in powers of a base for morphic words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-morphic-powers.md
+    statement: For a nonperiodic morphic word the number of recurrent aligned blocks is at least logarithmic at all large primes and at least square-root order at many primes. Polynomial growth gives nearly linear counts at all sizes. Under the two-term separation estimate, pi has superlogarithmically many mismatches with each exponentially growing morphic word.
+    does_not_show: This leaves polynomial-growth representations of pi open. No particular digit or block is forced.
+    source: knowledge/pi/results/intermediate/20261228-morphic-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2642,5 +2658,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 25666
+  index_estimated_tokens: 25927
   generated_by: workflows/verification/build_knowledge.py
