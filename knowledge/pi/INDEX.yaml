@@ -2531,6 +2531,14 @@ results:
     statement: An integer polynomial of degree at most d in any number of normalized three-pair tails either vanishes by the digit relations or has absolute value at least 10^(-d(5d+7)/2) on a string with at most d ones. The bound is independent of coefficient heights.
     does_not_show: Not-proved:that any witnessing string occurs in pi under the three-pair hypothesis, or a lower bound restricted to a single orbit.
     source: knowledge/pi/results/intermediate/20261228-tail-polynomials.md
+  - id: PI-EDITED-COPIES
+    title: Copies from an edited prefix of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-edited-copies.md
+    statement: Under interval rank, the edit count plus the number of copy phrases describing the first N digits of pi grows faster than log(N/R), even allowing real filters on boundedly many groups of R earlier sources and a correction of Hankel rank R=o(N).
+    does_not_show: Not-proved:an explicit growth rate, the conjectured quantitative two-power bound, or a prescribed word in pi.
+    source: knowledge/pi/results/intermediate/20261228-edited-copies.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2858,5 +2866,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 29040
+  index_estimated_tokens: 29151
   generated_by: workflows/verification/build_knowledge.py
