@@ -1280,6 +1280,7 @@ input required to reopen.
 | [Extended sample](../results/intermediate/20261227-extended-prefix.md) | Directed π bounds agree at 16,777,316 places. The original thresholds survive the added tests. The 99-avoider now fails both translated grid thresholds. | No asymptotic conclusion follows. The first dyadic level with the next ternary denominator is 41. |
 | [Joint ranks](../results/intermediate/20261228-joint-ranks.md) | One common filter is charged only once in the simultaneous estimate. Convolutions retain full affine rank after discarding a moving prefix with an explicit width cost. | The sums mix distant and nearby positions. A local projection retaining extra rank would be needed for the fourth adjacent pair. |
 | [First exclusion of 99-avoiders](../results/intermediate/20261228-grid-99.md) | Fitting half-cell intervals works to level 64. A six-term inclusion-exclusion estimate with integer lattice bounds rules out every translation from level 65. | These are extremal comparison results. They supply no new π pass. |
+| [Fixed ternary level](../results/intermediate/20261228-fixed-ternary.md) | Sparse divisibility lifts boundedly many repeated residues to exact rational evolution. Bounded counts then force deep returns at a nearby power. | A comparison with sparse markers after scaling makes the window threshold sharp. More precision or structure is needed in the original orbit. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
