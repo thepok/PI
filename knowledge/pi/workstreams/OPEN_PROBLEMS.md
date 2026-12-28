@@ -710,6 +710,62 @@ with finite edits. This uses only transcendence of $\pi$. Under
 one can also exclude quadratic lattice formulas for many position
 counts. Neither statement specifies a decimal word.
 
+**Joint recurrent words of powers of π (`proof sketch`).** Fix integers
+$r,k\ge1$ and base $b\ge2$. Form synchronized words of length $k$ from
+the fractional expansions of $\pi,\pi^2,\ldots,\pi^r$, viewed as
+vectors of $D=rk$ digits. Among the first $N$ starts their
+$(D+1)$-st largest occurrence count is $\omega(\log N)$.
+In particular at least $rk+1$ distinct joint words recur, and their
+recurrent vectors affinely span $\mathbb Q^{rk}$. This is a joint
+statement, not an improvement to the pair count of π alone.
+
+Indeed, fix any proper rational affine hyperplane of the $D$-digit
+space. A consecutive window of starts all lying on it gives
+$\sum_{j=1}^r A_j(E)d^{(j)}=\mathrm{constant}$ there, with fixed
+integer filters of degree below $k$ and at least one nonzero filter.
+Here $E$ is forward shift and $d^{(j)}$ is the digit stream of $\pi^j$.
+Apply $E-1$ and remove the common factors $E-b$ from all resulting
+filters. Each removal preserves the homogeneous zero relation except
+for a bounded number of starts at the right end: the quotient's
+integer output obeys $u_{n+1}=bu_n$ on the old window, and is uniformly
+bounded. The final filters $B_j$ have some $B_j(b)\ne0$.
+Summing their digit outputs against $b^{-n-1}$ now gives
+$$
+  \left\|b^s\beta\right\|\ll b^{-L},\qquad
+  \beta=\sum_{j=1}^r B_j(b)\pi^j,
+$$
+if the original window begins at $s$ and has length $L$ (absorb the
+fixed end loss into the constant). Transcendence of π gives irrational
+$\beta$ in the curve-period field. [Darling, Theorem B](https://hexagonmath.org/2612.03455v1)
+with one coefficient $\beta$ and smooth $u=b^s$ gives
+$\|b^s\beta\|>b^{-\epsilon s}$ eventually for every $\epsilon>0$
+(after decreasing the theorem's exponent). Thus no such window
+has length at least $\delta s$ for any fixed $\delta>0$ at late starts.
+Subdivide each late dyadic interval into any fixed number of equal
+pieces. Each piece must have a start off the hyperplane, giving
+$\omega(\log N)$ escapes. For every choice of $D$ joint labels choose
+one rational affine hyperplane containing them. There are finitely
+many choices; the bound is uniform over this family. Apply it to
+the $D$ most frequent labels and divide by $b^D-D$. The same escape
+argument for each hyperplane containing any subset of the finite
+alphabet proves the affine-span assertion.
+
+This does not select a fourth pair of π. In fact for almost every
+aligned fair `11,12` block control $x$, the entire result holds with
+$x^j$ replacing $\pi^j$. For any fixed nonconstant rational polynomial
+$P$, restrict its Ahlfors-regular input law to compact intervals
+away from the finitely many zeros of $P'$. On each, the inverse images
+of the intervals $\|b^sP(x)\|<b^{-\epsilon s}$ have radius
+$O(b^{-(1+\epsilon)s})$ and are separated on scale $b^{-s}$.
+The packing argument bounds their total mass by
+$O(b^{-\epsilon d s})$, where $d=\log 2/\log 100$.
+Borel–Cantelli, a countable exhaustion and countably many polynomials,
+bases and positive rational $\epsilon$ give the required lower bound;
+the finite critical sets are null. Thus even simultaneous recurrence
+of these joint labels is compatible with exactly three decimal pairs
+of the original input. Reopen only on a constraint selecting the
+original π coordinate, not by adding further powers.
+
 The following bounds have label `proof sketch`. The linked arguments
 state the precise preprint inputs and their scope. No row proves
 recurrence of any one specified digit of π.
