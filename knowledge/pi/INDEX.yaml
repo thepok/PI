@@ -2243,6 +2243,14 @@ results:
     statement: Under Anderson’s estimate, at one length up to (1+epsilon) log T, three distinct aligned blocks of pi in each fixed base occur at least a constant times sqrt(log T)/log log T times each on [T,T^2). The one-term estimate gives diverging multiplicity. Sparse examples match the respective orders under the stated controls.
     does_not_show: The size can vary with T. The strongest comparison example meets the restricted band estimates, without the full uniform arithmetic hypothesis for pi.
     source: knowledge/pi/results/intermediate/20261228-third-frequency.md
+  - id: PI-WORD-SCORE
+    title: Mixed word differences at a prescribed power of five
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-word-score.md
+    statement: A two-digit decimal tail forces both mixed scores to be at least one half. For pi a positive proportion of lags in every fixed progression attain at most two on a suitable pair for each fixed word length. The stricter experimental test succeeds at levels 13 through 21.
+    does_not_show: The guaranteed bound of two is compatible with a two-digit tail. Infinitely many hits below one half would force three recurrent digits and remain open. The density calibration is for random digits only.
+    source: knowledge/pi/results/intermediate/20261228-word-score.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2570,5 +2578,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 24429
+  index_estimated_tokens: 24576
   generated_by: workflows/verification/build_knowledge.py
