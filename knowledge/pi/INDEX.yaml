@@ -2307,6 +2307,14 @@ results:
     statement: On a band [N,8N), two starts in pi can differ in the first digit while agreeing in m following digits and in a translated label of R possible values, with at most a constant depending on m,R excluded lags per interval of span N/64. With m zero, R minus one is sharp under the stated input.
     does_not_show: The branch can vary with the lag and the band. The estimates give no prescribed digit or third recurrent digit.
     source: knowledge/pi/results/intermediate/20261228-branch-lags.md
+  - id: PI-LAG-PARTNERS
+    title: One anchor and many partners for several mixed word tests
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-lag-partners.md
+    statement: A single branching pair in pi achieves agreement at least 1/K minus a vanishing loss across any fixed list of long lag progressions for K recurrent words. At a fixed tolerance many partners can share one anchor. A calibrated bound in the opposite direction would force 13 recurrent adjacent pairs.
+    does_not_show: The upper bound is experimental at eight levels. The proved lower bound does not even force a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261228-lag-partners.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2634,5 +2642,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 25533
+  index_estimated_tokens: 25666
   generated_by: workflows/verification/build_knowledge.py
