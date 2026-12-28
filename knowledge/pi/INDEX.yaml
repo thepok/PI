@@ -2379,6 +2379,14 @@ results:
     statement: One local branch anchor has many triples of partners on the other branch. In each prescribed lag progression, the remote four-row laws approach mixtures of independent samples from a common law. A signed upper-tail condition for one word would force arbitrarily late hits of that word.
     does_not_show: The condition is unproved for pi. The single-digit experiment covers levels four through seven only.
     source: knowledge/pi/results/intermediate/20261228-signed-quartets.md
+  - id: PI-SEPARATED-PLANES
+    title: Separated planes and six frequent pairs on rational transforms
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-separated-planes.md
+    statement: For every real input the number of distinct binary decimal prefixes at any depth from rational affine images of height at most H is O(H^(3 log10 2)). For irrational input, among primitive transforms with denominators coprime to ten, at most this many have fewer than six recurrent pairs. For pi, six pairs occur frequently on shared short samples of almost all transforms.
+    does_not_show: The original stream may be exceptional. The common short sample placements for pi use the varying-cofactor argument.
+    source: knowledge/pi/results/intermediate/20261228-separated-planes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2706,5 +2714,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26733
+  index_estimated_tokens: 26877
   generated_by: workflows/verification/build_knowledge.py
