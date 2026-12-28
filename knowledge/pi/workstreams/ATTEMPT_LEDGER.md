@@ -1278,6 +1278,7 @@ input required to reopen.
 | [Translated grids](../results/intermediate/20261227-translated-grids.md) | Universal sufficiency at logarithmic depth needs exponent one, sharply. The metric benchmark is $1-e^{-1}$ uniformly in translation. | The finite sample cannot eliminate a high-entropy avoider under the basic test. Prove a near-full exponent on unbounded levels for π. |
 | [Relative gaps](../results/intermediate/20261227-relative-gap.md) | A fixed numerator at many ternary scales can replace the long shadow of a moving fraction. The sample length $\sqrt{a3^a}$ is critical for uniform digits at relative error $1/a$. | Controls satisfying the approximation bounds can approach exponent one while missing a whole difference cell. Obtain a genuine hit estimate for π. |
 | [Extended sample](../results/intermediate/20261227-extended-prefix.md) | Directed π bounds agree at 16,777,316 places. The original thresholds survive the added tests. The 99-avoider now fails both translated grid thresholds. | No asymptotic conclusion follows. The first dyadic level with the next ternary denominator is 41. |
+| [Joint ranks](../results/intermediate/20261228-joint-ranks.md) | One common filter is charged only once in the simultaneous estimate. Convolutions retain full affine rank after discarding a moving prefix with an explicit width cost. | The sums mix distant and nearby positions. A local projection retaining extra rank would be needed for the fourth adjacent pair. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

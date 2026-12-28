@@ -2027,6 +2027,14 @@ results:
     statement: In the extended prefix both primitive tests, the signed tests, the grid and the repeated-label calibration pass at levels 22 and 23. Seventeen of eighteen possible unit labels occur together at level 23. At translated grid level 8 pi passes both thresholds while the control avoiding 99 fails even the weaker one.
     does_not_show: The calculations depend on the indicated arithmetic libraries. The finite windows overlap in part and cannot establish growth, recurrence or V1.
     source: knowledge/pi/results/intermediate/20261227-extended-prefix.md
+  - id: PI-JOINT-RANKS
+    title: Joint rank and common recurrence order for powers and convolutions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-joint-ranks.md
+    statement: Using the cited integer Subspace Theorem, the Hankel matrix for several subexponential integer streams with jointly independent curve-period values and one has full rank on either side of the sum-of-widths threshold with a proportional margin. Both the digit streams of the first r positive powers of pi and the first r convolution powers of the pi digits have common recurrence order (r/(r+1)+o(1))N.
+    does_not_show: The joint and convolution ranks persist on a sparse control with no positive-lag products at any prescribed sublinear scale. No new recurrent digit or fourth pair follows.
+    source: knowledge/pi/results/intermediate/20261228-joint-ranks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2354,5 +2362,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 20864
+  index_estimated_tokens: 21024
   generated_by: workflows/verification/build_knowledge.py
