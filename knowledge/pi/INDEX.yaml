@@ -2411,6 +2411,14 @@ results:
     statement: For pi under the same interval and cofactor estimates, r affine bases of pair labels with use bounded by occurrence rank exist whenever T ≥ (1+τ)r. In binary the stacked matrix has full rank 3r. For all fixed word lengths k ≥ 2 the packing holds when T ≥ 3r+k.
     does_not_show: The onset depends on the fixed base and word length. The exact square remains open, as does a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261228-near-square.md
+  - id: PI-TILING-REFLECTION
+    title: Repetitive covers and a reflection test for degree-two morphic tilings
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-tiling-reflection.md
+    statement: Under the cofactor and separation inputs, covering N digits of pi by singletons and powers of exponent at least 2+τ takes at least order (log N)^(3/2)/log log N pieces. Separately, under algebraic independence at algebraic nome, a quadratic row pattern for pi must break the stated reflection symmetry at 1/b. This excludes every row increment one or two.
+    does_not_show: The modular test relies on an external preprint and leaves the nonsymmetric cases open. Formal symmetry and symmetry at 1/b differ. No fixed new digit is forced.
+    source: knowledge/pi/results/intermediate/20261228-tiling-reflection.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2738,5 +2746,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 27300
+  index_estimated_tokens: 27454
   generated_by: workflows/verification/build_knowledge.py
