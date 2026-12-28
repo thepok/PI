@@ -2203,6 +2203,22 @@ results:
     statement: Under a two-digit restriction, five images under 17 times a power of ten plus one in an arc of width delta through 1/32768 force two original tails within (25/9) times delta. Neither four points nor a smaller factor works universally.
     does_not_show: The sharp global constant in the auxiliary exceptional-set bound need not be sharp at each individual digit gap. The pi experiment gives no arbitrarily late five-point conclusion.
     source: knowledge/pi/results/intermediate/20261228-five-images.md
+  - id: PI-GROWING-MENUS
+    title: Many prime powers with growing digit menus in a finite window of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-growing-menus.md
+    statement: In every integer base and window [T,T^(1+rho)), for r up to a small multiple of log T, many primes p up to (1+epsilon)(r-1) log T have at least logarithmically many exceptions to every r-value menu of aligned p-blocks, simultaneously in every phase. This uses a published irrationality estimate.
+    does_not_show: The power can grow. No larger alphabet of recurrent digits is forced at any one fixed power. An improvement to the range and exception count uses an additional preprint.
+    source: knowledge/pi/results/intermediate/20261228-growing-menus.md
+  - id: PI-LONGER-POWERS
+    title: Uniform block counts at larger powers and almost all lengths
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-longer-powers.md
+    statement: On [T,T^2) at many prime lengths p in [H/2,H], pi has at least a constant times min(log(T^2/H),H/log T) distinct aligned p-blocks in every phase. At H at least a fixed power of T, all but T^o(1) integer lengths in the interval work. Anderson’s estimate improves the first term.
+    does_not_show: No prescribed value is identified. The stronger digit-change scale uses a preprint and the power may vary.
+    source: knowledge/pi/results/intermediate/20261228-longer-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2530,5 +2546,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 23744
+  index_estimated_tokens: 24017
   generated_by: workflows/verification/build_knowledge.py
