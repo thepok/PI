@@ -2083,6 +2083,22 @@ results:
     statement: For pi in a wide band one can select asymptotically as many simultaneous signed rows as the height constraint allows, with an error gain for each extra summand. A separate subpower maximum multiplicity conjecture in a prescribed class would imply V1.
     does_not_show: The proved errors allow only short shadowing and the small separated set does not control the busiest class. Finite tests of multiplicity do not establish its asymptotic behavior.
     source: knowledge/pi/results/intermediate/20261228-signed-multiplicity.md
+  - id: PI-LAG-PANELS
+    title: Relative gaps at prescribed lags or many smaller exponents
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-lag-panels.md
+    statement: In windows of pi, few successful smaller ternary exponents force a large class of offsets realizing all relative targets from both sides at a larger scale. A separate upper bound on successful lags at inverse-square scale would imply at least four recurrent digits.
+    does_not_show: The sharper scale and deadline use external arithmetic inputs. A sparse control has all the lags. The opposite upper bound on successful lags is open for pi.
+    source: knowledge/pi/results/intermediate/20261228-lag-panels.md
+  - id: PI-ROW-DIRECTIONS
+    title: One row of pi with quadratically many pair directions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-row-directions.md
+    statement: For one of every three large levels k, a row of pi supplies order at least (log k)^2 translated directions for one fixed pair on all permitted grids. For a fixed number h of summands the exponent improves to 2h, sharp under the integer Subspace Theorem input.
+    does_not_show: This does not give a positive fraction of directions. The additional arithmetic estimates still admit a control with just three recurrent pairs.
+    source: knowledge/pi/results/intermediate/20261228-row-directions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2410,5 +2426,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 21774
+  index_estimated_tokens: 22036
   generated_by: workflows/verification/build_knowledge.py
