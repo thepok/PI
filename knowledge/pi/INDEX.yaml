@@ -2347,6 +2347,22 @@ results:
     statement: A determinant argument with independent cofactors bounds the exceptional dyadic bands by O(h² log² h). Outside these bands, every sufficiently long short window of pi supports r noncollinear triples of pair labels with use bounded by occurrence rank when T ≥ 5r/4 + 5. For T ≥ (1+τ)r, failure forces four pair labels of rank at least 3(T−r)−15.
     does_not_show: The sharper scale count uses an adaptation of the Anderson preprint. The labels can change between windows. This leaves a fourth recurrent pair open.
     source: knowledge/pi/results/intermediate/20261228-mask-bases.md
+  - id: PI-COFACTOR-CONTROLS
+    title: Three recurrent pairs under the varying-cofactor bound
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-cofactor-controls.md
+    statement: Three decimal constructions have only 00,01,10 recurrent. Two attain order h² log² h exceptional bands under the varying-cofactor test. A fair-bit example has order log h bands and order h distinct rational approximants at the endpoint.
+    does_not_show: The sparse construction limits the base range. The joint field property uses the separate specialization assumption. None supplies the exponential identity for pi.
+    source: knowledge/pi/results/intermediate/20261228-cofactor-controls.md
+  - id: PI-SHORT-COMPLEXITY
+    title: More than twice the word length on short windows of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-short-complexity.md
+    statement: In base b, outside O_ε(h² log² h) dyadic bands, every window of C_ε n starts in the band contains at least (2.004−ε)n length-n words up to invertible affine changes of digit values, for P/h ≤ n ≤ P/8. Starts of affine near-squares lie in a small union of intervals.
+    does_not_show: Uses the varying-cofactor argument. The estimate leaves the specific word and the fourth recurrent pair open.
+    source: knowledge/pi/results/intermediate/20261228-short-complexity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2674,5 +2690,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26236
+  index_estimated_tokens: 26477
   generated_by: workflows/verification/build_knowledge.py
