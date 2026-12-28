@@ -2555,6 +2555,14 @@ results:
     statement: For multiplicatively independent integer bases a and b, outside O(H/(log H)^nu) exponents in any interval of length H, the base-a digits of b^j x for any irrational x have infinitely many length-Theta(log H) windows with simultaneous lower counts for every word with a^k at most C(log H)^c, where 2c+nu<1/2. For pi a finite version gives at least logarithmically many disjoint windows in the specified range.
     does_not_show: Not-proved:that any one exponent works at all word lengths or that a prescribed word recurs for pi itself. No Lean verification.
     source: knowledge/pi/results/intermediate/20261228-word-windows.md
+  - id: PI-BLOCK-INTERPOLATION
+    title: Polynomial interpolation modulo powers of actual pi blocks
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-block-interpolation.md
+    statement: For t blocks of L digits of pi beginning within CL, the sharp exponents per degree for injectivity and surjectivity of the Taylor residue map agree at L/(t+1) up to o(L) if adjacent starts are at least L/(t+1) apart. A formula in the gaps gives both exponents otherwise, uniformly even in growing degree.
+    does_not_show: Not-proved:prescribed words of pi, effective onset, or exact finite thresholds in general.
+    source: knowledge/pi/results/intermediate/20261228-block-interpolation.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2882,5 +2890,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 29428
+  index_estimated_tokens: 29551
   generated_by: workflows/verification/build_knowledge.py
