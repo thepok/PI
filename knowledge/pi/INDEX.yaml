@@ -2291,6 +2291,14 @@ results:
     statement: Many common prime lengths force growing affine dimension in every phase of pi simultaneously for all real local encodings from which the current digit can be recovered. The memory may grow. For fixed memory, base and dimension bound, only T^o(1) lengths through a small power of T can fail.
     does_not_show: The codes must retain the current digit. The theorem gives neither a prescribed sign on any one coordinate nor coverage of particular words.
     source: knowledge/pi/results/intermediate/20261228-local-encoding.md
+  - id: PI-BRANCH-GRIDS
+    title: Common branching words with high rank on almost all grids
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-branch-grids.md
+    statement: For every fixed k and D, in each large polynomial window of pi there are k+1 affinely independent k-words whose individual occurrence indicators have affine dimension above D in every phase at all but T^o(1) lengths through a small power of T. All real codes detecting a common branching pair share the bound. One pair of limiting sequences gives growing dimensions along a subsequence.
+    does_not_show: The words are selected from the data. A fixed length can remain exceptional, and neither a prescribed digit nor more than three recurrent pairs are guaranteed.
+    source: knowledge/pi/results/intermediate/20261228-branch-grids.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2618,5 +2626,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 25236
+  index_estimated_tokens: 25397
   generated_by: workflows/verification/build_knowledge.py
