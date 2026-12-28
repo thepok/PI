@@ -2451,6 +2451,14 @@ results:
     statement: Through precision N, polynomial equations for the digit series of pi of degree up to a small multiple of sqrt(N)/log N fail outside primes of total log weight O(sqrt(N)). There are related bounds for recurrent tuple indicators.
     does_not_show: Not-proved:an asymptotic bound in a prescribed characteristic, a fourth recurrent pair or V1.
     source: knowledge/pi/results/intermediate/20261228-digit-polynomials.md
+  - id: PI-QUADRATIC-WORDS
+    title: Every word in quadratic images of quadratic-growth morphic expansions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-quadratic-words.md
+    statement: Every fixed word occurs at least on the order of N(log log N)^k/log N times for each fixed positive k in a rational quadratic image of an irrational degree-two polynomial-growth morphic expansion, even with the stated sparse edits. A fixed lag has disagreement density zero.
+    does_not_show: Not-proved:that pi has such an expansion, that pi avoids all such expansions, or that pi or its square is disjunctive without hypotheses.
+    source: knowledge/pi/results/intermediate/20261228-quadratic-words.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2778,5 +2786,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 27915
+  index_estimated_tokens: 28042
   generated_by: workflows/verification/build_knowledge.py
