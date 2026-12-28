@@ -2107,6 +2107,14 @@ results:
     statement: Under a curve-period estimate, bounded-state additive mixtures of automatic sequences in fixed index bases with arbitrary real outputs and shifts incur diverging errors on every proportional interval of pi digits. A separate application of Schanuel removes the prime cap in Problem 9.8 of Castronuovo, Dennunzio and Margara.
     does_not_show: These are proof sketches relying on external inputs. General nonlinear mixtures remain outside the first argument. Sparse three-pair controls retain the arithmetic exclusion, so it supplies no new recurrent pattern.
     source: knowledge/pi/results/intermediate/20261228-mixed-automata.md
+  - id: PI-SPARSE-PAIRS
+    title: Sparse signed pairs and sharp frequency bounds for short words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-sparse-pairs.md
+    statement: A subexponential normalized count of close signed pairs in nonoverlapping samples on a subsequence would imply V1, and eventually on all scales it implies normality. Polynomial growth gives sharp orders for the fixed-digit error and the range of growing word lengths.
+    does_not_show: The pi conjecture was calibrated on thirteen levels. Even a zero score can allow a digit bias of the stated order. The restricted difference maxima do not upper bound the unrestricted ones.
+    source: knowledge/pi/results/intermediate/20261228-sparse-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2434,5 +2442,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 22179
+  index_estimated_tokens: 22316
   generated_by: workflows/verification/build_knowledge.py
