@@ -2147,6 +2147,22 @@ results:
     statement: Every irrational three-pair tail satisfies a sharp lower bound with constant 1/445 for all multipliers 8 times a power of ten plus one. For pi one can prove near-maximal independent signed collisions for this family and test their separation on nine finite levels.
     does_not_show: No late collision of adequate original diameter is proved. For pure ternary powers the attainable independence need not prevent rational phases from concentrating at zero.
     source: knowledge/pi/results/intermediate/20261228-mixed-modulus.md
+  - id: PI-FACTORIAL-BASES
+    title: Recurrent digits of factorial series in mixed bases
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-factorial-bases.md
+    statement: For the factorial series with denominator base h, the proof classifies the two-digit property when every prime of h divides the reading base. In the mixed case recurrent digit counts grow without bound along powers. This refutes both parts of the proposed non-power-base reduction for h=3, extending a public base-six counterexample.
+    does_not_show: This is a proof sketch about a proposed witness. The simultaneous question over all bases and bases 3 and 4 remains open, as does the pi case.
+    source: knowledge/pi/results/intermediate/20261228-factorial-bases.md
+  - id: PI-SMOOTH-BASES
+    title: Smooth denominators force three recurrent digits in many bases
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-smooth-bases.md
+    statement: If ||qx||<q^(-epsilon) infinitely often with primes of q in a fixed finite set, at least order H^(epsilon/(1+epsilon)) bases between H/2 and H have a recurrent word containing three distinct digits. Arbitrarily large exponents yield arbitrarily rich windows in most suitable bases.
+    does_not_show: The condition need not hold for general Liouville numbers. The one-term estimate for pi excludes exactly this kind of approximation.
+    source: knowledge/pi/results/intermediate/20261228-smooth-bases.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2474,5 +2490,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 22831
+  index_estimated_tokens: 23092
   generated_by: workflows/verification/build_knowledge.py
