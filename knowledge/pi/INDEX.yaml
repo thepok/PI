@@ -2267,6 +2267,22 @@ results:
     statement: Bounded menus at all large prime sizes force a finite periodic background. The count of any fixed pattern absent from the periodic points in length L windows of the recurrent shift is at most exponential in log-star L, attained in order by a four-template example. Automatic words admit stronger bounds via multiplicative orders.
     does_not_show: The bounded-menu hypothesis for pi is unknown. The results are structural and do not rule out a given number of recurrent digits for pi.
     source: knowledge/pi/results/intermediate/20261228-recurrent-menus.md
+  - id: PI-RANK-ENDPOINT
+    title: Aligned affine rank slightly below the logarithmic endpoint
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-rank-endpoint.md
+    statement: Along a sequence of cutoffs, positive oscillations in the prime number theorem force robust dimension above d at many prime sizes strictly below d log T. In particular three aligned words cannot suffice on every whole tail at every length through 2 log T for an irrational of finite exponent.
+    does_not_show: This improvement below the cutoff is along a subsequence. The optimal constant for three templates is still open.
+    source: knowledge/pi/results/intermediate/20261228-rank-endpoint.md
+  - id: PI-RANK-SUM
+    title: A simultaneous reciprocal bound for aligned affine dimensions of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-rank-sum.md
+    statement: A prime-power weighted reciprocal sum controls the minimum aligned rank over all phases and all multiples, with variable deletion budgets. The normalized rank gains an iterated logarithm on many intermediate scales. For fixed D only T^o(1) lengths through T^c(D) can drop to dimension D after a small logarithmic number of deletions.
+    does_not_show: Neither any one prescribed length nor a particular value is guaranteed. Larger deletion budgets depend on the additional preprint.
+    source: knowledge/pi/results/intermediate/20261228-rank-sum.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2594,5 +2610,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 24842
+  index_estimated_tokens: 25102
   generated_by: workflows/verification/build_knowledge.py
