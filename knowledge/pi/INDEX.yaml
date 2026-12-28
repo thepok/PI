@@ -2131,6 +2131,14 @@ results:
     statement: One constrained input gives a sharp-order power saving for weighted additive configurations. Frequent approximate relations force repeated occurrences with sharp leading count for fixed targets. The primitive class witnesses for pi have unique equal-length sums when each multiplicity is at most nine.
     does_not_show: These particular pi witnesses cannot meet the high-energy test. Larger classes or other choices of starts still require a lower bound for the relevant relations.
     source: knowledge/pi/results/intermediate/20261228-word-energy.md
+  - id: PI-COMPARISON-COUNTS
+    title: Many distinct comparisons after erasing direction
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-comparison-counts.md
+    statement: For pi, the number of unordered comparison words of length N among M nearby starts is at least a constant times M min(M,N/M)^(1/4). Even on dense subsets a single binary partition gives a power gain when N is at least M^(45/16). Early windows require only the published irrationality measure.
+    does_not_show: For later proportional windows this uses the external first-repeat theorem. The comparison count does not itself enlarge the ordinary recurrent language or exclude a two-digit tail.
+    source: knowledge/pi/results/intermediate/20261228-comparison-counts.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2458,5 +2466,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 22568
+  index_estimated_tokens: 22702
   generated_by: workflows/verification/build_knowledge.py
