@@ -2219,6 +2219,14 @@ results:
     statement: On [T,T^2) at many prime lengths p in [H/2,H], pi has at least a constant times min(log(T^2/H),H/log T) distinct aligned p-blocks in every phase. At H at least a fixed power of T, all but T^o(1) integer lengths in the interval work. Anderson’s estimate improves the first term.
     does_not_show: No prescribed value is identified. The stronger digit-change scale uses a preprint and the power may vary.
     source: knowledge/pi/results/intermediate/20261228-longer-powers.md
+  - id: PI-ALIGNED-RANK
+    title: Growing affine dimension on aligned prime grids of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-aligned-rank.md
+    statement: In every base, on [T,T^(1+rho)), many prime lengths p up to (1+epsilon)d log T force at least logarithmically many blocks outside every affine d-space in every phase. This holds for d up to a small multiple of log T by a published irrationality estimate. Under Anderson both counts reach (log T)^(3/2)/log log T.
+    does_not_show: This is affine independence in growing block lengths. The result gives no prescribed digit, generalization of a classifier or fixed power with more recurrent digits.
+    source: knowledge/pi/results/intermediate/20261228-aligned-rank.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2546,5 +2554,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 24017
+  index_estimated_tokens: 24160
   generated_by: workflows/verification/build_knowledge.py
