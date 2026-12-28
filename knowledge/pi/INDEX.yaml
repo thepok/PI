@@ -2403,6 +2403,14 @@ results:
     statement: For irrationality exponent two, the binary decimal prefix count with multiplicity, divided by T, converges to the exact image series if precision exceeds c* log10 T by any fixed proportion, c*=2/(1−log10 2). For 2<c≤c* even primitive hits have exponent 3−c(1−log10 2). At equality the normalized count has liminf 1/10 and limsup 1/2 almost everywhere.
     does_not_show: For pi this relies on the cited exponent-two input. The counts at lower precision do not force any exact binary image. Vanishing of the exact series is open.
     source: knowledge/pi/results/intermediate/20261228-affine-precision.md
+  - id: PI-NEAR-SQUARE
+    title: Near-square pair bases and a uniform aspect ratio for long words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-near-square.md
+    statement: For pi under the same interval and cofactor estimates, r affine bases of pair labels with use bounded by occurrence rank exist whenever T ≥ (1+τ)r. In binary the stacked matrix has full rank 3r. For all fixed word lengths k ≥ 2 the packing holds when T ≥ 3r+k.
+    does_not_show: The onset depends on the fixed base and word length. The exact square remains open, as does a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261228-near-square.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2730,5 +2738,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 27164
+  index_estimated_tokens: 27300
   generated_by: workflows/verification/build_knowledge.py
