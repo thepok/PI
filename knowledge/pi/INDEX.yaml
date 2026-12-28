@@ -2339,6 +2339,14 @@ results:
     statement: In each large window of pi, one pair of words agreeing through the previous k-1 digits and splitting at the current digit works simultaneously for every d up to a small multiple of log T. Many primes up to (1+epsilon)d log T and all their multiples through (log T)^(11/4) force dimension above d in every phase for every code detecting the branch. This includes at least k+1 individual masks forming an affine basis.
     does_not_show: The words are unspecified and may vary. Fixed block lengths can remain exceptional. The larger dimension range uses a preprint.
     source: knowledge/pi/results/intermediate/20261228-branch-dimensions.md
+  - id: PI-MASK-BASES
+    title: Varying cofactors and bases of adjacent pairs
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-mask-bases.md
+    statement: A determinant argument with independent cofactors bounds the exceptional dyadic bands by O(h² log² h). Outside these bands, every sufficiently long short window of pi supports r noncollinear triples of pair labels with use bounded by occurrence rank when T ≥ 5r/4 + 5. For T ≥ (1+τ)r, failure forces four pair labels of rank at least 3(T−r)−15.
+    does_not_show: The sharper scale count uses an adaptation of the Anderson preprint. The labels can change between windows. This leaves a fourth recurrent pair open.
+    source: knowledge/pi/results/intermediate/20261228-mask-bases.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2666,5 +2674,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 26090
+  index_estimated_tokens: 26236
   generated_by: workflows/verification/build_knowledge.py
