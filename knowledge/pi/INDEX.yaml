@@ -2163,6 +2163,30 @@ results:
     statement: If ||qx||<q^(-epsilon) infinitely often with primes of q in a fixed finite set, at least order H^(epsilon/(1+epsilon)) bases between H/2 and H have a recurrent word containing three distinct digits. Arbitrarily large exponents yield arbitrarily rich windows in most suitable bases.
     does_not_show: The condition need not hold for general Liouville numbers. The one-term estimate for pi excludes exactly this kind of approximation.
     source: knowledge/pi/results/intermediate/20261228-smooth-bases.md
+  - id: PI-POWER-CUTOFFS
+    title: Sharp onset thresholds for two-digit tails across powers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-power-cutoffs.md
+    statement: For two-symbol menus on aligned blocks of every size through M(T) after cutoff T, the least common multiple through M(T) must be O(T) at finite irrationality exponent and o(T) under a one-term separation bound. Both thresholds are attainable.
+    does_not_show: The examples concern powers of a single base and do not give a representation of pi or simultaneous control in unrelated bases.
+    source: knowledge/pi/results/intermediate/20261228-power-cutoffs.md
+  - id: PI-POWER-PATTERNS
+    title: Classifying two recurrent digits in every power of a base
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-power-patterns.md
+    statement: Exactly two digits recur in every positive power of a fixed base precisely for a pair of aligned switch laws or three types of isolated copies, up to coding, with explicit congruence restrictions. The recurrent word counts are eventually 2k or k+d+1.
+    does_not_show: The classification alone does not exclude simultaneous solutions across independent bases or settle a fixed-base recurrence question for pi.
+    source: knowledge/pi/results/intermediate/20261228-power-patterns.md
+  - id: PI-POWER-WINDOWS
+    title: Three digits of pi in a finite window in one of logarithmically many powers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-power-windows.md
+    statement: Uniformly in b, every sufficiently large window [T,256T) of pi has three distinct aligned blocks of some size at most (1+epsilon) log T, even testing only 1, 2 and odd primes. This cutoff is sharp in leading order at finite irrationality exponent. A wider polynomial window gives logarithmically many exceptions to every two-symbol menu at one size.
+    does_not_show: The base power may grow with the window. No single base is proved to have three recurrent digits. Shorter proportional intervals use a further external arithmetic estimate.
+    source: knowledge/pi/results/intermediate/20261228-power-windows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2490,5 +2514,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 23092
+  index_estimated_tokens: 23486
   generated_by: workflows/verification/build_knowledge.py
