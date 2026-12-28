@@ -2075,6 +2075,14 @@ results:
     statement: The number of simultaneous translates sufficient for every word of length l is O(10^l/l^(1/4)), with a lower bound of order 10^l/l. The exact minimum for pairs lies between 26 and 71 inclusive.
     does_not_show: The simultaneous configuration hypothesis is still open for pi. The upper and lower bounds do not match in general.
     source: knowledge/pi/results/intermediate/20261228-fewer-tails.md
+  - id: PI-SIGNED-MULTIPLICITY
+    title: Many independent signed lifts and the multiplicity of a difference
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-signed-multiplicity.md
+    statement: For pi in a wide band one can select asymptotically as many simultaneous signed rows as the height constraint allows, with an error gain for each extra summand. A separate subpower maximum multiplicity conjecture in a prescribed class would imply V1.
+    does_not_show: The proved errors allow only short shadowing and the small separated set does not control the busiest class. Finite tests of multiplicity do not establish its asymptotic behavior.
+    source: knowledge/pi/results/intermediate/20261228-signed-multiplicity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2402,5 +2410,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 21643
+  index_estimated_tokens: 21774
   generated_by: workflows/verification/build_knowledge.py
