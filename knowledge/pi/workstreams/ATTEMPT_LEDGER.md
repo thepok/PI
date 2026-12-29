@@ -1400,6 +1400,7 @@ input required to reopen.
 | [Geometric alphabets](../results/intermediate/20261229-geometric-alphabets.md) | Ten-column signed residue counts and a small-graph walk bound handle three-digit alphabets and components with at most five edges. | The sparse exceptional set still permits the index zero. Identifying that row requires more than this common-factor count. |
 | [Repeated grids](../results/intermediate/20261229-repeated-grids.md) | Comparing the slopes and translations at two scales restricts fixed survivors even below the single-window uniqueness threshold. | A surviving center can be unique without yielding a single targeted digit. Progress on the original list needs control of its decimal cells. |
 | [Linear collision windows](../results/intermediate/20261229-adjacent-parity.md) | An order-preserving assignment of isolated ones promotes parity to a signed relation on a long interval. This also handles errors for offsets far beyond the square-root range. | The three-pair control inherits this exclusion. To obtain a fourth pair, force a collision at unbounded starts for π or find a new arithmetic distinction. |
+| [Symmetric parity](../results/intermediate/20261229-symmetric-parity.md) | Two periodic sequences of changes give an exact maximum for isolation in a nonsigned solution. | The XOR of two progressions needs a quadratic window for global propagation. To shorten that window for π use additional constraints on its digits. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)

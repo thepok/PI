@@ -3363,6 +3363,14 @@ results:
     statement: In any fixed base, if two comparison words of π agree on L early rows with an adjacent pair among the four offsets, diameter m ≤ L and remaining distance h with L−m+h ≥ εL, two distinct digits occur doubled. For nonsymmetric offsets of diameter ≤ L/24 the same two digits double in every 24m-digit subinterval. There is also a lower bound with errors.
     does_not_show: Not-proved:occurrence of such collisions for π at arbitrarily late starts or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-adjacent-parity.md
+  - id: PI-SYMMETRIC-PARITY
+    title: The sharp isolation threshold for symmetric parity
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-symmetric-parity.md
+    statement: For a ≥ 6 a binary solution of symmetric parity at offsets 0,a,a+1,2a+1 without period a or a+1 can avoid 11 for at most a(a+1)−2a−1 digits, sharply. This bounds the gaps of two doubled digits inside a hypothetical π collision.
+    does_not_show: Not-proved:sharpness for π, existence of collisions or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-symmetric-parity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3690,5 +3698,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 41334
+  index_estimated_tokens: 41436
   generated_by: workflows/verification/build_knowledge.py
