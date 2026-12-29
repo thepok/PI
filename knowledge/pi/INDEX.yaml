@@ -3843,6 +3843,14 @@ results:
     statement: On simultaneous two-digit tails, eventual cross-sum multiplicity at most nine gives o(sqrt N) matches between the two marker sets uniformly over shifts. With the stated endpoint and jump assumptions, two nine backgrounds are impossible and a mixed pair forces asymmetric marker counts and many short differences. Two zero backgrounds with diverging gaps allow only O(log N) matches.
     does_not_show: Not-proved:general exclusion of bounded multiplicities, simultaneous two-digit tails, fourth recurrent pair, V1.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-matches.md
+  - id: PI-GROWING-QUADRATIC-WORDS
+    title: Growing word lengths in products of quadratic digit series
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-growing-quadratic-words.md
+    statement: In a rational bilinear expression with a nonzero product term in two irrational degree-two polynomial-growth morphic expansions, every word through length c(log log N)^2 occurs at least N exp(-sqrt(log N)) times in the stated middle range. This tolerates O(N^(1/2-epsilon)) digit substitutions in each input. In particular pi and its reciprocal cannot both admit such models.
+    does_not_show: Not-proved:that pi has such a model, growing word coverage for pi itself, V1.
+    source: knowledge/pi/results/intermediate/20261229-growing-quadratic-words.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4170,5 +4178,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 48923
+  index_estimated_tokens: 49052
   generated_by: workflows/verification/build_knowledge.py
