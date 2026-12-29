@@ -3611,6 +3611,14 @@ results:
     statement: At rows with seven-adic unit numerator, explicit Salikhov multiples of π give power-saving discrepancy on short arithmetic progressions with controlled seven-part of the step. The number of decimal changes in π times the least signed weight among the stated multiples is at least linear in row index.
     does_not_show: Not-proved:analogous distribution at multiplier one for π, an upper bound on the signed weights forcing many changes, or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-seven-progressions.md
+  - id: PI-SIX-TAIL-ORDERS
+    title: Orders of three tails on exact arithmetic progressions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-six-tail-orders.md
+    statement: Every irrational realizes at least five strict tail orders on three-term progressions inside any infinite arithmetic progression of indices, sharply. For π the integer Subspace Theorem input gives all six orders arbitrarily late with one fixed reading length per progression. Failure of positive separation for one order would force both extreme constant-word families.
+    does_not_show: Not-proved:a uniform reading length across progressions, all six at proportional steps, recurrence of any prescribed digit, or a fourth pair of π.
+    source: knowledge/pi/results/intermediate/20261229-six-tail-orders.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3938,5 +3946,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 45080
+  index_estimated_tokens: 45217
   generated_by: workflows/verification/build_knowledge.py
