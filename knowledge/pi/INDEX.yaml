@@ -2683,6 +2683,22 @@ results:
     statement: For t equally spaced windows of N actual digits with gap g the maximum independent width of the constant, linear and quadratic series is min(N/binom(t+2,2),2g/t)+o(N). A three-slope law gives all ranks, with an extension to every fixed degree for irregular starts without gaps above the width.
     does_not_show: Not-proved:that any given decimal word recurs, or that three recurrent pairs are impossible.
     source: knowledge/pi/results/intermediate/20261229-quadratic-windows.md
+  - id: PI-ADAPTIVE-INDEX
+    title: Adaptive access to the index of a pi digit
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-adaptive-index.md
+    statement: The number of nodes plus errors on a prefix of 2^m decimal digits of pi is superlinear in m for every adaptive read-once branching program. The local inequality also controls unrestricted programs in terms of repeated access to lower bits across each query.
+    does_not_show: Not-proved:general lower bounds without restriction on repeated access, per-digit time bounds or a fourth pair.
+    source: knowledge/pi/results/intermediate/20261229-adaptive-index.md
+  - id: PI-JOINT-INDICATORS
+    title: Joint word indicators of pi and powers of a moving tail
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-joint-indicators.md
+    statement: For fixed t and k at least tk+1 joint word indicators on the first t powers of pi or a moving fractional tail have arbitrarily large rank over all fields. On prefixes the same indicators escape sums of bounded-rank matrices and linear-sized adaptive read-once programs even with logarithmically many errors.
+    does_not_show: Not-proved:which words are selected, a positive frequency, or a fourth recurrent pair on pi.
+    source: knowledge/pi/results/intermediate/20261229-joint-indicators.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3010,5 +3026,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 31434
+  index_estimated_tokens: 31675
   generated_by: workflows/verification/build_knowledge.py
