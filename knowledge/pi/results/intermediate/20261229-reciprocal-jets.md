@@ -65,7 +65,7 @@ the centres. This gives a nonzero minor $\Delta$ using all $M$
 jet rows at arbitrarily large admissible $H$. Renaming the jet
 variables $U_i$, its entries are
 $$
- [t^sU^\beta](1+t)^h\prod_i
+ [t^sU^\beta]\,(1+t)^h\prod_i
     (j\gamma Q_i/P_i+\log(1+t)+U_i)^{\alpha_i}.
 $$
 Rows satisfy $v_0s+w\cdot\beta/\theta<H$ and columns
@@ -110,7 +110,7 @@ $$
 and its vector entry at $(h,\alpha)$ is
 $$
  \binom\alpha r P^{\alpha-r}
- [t^s](1+t)^h\prod_i G_i(t)^{\alpha_i-r_i}
+ [t^s]\,(1+t)^h\prod_i G_i(t)^{\alpha_i-r_i}
 $$
 for $r\le\alpha$, zero otherwise. The vector is independent of
 $j,\beta$. Thus surviving terms use distinct labels $(r,s)$.
@@ -148,7 +148,7 @@ $$
 $$
 zero otherwise. The scalar is
 $\binom r\beta\prod_i\epsilon_{ji}^{r_i-\beta_i}
- [z^s](\zeta_j/S)^p$.
+ [z^s]\,(\zeta_j/S)^p$.
 On $|z|=1$ we have $\log(S/(1+2\pi K))>\nu+1$
 for large $d$. Thus the scalar is bounded by
 $$

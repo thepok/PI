@@ -54,7 +54,7 @@ Every $p_i\ne0$, so the repeated fibre causes no problem.
 For arbitrarily large admissible $H$ we thus have a nonzero
 square minor $\Delta$ using all $M$ rows, with entries
 $$
- [t^s u^\beta](1+t)^h
+ [t^s u^\beta]\,(1+t)^h
  \prod_i(j\gamma p_i/q_i+\log(1+t)+u_i)^{\alpha_i}.
 $$
 The rows satisfy $v_0s+w\cdot\beta/\theta<H$ and the columns
@@ -143,7 +143,7 @@ $$
 for $r\le\alpha$, zero otherwise. The scalar is
 $$
  \binom r\beta\prod_i\epsilon_{ji}^{r_i-\beta_i}
-           [z^s](\zeta_j/S)^p .
+           [z^s]\,(\zeta_j/S)^p .
 $$
 Use $|z|=1$. The crucial inequality for large $d$ is
 $$
