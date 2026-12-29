@@ -2739,6 +2739,22 @@ results:
     statement: In a bounded collection of shifted sums giving rational approximations to pi and its powers with a common denominator, each distinct integer cofactor is charged once. This gives an optimal literal count and uniform simultaneous prefix counts over intervals of multipliers.
     does_not_show: Not-proved:prescribed visits at multiplier one or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-reused-coefficients.md
+  - id: PI-MIXTURE-RANK
+    title: Arbitrary complex mixtures of shifted pi windows
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-mixture-rank.md
+    statement: Uniformly over nonzero complex mixtures of any fixed number of distinct shifts up to CN, the Hankel matrix on N rows with width at most (1-epsilon)N has full column rank even with an added ones column. For weights of small height the result also allows isolated offsets and yields polynomial interpolation.
+    does_not_show: Not-proved:a fourth recurrent pair, a named digit, interpolation for arbitrary complex mixtures, or full rank at every finite dimension.
+    source: knowledge/pi/results/intermediate/20261229-mixture-rank.md
+  - id: PI-SMALL-RANK-POINT
+    title: Small algebraic parameters for a large rank drop
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-small-rank-point.md
+    statement: For fixed parameter count and entry degree, a rank loss of epsilon N suffices to specialize a polynomial matrix with polynomially bounded integer coefficients and O(N) rows and columns to bounded algebraic degree and logarithmic height O(log N), preserving one nonvanishing constraint.
+    does_not_show: Not-proved:preserving exact rank or bounded degree without rank slack. The lemma alone has no digit input.
+    source: knowledge/pi/results/intermediate/20261229-small-rank-point.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3066,5 +3082,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 32263
+  index_estimated_tokens: 32505
   generated_by: workflows/verification/build_knowledge.py
