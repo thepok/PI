@@ -227,3 +227,84 @@ $bq$ and those shared with other selected starts as above
 leaves $\gg n$ log weight of private primes of exponent one or
 two for sufficiently small $c$. Their valuations modulo three
 give independence. No first-power conclusion is needed here.
+
+## Distinct square classes from the large decimal prime alone
+
+**Label — proof sketch, using (2) but neither abc nor the GLn
+moving-form input.** This does not give the full independent
+square-class conclusion above.
+
+Fix decimal base 10, $T=\lfloor n/10\rfloor$ and $\delta=1/100$.
+At every sufficiently large endpoint $n$, for each of the streams
+$x=\pi,1/\pi$ the positive integers $U_s=qW_s+p$ at **all**
+selected distinct starts $s\in S\cap[0,T]$ have pairwise distinct
+square classes, uniformly for the common edit
+$1\le q\le10^{\delta n},\ |p|\le10^{\delta n}$.
+The same is true for each fixed irrational rational fractional linear
+image of $\pi$ for which (2) applies.
+
+Indeed the smooth-denominator return bound for $x$ gives
+$\{10^s x\}>10^{-\varepsilon s}$ for sufficiently large $s$
+and any fixed $\varepsilon>0$. The finitely many earlier starts
+have fixed positive fractional part. Hence all these $W_s$,
+and therefore $U_s$, are positive for large $n$. Formula (2)
+and $v_5(q10^{n-s})\ge n-T$ give
+$$
+          5^{v_5(U_s)}\le10^{3\delta n}.
+$$
+For $s<t\le T$ distinct in $S$, the strict positive intervening
+integer $D=A_t-10^{t-s}A_s$ gives
+$$
+          U_s-U_t=q\,10^{n-t}D\ne0.
+$$
+Assume these two positive values are in the same square class:
+$U_s=h a^2$, $U_t=h c^2$ for a common positive squarefree integer
+$h$ and distinct positive integers $a,c$. Since $v_5(h)\le1$,
+$$
+ v_5(a-c)+v_5(a+c)\ge n-T-1.
+$$
+The smaller valuation is at most $v_5(\gcd(a,c))$ since 5 is odd,
+so its power of 5 is at most $10^{3\delta n/2}$ by the above
+bound for $U_s$. The larger power is bounded by the absolute
+value of the corresponding nonzero factor, at most
+$a+c\le3\cdot10^{(1+\delta)n/2}$ for large $n$, since
+$U_s,U_t<10^{(1+\delta)n}+10^{\delta n}$. Multiplying gives
+$$
+              5^{n-T-1}\le3\cdot10^{(1+4\delta)n/2},
+$$
+impossible for large $n$. In fact $5^8>10^5$, and the exponent
+$(9/10)(5/8)=9/16$ exceeds $(1+4\delta)/2=13/25$.
+The reason this works in decimal is the single large prime-power
+factor 5 of the base; using only base-10 divisibility without
+splitting the two square-root factors would lose the comparison.
+
+Consequently at most one of the tested suffixes can be a
+perfect square at a given endpoint, even when the common edit
+is chosen after seeing all the digits. By the reciprocal count
+input in the preceding section, at every sufficiently large
+endpoint one of $\pi,1/\pi$ (possibly changing with $n$) has
+$\gg\sqrt n$ distinct such square classes. The field generated
+by their square roots has degree at least the number of
+distinct classes, since this number is at most $2^r$ for their
+span of rank $r$ in $\mathbb Q^\times/(\mathbb Q^\times)^2$.
+This is a logarithmic rank bound, not independence of the full
+list; in particular it does not replace the stronger GLn
+conclusion or the ordinary-abc cube-class result.
+
+Finite check: 901 exact comparisons of the final power
+inequality for $100\le n\le1000$ (rounding the exponent on the
+right upward after squaring), and 8,058 pairwise square-class
+tests on the T173-certified decimal prefix at endpoints
+100, 200, 300, 400, 500 for edits $(1,0),(2,7),(3,-4)$.
+All tested pairs were distinct, and the (2) gcd bound
+also passed on all the selected values. These are arithmetic
+controls, not verification of the infinite curve-period input.
+
+The generic three-pair control with the same finite-prime
+approximation estimates satisfies the single-stream gcd
+and return bounds used here, so the single-stream exclusion
+cannot prove a fourth pair. The two-stream count uses additional
+reciprocal structure but may still switch streams, and does
+not rule out the square class at a specified start.
+
+Research funded by Marcel Richter (thepok).
