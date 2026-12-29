@@ -279,6 +279,22 @@ bound $2\tau(q)$. A further 11,808 exact rational phase comparisons
 tested the centered displacement on translated intervals. These
 are tests of the finite steps, not an independent Lean proof of (6).
 
+**Denominator tuning limit.** With only the centered arc
+displacement and the character $\ell^1$ bound used above,
+choosing another denominator cannot give a fixed-power gain
+over (6). In fact (3), for $q\le M$, gives
+$|y-a/q|>M^{-\sigma}/q^2$. The displacement budget
+$H|y-a/q|\ll\Delta$ thus requires
+$q\gg (HM^{-\sigma}/\Delta)^{1/2}$, while making
+$\sqrt{Mq/(\Delta H^2)}$ small, even ignoring logarithms,
+requires $q\ll\Delta H^2/M$. Together these budgets require
+$H\Delta\gg M^{2/3-\sigma/3}$. Taking the separation loss
+arbitrarily small explains the $1/3$ exponent at $H=M$.
+This is a limitation of the two error estimates, not of actual
+prime distribution. Reopen for a power improvement only with
+cancellation in the character-weighted error or an arc argument
+avoiding worst-case displacement.
+
 **Transfer limit.** The estimates use the same arithmetic
 separation (3) as the preceding argument, not a phase at
 multiplier one. In particular the [three-pair sparse Subspace-Theorem
