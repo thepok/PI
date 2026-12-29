@@ -84,7 +84,7 @@ $$
            KBW_1+(A_i+B_i)W_i < S
 $$
 for large $d,H$. If $P$ has degree below $S$, the coefficient
-$[t^s](1-t)^{-h}P(t)$ is polynomial in $s$ of degree at most $h-1$
+$[t^s]\,(1-t)^{-h}P(t)$ is polynomial in $s$ of degree at most $h-1$
 with leading coefficient $P(1)/(h-1)!$ throughout our orders.
 Replace the $L$ consecutive order rows at each fixed $j,\beta$ by
 successive forward differences at the first order. This change has

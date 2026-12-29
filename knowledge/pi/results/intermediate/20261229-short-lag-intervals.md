@@ -3,12 +3,12 @@
 **Label** — proof sketch. Suppose only three adjacent pairs recur in
 the digits of π in a fixed base. As in [fixed rectangles](20261229-fixed-rectangles.md), write
 the tail as a nonperiodic binary word with isolated 1s, called markers,
-and write a=00, b=01, c=10. A rectangle means all four links between
+and write $a=00, b=01, c=10$. A rectangle means all four links between
 two distinct left and two distinct right adjacent-pair labels at one
 lag. Here it is witnessed inside a single window.
 
 In a window of N tail digits starting at most CN, let n be the least
-positive length at which all contained words are distinct, and F=N/n.
+positive length at which all contained words are distinct, and $F=N/n$.
 Uniformly $F\to\infty$ by [two-shift separation](20261227-shifted-blocks.md#separation).
 For all large $N$, **every interval of $n+2$ consecutive lags inside
 $[5,N/8]$ contains at least $\frac13\log_2 F-O(1)$ rectangular lags**.
@@ -29,7 +29,7 @@ missing at lag s if 10 or 01 never occurs between two core positions
 at that distance. For all s up to N/8 the missing crossings have one
 common direction. Otherwise at two opposing lags s,t, rotation by s
 on each length s+t segment is monotone, using steps s and −t. Each
-cycle is constant and sliding gives period gcd(s,t) throughout the
+cycle is constant and sliding gives period $\gcd(s,t)$ throughout the
 core, impossible. Reverse the window if necessary so that a missing
 crossing forces every marker to carry forward to a marker wherever
 both positions are in the core. Reversal preserves rectangles.
@@ -37,14 +37,14 @@ both positions are in the core. Reversal preserves rectangles.
 Suppose first that the markers are not all on one parity. Use anchors
 p among the markers in [N/3,N/2] with next gap g different from 3.
 There are at least c F of them. Every subinterval there of length
-2n+10 contains a marker in its first n+1 positions, then within n+3
+$2n+10$ contains a marker in its first n+1 positions, then within n+3
 positions from it a gap different from 3 must begin to avoid period 3.
-Keep one common type g=2, g=4 or g≥5, retaining at least c' F anchors.
+Keep one common type g=2, g=4 or $g\ge5$, retaining at least c' F anchors.
 
 ## A varying column forces a nearby rectangle
 
-Write u_i for the bit. If u_{p+s} varies over the retained p for
-5≤s≤N/8, we claim that some lag among s,s−1,s−2 is rectangular.
+Write u_i for the bit. If $u_{p+s}$ varies over the retained p for
+$5\le s\le N/8$, we claim that some lag among $s,s-1,s-2$ is rectangular.
 The core has a joint state 11 and a 10, and also 01 by the chosen
 direction. Suppose to the contrary none of the three lags works.
 
@@ -76,10 +76,10 @@ Consequently aa is impossible at t−1.
 
 For every anchor p the next aligned marker in the shifted row at
 t−1 is at displacement d=1 or 2 from p. These exhaust that row's
-markers locally, in order, by the matching. Thus g−d is positive
+markers locally, in order, by the matching. Thus $g-d$ is positive
 (zero would give 11 at t−1) and at most two (otherwise two joint
-zeros in succession give aa). This rules out g≥5 and fixes d=1
-for g=2 and d=2 for g=4. Hence u_{p+s} is the same at every anchor,
+zeros in succession give aa). This rules out $g\ge5$ and fixes d=1
+for g=2 and d=2 for g=4. Hence $u_{p+s}$ is the same at every anchor,
 contrary to variation. This proves the claim.
 
 On any n consecutive columns the anchor words are distinct. At least
@@ -90,7 +90,7 @@ specified lag interval proves the bound.
 ## Single parity
 
 Read disjoint two-digit blocks on the markers' parity, retaining
-complete blocks. These use only a,c. Every length ℓ=ceil(n/2)
+complete blocks. These use only a,c. Every length $\ell=\lceil n/2\rceil$
 block word has a distinct start. The compressed length M is at least
 N/2−1. For compressed lags up to N/16, opposite missing crossings
 are impossible by the same rotation argument. Also opposite missing
@@ -111,42 +111,42 @@ independent fair bits at multiples of q and zero everywhere else.
 Use integer part 3 and an initial string of zero digits. This gives
 diverging marker gaps, hence no fixed recurrent rectangle.
 
-Almost surely for all sufficiently late such windows with P=N/q,
-n is comparable to q log P. Indeed q floor((log₂ P)/2) digits on
-grid-aligned starts take at most sqrt(P) values. In the other direction
-let k=ceil(4 log₂ P). With probability at least 1−O(P^−2) no k
+Almost surely for all sufficiently late such windows with $P=N/q$,
+n is comparable to q log P. Indeed $q\lfloor(\log_2 P)/2\rfloor$ digits on
+grid-aligned starts take at most $\sqrt P$ values. In the other direction
+let $k=\lceil4\log_2 P\rceil$. With probability at least $1-O(P^{-2})$ no k
 consecutive grid bits are all zero and no two k-bit blocks agree.
-Each equality has probability 2^−k even with overlap, by periodicity.
+Each equality has probability $2^{-k}$ even with overlap, by periodicity.
 Thus equal length kq blocks would have the same phase modulo q
 from a marker and then the same start from their k bits. This proves
 the estimate by summability. In particular P is comparable to F log F.
 Each rectangle at lag ≥2 needs a link with a marker on both sides,
 forcing the lag to be within one of a multiple of q. This gives
-O(log F) per n+2 interval and O(F log F) in the window.
+$O(\log F)$ per n+2 interval and $O(F\log F)$ in the window.
 
 The [repeated-coefficient proof](20261227-distinct-differences.md),
 from “Separation on a whole height range” onward, applies without
 changing its lattice estimate. Use tiles of length q with the single
-choice at the first digit. In the height argument with scale m=2^k
-and cutoff L=2^(k+ℓ), the maximal tile length is now O_r(sqrt m).
+choice at the first digit. In the height argument with scale $m=2^k$
+and cutoff $L=2^{k+\ell}$, the maximal tile length is now $O_r(\sqrt m)$.
 The cylinder bounds are identical, the first free digit is fixed
 in position, and the final failure probabilities are bounded by
-O(exp(−c sqrt m)), summable. Thus almost surely the full estimate
+$O(\exp(-c\sqrt m))$, summable. Thus almost surely the full estimate
 (3) of [shifted blocks](20261227-shifted-blocks.md) holds for every fixed finite prime
 set, including the numerator factor.
 
 For clarity the unmarked-band comparison follows directly too.
-For integers i, 2≤b≤i and i^(3/4)≤u≤i/4, put λ=log₁₀ b.
-An event $\|c b^i \xi\|\le b^{-5u}$ for some 1≤c≤b^(u/10) puts ξ
-within b^(−i−5u) of a rational p/(cb^i). Distinct candidates are
-at least b^(−i−u/5) apart. Conditional on the first ceil(λ(i+u))
+For integers i, $2\le b\le i$ and $i^{3/4}\le u\le i/4$, put $\lambda=\log_{10} b$.
+An event $\|c b^i \xi\|\le b^{-5u}$ for some $1\le c\le b^{u/10}$ puts ξ
+within $b^{-i-5u}$ of a rational $p/(cb^i)$. Distinct candidates are
+at least $b^{-i-u/5}$ apart. Conditional on the first $\lceil\lambda(i+u)\rceil$
 digits, at most one candidate is possible. Its allowed neighborhood
-meets at most two decimal cells of depth floor(λ(i+4u)).
-The intervening digits contain at least c₀ λu/sqrt(λi) independent
-bits, since all relevant grid spacings are O(sqrt(λi)).
-Thus these events have probabilities O(exp(−c₁ i^(1/4))), summable
+meets at most two decimal cells of depth $\lfloor\lambda(i+4u)\rfloor$.
+The intervening digits contain at least $c_0\lambda u/\sqrt{\lambda i}$ independent
+bits, since all relevant grid spacings are $O(\sqrt{\lambda i})$.
+Thus these events have probabilities $O(\exp(-c_1 i^{1/4}))$, summable
 even over b,u. Rounding U down to u gives the band inequalities (1)
 of [the sparse control](20261227-distinct-differences.md) for every fixed B there, since
-U≫i log log i/sqrt(log i), b≤i^(1/4), c≤b^(U/20), and the required
-lower bound is only b^(−6U). The grid comparison concerns these
+$U\gg i\log\log i/\sqrt{\log i}$, $b\le i^{1/4}$, $c\le b^{U/20}$, and the required
+lower bound is only $b^{-6U}$. The grid comparison concerns these
 digit estimates, without an exponential identity for ξ.
