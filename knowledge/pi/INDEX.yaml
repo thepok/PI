@@ -3691,6 +3691,14 @@ results:
     statement: Under simultaneous two-digit tails in decimal π and its reciprocal, choosing either marker independently in each stream, the two maximum difference multiplicities below sqrt(N) log N have product at least of order log squared N. The normalized cross-sum counts have lower mean at least one, or 34/9 when both backgrounds are prime to three.
     does_not_show: Not-proved:that the maximizing differences coincide, a fourth pair, or an exclusion of arbitrary unbounded difference multiplicities.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-differences.md
+  - id: PI-SQUARE-FOUR
+    title: Four off-diagonal representations or a fourth pair in the square
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-square-four.md
+    statement: If π has just three recurrent pairs then the fourth largest pair count of π squared plus a weighted count of sums with at least four distinct-marker representations dominates the marker count. Simultaneous three-pair tails force a local version near every late marker or its half.
+    does_not_show: Not-proved:that both three-pair tails are impossible or that any particular pair recurs.
+    source: knowledge/pi/results/intermediate/20261229-square-four.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4018,5 +4026,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 46344
+  index_estimated_tokens: 46460
   generated_by: workflows/verification/build_knowledge.py
