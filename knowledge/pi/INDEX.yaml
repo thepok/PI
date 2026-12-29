@@ -2771,6 +2771,22 @@ results:
     statement: Unless pi has unbounded zero or nine runs, on every large scale T its change count exceeds a constant times T^(1/17) or every triple in pi^9 occurs at least a constant times T^(9/17) times. A separate cube estimate has a 1/5 change exponent if pi^3 has at most two recurrent digits.
     does_not_show: Not-proved:which alternative holds, any prescribed word for pi itself, or a power-law change count without the extra hypotheses.
     source: knowledge/pi/results/intermediate/20261229-power-grid.md
+  - id: PI-SIDON-SQUARE
+    title: Distinct marker differences in pi force six digits in its square
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-sidon-square.md
+    statement: If pi has only three recurrent pairs and the isolated markers have distinct positive differences after a finite prefix, at least six digits recur in pi^2, and at least nine for six backgrounds. With diverging gaps alone, a small alphabet in the square forces local sums of high multiplicity after every late marker.
+    does_not_show: Not-proved:the hypotheses on the marker set, a fourth recurrent pair on pi or unconditional six-digit coverage in its square.
+    source: knowledge/pi/results/intermediate/20261229-sidon-square.md
+  - id: PI-SQUARE-PATTERNS
+    title: Sparse letters and directed runs in the square of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-square-patterns.md
+    statement: With three recurrent pairs and o(sqrt N) isolated digits, 81 pi^2 has zeros at density one in decimal, with a quantitative simultaneous run estimate. For six backgrounds nine specified rotations appear in pi^2. The interior-background power estimate allows deviations of either sign.
+    does_not_show: Not-proved:that pi has sparse markers, an unconditional run in pi or its square, or a fourth pair on pi.
+    source: knowledge/pi/results/intermediate/20261229-square-patterns.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3098,5 +3114,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 32795
+  index_estimated_tokens: 33053
   generated_by: workflows/verification/build_knowledge.py
