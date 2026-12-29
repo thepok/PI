@@ -186,3 +186,115 @@ lengths between $\ell/2$ and $\ell$, for instance by balancing
 $\lceil N/\ell\rceil$ pieces. The total possible count lost across
 cuts is $O(kN/\ell)=o(Nb^{-k})$ uniformly, since
 $k b^k/\ell=O((\log L)^{-\epsilon})$. This proves (2).
+
+## A shorter prime interval / finer word tradeoff under Dirichlet GRH
+
+**Label — proof sketch, with (3) and Dirichlet GRH.** The new
+[GLn prime-sum theorem](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Hecke/LFunctions/PrimeSums.lean#L7-L10)
+has a constant uniform in the character, with a log-conductor factor.
+It suggests using character orthogonality on the *whole target arc*,
+rather than bounding each additive Fourier frequency separately.
+In fact the ordinary Dirichlet case suffices, independently of the
+unfinished verification of the giant GLn export: see the separately
+[checked Dirichlet GRH](https://math.mit.edu/~drew/shortgrh/) and
+the classical GRH estimate in
+[Gao–Zhao, (2.3)](https://arxiv.org/pdf/2104.09909#page=4).
+No identification of all the GLn Hecke definitions is needed here.
+
+Fix $0<\epsilon<1/3$. With the same unmarked-band convention as
+above, choose (3) with $0<\sigma\le\epsilon/8$, using a smaller
+fixed parameter there if necessary. Uniformly at every eligible
+start $i$, every eligible $M$, every interval $J=(u,u+H]\subset
+(M,2M]$, and every circular arc $I$ of length $\Delta$ with
+$$
+                         H\Delta\ge M^{2/3+\epsilon},
+$$
+we have
+$$
+ \#\{p\in J:\ p\text{ prime},\ \{pb^i\pi\}\in I\}
+ =\Delta\,\#\{p\in J:\ p\text{ prime}\}
+           \left(1+O_\epsilon(M^{-\epsilon/4})\right).          \tag{6}
+$$
+In particular at $H=M$ the word-length exponent in (1)
+increases conditionally from $1/4-\epsilon$ to $1/3-\epsilon$.
+For prime intervals of length $M^\theta$ with $\theta>2/3$,
+one can prescribe words of length up to
+$(\theta-2/3-\epsilon)\log_b M$ (when this is positive).
+
+To prove this put $y=b^i\pi$, $Q=\lfloor H M^{-1/3}\rfloor$.
+Dirichlet approximation, reduced to lowest terms, gives
+$(a,q)=1$, $1\le q\le Q$ and $|qy-a|\le Q^{-1}$.
+By (3), $q>QM^{-\sigma}$. Work with the rational rotation
+**centered at the left endpoint of the interval**:
+$$
+ py = pa/q+u(y-a/q)+(p-u)(y-a/q).
+$$
+The final term has absolute value at most
+$$
+ r=H/(qQ)\ll M^{2/3+\sigma}/H=o(\Delta).
+$$
+Thus the desired count lies between counts for the rational
+rotation on extended and trimmed shifted arcs of lengths
+$\Delta+O(r)$. Use the full circle if extension covers it.
+
+For either such arc let $S$ be the set of units modulo $q$ lying
+in it after multiplication by $a$. Since $a$ permutes the units,
+inclusion-exclusion over divisors of $q$ gives
+$$
+ |S|=(\Delta+O(r))\varphi(q)+O(\tau(q)).
+$$
+The indicator of $S$ on $(\mathbb Z/q\mathbb Z)^\times$ has character
+coefficients $c_\chi$ with principal coefficient $|S|/\varphi(q)$.
+By Parseval and Cauchy–Schwarz,
+$$
+                 \sum_\chi |c_\chi|\le\sqrt{|S|}.
+$$
+This avoids a loss of one inverse arc length from counting
+the residue classes separately. All primes in $J$ are units
+because $q\le M^{2/3}<M$. For every nonprincipal character,
+the GRH prime-sum estimate and partial summation give
+$\left|\sum_{p\in J}\chi(p)\right|\ll\sqrt M\log^2 M$ uniformly
+in $q$; an imprimitive character has the same values here as
+its inducing character. The prime count in $J$ is
+$\gg H/\log M$ by the principal GRH prime estimate, since
+$H\ge M^{2/3+\epsilon}$. The error relative to the main term
+$\Delta\,\#\{p\in J\}$ from nonprincipal characters is therefore
+$$
+ \ll \log^3 M\sqrt{\frac{Mq}{\Delta H^2}}
+ \le \log^3 M\sqrt{\frac{M^{2/3}}{\Delta H}}
+ \ll_\epsilon M^{-\epsilon/4}.
+$$
+Here $|S|\ll\Delta q$ follows from the preceding arc count,
+$\Delta q\gg M^{1/3+\epsilon-\sigma}$ and $\tau(q)=q^{o(1)}$.
+The errors from the arc displacement and from the principal
+coefficient are respectively $O(r/\Delta)$ and
+$O(\tau(q)/(\Delta\varphi(q)))$, both smaller. This proves (6).
+The argument uses no cancellation of a character sum at a
+single specified multiplier.
+
+Finite arithmetic controls: 43,375 reduced-residue arc counts
+for $2\le q\le75$, all unit multipliers and 25 arcs with endpoints
+on the seventeenths grid, tested the inclusion-exclusion error
+bound $2\tau(q)$. A further 11,808 exact rational phase comparisons
+tested the centered displacement on translated intervals. These
+are tests of the finite steps, not an independent Lean proof of (6).
+
+**Transfer limit.** The estimates use the same arithmetic
+separation (3) as the preceding argument, not a phase at
+multiplier one. In particular the [three-pair sparse Subspace-Theorem
+control](20261227-sparse-subspace.md) satisfies (3) at sufficiently
+late starts for each fixed $h$. Indeed for $D=db^i$ and the nearest
+integer $a$ to $Dx$, the archimedean forms $D,Dx-a$ and the
+coordinate forms at primes dividing $b$ have product at most
+$d\|d b^i x\|$. If (3) fails then this is at most $M^{-\sigma}$,
+while $D\le M^{h+1}$ and the vector height is $O_x(D)$.
+The integer Subspace Theorem therefore places the violating
+pairs on finitely many rational lines; $a/D\to x$ excludes each
+of them eventually. GRH is independent of the choice of real,
+so (6) also holds for this control on those starts.
+It improves the prime-multiplier companion but does not choose a
+fixed multiplier or settle a new recurrent digit pair of $\pi$.
+Reopen for that purpose only with a bound that couples such
+a prime sample to the actual unmultiplied decimal cylinder.
+
+Research funded by Marcel Richter (thepok).
