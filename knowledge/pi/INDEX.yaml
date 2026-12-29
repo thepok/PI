@@ -2915,6 +2915,14 @@ results:
     statement: Under the varying-cofactor argument, outside O(h^2 log^2 h) dyadic bands [P,2P) every interval of P/h starts realizes all words of length L simultaneously among the first b(b^L-1) positive multiples of pi, for lengths near a fixed proportional schedule. The full range 1 through 2P costs O(h^3 log^2 h) bands or an increase of the multiplier range.
     does_not_show: Not-proved:any prescribed multiplier, the original stream, or the smaller exceptional count at the original multiplier range for every length simultaneously.
     source: knowledge/pi/results/intermediate/20261229-linear-lengths.md
+  - id: PI-JET-RELAXATIONS
+    title: Limits of prime-dependent row changes and a full determinant with general integral input
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-jet-relaxations.md
+    statement: Independent logarithm-denominator charges still cost twice the leading budget after admissible changes of parameter and row selection at density K^(-o(1)). A full determinant retaining the exponent inequalities and binomial factors but allowing independent integral inputs can also attain twice the target.
+    does_not_show: Not-proved:any lower bound of this order on the denominator of the actual centre-evaluation determinant, or an improvement for digit changes of pi.
+    source: knowledge/pi/results/intermediate/20261229-jet-relaxations.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3242,5 +3250,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 35133
+  index_estimated_tokens: 35260
   generated_by: workflows/verification/build_knowledge.py
