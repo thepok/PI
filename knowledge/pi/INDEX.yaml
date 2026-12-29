@@ -3763,6 +3763,14 @@ results:
     statement: Conditional on Anderson Lemma 3, for z equal to π or its reciprocal and fixed r at least four, at most G H^(1/r+ε_r) digit changes through X force at least order G^r changes in the rth power, with H=floor(log₂ X) and G=H^(3/2)/sqrt(log H). A positive ε_r is allowed. Even powers after scaling have long directed zero runs.
     does_not_show: Not-proved:that either input has so few changes, an individual bound of the larger order, or a prescribed word in π.
     source: knowledge/pi/results/intermediate/20261229-competing-sums.md
+  - id: PI-PROJECTED-POWERS
+    title: Exact recurrence order after moving projections of powers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-projected-powers.md
+    statement: Every rank-k complex projection of any fixed tuple of distinct nonzero integral powers of π, acting on their digit streams, has common scalar recurrence order (k/(k+1)+o(1))N on proportional windows. The projection may vary arbitrarily with N. A block graph criterion covers the analogous convolution streams.
+    does_not_show: Not-proved:prescribed words or an extra recurrent pair. The argument relies on the integer Subspace Theorem over the curve-period field.
+    source: knowledge/pi/results/intermediate/20261229-projected-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4090,5 +4098,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 47578
+  index_estimated_tokens: 47699
   generated_by: workflows/verification/build_knowledge.py
