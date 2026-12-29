@@ -3371,6 +3371,22 @@ results:
     statement: For a ≥ 6 a binary solution of symmetric parity at offsets 0,a,a+1,2a+1 without period a or a+1 can avoid 11 for at most a(a+1)−2a−1 digits, sharply. This bounds the gaps of two doubled digits inside a hypothetical π collision.
     does_not_show: Not-proved:sharpness for π, existence of collisions or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-symmetric-parity.md
+  - id: PI-ROTATION-DELETIONS
+    title: Sparse deletions and local decoding of one rotation
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-rotation-deletions.md
+    statement: Under the modified short-window estimate, in [N^θ,N) the digits of π have ≫ (log N)^(3/2)/log log N disjoint intervals missing from every two-cut rotation decoding with memory at most N^θ and bounded nonempty output bursts. An explicit deletion scheme separates this input from two weaker estimates.
+    does_not_show: Not-proved:analogous rate for arbitrary independent cuts, exclusion of three recurrent pairs or V1.
+    source: knowledge/pi/results/intermediate/20261229-rotation-deletions.md
+  - id: PI-TWO-WAY-DECODER
+    title: Two-way decoding of Champernowne streams cannot give π
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-two-way-decoder.md
+    statement: Assuming shift separation, every deterministic two-way finite-state decoder of a raw Champernowne stream with infinite output has prefix edit distance ω(log N) from π. Equal-length windows with linearly bounded starts have diverging edit distance. For a separated tape the same holds under exponential growth in record length.
+    does_not_show: Not-proved:polynomial-growth separated case, any particular recurrent pair or V1.
+    source: knowledge/pi/results/intermediate/20261229-two-way-decoder.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3698,5 +3714,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 41436
+  index_estimated_tokens: 41661
   generated_by: workflows/verification/build_knowledge.py
