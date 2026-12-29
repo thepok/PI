@@ -189,9 +189,14 @@ as required.
 
 ## What ordinary abc already gives
 
-**Conditional only on [ordinary abc over the rationals](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/Main.lean#L11-L12)** in addition to
-the existing estimates on the actual constants. No uniformity over
-number fields or hypothesis about slopes is required.
+**Conditional only on ordinary abc over the rationals** in addition to
+the existing estimates on the actual constants. The exact inequality used
+here is [`OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`](https://github.com/openai/math/blob/d8a83e95f278/lean/ComparatorChallenges/ClassicalABC.lean),
+independently accepted in the [ClassicalABC verification](https://math.mit.edu/~drew/abc/#ClassicalABC).
+Divide by the gcd and order the positive summands before applying it.
+The ordinary-abc branch and its suffix application do not depend on
+acceptance of the anonymous GLn export. No uniformity over number
+fields or hypothesis about slopes is required.
 
 For every fixed $0<\sigma<1/2$, the three dyadic conclusions of
 this note hold with threshold $b^{\sigma n}$.
