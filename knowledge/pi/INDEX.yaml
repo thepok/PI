@@ -3739,6 +3739,14 @@ results:
     statement: In every sufficiently large proportional window of π, any two distinct distributions of equal mean on at most (log₂ N)/4 offsets through N^(1/3) give both strict orders of the weighted digit means on translation. Higher moments give a linear-dimensional space of comparisons. The outer and inner sums on offsets 0,r,s,r+s also have both orders whenever rs=O(N), allowing readings past the end.
     does_not_show: Not-proved:prescribed values of the sampled digits, positive frequencies of the inequalities, or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-matched-moments.md
+  - id: PI-RARE-PAIR-ORDERS
+    title: What a rare order of three adjacent pairs forces
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-rare-pair-orders.md
+    statement: In a large dyadic window of π with only three pair labels and at least δN isolated digits, each prescribed order with the loop first or last uses at least a constant times N distinct steps proportional to N. In a three-pair tail, subquadratic prefix counts for one such order force one of two limiting pair distributions.
+    does_not_show: Not-proved:positive marker density, the two middle-loop orders, or a fourth recurrent pair of π.
+    source: knowledge/pi/results/intermediate/20261229-rare-pair-orders.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4066,5 +4074,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 47120
+  index_estimated_tokens: 47253
   generated_by: workflows/verification/build_knowledge.py
