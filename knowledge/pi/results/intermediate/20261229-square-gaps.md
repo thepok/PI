@@ -45,7 +45,7 @@ $F(X)\gg X^{1/3}$ on every large prefix.
 Use the series $P$ of [power grid](20261229-power-grid.md),
 with coefficients $9\lfloor x\rfloor+d_1$ at zero and
 $d_{i+1}-d_i$ at $i\ge1$. Write
-$Z_n=[z^n](P^2/(1-10z))$. By Frobenius
+$Z_n=[z^n]\left(P^2/(1-10z)\right)$. By Frobenius
 $$
  [z^n]\left(P\sum_{j\ge0} Z_jz^j\right)
  \equiv [z^n]\frac{P(z^3)}{1-z}
