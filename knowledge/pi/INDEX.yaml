@@ -3267,6 +3267,22 @@ results:
     statement: The larger change count for pi and its reciprocal, divided by log-squared X over log log X, tends to infinity. In the fractional linear family at most one pole is exceptional at each scale.
     does_not_show: Not-proved:a-linear-product-bound-or-an-individual-stream-choice.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-changes.md
+  - id: PI-MAHLER-SHIFT
+    title: A fixed sparse translate and an alphabet alternative
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-mahler-shift.md
+    statement: At least one of pi and pi plus one ninth of the decimal powers-of-two indicator has four recurrent digits. If either has two, the other has all ten and at least 9k+5 recurrent words for every k at least two.
+    does_not_show: Not-proved:which-stream-or-a-third-recurrent-digit-of-pi.
+    source: knowledge/pi/results/intermediate/20261229-mahler-shift.md
+  - id: PI-PRIME-ALIGNMENT
+    title: Recurrent complexity and simultaneous prime alignments
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-prime-alignment.md
+    statement: Unbounded sublinear recurrent excess forces at least (1-eta)p recurrent digits in base b^p for all but logarithmically many primes through arbitrarily large dyadic cutoffs, in every phase.
+    does_not_show: Not-proved:exclusion-of-sublinear-recurrent-excess-for-pi.
+    source: knowledge/pi/results/intermediate/20261229-prime-alignment.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3594,5 +3610,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 40029
+  index_estimated_tokens: 40187
   generated_by: workflows/verification/build_knowledge.py
