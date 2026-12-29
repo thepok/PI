@@ -4019,6 +4019,14 @@ results:
     statement: Under specified marker choices for simultaneous two-digit tails, eventual cross-sum multiplicity at most nine forces a positive distance with polynomially many occurrences in one stream. With subpower sum and positive difference multiplicities the indicated choices require X^(1-o(1)) sums with at least ten representations.
     does_not_show: Not-proved:general exclusion of bounded multiplicities or simultaneous two-digit tails. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-short-distances.md
+  - id: PI-SPARSE-OMISSIONS
+    title: Sparse omissions in an unweighted series for pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-sparse-omissions.md
+    statement: Deleting at powers of two in the paired arctangent series for pi gives decimal normality almost surely and for a computable choice. With arbitrarily sparse superexponential opportunities all but countably many masks give uniform frequencies on a subsequence.
+    does_not_show: Not-proved:that the empty deletion mask is good, any new word for pi itself, or feasible computation. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-sparse-omissions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4346,5 +4354,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51468
+  index_estimated_tokens: 51580
   generated_by: workflows/verification/build_knowledge.py
