@@ -2675,6 +2675,14 @@ results:
     statement: A positive proportion of actual grids exclude nearby distinct candidates at polynomial distances. On at least 0.12N steps in each large dyadic interval the paired leading digits of actual numerator residues simultaneously avoid prescribed small lists for every bounded sparse decimal multiplier in range.
     does_not_show: Not-proved:that a single actual numerator cannot survive the three-pair test, or a positive entropy estimate on the digits of pi.
     source: knowledge/pi/results/intermediate/20261228-grid-increments.md
+  - id: PI-QUADRATIC-WINDOWS
+    title: Sharp quadratic ranks on overlapping windows of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-quadratic-windows.md
+    statement: For t equally spaced windows of N actual digits with gap g the maximum independent width of the constant, linear and quadratic series is min(N/binom(t+2,2),2g/t)+o(N). A three-slope law gives all ranks, with an extension to every fixed degree for irregular starts without gaps above the width.
+    does_not_show: Not-proved:that any given decimal word recurs, or that three recurrent pairs are impossible.
+    source: knowledge/pi/results/intermediate/20261229-quadratic-windows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3002,5 +3010,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 31319
+  index_estimated_tokens: 31434
   generated_by: workflows/verification/build_knowledge.py
