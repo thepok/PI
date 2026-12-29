@@ -3675,6 +3675,14 @@ results:
     statement: If π and its reciprocal both have two recurrent decimal digits, every sufficiently late marker lies within O(log n) of a sum n with at least four decompositions. Isolated markers force five and gaps of at least 95 force nine. An exact branching check uses both constants and repeated prefix pairs.
     does_not_show: Not-proved:that either two-digit tail is impossible, an effective onset, or a fourth pair.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-sums.md
+  - id: PI-ASYMMETRIC-JETS
+    title: More digit changes from asymmetric jet weights
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-asymmetric-jets.md
+    statement: Conditional on Anderson v1.0 Lemma 3, asymmetric logarithmic jet weights give order at least (log N)^(3/2)/sqrt(log log N) adjacent changes in π in every integer base with uniform constants. The independent cofactor version removes one logarithm in the short-window exceptional-band count and sharpens the quadratic alternative.
+    does_not_show: Not-proved:the external interpolation lemma here, a prescribed digit, a fourth pair, or a lower rate on every individual dyadic band.
+    source: knowledge/pi/results/intermediate/20261229-asymmetric-jets.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4002,5 +4010,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 46091
+  index_estimated_tokens: 46214
   generated_by: workflows/verification/build_knowledge.py
