@@ -3659,6 +3659,14 @@ results:
     statement: Explicit sums of prime-power denominator multipliers give power-saving joint box discrepancy on independently chosen arithmetic progressions of polynomial length with arbitrary nonzero steps, bounded-degree phase shifts and optional lag filters. Signed digit convolutions of π obey a uniform lower bound.
     does_not_show: Not-proved:equidistribution for multiplier one, a sufficiently sparse signed presentation, a new change-count bound, or a fourth pair.
     source: knowledge/pi/results/intermediate/20261229-joint-progressions.md
+  - id: PI-SIX-FINITE-ORDERS
+    title: Both monotone orders on bounded readings in finite words
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-six-finite-orders.md
+    statement: If L is the longest stretch of period at most 2^(b-1), then N > C_b L forces every strict order on 2^b-letter readings. All six occur inside each sufficiently large proportional decimal window of π on 1024 digits. Each of many disjoint pieces gives separated witnesses or both extreme words.
+    does_not_show: Not-proved:an explicit waiting bound, optimality for π, steps proportional to the window for each order, or occurrence of prescribed words.
+    source: knowledge/pi/results/intermediate/20261229-six-finite-orders.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3986,5 +3994,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 45835
+  index_estimated_tokens: 45966
   generated_by: workflows/verification/build_knowledge.py
