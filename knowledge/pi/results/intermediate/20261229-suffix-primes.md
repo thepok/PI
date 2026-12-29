@@ -151,3 +151,79 @@ primes dividing $m$. Every remaining prime is $1\bmod m$,
 since the residue $U_s/(bV_s)$ then has order exactly $m$.
 These congruences concern the homogeneous values. They give no
 prescribed congruence for the raw suffixes themselves.
+
+## Many independent suffixes at every endpoint in a family
+
+Take any fixed finite family of at least two nonconstant rational
+fractional linear images of $\pi$ with distinct poles, counting
+the pole of the identity as infinity. For example take $\pi$
+and $1/\pi$. Put $T=\lfloor n^{2/3}\rfloor$. For every sufficiently
+large $n$, **all but at most one** of the streams have the
+following property. The possible exception can depend on $n$.
+
+There is a set of $k=\lfloor c n^{1/3}\rfloor$ starts in $[1,T]$
+with preceding digit nonzero, chosen before any edits. For every
+common terminal edit $1\le q\le b^{\delta n}$, $|p|\le b^{\delta n}$,
+all but boundedly many of these starts have primes of total
+base-$b$ log weight $\gg n$ occurring once in $U_s=qW_s+p$
+and in no other selected value of that stream. Here $c,\delta>0$
+are sufficiently small constants and the discarded starts may
+depend on the edit. Consequently
+$$
+     \log_b\operatorname{rad}\prod_{s=1}^{T}(qW_s+p)
+          \gg n^{4/3}.
+$$
+The selected values include $\gg n^{1/3}$ independent square
+classes. In particular at every large endpoint one of the two
+streams $\pi,1/\pi$ supplies a multiquadratic field of degree
+$2^{\Omega(n^{1/3})}$ from the unedited suffixes. These are
+suffixes with a **common endpoint**, unlike the
+[joint prefix bounds](20261229-joint-scales.md).
+
+For the proof use [reciprocal markers](20261229-reciprocal-markers.md)
+at scale $T$ with zero background. If zero fails to recur the
+nonzero count is already linear. Otherwise the pairwise bound
+there gives $\gg\sqrt T$ nonzero digits for all but at most one
+stream. Select the indicated $k$ starts. The proof of (2) applies
+to every image as it lies in $\mathbb Q(\pi)$ and is irrational.
+Hence (1) applies with $\eta=1/2$. For a retained start the
+log weight occurring once is at least
+$$
+       (1-2\epsilon)(n-s)-\delta n-O(1).
+$$
+Discarding primes of $bq$ costs at most $\delta n+O_b(1)$.
+For each of the other $k-1$ selected starts, the intervening
+block costs at most $T$, since
+$U_s-U_t=q b^{n-t}(A_t-b^{t-s}A_s)$ for $s<t$.
+Thus the shared cost outside $bq$ is at most $kT\le cn$.
+Small constants give the assertion. This argument uses the
+number of selected starts in place of the length of their span.
+
+### What follows with ordinary abc
+
+Keep the integer Subspace Theorem input. With only
+[ordinary rational abc](20261229-prefix-radicals.md#what-ordinary-abc-already-gives)
+in place of the moving-form estimate, the $n^{4/3}$ conclusion
+still holds. One gets independent **cube classes** in
+$\mathbb Q^\times/(\mathbb Q^\times)^3$ in place of square classes,
+with at most one discarded start per edit.
+
+Indeed take $\delta=1/100$. For two selected starts $s<t$ put
+$D=A_t-b^{t-s}A_s$, so $1\le D<b^T$. Put $g=\gcd(U_s,U_t)$.
+Since $g\mid q b^{n-t}D$ and $\gcd(U_s,q b^{n-s})\le b^{3\delta n}$
+by (2), we have $g\le b^{3\delta n+T}$. The absolute difference
+is at least $b^{n-T}$ with radical at most $b^{\delta n+T+O_b(1)}$.
+Apply abc to the primitive triple obtained from the two values
+and their difference, in the form $\operatorname{rad}(abc)\gg
+\max(|a|,|b|,|c|)^{1-\delta}$. This gives
+$$
+   \log_b\operatorname{rad}(U_s U_t)
+   \ge (1-\delta)((1-3\delta)n-2T)-\delta n-T-O_b(1)>0.90 n.
+$$
+At most one selected value has log radical below $0.45n$.
+Primes of exponent at least three cost at most
+$(1+\delta)n/3+O(1)$ of this log weight. Removing primes of
+$bq$ and those shared with other selected starts as above
+leaves $\gg n$ log weight of private primes of exponent one or
+two for sufficiently small $c$. Their valuations modulo three
+give independence. No first-power conclusion is needed here.
