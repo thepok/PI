@@ -3227,6 +3227,30 @@ results:
     statement: For the polynomial tolerance the critical window ratio is 5.25805, and for the approximation envelope it is 2 divided by ln 2. At every ratio at least two the numerator lists have an exact exponential rate.
     does_not_show: Not-proved:uniqueness-at-equality-or-any-prescribed-recurrent-digit.
     source: knowledge/pi/results/intermediate/20261229-grid-length.md
+  - id: PI-MIDDLE-PAIRS
+    title: The two orders with the loop in the middle
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-middle-pairs.md
+    statement: In the three-pair alternative both remaining orders occur at arbitrarily large steps after every cutoff exactly when both marker parities recur.
+    does_not_show: Not-proved:recurrence-of-both-parities.
+    source: knowledge/pi/results/intermediate/20261229-middle-pairs.md
+  - id: PI-ORDERED-PAIRS
+    title: Four prescribed orders on long arithmetic progressions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-ordered-pairs.md
+    statement: For every fixed exponent between zero and one, each window from that power of N to N contains at least four pair labels or all four orders with the loop at one end on three-term progressions with steps at least the same power.
+    does_not_show: Not-proved:four-recurrent-pairs-or-both-marker-parities.
+    source: knowledge/pi/results/intermediate/20261229-ordered-pairs.md
+  - id: PI-RECTANGLE-COUNT
+    title: Quadratically many rectangular lags with a common type
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-rectangle-count.md
+    statement: Three recurrent pairs force one rectangle type at more than a constant times log-squared N distinct lags between any prescribed powers. The ratio tends to infinity.
+    does_not_show: Not-proved:one-fixed-recurrent-rectangle-lag.
+    source: knowledge/pi/results/intermediate/20261229-rectangle-count.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3554,5 +3578,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 39630
+  index_estimated_tokens: 39857
   generated_by: workflows/verification/build_knowledge.py
