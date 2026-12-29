@@ -3531,6 +3531,22 @@ results:
     statement: In any sufficiently large length N window starting at O(N), the fractional tails of π realize every middle rank on arithmetic progressions with step at least c_b N, using the integer Subspace Theorem. There are order at least N/log N disjoint monotone triples for every irrational, and order at least N/L disjoint extrema of each kind with different steps when the longest constant run L is o(N).
     does_not_show: Not-proved:individual orientations in general, any prescribed digit, a fourth pair or V1.
     source: knowledge/pi/results/intermediate/20261229-three-ranks.md
+  - id: PI-SHORT-MULTIPLIERS
+    title: Short multiplier cancellation for actual polynomial coefficients
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-short-multipliers.md
+    statement: For almost all shell primes and almost every multiplier in an interval of length N^(3/4+eps), the raw Salikhov polynomial coefficients and fixed shifts are jointly equidistributed over rows in proportional ranges. For the actual normalized scalar, the exponent is 63/68+eps using the short-interval prime estimate.
+    does_not_show: Not-proved:cancellation at a specified multiplier, dependence across all primes on one row, or a fourth pair of π.
+    source: knowledge/pi/results/intermediate/20261229-short-multipliers.md
+  - id: PI-STRIP-THRESHOLD
+    title: Recovery of the center and three-pair controls for shell observations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-strip-threshold.md
+    statement: A single irrational three-pair control has the remote-list rarity bounds and the small-representative exclusions. With enlarged tolerances it can even preserve one eighth of each shell. For fixed-center recovery the strip log weight and tolerance exponent give matching thresholds away from equality.
+    does_not_show: Not-proved:behavior at equality, full true-residue tests on this control, or exclusion of three recurrent pairs in π.
+    source: knowledge/pi/results/intermediate/20261229-strip-threshold.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3858,5 +3874,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 43865
+  index_estimated_tokens: 44101
   generated_by: workflows/verification/build_knowledge.py
