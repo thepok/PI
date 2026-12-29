@@ -3915,6 +3915,22 @@ results:
     statement: For pi and its reciprocal, at least two digits each have omega(log² N) moving lags with full joint indicator rank on order log N offsets. A single law within O(log^7 N/N) of uniform in total variation balances all per-label second differences there.
     does_not_show: Not-proved:prescribed digit or lag, fourth recurrent adjacent pair, or a repeated coincidence. The higher lag count needs the additional interpolation input. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-joint-patterns.md
+  - id: PI-DIVISION-LAGS
+    title: Fixed comparisons for digit counts and division by a constant
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-division-lags.md
+    statement: For irrational x at most phi(b) positive divisors q prime to b give no good fixed lag under every binary digit labeling of x/q. A nonperiodic indicator with no good lag has a running parity with at most one bad lag.
+    does_not_show: Not-proved:good fixed lags for the original pi stream or a specified division. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-division-lags.md
+  - id: PI-SINGULAR-LIMITS
+    title: Nine representations force singular scaling limits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-singular-limits.md
+    statement: For the specified marker choices on simultaneous two-digit tails, regular variation of one count with exponent in (0,1) forces positive lower mean squared excess above nine cross-sum representations. With negligible excess and two-sided power bounds every scaling limit is singular continuous.
+    does_not_show: Not-proved:general exclusion of bounded multiplicities, or of simultaneous two-digit tails. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-singular-limits.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4242,5 +4258,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 50037
+  index_estimated_tokens: 50256
   generated_by: workflows/verification/build_knowledge.py
