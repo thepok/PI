@@ -3835,6 +3835,14 @@ results:
     statement: On simultaneous two-digit tails, the indicated choices of markers must have a large Fourier peak at the same frequency near a nonzero rational at every large scale if the total excess of their cross-sum counts above sixteen is sublinear or if their limiting upper average is below 499/63. No second-moment hypothesis is needed. Eventual boundedness by sixteen gives stronger individual peak bounds.
     does_not_show: Not-proved:that these multiplicity hypotheses hold, exclusion of concentrated spectra, fourth recurrent pair, V1.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-peaks.md
+  - id: PI-RECIPROCAL-MATCHES
+    title: Nine representations force a separation of the two marker sets
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reciprocal-matches.md
+    statement: On simultaneous two-digit tails, eventual cross-sum multiplicity at most nine gives o(sqrt N) matches between the two marker sets uniformly over shifts. With the stated endpoint and jump assumptions, two nine backgrounds are impossible and a mixed pair forces asymmetric marker counts and many short differences. Two zero backgrounds with diverging gaps allow only O(log N) matches.
+    does_not_show: Not-proved:general exclusion of bounded multiplicities, simultaneous two-digit tails, fourth recurrent pair, V1.
+    source: knowledge/pi/results/intermediate/20261229-reciprocal-matches.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4162,5 +4170,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 48791
+  index_estimated_tokens: 48923
   generated_by: workflows/verification/build_knowledge.py
