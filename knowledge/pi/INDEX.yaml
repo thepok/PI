@@ -4027,6 +4027,14 @@ results:
     statement: Deleting at powers of two in the paired arctangent series for pi gives decimal normality almost surely and for a computable choice. With arbitrarily sparse superexponential opportunities all but countably many masks give uniform frequencies on a subsequence.
     does_not_show: Not-proved:that the empty deletion mask is good, any new word for pi itself, or feasible computation. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-sparse-omissions.md
+  - id: PI-PROJECTED-ROWS
+    title: Two decimal readings at the same largest Salikhov primes
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-projected-rows.md
+    statement: Under Dirichlet GRH, prescribed pairs of decimal arrays across logarithmically many successive rows at the largest shell primes, including projected multiples of pi. Unconditional paired version at log log scale.
+    does_not_show: Not-proved:prescribed-unscaled-pi-digits;full-numerator-prescription;V1.
+    source: knowledge/pi/results/intermediate/20261229-projected-rows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4354,5 +4362,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51580
+  index_estimated_tokens: 51657
   generated_by: workflows/verification/build_knowledge.py
