@@ -1558,3 +1558,73 @@ $\exp(2i\pi^2\,10^q)$ to a selected signed mark or an estimate
 that fixes the exponent $q$ at arbitrarily late positions. Neither
 sparse analytic uniqueness, pure volume powers, nor abstract
 regulator independence provides this link.
+
+### 2026-12-29: Anonymous GLn library, arithmetic-code transfer (`proof sketch`)
+
+The new anonymous [constantterm/gln library](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451)
+has a formal challenge including Langlands reciprocity, Ramanujan,
+grand Riemann and motives. At the [independent MIT check](https://math.mit.edu/~drew/gln/)
+dated 29 December 06:34 UTC, four of eight checks had passed,
+comparator and Lean's paranoid kernel were still running, and two
+con-ron checks had no verdict due to export size. No check had rejected
+the result. This is not yet a completed independent verification
+or an assessment of all 37,779 lines of challenge definitions.
+The solution is Results.All, not the `sorry`-containing Challenge.lean.
+
+For the four-pair task the plausible new input is the library's
+arithmetic code machinery, not a stronger Riemann statement by itself.
+[Code.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Defs/Code.lean#L9-L49)
+requires weighted equidistribution of the prime classes on a flow with
+real coordinate `pos`. The code's faithfulness only tests elements
+of the kernel of that coordinate; it is not an absolute decimal-label
+reconstruction assertion. The weaker
+[GeneralCode.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Defs/GeneralCode.lean#L8-L23)
+already requires a Mertens-type positive mass in fixed-width slabs.
+The [flow's Haar measure](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Flow/HaarVolume.lean#L10-L46)
+has compact preimages of compact real intervals and pushes to ordinary
+Lebesgue measure.
+
+A direct attempted lift of decimal powers uses one label $a_n$ per
+position $n$ with $\operatorname{pos}(a_n)=nT$, $T=\log 10$,
+and may attach *any* compact phase coordinate, including the actual
+$\exp(2\pi i10^n\pi)$. It fails both input conditions:
+
+* Choose a nonnegative continuous tent function $g$ of support in
+  $[-T/4,T/4]$ with positive integral and set
+  $f=g\circ\operatorname{pos}$. It has compact support and positive
+  integral by the cited flow lemmas. Along translates
+  $\operatorname{pos}(z)=(k+1/2)T$ all terms
+  $f(a_nz^{-1})$ are zero, so the claimed equidistribution cannot
+  hold with **any** weights.
+* Even inside a width-two slab around $t$, the number of labels is
+  at most a constant depending on $T$. Since the weight at position
+  $u$ is $u e^{-u}$, the mass is
+  $O_T((t+1)e^{1-t})\to0$.
+  Thus even the weaker `AnyPrimes.mertens` fails. Multiplicities
+  $o(e^t/t)$ in the slab still fail it.
+
+The existence theorem
+[Main.enough_codes](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/RiemannHypothesisAndCodes.lean#L35-L40)
+factors a continuous circle character of an idèle class group through
+a flow; the character on an ordinary geometric progression $g^n$
+must have the form $\chi(g)^n$. There is no such character that matches
+the actual $\exp(2\pi i10^n\pi)$ on a tail: the ratio of successive
+phases would have to be constant, whereas equality of two consecutive
+ratios implies $81\,10^n\pi\in\mathbb Z$. The `BitModelWithMatricesExists`
+[statement](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Statement/ChargedCategory.lean#L7-L27)
+is about an abstract model of finite-support bit permutations and flags,
+not the digits of a fixed real.
+
+These exact obstructions rule out only the literal reindexing / character
+transfer, not the claimed prime-class code theorem. A dense collection
+of true prime observations could coexist with a sparse exceptional
+set of decimal-power labels; it would need an estimate preserving
+the particular $10^n$ marks and their actual signed phases.
+The ordinary four-pair separator already satisfies the generic
+irrationality and phase nonconstancy in this argument. There is no new
+decimal recurrence. Reopen this literal route only with a
+label-preserving nonmultiplicative comparison or an actual signed
+estimate on the sparse labels. Other transfer mechanisms in the new
+library are not disposed of by this obstruction.
+
+Research funded by Marcel Richter (thepok).
