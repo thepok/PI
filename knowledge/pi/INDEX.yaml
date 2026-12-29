@@ -3499,6 +3499,14 @@ results:
     statement: Three consecutive rows of actual residues at primes n/64 < p < 4n force the Salikhov numerator triple despite mismatch weight 0.03n and rounding tolerance 5 times 10^(0.005n). Two rows admit exponentially many alternatives. With individual weights o(n), the sharp asymptotic cost of scalar separation is (σ+2θ+η)n at the stated precision and mismatch allowance.
     does_not_show: Not-proved:that the identified prefix escapes a restricted language, four recurrent pairs or V1.
     source: knowledge/pi/results/intermediate/20261229-three-rows.md
+  - id: PI-MOVING-TAPES
+    title: Arbitrary real tails on moving templates
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-moving-tapes.md
+    statement: On a positive proportion of rows in each sufficiently wide window, Salikhov observations of π reject every template reading a common real tape along a given moving profile, even with row-dependent prefix resets through 0.75m places and mismatch weight 0.03m. This includes simultaneous rejection of actual shifted tails of π.
+    does_not_show: Not-proved:rejection of stationary or independent readings, a fourth recurrent pair or V1.
+    source: knowledge/pi/results/intermediate/20261229-moving-tapes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3826,5 +3834,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 43365
+  index_estimated_tokens: 43481
   generated_by: workflows/verification/build_knowledge.py
