@@ -2907,6 +2907,14 @@ results:
     statement: Under the varying-cofactor estimate, the short-window count of length-n affine classes in pi improves to (2.025 - epsilon)n, with a loss of at most 3nD/M for deleting D of M starts. The ranges and exceptional bands are as in the earlier 2.004 estimate.
     does_not_show: Not-proved:that recurrent complexity is superlinear or any particular length-n word occurs.
     source: knowledge/pi/results/intermediate/20261229-weighted-returns.md
+  - id: PI-LINEAR-LENGTHS
+    title: Simultaneous words of linear length in multiples of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-linear-lengths.md
+    statement: Under the varying-cofactor argument, outside O(h^2 log^2 h) dyadic bands [P,2P) every interval of P/h starts realizes all words of length L simultaneously among the first b(b^L-1) positive multiples of pi, for lengths near a fixed proportional schedule. The full range 1 through 2P costs O(h^3 log^2 h) bands or an increase of the multiplier range.
+    does_not_show: Not-proved:any prescribed multiplier, the original stream, or the smaller exceptional count at the original multiplier range for every length simultaneously.
+    source: knowledge/pi/results/intermediate/20261229-linear-lengths.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3234,5 +3242,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 34993
+  index_estimated_tokens: 35133
   generated_by: workflows/verification/build_knowledge.py
