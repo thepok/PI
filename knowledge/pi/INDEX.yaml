@@ -3867,6 +3867,22 @@ results:
     statement: On a density-one set of Salikhov rows every fixed number of disjoint prime blocks in the observed shell with suitable orders gives both strict signs for every nonzero real direction of the stated weighted differences of digits of pi on every tested interval. Some row among every three also supplies many such blocks. The progression version permits logarithmic shifts of starts.
     does_not_show: Not-proved:prescribed raw decimal word, fourth recurrent pair, V1.
     source: knowledge/pi/results/intermediate/20261229-shell-comparisons.md
+  - id: PI-FIXED-LAG-COMPARISONS
+    title: Fixed lag comparisons or rigid periodic approximations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-fixed-lag-comparisons.md
+    statement: If any word lacks a frequency uniform over long intervals in pi, at least two digit indicators each admit a syndetic set of fixed lags forcing both strict signs for every nonconstant real payoff on four labels and every two distinct finite offset laws. Otherwise the nonsyndetic indicators have the two specified periodic approximation alternatives.
+    does_not_show: Not-proved:that pi avoids both exceptional alternatives, any particular good lag, fourth recurrent adjacent pair, V1.
+    source: knowledge/pi/results/intermediate/20261229-fixed-lag-comparisons.md
+  - id: PI-INTEGER-COMPARISONS
+    title: Strict comparisons for dense sets of offsets with unequal sums
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-integer-comparisons.md
+    statement: For pi and its reciprocal, distinct equal-size sets of offsets through X^rho for rho<1/3 and with sufficiently close sums each give the larger digit total somewhere on many disjoint intervals. Near matching of more moments allows widths through any fixed sublinear power. The explicit rate uses the jet input.
+    does_not_show: Not-proved:arbitrary offset sums at polynomial width, fourth recurrent adjacent pair, V1.
+    source: knowledge/pi/results/intermediate/20261229-integer-comparisons.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4194,5 +4210,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 49300
+  index_estimated_tokens: 49547
   generated_by: workflows/verification/build_knowledge.py
