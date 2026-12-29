@@ -35,7 +35,7 @@ through such a $B$.
 These statements also apply to the first $d$ convolution powers
 of the **single** digit sequence of $\pi$, as in
 [joint ranks](20261228-joint-ranks.md). Here the $j$th entry is
-$[X^n](\sum_{i\ge0}d_i(\pi)X^i)^j$. The assertion for $k=d$ in the
+$[X^n]\,(\sum_{i\ge0}d_i(\pi)X^i)^j$. The assertion for $k=d$ in the
 digit example follows already from joint ranks. The gain for $k<d$
 is the projected width $kh$ with no restrictions on the projection.
 [Mixture rank](20261229-mixture-rank.md) treats shifts of one digit
