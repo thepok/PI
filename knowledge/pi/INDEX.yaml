@@ -3827,6 +3827,14 @@ results:
     statement: At every large N at least one of pi and its reciprocal has order at least sqrt(N/log N) deviations from an extreme recurrent digit outside width c sqrt(log N) neighborhoods of any fixed number of integer quadratic sequences of bounded positive leading coefficient. Under the integer Subspace Theorem, if both streams are morphic one has recurrent complexity at least 2k-O(1).
     does_not_show: Not-proved:prescribed-stream,nonmorphicity,fourth-recurrent-adjacent-pair,V1.
     source: knowledge/pi/results/intermediate/20261229-quadratic-locations.md
+  - id: PI-RECIPROCAL-PEAKS
+    title: A common nonzero Fourier peak for reciprocal marker sets
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reciprocal-peaks.md
+    statement: On simultaneous two-digit tails, the indicated choices of markers must have a large Fourier peak at the same frequency near a nonzero rational at every large scale if the total excess of their cross-sum counts above sixteen is sublinear or if their limiting upper average is below 499/63. No second-moment hypothesis is needed. Eventual boundedness by sixteen gives stronger individual peak bounds.
+    does_not_show: Not-proved:that these multiplicity hypotheses hold, exclusion of concentrated spectra, fourth recurrent pair, V1.
+    source: knowledge/pi/results/intermediate/20261229-reciprocal-peaks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4154,5 +4162,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 48653
+  index_estimated_tokens: 48791
   generated_by: workflows/verification/build_knowledge.py
