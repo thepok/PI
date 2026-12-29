@@ -106,7 +106,9 @@ $$
 $$
 Here $m_n=\lfloor n\omega\rfloor$, $5<\omega<6$, $0<\tau<0.016419$,
 and the two phases are uniformly distributed on every sequence
-of long intervals. In particular either sign occurs half the time
+of long intervals by [cutoff rotations](20261229-cutoff-rotations.md)
+and its [Schanuel input](https://math.mit.edu/~drew/schanuel/#Schanuel).
+In particular either sign occurs half the time
 up to a vanishing fraction, and its runs have count
 $(\tau+o(1))|I|$ by applying rotation to the sign-change arc.
 An $o(|I|)$ set of errors in signs changes these counts by $o(|I|)$.
