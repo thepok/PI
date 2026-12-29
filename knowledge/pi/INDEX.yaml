@@ -3579,6 +3579,22 @@ results:
     statement: Under the cited two-block estimate a three-pair tail of π cannot have subpolynomial radix-regular gaps or an exact gap law determined by digit sum of the marker ordinal. Regular gap laws impose variation and growth bounds, with reciprocal-slope restrictions for affine recursion.
     does_not_show: Not-proved:general exclusion of regular gaps, the asymmetric arithmetic law 3j+1, or a fourth pair of π.
     source: knowledge/pi/results/intermediate/20261229-regular-gaps.md
+  - id: PI-DOUBLING-SEEDS
+    title: Shifted doubling families and the seven-digit alternatives
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-doubling-seeds.md
+    statement: In each seven-digit case under three recurrent pairs and distinct marker differences, a union of shifted doubling families contained up to finite exceptions in the markers requires at least a constant times the seed count in extra markers. This excludes exact such tails.
+    does_not_show: Not-proved:general exclusion of seven digits in the square or a fourth pair of π.
+    source: knowledge/pi/results/intermediate/20261229-doubling-seeds.md
+  - id: PI-WORD-CUBES
+    title: Ordinary word complexity or identical blocks on additive cubes
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-word-cubes.md
+    statement: Under the short-window input, bounded multiplicity of background-marker sums gives a quantitative superlinear complexity rate on lengths of positive lower logarithmic density. The unconditional-in-markers alternative forces many disjoint identical blocks on additive cubes when the bound fails.
+    does_not_show: Not-proved:a general quantitative complexity growth rate or four recurrent pairs.
+    source: knowledge/pi/results/intermediate/20261229-word-cubes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3906,5 +3922,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 44600
+  index_estimated_tokens: 44810
   generated_by: workflows/verification/build_knowledge.py
