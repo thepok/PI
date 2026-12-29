@@ -371,26 +371,32 @@ $F(1)=\pi/4$.
 
 ### Proof of (7)
 
-Set $m=2j+1$, $u=-3/2$ and $v=-1/4$, so
-$u,v\in1+5\mathbb Z_5$. Then
+Set $m=2j+1$, $A=-5/3$, $B=-5/4$. Then
 $$
- f(j)=c_j/5=\frac{v^j}{10}\frac{1-u^{-m}}m
-     =\frac{\log u}{10}v^j
-        \sum_{r\ge0}\frac{(-m\log u)^r}{(r+1)!}.
+ f(j)=c_j/5=(1+B)^j\frac{1-(1+A)^m}{10m}.
 $$
-The logarithm and exponential are five-adic. For each integer
-$l\ge0$, expand the same expression at $j=l+t$ for
-$t\in\mathbb Z_5$, interpreting $v^t=\exp(t\log v)$.
-The constant is $1\bmod5$ because $\log u/10\equiv-1/4
-\equiv1\bmod5$. The coefficient of $t$ belongs to
-$5\mathbb Z_5$ and every higher coefficient belongs to
-$25\mathbb Z_5$: in the displayed series the valuation
-of the factor of $m^r$ is at least $r-v_5((r+1)!)$,
-and in the exponential the analogous bound is
-$r-v_5(r!)$. Both bounds are at least one for $r\ge1$,
-at least two for $r\ge2$, and tend to infinity.
-The product therefore converges on the entire indicated disk,
-with the asserted coefficient divisibility.
+There is a finite polynomial proof, with no five-adic logarithm
+or convergence theorem needed. On any finite range of nonnegative
+indices, expand both factors by the binomial theorem:
+$$
+ \frac{1-(1+A)^m}{10m}
+  =-\sum_{r\ge1}\frac{A^r(m-1)\cdots(m-r+1)}{10r!},
+ \qquad
+ (1+B)^j=\sum_{s\ge0}\frac{B^s j(j-1)\cdots(j-s+1)}{s!}.
+$$
+Both sums stop at the largest corresponding exponent in the
+range; the terms beyond the exponent at an individual index
+vanish there. Thus they define ordinary polynomials agreeing
+with the desired values on that range. The scalar valuations
+are $r-1-v_5(r!)$ and $s-v_5(s!)$, respectively.
+By $v_5(r!)\le(r-1)/4$ for $r\ge1$, the coefficient
+of a degree-$d$ monomial in either polynomial is divisible
+by $5^{\min(d,3)}$ (including degree zero). Products and
+integer translations preserve this filtration. In particular
+the constant is $1\bmod5$, the linear coefficient is divisible
+by five, and the higher coefficients are divisible by 25.
+Here and below $f'(l)$ denotes the derivative of this finite
+polynomial at $l$, not a derivative of a real interpolation.
 
 Let $T=5^{k-1}$, $k\ge1$. For any $l$ and $0\le h<5$,
 $$
@@ -413,6 +419,40 @@ proves the stated congruence, and its right side gives
 the exact valuation. Distinct indices in a block of length
 $5^k$ have different normalized residues by (7). The compatible
 finite bijections prove the isometry assertion.
+
+### One more exact residue digit
+
+The same finite expansion yields
+$f(j)\equiv1/6-35j/72\equiv21+20j\pmod{25}$,
+also as a polynomial congruence. In fact (7) refines to
+$$
+ S_{L+N}-S_L\equiv5N(11+20L+10N)
+       \pmod{5^{3+v_5(N)}}.                              \tag{8}
+$$
+For $5\nmid N$, just sum the linear polynomial modulo 25.
+For $N=5^k$, put $B_k(L)=5^{-k}\sum_{j=L}^{L+5^k-1}f(j)$.
+Modulo 125 the polynomial has degree at most two and the quadratic
+coefficient is divisible by 25. Since $\sum_{h=0}^4h=10$ and
+$\sum_{h=0}^4h^2=30$, we get
+$B_1(L)\equiv f(L)+2f'(L)\equiv11+20L\pmod{25}$.
+For $k\ge2$ write $T=5^{k-1}$ and expand $f(l+hT)$
+as in the previous induction, now modulo $5^{k+2}$:
+terms of degree at least two are divisible by $5^{2k}$,
+which suffices. After summing and dividing,
+$$
+ B_k(L)\equiv B_{k-1}(L)+2\sum_{l=L}^{L+T-1}f'(l)
+          \equiv B_{k-1}(L)\pmod{25},
+$$
+using $f'(l)\equiv20\bmod25$ and $5\mid T$.
+For general $N=u5^k$ with $k\ge1$ split into $u$ such blocks;
+their starting indices agree modulo five, so their normalized
+values agree modulo 25. This gives (8) since $10N\equiv0\bmod25$.
+This extra digit is still five-adic data only.
+
+Exact additional regression: 3,500 individual coefficients
+modulo 25 and 7,348 block congruences (8), using exact rational
+numerators and denominators with the five-parts canceled before
+modular inversion.
 
 ### Transfer limit
 
