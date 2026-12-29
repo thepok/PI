@@ -2883,6 +2883,14 @@ results:
     statement: Simplex counting and an exponential change of local variable reduce an improvement in the decimal change count of pi to a determinant denominator bound. The existing refined termwise clearing integer has twice the permitted leading cost.
     does_not_show: Not-proved:the proposed denominator bound, any improved digit-change estimate for pi or a digit occurrence.
     source: knowledge/pi/results/intermediate/20261229-jet-denominators.md
+  - id: PI-FIXED-RECTANGLES
+    title: Finitely many recurrent rectangle lags and one-sided returns for a fixed multiple
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-fixed-rectangles.md
+    statement: If an irrational has exactly three recurrent adjacent pairs, finitely many recurrent rectangle lags are equivalent to bounded clusters of specified defects against backgrounds of period one, two or three. There is an exact largest lag formula. For every positive integer q, only one endpoint accumulates for q times (base to the sixth minus one) times this irrational, with a common side.
+    does_not_show: Not-proved:that pi has a fixed recurrent rectangle, a fourth recurrent adjacent pair, or any of the specified recurrent decimal targets in 999 times pi.
+    source: knowledge/pi/results/intermediate/20261229-fixed-rectangles.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3210,5 +3218,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 34607
+  index_estimated_tokens: 34765
   generated_by: workflows/verification/build_knowledge.py
