@@ -3851,6 +3851,14 @@ results:
     statement: In a rational bilinear expression with a nonzero product term in two irrational degree-two polynomial-growth morphic expansions, every word through length c(log log N)^2 occurs at least N exp(-sqrt(log N)) times in the stated middle range. This tolerates O(N^(1/2-epsilon)) digit substitutions in each input. In particular pi and its reciprocal cannot both admit such models.
     does_not_show: Not-proved:that pi has such a model, growing word coverage for pi itself, V1.
     source: knowledge/pi/results/intermediate/20261229-growing-quadratic-words.md
+  - id: PI-SIGNED-MORPHIC-PAIRS
+    title: Signed polynomial expansions of pi and its reciprocal
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-signed-morphic-pairs.md
+    statement: Conditional on the stated collision and local trace estimates, if pi and its reciprocal both have morphic expansions in one base, one has recurrent complexity at least a constant times k^(1+epsilon) for some epsilon>0. The signed bilinear argument covers two rational fractional linear images with distinct poles.
+    does_not_show: Not-proved:underlying mixed collision estimates, nonmorphicity, prescribed stream, fourth recurrent pair, V1.
+    source: knowledge/pi/results/intermediate/20261229-signed-morphic-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4178,5 +4186,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 49052
+  index_estimated_tokens: 49165
   generated_by: workflows/verification/build_knowledge.py
