@@ -3883,6 +3883,14 @@ results:
     statement: For pi and its reciprocal, distinct equal-size sets of offsets through X^rho for rho<1/3 and with sufficiently close sums each give the larger digit total somewhere on many disjoint intervals. Near matching of more moments allows widths through any fixed sublinear power. The explicit rate uses the jet input.
     does_not_show: Not-proved:arbitrary offset sums at polynomial width, fourth recurrent adjacent pair, V1.
     source: knowledge/pi/results/intermediate/20261229-integer-comparisons.md
+  - id: PI-SIGNED-GRAPHS
+    title: Signed projections with independently chosen error streams
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-signed-graphs.md
+    statement: A small least-eigenvalue obstruction and low entropy cost for signed differences on regular graphs imply uniform sampled frequencies even for almost all individual vertices. A bipartite control misses 11. Restricting to numerators prime to three forces sparse graphs in the stated slow-width regime.
+    does_not_show: Not-proved:that pi supplies these graphs, low error entropy on pi, any new raw word of pi, V1.
+    source: knowledge/pi/results/intermediate/20261229-signed-graphs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4210,5 +4218,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 49547
+  index_estimated_tokens: 49662
   generated_by: workflows/verification/build_knowledge.py
