@@ -3083,6 +3083,22 @@ results:
     statement: Under the remaining exceptional hypotheses, convex weights give growth exponents below 0.00000049 for jump three and 0.0000091 for jump eight with an eight-million-digit reference check. At the critical exponent unused parents and imbalanced representations have finite weighted sums.
     does_not_show: Not-proved:that any remaining exception is impossible or that markers are sparse unconditionally.
     source: knowledge/pi/results/intermediate/20261229-weighted-slots.md
+  - id: PI-CUTOFF-ROTATIONS
+    title: Two rotations recoverable from the cutoff digits
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-cutoff-rotations.md
+    statement: Three recurrent pairs force one of two explicit harmonics of the original two-digit observations above 0.126 on all long intervals and constrain repeats. Finitely many recurrent rectangle lags in this case force a lag-185 bit disagreement below 0.243.
+    does_not_show: Not-proved:that the measured harmonic cancellation or bit disagreement persists at unbounded scales, or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-cutoff-rotations.md
+  - id: PI-WIDE-CUTOFFS
+    title: Superlinear complexity at the actual Salikhov cutoff
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-wide-cutoffs.md
+    statement: The language of the actual fixed-width samples has superlinear complexity for every sufficiently large fixed width. From width six its word entropy equals omega times the word entropy of pi. Arbitrarily long blocks of any fixed period imply at least quadratic recurrent complexity even for the bit.
+    does_not_show: Not-proved:positive word entropy or a prescribed decimal word in pi, or a dyadic time-word bound at the logarithmic scale.
+    source: knowledge/pi/results/intermediate/20261229-wide-cutoffs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3410,5 +3426,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 37691
+  index_estimated_tokens: 37922
   generated_by: workflows/verification/build_knowledge.py
