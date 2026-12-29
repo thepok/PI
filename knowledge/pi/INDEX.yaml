@@ -2667,6 +2667,14 @@ results:
     statement: At the approximation cutoff the shifted rational strings satisfy a prefix law before it and uniform word laws after it. Any six fixed shifts after the cutoff have uniform joint digit laws even with weights on pi words. Seven retain the actual decimal phase in an explicit primitive character. At most three recurrent pairs would force a seven-digit correlation above 0.1207 in the limit inferior.
     does_not_show: Not-proved:the asymptotic upper estimate on the seven-digit statistic, a fourth recurrent pair, or any prescribed late digit of pi.
     source: knowledge/pi/results/intermediate/20261228-grid-words.md
+  - id: PI-GRID-INCREMENTS
+    title: Dispersion on consecutive Salikhov grids and leading digits of numerator residues
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261228-grid-increments.md
+    statement: A positive proportion of actual grids exclude nearby distinct candidates at polynomial distances. On at least 0.12N steps in each large dyadic interval the paired leading digits of actual numerator residues simultaneously avoid prescribed small lists for every bounded sparse decimal multiplier in range.
+    does_not_show: Not-proved:that a single actual numerator cannot survive the three-pair test, or a positive entropy estimate on the digits of pi.
+    source: knowledge/pi/results/intermediate/20261228-grid-increments.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -2994,5 +3002,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 31193
+  index_estimated_tokens: 31319
   generated_by: workflows/verification/build_knowledge.py
