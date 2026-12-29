@@ -2422,6 +2422,111 @@ target. One possible route to eventual exclusion would need a stronger
 lower bound on the actual one-sided fractional parts of
 $10^j\sqrt{\pi}$ and $10^j\sqrt{10\pi}$, not another finite scan.
 
+**Density-one R2 bounds (2026-12-29, `proof sketch`).**
+For the different [R2 reduction by @perturbedmuffin](https://github.com/lefttosolve2/open-math-agents/pull/132501),
+both [H2](https://lefttosolve.com/p/OeisA11545.conjecture1.R2.H2)
+and [H3](https://lefttosolve.com/p/OeisA11545.conjecture1.R2.H3)
+hold, uniformly over the convergent index, on a common density-one
+set of decimal scales. There are only $O(\log M)$ distinct
+violating convergents through scales $m\le M$ in either step.
+These are partial bounds on the exact open hypotheses, not a proof
+of the partner conjecture.
+
+Set $r=0,1$, $\alpha=\sqrt{10^r\pi}$, $B=10^m$, $n=2m+r$,
+and use $K=3,10$ respectively. Write $p/q<\alpha$ for a lower
+convergent with $q\mid B$, and $q'$ for the next denominator.
+A violation $q(q+q')>KB^2$ gives $qq'>(K-1)B^2$. The classical
+**upper** convergent error bound $\alpha-p/q<1/(qq')$ then
+gives, for the integer $y=Bp/q$,
+$$
+ 0<\pi10^n-y^2<\frac{2\alpha}{K-1}<2.
+$$
+This uses the upper error estimate, not the converse of the
+already checked R2.H1. Hence $a_n$ or $a_n-1$ must be a square;
+the possible $y$ is unique since successive positive squares
+are at least three apart.
+
+**Near-square chains.** More generally, suppose $e_n=\pi10^n-u^2$
+and $e_{n+d}=\pi10^{n+d}-v^2$ both lie in $(0,2)$, with positive
+even $d\le n$. For $t=u10^{d/2}$ we have
+$$
+ -2<v^2-t^2=10^d e_n-e_{n+d}<2\cdot10^d .
+$$
+Because $u^2>\pi10^n-2\ge10^n$, we have $t\ge10^d$.
+The immediately preceding and succeeding squares of $t$
+are outside these strict bounds. Thus $v=t$ and
+$e_{n+d}=10^d e_n$; the rational $u/10^{\lfloor n/2\rfloor}$
+does not change. If $10\mid u$ and $n\ge2$, dividing the square
+and error by $100$ gives a near-square at $n-2$ with error
+below $0.02$. Therefore every near-square index in each parity
+is in a consecutive chain (step two) from a primitive index
+$n<2$ or $10\nmid u$. Consecutive primitive indices in that
+parity satisfy $m>2n$, so there are $O(\log N)$ chains through
+$N$. On each chain the error grows by $100$ per step. Yu's
+smooth-denominator bound above gives $e_n\ge\{10^n\pi\}>
+10^{-\varepsilon n}$ eventually, so the extension length is
+at most $\varepsilon n+\log_{10}2$. Summing over primitive
+starts of geometrically increasing sizes proves density zero
+for all near-square indices. The special indices $a_n=u^2+1$
+are at most one per chain (error in $(1,2)$), and hence only
+$O(\log N)$ through $N$.
+
+As every possible violating convergent is the fixed rational
+of a near-square chain, the count of distinct witnesses is
+logarithmic. For any one convergent the violating decimal
+scales, if present, form a single finite initial interval
+starting at its first compatible scale
+$\max(v_2(q),v_5(q))$: the divisor condition persists and
+$KB^2$ increases. Thus the density-one assertion holds for
+all $j$ at once, not merely for each fixed $j$ eventually.
+
+**Arithmetic restriction on a remaining witness.** For any fixed
+finite prime set $P$, Yu's Theorem 1.1 at the unreduced rational
+$p^2/Q$, $Q=10^r q^2$, uses a denominator supported on 2 and 5:
+$$
+ s_P(p)^2 Q^{-\varepsilon}<Q\pi-p^2
+              =e_n\,q^2/B^2<2q^2/B^2 .
+$$
+Accordingly along any unbounded sequence of violating scales,
+$(B/q)s_P(p)=B^{o(1)}$. In particular both $v_2(q)$ and $v_5(q)$
+are $m-o(m)$; neither prime valuation can miss a fixed positive
+fraction of the scale, and every fixed-prime part of the numerator
+is subpower. Bounded $q$ yields only finitely many violating
+scales. The same approximation input and the classical upper
+convergent error already imply $q'/q\ll_{\varepsilon}q^{2\varepsilon}$
+for every lower convergent with 2,5-smooth $q$ (even without a
+violation). Therefore for every fixed $\eta>0$ the two R2
+denominator products are at most $B^{2+\eta}$ for all sufficiently
+large $m$, uniformly over $j$; recovering the fixed constants
+3 and 10 remains open.
+
+**Independent bounded arithmetic check.** The T173 certificate
+gives each integer prefix through $n=10015$ exactly. The minimum
+gap $a_n-\lfloor\sqrt{a_n}\rfloor^2$ is 2 on even indices
+(at $n=0$) and 5 on odd indices (at $n=3$). Neither 0 nor 1
+occurs among the 10,016 checked gaps; both R2 steps follow for
+$0\le m\le5007$. In addition 2,500 exact comparisons checked
+the preceding and succeeding square gaps at the lower exponent
+bound $t=10^d$ for positive even $d\le n\le100$.
+The reduction author's PR reports a much longer finite
+continued-fraction test (denominators up to $10^{49970}$);
+the point here is the unbounded density-one and witness result,
+not a new finite record or a Lean-checked solution.
+
+Separator: with integer part 3 and independent aligned blocks
+`33` and `38`, every prefix ends in 3 or 8, neither of which
+can be the last digit of a square or a square plus one. For a
+seed in this family the exact analogues of both R2 bounds hold
+at **every** scale by the same upper error argument, while
+almost surely only three pairs recur and the finite-prime
+approximation estimates hold. Thus even the exact R2 steps
+are neighboring square-prefix questions, not a decimal
+recurrence proof. The remaining task is to exclude the
+near-square witnesses at individual scales, not to enlarge
+the finite search.
+
+Research funded by Marcel Richter (thepok).
+
 **Moving exponents via abc (2026-12-28, `proof sketch`).**
 The fixed-$k$ result extends to the union over **all** integers $k\ge2$,
 even when the exponent is chosen separately at each index:
