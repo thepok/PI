@@ -78,6 +78,50 @@ $$
 for an absolute $C$. Thus $E_j=O(1)$ implies $F=O(P/\sqrt j)$,
 by considering $F\ge P^{7/8}$ and its complement.
 
+
+### What the finer labels require across bands
+
+For the version labelled by both preceding and following gaps,
+let $F$ be the number of eligible marks (after omitting the end
+marks). Both families of gaps sum to at most $P$. At least $F/2$
+marks have both gaps at most $4P/F$ by the union bound. The ordered
+pairs of these marks occupy at most
+$2P(4P/F)^4=512P^5/F^4$ classes, specified by their sum and four
+gap lengths. If a selected class has size $k$, each of its selected
+pairs has multiplicity at least $k$ in the full class and weight
+at least one. Convexity of $k\log_2 k$ gives
+$$
+ E_j\ge\frac{F^2}{4P^2}\max\left(0,\log_2\frac{F^6}{2048P^5}\right).
+$$
+Interpret the bound as zero for $F=0$. It also holds with the
+coarser labels, since forgetting labels cannot reduce multiplicity
+on the eligible pairs. If $F\ge P^{11/12}$ and $j\ge44$, the
+logarithm is at least $j/4$; otherwise $j(F/P)^2\le j2^{-j/6}$.
+Thus $E_j=O(1)$ implies $F=O(P/\sqrt j)$ even with both labels.
+
+Write $\delta_j=F_j/2^j$. The average hypothesis (2) requires
+$$
+    \sum_{j\le J}j\delta_j^2=O(J),\qquad
+    \sum_{j\le J}\delta_j=O(\sqrt J).
+$$
+For the second bound, partition the index $j$ into dyadic ranges:
+on $[T,2T)$ the first bound gives $\sum\delta_j^2=O(1)$,
+so Cauchy--Schwarz gives $O(\sqrt T)$, and sum geometrically.
+In particular among $J/2\le j\le J$ only $O(1)$ bands can have
+$\delta_j$ above any fixed positive threshold. Also the reciprocal
+sum of all marked positions through $X$ is $O(\sqrt{\log X})$,
+since each mark in $[2^j,2^{j+1})$ has reciprocal at most $2^{-j}$;
+the omitted endpoints cost a summable error.
+
+This cautions against trying to establish (2) unconditionally for
+the change-position marking: a normal base-$b$ expansion would
+have $\delta_j\to1-1/b$ and therefore $E_j\gg j$, contradicting
+(2). The bound is a useful diagnostic in a sparse-tail alternative,
+not a new fact about the density of changes in $\pi$ or $1/\pi$.
+No new digit or pair recurrence is proved.
+
+Research funded by Marcel Richter (thepok).
+
 ## From equal words to a change of representation
 
 Put $U=\lceil P/h\rceil$. For affine matches inside $I$ at any
