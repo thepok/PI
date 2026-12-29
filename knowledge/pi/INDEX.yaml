@@ -3723,6 +3723,14 @@ results:
     statement: Conditional on the quantitative modular comparison input, every sufficiently large polynomial window of suitable exponent excludes varying rational quadratic marker laws with even periodic masks of bounded polynomial complexity. This includes explicit nonperiodic Liouville choices between pentagonal branches and gives an edit lower bound of order log log N for fixed templates.
     does_not_show: Not-proved:the external comparison theorem, the exclusion of pure gaps 3j+1, or any fourth recurrent pair of π.
     source: knowledge/pi/results/intermediate/20261229-moving-quadratic-masks.md
+  - id: PI-RECIPROCAL-JETS
+    title: A change bound for the reciprocal of π by reversed expansion
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reciprocal-jets.md
+    statement: Conditional on Anderson v1.0 Lemma 3, the reciprocal of π itself has at least order (log N)^(3/2)/sqrt(log log N) changes in every integer base. In each fixed base at least one of π and its reciprocal has order (log N)^(5/2)/(log log N)^(3/2) or more changes on every large prefix.
+    does_not_show: Not-proved:the interpolation input, the individual bound for every rational pole, a fixed choice of pole attaining the stronger rate, or another recurrent digit.
+    source: knowledge/pi/results/intermediate/20261229-reciprocal-jets.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4050,5 +4058,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 46838
+  index_estimated_tokens: 46976
   generated_by: workflows/verification/build_knowledge.py
