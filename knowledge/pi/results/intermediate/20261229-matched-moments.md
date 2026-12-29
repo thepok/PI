@@ -239,3 +239,66 @@ least one nonzero integer value. For pair indicators use the same
 affine substitution, with at most eight singleton offsets.
 This proves divergence of both signed masses and hence of both
 counts since $|f_i|\le4b$.
+
+## Many separated changes of sign, for π and its reciprocal
+
+This section additionally assumes [Anderson v1.0, Lemma 3](https://www.alphaxiv.org/abs/2612.digit-changes-binary-returns-radix-orbits.pdf#page=3)
+as used in [asymmetric jets](20261229-asymmetric-jets.md) and
+[reciprocal jets](20261229-reciprocal-jets.md). Fix a base, an
+integer $m\ge2$ and $0<\eta<1$. Put $H=\lfloor\log_2 X\rfloor$.
+Among the first $X$ fractional positions there are
+$\gg H^{3/2}/\sqrt{\log H}$ disjoint intervals, common to both
+numbers and all the following choices. In each interval **both**
+strict signs occur for every filter of either kind, with all
+readings inside that interval.
+
+1. Take the iterated difference $\prod_{j=1}^m(1-E^{r_j})$
+   for positive integer lags satisfying
+   $\max r_j\le X^{1-\eta}$ and $\prod_j r_j\le X^{m-1-\eta}$.
+   Thus for $m=2$ the two outer digits beat the two inner ones
+   and lose to them, for every $rs\le X^{1-\eta}$.
+2. Take any nonzero real polynomial $P(E)$ divisible by
+   $(1-E)^m$ of degree at most $X^\rho$, where
+   $0<\rho<1-1/m$ is fixed, with at most
+   $(m(1-\rho)-1-\eta)\log_2 X$ nonzero coefficients.
+   This part has content when the coefficient of $\log_2 X$ is
+   positive. The intervals may depend on $\rho$.
+
+This gives at least that order of sign changes in each output
+after deleting zeros. If one of the numbers has just three
+recurrent pairs, both conclusions hold on the same intervals
+for each of its three pair indicators. Locations of the positive and negative
+values inside each interval can depend on the filter and the number.
+
+Take $\sigma<1$ sufficiently close to one in terms of $m,\rho,\eta$.
+Let $h$ be a power of two of order $\kappa\sqrt{H/\log H}$.
+Use dyadic bands $[B,2B)$ with $X^\sigma\le B\le X/2$.
+Apply the [short digit window](20261228-mask-bases.md#a-short-digit-window)
+to both numbers with parameter $32h$ and $\epsilon=1/20$.
+The two jet estimates discard only $O(h^2\log h)$ bands together,
+leaving $\gg_\sigma H$ for small enough $\kappa$.
+In each remaining band use all $h$ tiles of length $N=B/h$.
+
+On each tile the volume proof of (3) above applies verbatim.
+Indeed with the original $J$ the Hankel matrix uses a segment
+of length $\lfloor N/8\rfloor+\lfloor N/16\rfloor-1$ starting
+at some $i\in[B,2B)$. This length is between $i/(32h)$ and $i$.
+The short-window result excludes a recurrence of degree at most
+$9/20$ of that length, more than the maximum column offset.
+If a column dependence has actual degree $t<L-1$, use the
+shorter segment of length $\lfloor N/8\rfloor+t$, still in range.
+For a pair indicator substitute the affine digit formula above.
+Applying $E-1$ removes the constant, loses one row and leaves
+a nonzero digit relation of degree at most $t+2$. Its degree
+is still below $9/20$ of the adjusted segment length. The
+weights in (5) leave room for the extra pair digit. Hence the
+required full rank holds without any fixed bound on $i/N$.
+
+In the first case $R=\sum r_j=o(N)$,
+$M(P)=1$ and $\|Q\|_1=\prod r_j$. The weighted signed sum
+in (5) is bounded by $O_{b,m}(N^{1-m}X^{m-1-\eta})=o(1)$,
+whereas (3) gives an absolute weighted sum at least $1-o(1)$.
+In the second case the left side of (1) is bounded by
+$X^{(m-1)(1-\sigma)-\eta+o(1)}=o(1)$.
+Both calculations use $\sigma>1-\eta/(2m)$, and we can
+also require $\sigma>\rho$. This proves both assertions.
