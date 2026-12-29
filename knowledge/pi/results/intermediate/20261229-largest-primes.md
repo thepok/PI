@@ -24,7 +24,8 @@ so all are in every shell. The prescribed array is exactly
 One may even replace 10 by 32 and use symbols 0 through 31.
 Alternatively, for a single row one may prescribe the leading L
 decimal digits of V(m,p_i)/p_i at each of these r primes. The constants
-can be taken the same. In particular these assertions apply to fixed
+can be taken the same. In both versions the starting row m may
+be required to lie in any prescribed residue class modulo M≤L. In particular these assertions apply to fixed
 simultaneous primes in a row selected by the theorem, with no freedom
 to skip intervening primes.
 
@@ -32,7 +33,7 @@ to skip intervening primes.
 
 Write k=(4m−1−p)/2 and define the rational
 
-    c_k=[z^k](1+6z+25z²)^((2k+1)/2) (1−25z)^(−(6k+7)/4).
+    c_k=[z^k] (1+6z+25z²)^((2k+1)/2) (1−25z)^(−(6k+7)/4).
 
 Since m=(2k+1)/4 modulo p and k<p, ordinary coefficient extraction
 gives V(m,p)=c_k modulo p. Moreover
@@ -121,6 +122,36 @@ largest r on every target row, including shifts to the right of n.
 That block has the desired readings. The bounded number of possible
 shifts costs only a constant in passing from n to distinct m.
 This proves the claim.
+
+## Arbitrary residue classes for the starting row
+
+Both prescriptions hold with the same lower count even when
+requiring $m\equiv r_0\bmod M$ for **any** integer $1\le M\le L$
+and any class $0\le r_0<M$. The constants can be chosen uniformly.
+In particular one can prescribe entire low binary suffixes of the
+starting index up to $\lfloor\log_2 L\rfloor$ bits while keeping
+the raw leading-digit array free.
+
+Space the trial blocks by $M\lceil L/M\rceil$ rows, a multiple of
+$M$ in $[L,2L)$. Let $T$ count the padded length of all blocks.
+Use offsets $a_i=4r_0+q_i$ with $q_i$ increasing primes greater
+than $10T$, separated by more than $10T$, all $O_K(T)$.
+Set $H$ large enough to cover the offsets and also $4T+4r_0$.
+Start the dyadic choice with $n\equiv r_0\bmod 2^{v_2(M)}$.
+The first value of $e(k)$ exceeds $v_2(M)+5L+2$ for large $N$,
+so there is ample room even for the single-row prescription.
+
+For the odd part impose $n\equiv r_0$ modulo that part of $M$
+and modulo each odd prime up to $\sqrt H$. In the exclusion
+argument apply the small-divisor test to $|a-4r_0|$ instead of
+$|a|$ for each unintended odd offset $a$. The absolute values
+are bounded by $H$. Again there are only $O(H/\log H)$ remaining
+unintended offsets, and auxiliary primes above $2H$ work as
+before. None of the wanted forms is killed, since its value
+modulo every odd prime dividing $M$ or below the cutoff is
+$-q_i$ with $q_i>\max(M,\sqrt H)$. The extra factor in the
+modulus is at most $M$, so the bound $\exp(O_K(L))$ is unchanged.
+Every winning trial now starts at the required residue.
 
 ## Scope
 
