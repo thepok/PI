@@ -312,3 +312,130 @@ differences of these labels now works exactly as in
 [the original-parameter construction](20261229-lacunary-normality.md#complete-graphs-at-the-original-parameters).
 This last construction uses the stronger discrepancy estimate.
 The earlier graphs with different parameters enter its proof.
+
+## Unweighted carrier: exact five-adic block valuations
+
+**Label — proof sketch.** The Grothendieck–Katz route in the
+new [GLn library](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PCurvature/EquivalentForms/Variants.lean)
+requires zero curvature at all sufficiently large prime characteristics
+(`FieldForm`), not just at a radix prime. Its full independent
+verification is still pending. Inspecting the actual unweighted
+arctangent carrier gives a useful unconditional arithmetic result
+without using that external theorem.
+
+Put $S_N=\sum_{0\le j<N}c_j$ (so $S_0=0$ and $S_N\to\pi/4$
+over the reals). For every pair of integers $L\ge0,\ N\ge1$,
+$$
+ \boxed{v_5(S_{L+N}-S_L)=1+v_5(N)},\qquad
+ S_{L+N}-S_L\equiv5N\pmod{5^{2+v_5(N)}}.                 \tag{7}
+$$
+Congruences here are in $\mathbb Z_5$, for rational numbers
+whose reduced denominators are prime to five. In particular
+$N\mapsto S_N/5$ is an isometry on the nonnegative integers
+for the five-adic metric. Modulo $5^k$ the normalized partial
+sums in **every** $5^k$ consecutive indices run through all
+residue classes exactly once. Their completion defines a
+bijective isometry of $\mathbb Z_5$.
+
+### Why the curvature test singles out five
+
+Write $F(z)=\arctan(z/2)+\arctan(z/3)$ and
+$$
+ a(z)=F'(z)=\frac{2}{4+z^2}+\frac{3}{9+z^2}
+       =\frac{5(6+z^2)}{(4+z^2)(9+z^2)}.
+$$
+The rank-two system $Y'=a(z)EY$, where $E$ has only its
+upper-right entry one, has $E^2=0$. In characteristic $p$,
+for $D=d/dz$, one has $D^p=0$ on the rational function field.
+Applying $(D-aE)^p$ to the second constant basis vector gives
+$-D^{p-1}(a)$ times the first basis vector; all terms with two
+factors $E$ vanish. For $p\ge7$ the coefficient of $z^{p-1}$
+in $a$ is
+$$
+ (-1)^{(p-1)/2}(2^{-p}+3^{-p})
+       =(-1)^{(p-1)/2}\,5/6\ne0 \quad\text{in }\mathbb F_p,
+$$
+so the curvature is nonzero even at $z=0$. There is no
+all-large-primes vanishing input for the claimed GLn theorem.
+At $p=5$ the original connection is zero; even after dividing
+the coefficient by five,
+$$
+  a(z)/5 \equiv (1+z^2)/(1-z^2)^2
+            = D\big(z/(1-z^2)\big)\pmod5.
+$$
+The normalized system thus has a rational horizontal fundamental
+matrix in characteristic five, but its primitive has a pole at
+the actual evaluation point $z=1$. This special-prime triviality
+is not an algebraicity or digit-distribution assertion about
+$F(1)=\pi/4$.
+
+### Proof of (7)
+
+Set $m=2j+1$, $u=-3/2$ and $v=-1/4$, so
+$u,v\in1+5\mathbb Z_5$. Then
+$$
+ f(j)=c_j/5=\frac{v^j}{10}\frac{1-u^{-m}}m
+     =\frac{\log u}{10}v^j
+        \sum_{r\ge0}\frac{(-m\log u)^r}{(r+1)!}.
+$$
+The logarithm and exponential are five-adic. For each integer
+$l\ge0$, expand the same expression at $j=l+t$ for
+$t\in\mathbb Z_5$, interpreting $v^t=\exp(t\log v)$.
+The constant is $1\bmod5$ because $\log u/10\equiv-1/4
+\equiv1\bmod5$. The coefficient of $t$ belongs to
+$5\mathbb Z_5$ and every higher coefficient belongs to
+$25\mathbb Z_5$: in the displayed series the valuation
+of the factor of $m^r$ is at least $r-v_5((r+1)!)$,
+and in the exponential the analogous bound is
+$r-v_5(r!)$. Both bounds are at least one for $r\ge1$,
+at least two for $r\ge2$, and tend to infinity.
+The product therefore converges on the entire indicated disk,
+with the asserted coefficient divisibility.
+
+Let $T=5^{k-1}$, $k\ge1$. For any $l$ and $0\le h<5$,
+$$
+ f(l+hT)=f(l)+hT f'(l)\pmod{5^{k+1}},
+$$
+because every term of order at least two is divisible by
+$5^{2k}$. Summing over $h$ kills the linear term in this
+modulus since $\sum h=10$ and $5\mid f'(l)$.
+Write the sum of $5^k$ consecutive values as the five
+blocks of length $T$. The preceding congruence, applied
+to each position within those blocks, yields
+$$
+ \sum_{j=L}^{L+5^k-1} f(j)
+ \equiv 5\sum_{j=L}^{L+5^{k-1}-1} f(j)
+ \equiv 5^k\pmod{5^{k+1}}
+$$
+by induction from $f(L)\equiv1\bmod5$. Splitting an
+arbitrary length $N$ into blocks of length $5^{v_5(N)}$
+proves the stated congruence, and its right side gives
+the exact valuation. Distinct indices in a block of length
+$5^k$ have different normalized residues by (7). The compatible
+finite bijections prove the isometry assertion.
+
+### Transfer limit
+
+The unweighted rational truncations $4S_N$ approximate
+the actual $\pi$ from alternating sides, with strict error
+sign (the positive coefficient magnitudes decrease strictly
+to zero). For any prescribed residue of $S_N/5\bmod5^k$,
+the indices realizing it form exactly one congruence class
+modulo the odd integer $5^k$. Both parities occur arbitrarily
+late. Thus *the same prescribed five-adic residue* is realized
+by arbitrarily accurate rational approximations from both
+real sides of $\pi$. The five-adic sequence of all partial
+sums is not even Cauchy, by (7) for $N=1$.
+This illustrates why the local curvature and residue tests
+can exactly control the unweighted carrier yet do not choose
+an archimedean cylinder. The conjectured recurrence remains open;
+do not re-open with another fixed-prime congruence alone.
+
+Exact finite controls: 18,000 normalized coefficients modulo
+$5^{12}$ (division by the full power of five before reduction),
+2,860 block congruences, 20 complete residue permutations
+for $1\le k\le5$, and 51 characteristic-$p$ nonvanishing
+coefficient checks through $p=251$. These check finite arithmetic,
+not the infinite argument in Lean.
+
+Research funded by Marcel Richter (thepok).
