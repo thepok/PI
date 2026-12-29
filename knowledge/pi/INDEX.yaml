@@ -3547,6 +3547,14 @@ results:
     statement: A single irrational three-pair control has the remote-list rarity bounds and the small-representative exclusions. With enlarged tolerances it can even preserve one eighth of each shell. For fixed-center recovery the strip log weight and tolerance exponent give matching thresholds away from equality.
     does_not_show: Not-proved:behavior at equality, full true-residue tests on this control, or exclusion of three recurrent pairs in π.
     source: knowledge/pi/results/intermediate/20261229-strip-threshold.md
+  - id: PI-CARRIED-SERIES
+    title: Carried polynomial combinations of digit-matrix series
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-carried-series.md
+    statement: Using the cited separation theorem, every long early digit window of π requires diverging edit distance to carried polynomial values of bounded digit-matrix presentations with the stated height and shift allowances. Prefix distance is superlogarithmic. Hard indicator words span affinely on arithmetic progressions, all pairs and triples, sufficiently separated offsets and the stated four-offset shapes.
+    does_not_show: Not-proved:general nonlinear digitwise combinations, full affine span at arbitrary shapes, a fourth pair or V1.
+    source: knowledge/pi/results/intermediate/20261229-carried-series.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3874,5 +3882,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 44101
+  index_estimated_tokens: 44229
   generated_by: workflows/verification/build_knowledge.py
