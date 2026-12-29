@@ -2795,6 +2795,14 @@ results:
     statement: Inside the certified 24-place cylinder of pi, simultaneous two-digit restrictions through position T force both expansions through T-24 given the earlier prefixes and the two pairs. The set with joint lower error density zero has Hausdorff dimension zero. A third reciprocal digit occurs often on almost every branch of the stated sparse trees.
     does_not_show: Not-proved:that pi is not an isolated exception, any third recurrent digit in pi, or recurrence of any particular digit.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-isolation.md
+  - id: PI-MARKER-ALPHABETS
+    title: Seven recurrent digits for distinct marker differences and six for weak Sidon markers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-marker-alphabets.md
+    statement: Under three recurrent pairs in pi, eventual uniqueness of positive marker differences forces seven recurrent digits in the square. Uniqueness only of sums with distinct summands forces six, or nine for six loop digits.
+    does_not_show: Not-proved:that pi has either marker property, unconditional coverage in the square or a fourth pair for pi.
+    source: knowledge/pi/results/intermediate/20261229-marker-alphabets.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3122,5 +3130,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 33187
+  index_estimated_tokens: 33298
   generated_by: workflows/verification/build_knowledge.py
