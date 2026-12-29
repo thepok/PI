@@ -14,7 +14,7 @@ For reference, the rows are $(j,s,\beta)$ with $0\le j<K$ and
 $s+w\cdot\beta/\theta<H$, the columns $(h,\alpha)$ with
 $w_0 h+w\cdot\alpha\le H$. The entry of the unscaled matrix is
 $$
-   [t^s u^\beta](1+t)^h\prod_i
+   [t^s u^\beta]\,(1+t)^h\prod_i
        (j\gamma p_i/q_i+\log(1+t)+u_i)^{\alpha_i}.
 $$
 Here $p_i$ is nearest to $q_i\pi$ and
@@ -53,7 +53,7 @@ gives a nonzero Gaussian integer. The lower bound is
 $$
  (\log|\Delta|+(\log K)\sum s)/(MH)\ge A-1-O(1/m)-C_1/m-o_H(1).
 $$
-* In the analytic upper bound (9) use exact logarithms and substitute $t=e^z-1$, unipotent on the retained rows. Thus $\zeta_j=j\gamma x+z$. On $|z|=K$ the Cauchy bound for $[z^s](\zeta_j/S_0)^p$ gives $K^{-s}2^{-p}$ with $S_0=4(1+|\gamma x|)K$. Use all $(r,p)$ with score $w\cdot r+p(\log2)/(2\nu)$. Here $B=(K\theta^m(\log2)/(2\nu v_0))^{1/(m+1)}=A+O(1/m)$. Half of $2^{-p}$ remains for absolute convergence. The factor $e^{S_0h}$ from Cauchy's bound on $|\zeta|=S_0$ costs $O(MH/m)$ over all columns. The other errors involving $\log K/\min w_i$ are negligible. Thus
+* In the analytic upper bound (9) use exact logarithms and substitute $t=e^z-1$, unipotent on the retained rows. Thus $\zeta_j=j\gamma x+z$. On $|z|=K$ the Cauchy bound for $[z^s]\,(\zeta_j/S_0)^p$ gives $K^{-s}2^{-p}$ with $S_0=4(1+|\gamma x|)K$. Use all $(r,p)$ with score $w\cdot r+p(\log2)/(2\nu)$. Here $B=(K\theta^m(\log2)/(2\nu v_0))^{1/(m+1)}=A+O(1/m)$. Half of $2^{-p}$ remains for absolute convergence. The factor $e^{S_0h}$ from Cauchy's bound on $|\zeta|=S_0$ costs $O(MH/m)$ over all columns. The other errors involving $\log K/\min w_i$ are negligible. Thus
 $$
  (\log|\Delta|+(\log K)\sum s)/(MH)\le -\nu(A-\theta)+O(1/m)+o_H(1).
 $$
