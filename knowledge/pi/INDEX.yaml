@@ -2899,6 +2899,14 @@ results:
     statement: Near every target in [R,2R] a width-W interval contains omega(log(W/L)) distinct steps giving three different adjacent pairs on progressions starting in [L,W), when W=o(R) and W/L diverges. Over fixed separated power ranges this gives omega((log N)^2) steps, or at least order G(N)^2 under Anderson, with one common ordered triple.
     does_not_show: Not-proved:any prescribed label, fixed step or fourth recurrent adjacent pair.
     source: knowledge/pi/results/intermediate/20261229-progression-clusters.md
+  - id: PI-WEIGHTED-RETURNS
+    title: A short-window complexity bound of 2.025 from weighted first returns
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-weighted-returns.md
+    statement: Under the varying-cofactor estimate, the short-window count of length-n affine classes in pi improves to (2.025 - epsilon)n, with a loss of at most 3nD/M for deleting D of M starts. The ranges and exceptional bands are as in the earlier 2.004 estimate.
+    does_not_show: Not-proved:that recurrent complexity is superlinear or any particular length-n word occurs.
+    source: knowledge/pi/results/intermediate/20261229-weighted-returns.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3226,5 +3234,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 34882
+  index_estimated_tokens: 34993
   generated_by: workflows/verification/build_knowledge.py
