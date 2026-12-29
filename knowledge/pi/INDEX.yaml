@@ -3323,6 +3323,14 @@ results:
     statement: Under the short-window estimate, in any sufficiently large three-pair window [N^θ,N) of π each of ABC,ACB occurs at ≫ (log N)^(3/2)/(log log N)^2 different steps at least N^θ.
     does_not_show: Not-proved:a spacing requirement between these steps, or four recurrent adjacent pairs.
     source: knowledge/pi/results/intermediate/20261229-reverse-steps.md
+  - id: PI-MIDDLE-WINDOWS
+    title: The two middle orders in four prescribed windows
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-middle-windows.md
+    statement: With three pair labels, two orders can be realized within one place in one of two triples of prescribed windows, simultaneously for a range of offsets. In [D,N) of ordered pairs, at most one even marker-gap length gives all six orders exactly at steps at least D.
+    does_not_show: Not-proved:that the restriction on even marker gaps holds for π, or a fourth pair.
+    source: knowledge/pi/results/intermediate/20261229-middle-windows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3650,5 +3658,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 40734
+  index_estimated_tokens: 40852
   generated_by: workflows/verification/build_knowledge.py
