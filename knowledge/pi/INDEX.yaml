@@ -3715,6 +3715,14 @@ results:
     statement: A single prime near 4m determines each small rational lift of the normalized two-row quotient under an asymmetric height bound. Every large prime gives escape from shrinking arcs on at least half the nearby rows up to a vanishing loss. Arbitrary three-row shell observations are possible for rounded controls at explicit precision.
     does_not_show: Not-proved:escape from fixed arcs, separation from decimal avoiders, or a fourth recurrent pair of π.
     source: knowledge/pi/results/intermediate/20261229-single-shell-prime.md
+  - id: PI-MOVING-QUADRATIC-MASKS
+    title: Moving quadratic masks and nonperiodic choices of pentagonal positions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-moving-quadratic-masks.md
+    statement: Conditional on the quantitative modular comparison input, every sufficiently large polynomial window of suitable exponent excludes varying rational quadratic marker laws with even periodic masks of bounded polynomial complexity. This includes explicit nonperiodic Liouville choices between pentagonal branches and gives an edit lower bound of order log log N for fixed templates.
+    does_not_show: Not-proved:the external comparison theorem, the exclusion of pure gaps 3j+1, or any fourth recurrent pair of π.
+    source: knowledge/pi/results/intermediate/20261229-moving-quadratic-masks.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4042,5 +4050,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 46708
+  index_estimated_tokens: 46838
   generated_by: workflows/verification/build_knowledge.py
