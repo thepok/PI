@@ -253,3 +253,81 @@ and the $O(G(T)^2)$ possible sum terms through $T$ give density
 one of zeros. The raw coefficients are nonnegative and bounded.
 Outside a fixed number of positions before each nonzero coefficient,
 the geometric tail is less than one digit unit.
+
+
+## The opposite control: every rational polynomial image has zero word entropy
+
+The preceding construction places selected groups on purpose. In the
+opposite direction one can keep the same sparse marker order and
+arithmetic estimates while making **every nonconstant rational
+polynomial of a single $x$ nondisjunctive**, not merely $x$ itself.
+More precisely, for each fixed $P\in\mathbb Q[X]$ of degree $r\ge1$,
+the number of distinct length-$k$ decimal words in $P(x)$ is at most
+$$
+             \exp\big(O_P((\log(2k))^{3r/2+1})\big).              \tag{8}
+$$
+This has zero exponential growth rate. An arbitrary fixed finite
+prefix of $\pi$ can still be imposed on $x$.
+
+Use the same [binary choice tiles](20261227-distinct-differences.md#a-tree-of-marker-choices)
+without any special groups. At a tile starting at $t$, additionally
+exclude each candidate marker $n$ whenever some integer combination
+of it and earlier marker positions, with nonzero coefficient at $n$
+and sum of absolute coefficients at most
+$R(t)=\lfloor\sqrt{\log t}\rfloor$, has absolute value at most
+$\sqrt{2t}$. (Positions here are one-based.) There are at most
+$\exp(O(R(t)\log\log t))=t^{o(1)}$ combinations: encode them by
+lists of signed sites, using the $O((\log t)^{3/2})$ earlier sites.
+Each nonzero coefficient of $n$ excludes $O(\sqrt t)$ integers.
+The total exclusions $t^{1/2+o(1)}$ are $o(V)$ at the tile
+length $V$. Retain two children after also imposing the original
+rational and distinct-difference exclusions.
+
+For each fixed $r$, any difference of two sums of at most $r$ marker
+positions, with repetitions, whose largest uncancelled site is
+$n$ sufficiently large, now has absolute value greater than
+$\sqrt n$. Thus, amongst multisets of at most $r$ markers with
+sums in the same interval of $k$ consecutive integers, their
+submultiset of sites exceeding $\max(T_r,k^2)$ must be identical,
+where $T_r$ is a fixed threshold. There are only
+$O_r((\log(2k))^{3/2})$ available small sites by the tile count.
+Consequently such an interval contains at most
+$O_r((\log(2k))^{3r/2})$ distinct sums, including all orders through
+$r$. Taking $k=1$ also gives a uniform bound, depending on $r$,
+on the number of ordered representations of any one sum, counting
+all orders through $r$ (the large multiset is fixed and its order
+has at most $r!$ possibilities).
+
+Write $x=u+U(1/10)$ with $u$ the terminating prefix and
+$U(z)=\sum_{a\in A}z^a$. Clear a fixed denominator $Q$ in $P(u+U(z))$,
+obtaining an integer constant and coefficients $f_s$ bounded in
+absolute value by a fixed $C_P$, by the representation bound.
+The support of $f_s$ in any interval of length $k$ has size at most
+$O_r((\log(2k))^{3r/2})$. Hence its raw coefficient words number at
+most $\exp(O_P((\log(2k))^{3r/2+1}))$, by choosing the nonzero
+locations and their bounded values. A canonical digit word of
+$QP(x)$ at a given start is determined by the corresponding raw
+word and the bounded integer carry from its right-hand tail.
+Specifying also the residue modulo $Q$ of the integer part of
+the scaled value at that start permits division by $Q$, exactly
+as in the proof of (1). This works with negative coefficients
+and proves (8).
+
+Each branch still has exactly three recurrent adjacent pairs in
+$x$, and the rational tests and tile counts are unchanged.
+Under the external integer Subspace Theorem input, the
+[binary-tree field proof](20261227-sparse-subspace.md)
+depends on the two-child cylinder bounds and maximum tile length,
+which are also unchanged. Thus almost every branch has the full
+field property over $\mathbb Q(\pi,x)[i]$. In particular the
+arithmetic shifted-Laurent-power separation used in the
+[common moving multiplier estimate](20261229-multiplier-powers.md)
+cannot select $t=1$: the same field input can hold while every
+fixed polynomial image $t^d x^j$ with nonnegative integer $j$
+is nondisjunctive, and every moving-multiplier comparison that uses
+only those separation bounds remains compatible with this control.
+Negative powers are not claimed to have (8).
+This is a proof sketch, not a local Lean result, and gives no
+digit recurrence for $\pi$.
+
+Research funded by Marcel Richter (thepok).
