@@ -190,3 +190,75 @@ at transcendental $z$. This proves the near-full rank bound, and
 the two translation arguments then apply unchanged. In particular
 the least order for (1) of the exponential recurrence argument with
 $d=0$ is $(1/(s+1)+o(1))N$ for these additional frequencies too.
+
+## Joint control for ranks and prime factors
+
+Even together, these rank conclusions and the two moving-form
+tests allow a number with any prescribed finite decimal prefix and
+only **two** symbols thereafter. This statement takes the
+[sparse Subspace Theorem construction](20261227-sparse-subspace.md)
+and the [GLn moving-form input](20261229-prefix-radicals.md#inputs)
+as hypotheses. It concerns the general digit tests above, without
+extra identities specific to $\pi$.
+
+Indeed use $F=\mathbb Q(\pi)$ and take the allowed sites to be
+the squares. Their maximal gap through $L$ is $O(\sqrt L)$, so
+choose one $x=3+\sum_{j\ge0}b_j10^{-j-1}$ with property $P(x)$
+there, with bits supported on a subset of the squares. For
+$0\le A<10^m$ integral and digits $0\le a<c\le9$ put
+$$
+     y=3+10^{-m}\big(A+a/9+(c-a)(x-3)\big).
+$$
+The first $m$ fractional digits give $A$ padded with zeros, then
+the digits are $a+(c-a)b_j$. There is no ambiguity since $y$ is
+irrational. At most $O(\sqrt L)$ of the next $L$ digits differ
+from $a$. Both letters can avoid any one specified digit. Thus
+even matching an arbitrarily long initial segment of $\pi$ is
+compatible with the eventual absence of any chosen nonempty word.
+With $m=0$ the word can be absent throughout.
+
+The field $F(y)=F(x)$ is unchanged. For $y$ and $1/y$ the same
+integer Subspace Theorem supplies the input to
+[joint rank](20261228-joint-ranks.md) and hence the frequency
+argument, retaining its frequency hypotheses. Even the combined
+digit streams for $y,1/y,\pi,1/\pi$ are eligible in one group,
+since their represented values and one are rationally independent
+by transcendence of $x$ over $F$ and of $\pi$ over $\mathbb Q$.
+For each of $y,1/y$ the two-coordinate forms in
+[prefix radicals (3)](20261229-prefix-radicals.md#inputs) and
+[suffix primes (2)](20261229-suffix-primes.md#the-common-pair-and-its-height)
+are also available. The rest of the respective arguments gives
+the edited prefix bounds and private primes of distinct long
+suffixes, with constants allowed to depend on the numbers.
+No Anderson-based degree estimate is transferred here.
+
+## Exact finite checks
+
+The [Python experiment](../../../../workflows/experiments/pi_frequency_lift.py)
+uses Machin intervals and nonzero minors modulo $1\,000\,003$.
+For the decimal digits of $\pi$ and $1/\pi$, and the base-nine
+and base-two digits of $\pi$ read as decimal symbols, it gives
+the following identical least common recurrence orders with
+frequencies $1,2,\ldots,2^{s-1}$ taken in powers of two.
+
+| Digits | $s=1$ | $s=2$ | $s=3$ | $s=4$ |
+|---:|---:|---:|---:|---:|
+| 96 | 48 | 64 | 72 | 77 |
+| 144 | 72 | 96 | 108 | 116 |
+| 240 | 120 | 160 | 180 | 192 |
+
+At $t=\lceil sN/(s+1)\rceil$ the first $t$ rows have full column
+rank at width $N-t$, and full row rank at width $N-t+1$.
+This proves attainability at order $t$ and excludes any shorter
+recurrence on each sample.
+
+For $E=\{0,1,3\}$, $z=2$, $p=2$ and five consecutive offsets,
+the first 90 starts give 90 columns after merging identical
+monomials by exponent sum and unordered offset pair. Their ranks
+are respectively **90, 90, 90, 86**. For the binary control the
+five-symbol words 10001, 01000 and 00010 occur eight, seven and
+seven times. Each fixed word spans at most six dimensions from
+the six exponent sums. This forces a loss of at least four, and
+the modular minor certifies equality. The base-nine control has
+full rank despite omitting 9. The finite examples test the rank
+calculation only and are separate from the existence argument above.
