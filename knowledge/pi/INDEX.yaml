@@ -2763,6 +2763,14 @@ results:
     statement: For pi and any fixed nonaffine rational fractional linear image, the product of the counts of deviations from independently chosen extreme recurrent digits is at least linear in the prefix length. At least one of the late counts is of square-root order or larger. At linear product growth the sums of deviation positions have positive density in each proportional interval under the cited input.
     does_not_show: Not-proved:which stream has many deviations, a fourth recurrent pair on either stream, or a prescribed word.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-markers.md
+  - id: PI-POWER-GRID
+    title: Decimal changes in pi and prescribed triples in its ninth power
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-power-grid.md
+    statement: Unless pi has unbounded zero or nine runs, on every large scale T its change count exceeds a constant times T^(1/17) or every triple in pi^9 occurs at least a constant times T^(9/17) times. A separate cube estimate has a 1/5 change exponent if pi^3 has at most two recurrent digits.
+    does_not_show: Not-proved:which alternative holds, any prescribed word for pi itself, or a power-law change count without the extra hypotheses.
+    source: knowledge/pi/results/intermediate/20261229-power-grid.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3090,5 +3098,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 32662
+  index_estimated_tokens: 32795
   generated_by: workflows/verification/build_knowledge.py
