@@ -2859,6 +2859,14 @@ results:
     statement: On the near-square windows for pi, either the stacked pair matrix has all 3r columns independent or at least seven pair masks have rank proportional to T. In the latter case the summed ranks reach 3n/2 + 3(T-r)/8 up to sublinear losses.
     does_not_show: Not-proved:that the stack ever fails to have full rank, or that a fourth adjacent pair recurs.
     source: knowledge/pi/results/intermediate/20261229-stacked-pairs.md
+  - id: PI-LINKED-PAIRS
+    title: Linked words at four-pair lags and rectangles of adjacent pairs
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-linked-pairs.md
+    statement: Every clustered four-pair lag s links at least 2m+2 ordered pairs of length-m words simultaneously for 1 <= m < s. If only three adjacent pairs recur, every sufficiently large proportional lag range contains a lag realizing all four links between two choices on each side.
+    does_not_show: Not-proved:that four adjacent pairs recur, any single fixed rectangle lag, or a prescribed word.
+    source: knowledge/pi/results/intermediate/20261229-linked-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3186,5 +3194,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 34254
+  index_estimated_tokens: 34373
   generated_by: workflows/verification/build_knowledge.py
