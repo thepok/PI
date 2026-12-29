@@ -3467,6 +3467,22 @@ results:
     statement: In each sufficiently large power window in any fixed base, either four adjacent pairs occur in π or all six strict orders of three-digit blocks occur at exact three-term progressions with large steps. In decimal the three real tails in each witness differ by at least 0.00089.
     does_not_show: Not-proved:that four adjacent pairs recur, all six orders for two-digit blocks, or unconditional occurrence of each order.
     source: knowledge/pi/results/intermediate/20261229-six-orders.md
+  - id: PI-DECODER-INTERRUPTIONS
+    title: Interruptions of polynomial marker laws on counting tapes
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-decoder-interruptions.md
+    statement: A polynomial decoder has either eventual agreement with polynomial identities on successive marks or at least order N^(1/d) exceptions. Under the cited preprint inputs such a presentation of π requires this many interruptions of the stated reflection-symmetric square laws, even allowing edits.
+    does_not_show: Not-proved:exclusion of a polynomial decoder for π, asymmetric square laws or V1.
+    source: knowledge/pi/results/intermediate/20261229-decoder-interruptions.md
+  - id: PI-SIX-MARKERS
+    title: Six simultaneous marker positions in a seven-digit alternative
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-six-markers.md
+    statement: In the loop-nine isolated-six case with distinct positive marker differences, only seven recurring digits in π² would force at least 399772 distinct six-marker configurations at almost all markers outside the stated exceptional fraction. The counts of 1, 8 and 18 in π² then agree up to O(J).
+    does_not_show: Not-proved:impossibility of the configurations, a fourth recurrent pair of π or unconditional digit recurrence in π².
+    source: knowledge/pi/results/intermediate/20261229-six-markers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3794,5 +3810,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 42879
+  index_estimated_tokens: 43107
   generated_by: workflows/verification/build_knowledge.py
