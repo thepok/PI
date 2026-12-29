@@ -2835,6 +2835,14 @@ results:
     statement: Under three recurrent adjacent pairs in pi and the stated sparsity along a subsequence, a square with two recurrent digits requires an original digit gap of 1, 2 or 5. A loop digit prime to three forces at least eleven recurrent pairs in the square.
     does_not_show: Not-proved:exclusion of the surviving cases, a sparseness bound for pi, or a fourth recurrent pair for pi.
     source: knowledge/pi/results/intermediate/20261229-two-scale-markers.md
+  - id: PI-JOINT-POWER-CONTROL
+    title: Exactly nine pair representations suffice for every joint word in all higher powers of a sparse decimal
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-joint-power-control.md
+    statement: After any finite prefix of pi, a decimal with only 00, 01 and 10 recurrent can have jointly disjunctive powers from the square onward with at most nine unordered distinct-summand representations per sum of tail marker positions. Eight fail even without diverging gaps. The control retains local square counts and can retain the stated arithmetic estimates.
+    does_not_show: Not-proved:any missing or prescribed decimal word for pi. The control has no claimed exponential identity or curve-period representation.
+    source: knowledge/pi/results/intermediate/20261229-joint-power-control.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3162,5 +3170,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 33845
+  index_estimated_tokens: 33993
   generated_by: workflows/verification/build_knowledge.py
