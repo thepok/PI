@@ -23,6 +23,12 @@ would require the **sum** of the widths of disjoint windows to
 fit in $N$ with slack. Here the shared shape of the coefficients
 in a relation is essential.
 
+Even after mixing, arbitrary labels of the $N$ rows can be fitted by
+a **homogeneous polynomial** of any fixed positive degree $p$ when
+$ph\ge (1+\epsilon)N$ and $h\le CN$. This uses the
+[separate tensor argument](#homogeneous-interpolation-for-unrestricted-mixtures)
+below.
+
 ## Consequences for actual words
 
 For the tuples $v_n=(d_{s_i+n})_i$, collect the distinct words
@@ -210,21 +216,121 @@ other intervals. Use the
 on $(b^v M)z+Mu$, which is a nonzero integer vector, to contradict
 (4) again.
 
-As a result, for such weights, $h\le CN$, and any fixed integer
-$D'\ge1$ with $D'h\ge(1+\epsilon)N$, arbitrary complex labels of
-the $N$ rows can be interpolated by a polynomial of degree at most
-$D'$ in their $h$ entries. Divide the rows into $D'$ consecutive
-groups of sizes differing by at most one. For each target row
-adjoin it to each group where absent. By transposition each
-enlarged group has independent rows, since its size is below $h$
-with linear slack. Take one linear form per enlarged group, one
-at the target and zero on the other rows in that group. The
-product realizes the unit vector.
+The specialization for arbitrary complex weights used linearly many
+shifts, so this argument for isolated offsets does not transfer
+directly. Interpolation admits a separate proof without that step.
 
-Here the height hypothesis lets us amplify by only $o(N)$
-shifts, so isolated offsets still cost $o(N)$. The specialization
-argument for unrestricted complex weights used linearly many
-shifts and does not directly give this last step.
+## Homogeneous interpolation for unrestricted mixtures
+
+Retain the arbitrary complex weights of (1). Fix an integer $p\ge1$
+and $h\le CN$ with $ph\ge(1+\epsilon)N$. For all sufficiently
+large $N$, the rows
+$$
+       x_n=(w_n,\ldots,w_{n+h-1}),\qquad 0\le n<N
+$$
+have linearly independent $p$th tensor powers. Thus **arbitrary
+complex labels** on these starts can be interpolated by a homogeneous
+polynomial of degree $p$ in the $h$ entries. Indeed the tensor
+coordinates give exactly the degree-$p$ monomials with repetitions.
+
+### Two consequences of rectangular rank
+
+Divide the starts into $p$ consecutive groups of lengths at most
+$m=\lceil N/p\rceil$. Put $\ell=\lfloor\epsilon N/(5p)\rfloor$,
+$L=h-\ell$ and denote by $x_n^{(j)}$ the length-$j$ row starting
+at $n$. Then $h-m\ge4\ell$ for all large $N$.
+
+More generally the proof allows any set of starts in $[0,CN]$
+partitioned into $p$ groups, each contained in an interval of
+length at most $m$ with $h-m\ge4\ell$. The groups need only be
+disjoint as sets. Empty groups are allowed.
+
+* On any interval of at most $m+\ell$ starts in $[0,(C+1)N+\ell)$ the rows
+  remain independent after truncation to their first $L-1$
+  entries. Apply (1) without the constant column to the transpose,
+  adding the interval's first start to every $s_i$. The new row
+  count is $L-1\asymp N$ and exceeds the column count by at
+  least $2\ell-1\gg N$. All shifted starts are $O(N)$.
+* Every bounded number of distinct length-$L$ rows in these starts
+  is independent, uniformly for each fixed bound. A nontrivial
+  dependence $\sum_n a_n x_n^{(L)}=0$
+  on such rows would give a mixture with polynomial
+  $(\sum_n a_n X^n)(\sum_i c_i X^{s_i})$ vanishing on $L$ successive
+  starts from zero. The polynomial is nonzero and after collecting
+  terms has boundedly many exponents, all $O(L)$. Apply (1) at
+  width one and row count $L$.
+
+### Equal spans are impossible across two groups
+
+Suppose nonempty subsets $A,B$ of two distinct groups have the
+same row span. Write each row at $u\in A$ uniquely as
+$$
+                        x_u=\sum_{v\in B}a_{u,v}x_v.
+$$
+If $u,u+d\in A$ with $1\le d\le\ell$, shifting this expansion
+by $d$ entries and comparing the first $L$ entries with
+the expansion at $u+d$ gives
+$$
+       \sum_{v\in B}a_{u,v}X^{v+d}=\sum_{v\in B}a_{u+d,v}X^v.       \tag{5}
+$$
+Indeed all starts in $B\cup(B+d)$ are within an interval of
+length at most $m+\ell$ in $[0,(C+1)N+\ell)$.
+
+Fill in the integers between consecutive elements at distance
+at most $\ell$ within each set, obtaining $A',B'$. Each nonzero
+$a_{u,v}$ in (5) forces $v+d\in B$, so **every** $v+j$ for
+$0\le j\le d$ belongs to $B'$. Shifting the original expansion
+by $j$ gives
+$$
+           x_{u+j}^{(L)}=\sum_{v\in B}a_{u,v}x_{v+j}^{(L)}
+$$
+since $L+j\le h$. This and the reverse argument give equal spans
+for $A',B'$ at length $L$. The expansions are again unique. Repeat
+the comparison for a **single step** between successive starts in
+a consecutive run of $A'$ or $B'$. It requires independence on
+intervals of length at most $m+1$ at truncation $L-1$, precisely
+within the bounds already proved.
+
+Both filled sets have boundedly many runs, since distinct runs are
+separated by more than $\ell$ between their nearest points. Choose
+a longest run in either set, say in $A'$, of length $k$. The
+expansion of its first row over $B'$ at length $L$ shifts exactly
+through all $k$ rows by the single-step comparison. Thus each
+nonzero coefficient starts a run of at least $k$ consecutive
+points in $B'$. By maximality it must start a longest run there.
+The starts of all filled runs are original points, so the two sides use distinct starts even if
+the containing intervals overlap. This expresses a row using only
+boundedly many others, impossible by the second consequence above.
+
+### The tensor argument
+
+The case $p=1$ follows from the first consequence. Otherwise take
+a minimal dependent family of $p$th tensor powers indexed by $G$,
+and set $r_j=\dim\operatorname{span}_{n\in G}x_n^{\otimes j}$.
+For $2\le j\le p$ the [tensor partition inequality](20261227-polynomial-features.md#a-tensor-rank-argument)
+applied to $x_n\otimes x_n^{\otimes(j-1)}$ gives
+$r_j\ge r_1+r_{j-1}-1$. The linked proof uses only matrix ranks
+and direct sums and works over $\mathbb C$. Its partition must
+have a single part, since independent spans at degree $j$ stay
+independent after tensoring each span with the same ambient space
+of the remaining factors. A nontrivial partition would contradict
+minimal dependence at degree $p$.
+
+Hence $|G|-1=r_p\ge p r_1-(p-1)$. Each group meets $G$ in at most
+$r_1$ points by interval independence. The total deficit from
+$p r_1$ is at most $p-2$, so at least two groups meet $G$ in
+exactly $r_1$ points each. Both subsets span the full row span
+of $G$, contradicting the preceding result.
+
+### Scope of the threshold
+
+The rank inputs alone cannot improve the leading threshold $ph$
+for general scalar sequences. For $w_n=2^{n^2}$, scaling rows and
+columns gives the Vandermonde rows $((4^n)^j)_{0\le j<h}$.
+Any $h$ distinct rows are independent, but their degree-$p$ tensors
+have rank at most $p(h-1)+1$ by collecting equal exponent sums.
+The entries in this comparison are unbounded. Sharpness for
+mixtures of $\pi$ digits is open.
 
 ## Finite certificates and failures
 

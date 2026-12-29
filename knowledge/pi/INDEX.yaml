@@ -2744,8 +2744,8 @@ results:
     label: proof sketch
     lean: []
     file: knowledge/pi/results/intermediate/20261229-mixture-rank.md
-    statement: Uniformly over nonzero complex mixtures of any fixed number of distinct shifts up to CN, the Hankel matrix on N rows with width at most (1-epsilon)N has full column rank even with an added ones column. For weights of small height the result also allows isolated offsets and yields polynomial interpolation.
-    does_not_show: Not-proved:a fourth recurrent pair, a named digit, interpolation for arbitrary complex mixtures, or full rank at every finite dimension.
+    statement: Uniformly over nonzero complex mixtures of any fixed number of distinct shifts up to CN, the Hankel matrix on N rows with width at most (1-epsilon)N has full column rank even with an added ones column. Homogeneous degree p interpolation of arbitrary labels holds when p times the width exceeds N with fixed fractional slack. Small algebraic weights also allow isolated offsets.
+    does_not_show: Not-proved:a fourth recurrent pair, a named digit, isolated offsets for unrestricted mixtures, or full rank at every finite dimension.
     source: knowledge/pi/results/intermediate/20261229-mixture-rank.md
   - id: PI-SMALL-RANK-POINT
     title: Small algebraic parameters for a large rank drop
@@ -3082,5 +3082,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 32505
+  index_estimated_tokens: 32521
   generated_by: workflows/verification/build_knowledge.py
