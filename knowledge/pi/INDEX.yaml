@@ -3779,6 +3779,14 @@ results:
     statement: On a growing offset range of order (log log X)^3/(log log log X)^2, every two distinct probability laws yield both strict digit comparisons in many common intervals. No mean condition is required. This includes arbitrary real mixtures of fixed distinct nonzero integral powers of π. Under a root restriction the range is logarithmic in X.
     does_not_show: Not-proved:that one law balances all offsets and mixtures together, a particular digit, or a fourth recurrent pair. The basic statement uses the integer Subspace Theorem and the stronger count uses the jet input.
     source: knowledge/pi/results/intermediate/20261229-first-comparisons.md
+  - id: PI-FIXED-CENTRAL-ARC
+    title: A fixed central arc for actual normalized observations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-fixed-central-arc.md
+    statement: For every sufficiently large prime p, a pair of rows at scale p² has nonzero normalized residues with ratio 299/2 modulo p. At least one point is at distance at least 1/602 from one half. A quadratic family of rows also gives simultaneous fixed-arc exclusions of total logarithmic weight of order log m.
+    does_not_show: Not-proved:linear weight, escape for primes in the shell above 3m, a separation of decimal avoiders, or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-fixed-central-arc.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4106,5 +4114,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 47852
+  index_estimated_tokens: 47986
   generated_by: workflows/verification/build_knowledge.py
