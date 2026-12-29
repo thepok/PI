@@ -2995,6 +2995,14 @@ results:
     statement: At every sufficiently late defect of pi with three recurrent pairs and no recurrent rectangle, either a nearby sum has nine earlier distinct-summand representations or the square has changes at lags 1, 2 and 3 in each of two separated intervals. Sparse rational translates of combinations of powers also obey uniform counting bounds in translated boxes.
     does_not_show: Not-proved:that pi has a recurrent rectangle or that the square has more than three recurrent pairs.
     source: knowledge/pi/results/intermediate/20261229-two-intervals.md
+  - id: PI-CUTOFF-WORDS
+    title: One bit or two digits from each Salikhov approximant
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-cutoff-words.md
+    statement: The word entropy of pi bounds the growth exponent of observed words on consecutive Salikhov approximants at their moving cutoffs. More than N/2 distinct two-digit observation words at the defined logarithmic length infinitely often would imply at least six recurring pairs in pi. Six finite scales pass, and a square-marker control fails.
+    does_not_show: Not-proved:the conjectured growth at unbounded scales, a fourth recurrent pair, or full word coverage.
+    source: knowledge/pi/results/intermediate/20261229-cutoff-words.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3322,5 +3330,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 36432
+  index_estimated_tokens: 36558
   generated_by: workflows/verification/build_knowledge.py
