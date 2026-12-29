@@ -3899,6 +3899,14 @@ results:
     statement: Conditional on Goel v3 Theorem 1.7, pi and log b are algebraically independent over the modular field with the indicated divisor sums and ratios of square series for any finite family of real algebraic weights between 1 and b squared. This excludes carried formulas for pi even up to finite edits, including Fibonacci and Lucas weights.
     does_not_show: Not-proved:external split elliptic paths input, exclusion of unnormalized or asymmetric square sums, new recurrent digit, V1.
     source: knowledge/pi/results/intermediate/20261229-algebraic-weights.md
+  - id: PI-POLYNOMIAL-PRODUCTS
+    title: A power of log N for words in bilinear digit series
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-polynomial-products.md
+    statement: Positive products representing every unit modulo b^h have sum of factors O_b(h^(9/2) sqrt(log(2h))). In bilinear quadratic-growth series this yields all words up to c(log N)^(2/9)/(log log N)^(5/9) at least N^(1-eta) times for each fixed eta>0. A second bound allows larger edits.
+    does_not_show: Not-proved:prescribed words of pi, model hypothesis for pi, or normality of the bilinear expressions. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-polynomial-products.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4226,5 +4234,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 49797
+  index_estimated_tokens: 49914
   generated_by: workflows/verification/build_knowledge.py
