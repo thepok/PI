@@ -81,15 +81,15 @@ strict-majority slot count applies.
 ## The equality test for four
 
 For every remaining case with $|h|=4$ the checker supplies
-$m=1100$ disjoint four-place blocks of the three reference strings.
+$m=37$ disjoint six-place blocks of the three reference strings.
 In each block two common offsets have the following property.
 Among the paths avoiding $E$ with no diagonal, the minimum numbers
 of off-diagonal events on these two offsets, added over the three
 phases, are at least three. Assign minimum two to an empty path set.
-Indeed if $D$ is the four-digit reference integer and $Z$ is written
-with four digits 0 or 1 for occupied offsets, the output is
+Indeed if $D$ is the six-digit reference integer and $Z$ is written
+with six digits 0 or 1 for occupied offsets, the output is
 $$
-                   D+32Z+c\pmod{10^4},\qquad 0\le c\le4 .
+                   D+32Z+c\pmod{10^6},\qquad 0\le c\le4 .
 $$
 This is the limiting digit rule, hence necessary eventually by
 [the fixed-offset compactness argument](20261229-marker-alphabets.md#fewer-phases).
@@ -127,53 +127,68 @@ the rule above. Thus on each diagonal-free interval avoiding $E$
 an anchor forces occupation throughout the interval to its left
 or throughout it to its right, with fixed direction.
 
-Let $G=\lfloor M/9\rfloor$. Retain markers $n$ in this phase with
-$n>2G$, $n+G\le X$ and next gap exceeding $G+L+20$. There are at
-least $(2/9-o(1))M$ such markers. Indeed the short gaps are distinct,
-$J(2G)=O(\sqrt G)$ by distinct differences, and at most one long
-gap crosses the final boundary. Their intervals $(n,n+G]$ are disjoint.
-
+Let $G=\lfloor M/6\rfloor$, and choose markers $n$ of this phase
+with $n>2G$ and $n+G\le X$. There are $M/3-o(M)$ such markers,
+since an interval of length $2G$ has $O(\sqrt G)$ markers by
+distinct differences. For each of them consider $(n,n+G_n]$ with
+$G_n=\max(0,\min(G,n'-n-L-20))$. These intervals are disjoint.
+Since the gaps are distinct the sum of the deficits $G-G_n$
+is at most $\binom G2+O_L(G)$.
 All but $o(M^2)$ places in these intervals are occupied. To see it
 split each into $B$ bins of approximately equal length, $B$ any fixed
 large integer. Discard the first and last bins and those containing
 a diagonal or a digit in $E$. There are at most $M$ diagonals and
 $O(M)$ forbidden digits altogether. At each retained bin there is
-an anchor $n+a$ within $G/B^2+O(1)$ of the required end, by applying
+an anchor $n+a$ within $G_n/B^2+O(1)$ of the required end, by applying
 [the proportional-interval property](20261229-reciprocal-markers.md#on-which-scales-must-the-reciprocal-contribute)
 to the offsets $a\in A$. This costs $O(M^2/B)+o(M^2)$ possible
 vacancies. Let $B$ increase after $X$.
 
-Thus there are at least $(2/81-o(1))M^2$ sums $a+b$ in these intervals,
-$a>b$. Terms with $a=n$ contribute at most $MJ(G)=o(M^2)$.
+Thus the number of sums $a+b$ in these intervals with $a>b$ is
+at least
+$$
+          \left(\frac1{24}-o(1)\right)M^2 .
+$$
+Indeed their total length is at least $MG/3-G^2/2-o(M^2)$,
+and there are at most $M$ diagonal sums. For fixed $B$,
+intervals of bounded length have negligible total length, and on
+long enough intervals the anchor assertion used above is uniform.
+Terms with $a=n$ contribute at most $MJ(G)=o(M^2)$.
 Otherwise $a<n<2a$, since no later marker lies in the interval.
-For fixed $a$ and each eligible $n$ let $r_{a,n}$ count its
-summands $b$. They lie in disjoint intervals $(n-a,n-a+G]$ as
-$n$ varies. Their positive differences within intervals are all
-distinct, hence
+For fixed $a$ and each eligible $n$ in the indicated phase,
+let $r_{a,n}$ count its summands $b$. By (1) and the cyclic phase
+order the number of eligible cells $(a,n)$ is at most
 $$
-                     \sum_n\binom{r_{a,n}}2\le G.
+    \sum_{a\in A,\ a\le X}
+        \left(\frac{4J(a)+4f}{3(m-2)}+O(1)\right)
+      =\left(\frac{2+4\delta}{3(m-2)}+o(1)\right)M^2.
 $$
-By (1) the total number of eligible cells $(a,n)$ is at most
-$((2+4\delta)/(m-2)+o(1))M^2$, on summing $J(a)$ over $a\in A$ through $X$.
-For $r=M^{-2}\sum_{a,n} r_{a,n}$ Cauchy therefore gives
+
+Apply distinct differences twice. A pair $b<b'$ in a cell
+determines a positive difference $d=b'-b<G$. Each $d$ identifies
+$b,b'$ uniquely in the entire marker set. The cell's positive
+difference $n-a$ belongs to $[b'-G,b-1]$, with just $G-d$ choices,
+and each choice identifies $n,a$ uniquely. Therefore
 $$
-          r^2\le((2+4\delta)/(m-2)+o(1))(r+2/9).
+            \sum_{a,n}\binom{r_{a,n}}2\le\binom G2.
 $$
-Since $r\ge 2/81-o(1)$ and $x^2/(x+2/9)$ increases for $x>0$,
-we obtain $(2+4\delta)/(m-2)\ge1/405$. This is impossible for
-$m=1100$ and $\delta<1/6$, proving the claim.
+Each cell contributes at most one plus its number of pairs.
+Dividing by $M^2$ and taking limits gives
+$$
+     \frac1{24}\le \frac{2+4\delta}{3(m-2)}+\frac1{72}.
+$$
+This is impossible for $m=37$ and $\delta<1/6$.
 
 ## Reproduction
 
-Run `python workflows/experiments/pi_three_phases.py` from the repository root with assertions enabled.
-For the last 27 cases it uses 650000 fractional digits, obtaining
-at least 1141 disjoint certificates in every case. To certify these
-digits it uses Machin's identity with integer binary splitting.
-For $\arctan(1/q)$ the consecutive terms have ratio
-$-(2j+1)/((2j+3)q^2)$. The split stores the unsigned product of
-the ratios and the sum divided by the first term, using a common
-denominator. All operations use integral Decimal arithmetic with
-the inexact trap until the explicit floor divisions. The alternating
-tail in each series costs less than one unit at the working scale,
-so the two truncations and floors together cost less than 40 units
-for $\pi$. Both endpoints must yield identical scaled phase floors.
+Run `python workflows/experiments/pi_three_phases.py` from the
+repository root with assertions enabled. It uses the same certified
+8400 digits as the seven-digit argument. For the last 27 cases it
+scans all six-place windows left to right. At each carry, two masks
+of 15 bits record which offset pairs always have at least one event
+and which always have two. Along each path, an event sets the first
+bit for every pair meeting that position, and a vacancy clears the
+second. Intersect both masks over paths at a common carry. Empty path
+sets pass both tests. Across phases use either three lower bounds of
+one or a two and a one. Skip the whole window after each certificate.
+The minimum disjoint count is 37 at $h=4$ and $E=\{0,1,6\}$.
