@@ -3355,6 +3355,14 @@ results:
     statement: At cutoff precision on [N,2N], centers on distinct Salikhov lists cannot agree up to a structured difference beyond (2.27024)N digits. Testing at starts 3^j leaves π alone, at 8^j gives rational dimension at most two, and at ratios above 22.02491 with slack the geometric survivor set has a dimension formula.
     does_not_show: Not-proved:that the actual numerator list forces any prescribed word in π.
     source: knowledge/pi/results/intermediate/20261229-repeated-grids.md
+  - id: PI-ADJACENT-PARITY
+    title: A linear window for collisions with one adjacent pair
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-adjacent-parity.md
+    statement: In any fixed base, if two comparison words of π agree on L early rows with an adjacent pair among the four offsets, diameter m ≤ L and remaining distance h with L−m+h ≥ εL, two distinct digits occur doubled. For nonsymmetric offsets of diameter ≤ L/24 the same two digits double in every 24m-digit subinterval. There is also a lower bound with errors.
+    does_not_show: Not-proved:occurrence of such collisions for π at arbitrarily late starts or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-adjacent-parity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3682,5 +3690,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 41189
+  index_estimated_tokens: 41334
   generated_by: workflows/verification/build_knowledge.py
