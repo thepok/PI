@@ -120,3 +120,112 @@ The argument does not eliminate all polynomial-growth morphic words
 or force an extra recurrent pair.
 
 See the [four-type control](20261229-four-tiles.md) for the limit of this separation argument.
+
+## Any fixed alphabet for elementary episturmian directives
+
+**Label — proof sketch.** The four-type obstruction above is for
+unrestricted directives. There is a local exclusion for **every fixed
+number $d\ge2$ of types** under a more specific directive rule: at
+each step select one tile $a$, leave its word unchanged, and append
+or prepend that word to each of the other $d-1$ tiles. Permuting
+types does not affect the argument. The initial words may be
+arbitrary nonempty digit strings. This includes arbitrary nonerasing
+morphic images of episturmian streams: the
+[Justin–Pirillo decomposition, Theorem 2.1(ii) in Glen et al.](https://arxiv.org/pdf/0805.0730#page=5)
+gives the successive left and right elementary morphisms. There is
+no bounded-partial-quotient or fixed-intercept assumption.
+
+Fix $C>0$. For every sufficiently large $H$, **no** length-$H$
+factor of $\pi$ beginning at $s\le CH$ is a factor of an image of
+such an infinite directive with maximum initial tile length
+$M_0\le H/(32d)$. The image, directive, displayed factor and
+initial words can all vary with $H$ and $s$; the cut need not be
+a tile boundary. Here an infinite directive means a stream tilable
+at every level by the words produced at that level.
+
+To see this, write $M$ for the current largest length and
+$x\le y$ for its two smallest lengths. The elementary operation
+with chosen length $u$ increases $M$ by at most $u$. The sum
+of the two smallest lengths increases by **at least** $u$:
+if neither of the new two smallest is chosen, their old lengths
+already sum to at least $x+y$ and both gain $u$; otherwise their
+old sum also exceeds or equals $x+y$ and the unchosen one gains
+$u$. Thus throughout the directive
+$$
+ M-x-y\le M_0,\qquad y\ge (M-M_0)/2.
+$$
+This bound survives arbitrarily unequal initial lengths. The
+maximum tends to infinity (the total length increases by at
+least $d-1$ per step), and increases by a factor at most two
+in a step. Choose the first level with $M\ge H/(16d)$.
+Then $M\le H/(8d)$ and $y\ge M/4$.
+All but at most one type have length at least $M/4$.
+
+Discard the two partial boundary tiles in the image factor.
+If one of these long types occurs twice as a complete tile,
+the two occurrences give equal subwords of length
+$L=\lfloor M/4\rfloor$. Otherwise at most $d-1$ complete long
+tiles occur. Removing them leaves at least $H-(d+1)M$
+symbols in at most $d$ runs of the one remaining type. One such
+run has length at least $(H-(d+1)M)/d>2M$, hence also contains
+equal length-$L$ factors at different starts (shift by one tile).
+In both cases $L\gg_d H$, and the two starts in the original
+$\pi$ interval are at most $(C+1)H=O_{C,d}(L)$. This contradicts
+the cited two-block separation for actual $\pi$. The argument
+works even if some tile words coincide or some types are unused.
+For $d=1$ the image is periodic and the same exclusion with an
+initial period at most $H/32$ follows directly.
+
+In particular this is a uniform obstruction to locally changing
+the entire expanded alphabet of the model, not just its slope.
+While ordinary Sturmian and episturmian words already have linear
+factor complexity, the constants for arbitrary varying initial
+morphic images need not be bounded.
+
+### A cost for changing the model
+
+For fixed $0<\delta<1$ and fixed $d\ge2$, allow a comparison word
+formed from arbitrarily chosen contiguous fragments of such
+images, using at most $d$ types in each, with arbitrary initial
+digit words of lengths up to $N^{1-\delta}$. Let $J$ count its
+internal cuts and $E$ be its unit-cost edit distance (insertions,
+deletions, substitutions) from the first $N$ fractional digits
+of $\pi$. Uniformly over all choices,
+$$
+                       E+J=\omega(\log N).
+$$
+Indeed, in each full dyadic band $[P,2P)$ with
+$N^{1-\delta/2}\le P$ and $2P\le N$, pack any fixed number $K$
+of disjoint source windows of length $H=\lfloor P/K\rfloor$.
+A window containing no edit in an optimal alignment and crossing
+no comparison cut would match a contiguous factor of a single
+one of the images, with initial maximum at most
+$N^{1-\delta}=o(H)$ and $P=O_K(H)$. The local exclusion forbids
+this uniformly in the chosen fragment and its starting point.
+Each edit or cut can be charged to at most one disjoint
+window, so $E+J$ is at least $K$ times the number of these
+bands, namely $(\delta/2)\log_2 N+O(1)$. Now let $K$ be
+arbitrarily large. This extends the fixed linear-complexity
+comparator in [shifted blocks](20261227-shifted-blocks.md):
+ordinary factor complexity may have an unbounded leading constant,
+and initial tiles and directives may change with each segment.
+
+Arithmetic/combinatorial control: 30,944 exact elementary
+length updates (all tuples of lengths 1 through 4 for $d=2,\ldots,6$
+and every chosen type); 600 cut, tiled windows using both arbitrary
+tile streams and long runs of the shortest type. All satisfy
+the length-defect inequality and the repeated-factor bound.
+These tests illustrate the combinatorial argument, not the
+external arithmetic theorem.
+
+The separator is the existing iid aligned $11,12$ control:
+it satisfies the very same two-block separation and hence this
+exclusion, while retaining exactly three recurrent pairs. In
+particular no inference from this model exclusion to a fourth
+pair or even to a fixed non-episturmian word recurring in $\pi$
+is valid. One would need an independent restriction forcing a
+three-pair tail into this comparison class at the indicated
+cost. The arbitrary four-type control above is not excluded
+by the elementary-rule invariant.
+
+Research funded by Marcel Richter (thepok).
