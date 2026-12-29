@@ -3595,6 +3595,22 @@ results:
     statement: Under the short-window input, bounded multiplicity of background-marker sums gives a quantitative superlinear complexity rate on lengths of positive lower logarithmic density. The unconditional-in-markers alternative forces many disjoint identical blocks on additive cubes when the bound fails.
     does_not_show: Not-proved:a general quantitative complexity growth rate or four recurrent pairs.
     source: knowledge/pi/results/intermediate/20261229-word-cubes.md
+  - id: PI-LARGEST-PRIMES
+    title: Prescribing the polynomial observations at the largest primes
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-largest-primes.md
+    statement: At the r largest primes below 4m one can prescribe an arbitrary array of leading digits for the raw polynomial coefficients over c log log N consecutive rows in each sufficiently large interval of length N^theta, theta greater than 7/12 and at most one. A finite two-prime witness is checked by exact arithmetic.
+    does_not_show: Not-proved:prescription after the row-dependent unit factors, a positive fraction of the prime weight, a prescribed digit of π or V1.
+    source: knowledge/pi/results/intermediate/20261229-largest-primes.md
+  - id: PI-SEVEN-PROGRESSIONS
+    title: Arithmetic progressions in a Salikhov multiple and a restriction on sparse digit presentations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-seven-progressions.md
+    statement: At rows with seven-adic unit numerator, explicit Salikhov multiples of π give power-saving discrepancy on short arithmetic progressions with controlled seven-part of the step. The number of decimal changes in π times the least signed weight among the stated multiples is at least linear in row index.
+    does_not_show: Not-proved:analogous distribution at multiplier one for π, an upper bound on the signed weights forcing many changes, or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-seven-progressions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3922,5 +3938,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 44810
+  index_estimated_tokens: 45080
   generated_by: workflows/verification/build_knowledge.py
