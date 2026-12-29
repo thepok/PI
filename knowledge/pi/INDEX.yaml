@@ -3651,6 +3651,14 @@ results:
     statement: At adjacent rows with unchanged lcm, among primes within a small logarithmic distance below 4m at most one ratio of actual normalized observations can have a small rational lift of two-adic valuation greater than -8. Some rows have escaping prime weight at least of order log N times log log N at multiplier one.
     does_not_show: Not-proved:escape from fixed-size arcs, a linear single-row weight, the shell-residue conjecture, or a fourth pair.
     source: knowledge/pi/results/intermediate/20261229-shell-ratios.md
+  - id: PI-JOINT-PROGRESSIONS
+    title: One Salikhov multiplier for every progression step
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-joint-progressions.md
+    statement: Explicit sums of prime-power denominator multipliers give power-saving joint box discrepancy on independently chosen arithmetic progressions of polynomial length with arbitrary nonzero steps, bounded-degree phase shifts and optional lag filters. Signed digit convolutions of π obey a uniform lower bound.
+    does_not_show: Not-proved:equidistribution for multiplier one, a sufficiently sparse signed presentation, a new change-count bound, or a fourth pair.
+    source: knowledge/pi/results/intermediate/20261229-joint-progressions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3978,5 +3986,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 45724
+  index_estimated_tokens: 45835
   generated_by: workflows/verification/build_knowledge.py
