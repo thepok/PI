@@ -245,6 +245,69 @@ by two cannot both be forbidden. This proves the same strict
 saving on average. These paths make no claim to come from a single
 marker set. The growth estimate uses that extra constraint.
 
+## A comparison realizing all the requested shifts for jump eight
+
+For $|h|=8$, omission of 369 has another necessary consequence.
+For each sufficiently late marker $a$, either there is a marker
+within a fixed distance of $2a$, or for a common sign $\epsilon$
+both $2a+\epsilon$ and $2a+2\epsilon$ are off-diagonal sums.
+Indeed away from linear terms and other diagonals read nine digits
+centered at $2a$. At the center the coefficient is 64 and elsewhere
+it is 0 or 128. Starting with any carry from $-1$ through 15, every
+path avoiding the three digits obeys the second alternative. The
+checker includes transient edges here. Gap divergence excludes a
+second nearby diagonal.
+
+These restrictions and the specified shifted doublings alone still
+permit exactly seven digits. Fix **any** nonempty finite set $K$ of
+shifts with $\min K\ge6$. This includes the actual 82 and 76 shifts
+above, whose minima are 51 and 175. Write $M=\max K$, $Q=10(M+10)$.
+Use positive odd seeds $b$, each assigned a color $k_b\in K$, and put
+$$
+ A=\{k_b+Q2^i b:i\ge0\},\qquad
+ x=u+8\sum_{a\in A}10^{-a},\qquad
+ 16u=50.2574+\sum_{j=5}^{M}10^{-j}.
+$$
+Then $x$ begins with $3.141$, and every marker has a child $2a-k_b$.
+We arrange that $S=\{2^i b\}$ has distinct positive differences and no
+sum of two members is a seed. Thus the same distinct-difference property
+holds for $A$, since rounding a difference divided by $Q$ recovers
+the original difference. An off-diagonal sum in $S$ cannot equal a
+doubled element either, by uniqueness of unordered sums.
+
+In the square, different underlying indices in $S$ or $S+S$ have
+disjoint digit blocks by the choice of $Q$. At a seed marker the
+coefficient is $16u$, and at a nonroot marker it is
+$16u+64\cdot10^{-k_b}$, replacing the two fractional digits 11 in
+places $k_b-1,k_b$ by 75. At off-diagonal sums it is 128.
+The term $u^2$ terminates and all three types recur. Hence the
+recurrent digits are exactly $0,1,2,4,5,7,8$.
+
+For each sufficiently large $j$, split $[2^j,2^{j+1})$ into $j$
+equal intervals. Choose one odd seed in the middle third of each,
+cycling through colors in the band. Add seeds successively, avoiding
+all nontrivial equalities of unordered sums and all sums equal to
+an odd seed. For a putative violation cancel common terms and subtract
+the least exponent of two from all exponents. A sum equaling a seed
+already has least exponent zero. No proper nonempty subsum can vanish,
+as its complement would be a single term or a canceled pair.
+If successive exponents are separated by more than
+$\log_2(4\cdot2^{j+1})$, divisibility forces such a vanishing lower
+subsum. Thus all exponents are $O(j)$. A relation involving the new
+seed excludes at most one possible value. A zero coefficient would
+force the old terms to vanish separately, or involve only the new
+seed, for which binary uniqueness of two-power sums and oddness
+exclude any violation. With $O(j^2)$ old seeds only polynomially
+many choices are forbidden in an exponentially long interval.
+
+Writing $L=\log_2(X/Q)$, summing over bands gives
+$J(X)=L^3/6+O_K(L^2)$ and $D_{\{k\}}(X)=J(X)/|K|+O_K(L^2)$
+for every $k\in K$. Indeed a seed in band $j$ contributes
+$L-j+O(1)$ markers and all but its root are children. Every
+sufficiently large proportional interval contains seeds after scaling.
+The shifts here are prescribed numerically. They need not arise from
+the same initial reference digits in $16x$ as in $16\pi$.
+
 ## Reproduction
 
 Run `python workflows/experiments/pi_fixed_phases.py` from the

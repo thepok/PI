@@ -210,7 +210,22 @@ def four_paths():
             assert minimum(s,d) <= 3
 
 
+def diagonal_test():
+    for h, first in ((8, 51), (-8, 175)):
+        dec = digits(2*h, 0, 8400)
+        assert next(i+1 for i in range(len(dec)-1) if dec[i:i+2] == (3, 1)) == first
+    paths = {(c, ()) for c in range(-1, 16)}
+    for j in range(4, -5, -1):
+        paths = {((c + v)//10, w+(v,)) for c,w in paths
+                 for v in ((64,) if j==0 else (0,128))
+                 if (c + v)%10 not in F}
+    assert paths
+    for c,w in paths:
+        assert w[2:4]==(128,128) or w[5:7]==(128,128)
+
+
 def run():
+    diagonal_test()
     four_paths()
     check_seven()
     for D, tests in ((98, ("8", "9")), (128, ("1", "8", "24", "29")),
