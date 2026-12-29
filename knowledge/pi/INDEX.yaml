@@ -3627,6 +3627,14 @@ results:
     statement: With L the longest period-one or period-two stretch, N > C_b L forces each peak and valley order on three-letter readings. Thus π realizes all four in every sufficiently large proportional window, also on 3d digits in each fixed progression of stride d. Two letters can fail for the general hypotheses.
     does_not_show: Not-proved:three-letter monotone orders for decimal π, optimality for π, or a prescribed word.
     source: knowledge/pi/results/intermediate/20261229-four-short-orders.md
+  - id: PI-MONOTONE-WIDTH
+    title: A sharp window for a strict monotone progression
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-monotone-width.md
+    statement: Width 2^(b-2)+1 sharply forces a strict monotone triple for every irrational in base b. Decimal π has one in each large proportional window on 257 digits. On 1536 digits both directions occur arbitrarily late individually, giving all six orders with the peak and valley bounds.
+    does_not_show: Not-proved:optimality for π, both directions in every large window at these widths, three-digit monotone orders in decimal π, or a prescribed word.
+    source: knowledge/pi/results/intermediate/20261229-monotone-width.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3954,5 +3962,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 45364
+  index_estimated_tokens: 45490
   generated_by: workflows/verification/build_knowledge.py
