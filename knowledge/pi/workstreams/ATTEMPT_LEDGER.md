@@ -1398,6 +1398,7 @@ input required to reopen.
 | [Middle orders](../results/intermediate/20261229-middle-windows.md) | Reflecting a shortest gap between loop starts gives the uniform one-place conclusion. Reflection of odd gaps gives exact orders when there is at most one even length. | The parity comparison excludes exactness from local distinctness. A failure at the larger scale needs two different even marker-gap lengths. |
 | [Champernowne translate](../results/intermediate/20261229-champernowne.md) | A two-state decoder on repeated suffixes would contradict separation on actual π. Entropy estimates and overlapping words give the sharp excess of $k$ over $10^k$ joint labels. | Sharp controls retain the arithmetic property. An individual consequence for π needs a restriction on the other stream. |
 | [Geometric alphabets](../results/intermediate/20261229-geometric-alphabets.md) | Ten-column signed residue counts and a small-graph walk bound handle three-digit alphabets and components with at most five edges. | The sparse exceptional set still permits the index zero. Identifying that row requires more than this common-factor count. |
+| [Repeated grids](../results/intermediate/20261229-repeated-grids.md) | Comparing the slopes and translations at two scales restricts fixed survivors even below the single-window uniqueness threshold. | A surviving center can be unique without yielding a single targeted digit. Progress on the original list needs control of its decimal cells. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
