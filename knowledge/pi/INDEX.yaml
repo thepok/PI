@@ -3811,6 +3811,14 @@ results:
     statement: In any fixed base, for each of pi and its reciprocal, at least two digits per sufficiently large N each have omega(log^2 N) lags between the stated powers of N forcing both signs for all nonconstant payoffs on four lagged labels and all distinct matched-mean offset laws through c log N. The additional jet input raises the count to order at least log^3 N/log log N.
     does_not_show: Not-proved:prescribed-lag,second-coincidence,fourth-recurrent-adjacent-pair,V1.
     source: knowledge/pi/results/intermediate/20261229-lagged-comparisons.md
+  - id: PI-FREQUENT-LAGS
+    title: Four frequent pairs at many lags in the reciprocal pair
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-frequent-lags.md
+    statement: For every sufficiently large N one of pi and its reciprocal has at least N^(1/2-epsilon) growing lags at which four ordered digit pairs each occur with multiplicity tending to infinity. With two recurrent digits in each stream the multiplicity reaches order log N. Every fixed multiplicity allows order at least sqrt N lags. The same holds for all but one in a fixed list with distinct rational fractional linear poles.
+    does_not_show: Not-proved:prescribed-stream,one-fixed-lag,fourth-recurrent-adjacent-pair,V1.
+    source: knowledge/pi/results/intermediate/20261229-frequent-lags.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4138,5 +4146,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 48398
+  index_estimated_tokens: 48532
   generated_by: workflows/verification/build_knowledge.py
