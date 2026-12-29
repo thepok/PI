@@ -3435,6 +3435,14 @@ results:
     statement: Every length CB coding by three arcs contains two factors at some distance q agreeing for at least q+B letters for an absolute C. Under the modified determinant estimate this extends the growing-memory edit bound for π to three arbitrary cuts.
     does_not_show: Not-proved:the analogous repetition theorem for four independent cuts or any specified digit of π.
     source: knowledge/pi/results/intermediate/20261229-three-cuts.md
+  - id: PI-SMALL-SHELL
+    title: Small rational representatives of the actual polynomial residues
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-small-shell.md
+    statement: On a density-one set of m, no rational of any prescribed subexponential height agrees with actual Salikhov residues on primes 3m < p < 4m of fixed positive fractional log weight. In [N,2N] some row rejects all varying rational templates of denominator ≤ 10^(0.013m) at rounding tolerance 5 and mismatch budget 0.03m on the wider band.
+    does_not_show: Not-proved:rejection of arbitrary three-pair words of full decimal denominator, uniformity at every row or V1.
+    source: knowledge/pi/results/intermediate/20261229-small-shell.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3762,5 +3770,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 42384
+  index_estimated_tokens: 42515
   generated_by: workflows/verification/build_knowledge.py
