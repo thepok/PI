@@ -1,0 +1,339 @@
+# Almost every length forces large radicals, uniformly over suffix edits
+
+**Label — proof sketch, conditional on a uniform binary form inequality.**
+Fix an integer base $b\ge2$, $C>0$, and $0<\epsilon<1$.
+For $x=\pi$ or $1/\pi$ write
+$$
+     W_n=\lfloor b^n\{b^s x\}\rfloor
+$$
+for the integer represented by the next $n$ digits after position
+$s$. One may instead include the integer part at $s=0$.
+Uniformly in $0\le s\le CN$, the following statements hold on
+the lengths $N\le n\le2N$. Write $\operatorname{rad}$ for the
+product of the distinct prime divisors of the absolute value.
+
+* For any $H_N\ge1$ with $\log H_N=o(N)$, at all but $o(N)$
+  lengths, **simultaneously** for all integers
+  $1\le q\le H_N$, $|p|\le H_N$,
+  $$
+           \operatorname{rad}(qW_n+p)\ge b^{(1-\epsilon)n}.   \tag{1}
+  $$
+  Thus for any prescribed $h_N=o(N)$ we may take $H_N=b^{h_N}$
+  and overwrite the last $h_N$ digits arbitrarily, or prescribe a
+  rational continuation of denominator at most $H_N$ and take
+  the numerator before cancellation. Even the
+  reduced numerator works, by decreasing $\epsilon$ first and
+  using the subexponential size of $q$ and the negligible
+  base-prime contribution to the radical.
+* There is a $\delta>0$ such that with $H_N=b^{\delta N}$ the
+  number of exceptional lengths is **bounded** if tests are
+  restricted to $\gcd(q,b)=1$ and $b\nmid qW_n+p$.
+  In particular all but $O(1)$ lengths ending in a nonzero digit
+  allow arbitrary edits to the last $\lfloor\delta N\rfloor$
+  digits provided the new last digit is nonzero.
+* For every $\eta>0$ a possibly smaller fixed $\delta>0$
+  permits $H_N=b^{\delta N}$ with no restrictions and at most
+  $\eta N$ exceptional lengths.
+
+The simultaneous conclusions for the two streams follow by union
+of the exceptions. The start can vary with $N$, with different
+exceptional lengths for different starts. For unedited prefixes
+ending in a nonzero digit this gives $O_\epsilon(\log X)$
+exceptions through $X$. Taking $q=b-1$, $p=d$, the same bound holds
+for the numerator after continuing by a constant digit $d$ when
+the last observed digit differs from $d$. At changes the residue is
+$d_{n+1}-d_n\not\equiv0\bmod b$ for consecutive digits $d_n,d_{n+1}$
+and $d=d_{n+1}$. Thus it applies specifically
+at every isolated marker of a three-pair expansion, apart from the
+stated exception count. The conclusions do not force a new digit.
+On good unedited lengths the entire part of $W_n$ supported on
+primes occurring with exponent at least two is at most
+$b^{2\epsilon n+O(1)}$ since $a\le2(a-1)$ for $a\ge2$.
+Hence primes occurring to the first power alone account for
+$n-o(n)$ base-$b$ log weight in density.
+
+## Inputs
+
+Assume the mathematical results in the abc modules at the
+[specified GLn commit](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields).
+The source comparison at the end identifies the hypotheses used.
+Here is the rational specialization. For fixed $k\ge3$ and $\rho>0$ there is $B>0$
+such that every integral homogeneous binary form $G$ of degree $k$
+squarefree over $\mathbb Q$ and of coefficient maximum at most
+$\exp H$, $H\ge0$, satisfies
+$$
+ \log\operatorname{rad}G(w,1)\ge(k-2-\rho)\log w                \tag{2}
+$$
+for integers $w>1$ with $G(w,1)\ne0$ and $\log w\ge B(1+H)$.
+Indeed take the field $\mathbb Q$, a parameter $1/(j+1)\le\rho$,
+and use $\gcd(w,1)=1$. This requires the uniform **moving form**
+version.
+
+The input on the actual constants is that for any fixed $\xi>0$
+there is $\tau>0$ such that for all large $N$,
+$$
+      \|q b^j x\|> b^{-\xi N}\quad
+      (N\le j\le(C+2)N,\quad1\le q\le b^{\tau N}).           \tag{3}
+$$
+This follows as in [reciprocal markers](20261229-reciprocal-markers.md#on-which-scales-must-the-reciprocal-contribute)
+from the integer Subspace Theorem for curve periods, using forms
+$Q,Qx-P$ at infinity, the coordinates at primes dividing $b$,
+$Q=q b^j$, $P$ nearest to $Qx$. The product on failure is at most
+$q b^{-\xi N}$, exponentially small for $\tau<\xi/2$.
+A fixed rational line is impossible by irrationality. In particular
+$\log_b W_N=N-o(N)$ uniformly, and all tested numerators are
+nonzero for $\delta$ small. Indeed $\alpha N$ initial zero digits
+for fixed $0<\alpha<1$ would violate (3) at
+$j=s+\lfloor\alpha N/2\rfloor$ with $q=1$, applying (3) at
+scale $\lfloor\alpha N/2\rfloor$ with an enlarged fixed upper
+ratio and $\xi=1/2$.
+
+## Boundedly many exceptional rational completions
+
+Write $z_n=(W_n+p/q)b^{-n}$ for the rational value obtained by
+the proposed continuation. For some sufficiently small fixed
+$\delta_0>0$, even with $H_N=b^{\delta_0 N}$, failures of (1)
+give just $O_\epsilon(1)$ **distinct values** $z_n$.
+
+Indeed fix an integer $m>4/\epsilon$ and apply (2) with $k=m+1$,
+$\rho=1/2$. Partition the lengths into a bounded number of
+intervals of width at most $\delta_0 N$. If there are $m$ distinct
+failing values in one interval, let $l$ be the smallest of their
+lengths. Then $W_n=b^{n-l}W_l+c_n$ with $0\le c_n<b^{n-l}$.
+Take
+$$
+ G(X,Y)=Y\prod_{n,p,q}
+     \big(q b^{n-l}X+(q c_n+p)Y\big),
+$$
+using just these $m$ triples, possibly with repeated lengths.
+The finite roots are $W_l-b^l z_n$, hence distinct. The log
+coefficient maximum is at most $2m\delta_0 N\log b+O_m(1)$.
+Also $\log_b W_l=l-o(N)$ by (3). Taking $\delta_0$ small enough
+in terms of $m,B$, inequality (2) forces
+$$
+       (m-3/2)(l-o(N))
+          \le \log_b\operatorname{rad}G(W_l,1)
+          \le m(1-\epsilon)(l+\delta_0 N),
+$$
+a contradiction. This proves the claimed bound, say $K$.
+
+For the restricted tests one value cannot occur at two lengths.
+Cross multiplication when $n'>n$ would imply
+$b\mid q(W_{n'}q'+p')$, contradicting the restrictions.
+Without restrictions, two lengths sharing the value satisfy
+$$
+              \|q b^{s+n}x\|\le 2H_N^2 b^{-(n'-n)}
+$$
+by comparing the actual number to the longer continuation.
+For subexponential $H_N$, (3) implies $n'-n=o(N)$ uniformly.
+There are at most $K$ classes, giving the first assertion. For
+the third, take $\xi=\eta/(4K)$ and decrease $\delta$ below
+$\min(\delta_0,\tau,\xi/2)$. Each class then occupies at most
+$2\xi N+1$ lengths. This proves all three assertions.
+
+## One large radical across the actual reciprocal prefixes
+
+There is a quantitative application without assuming any particular
+digit alphabet. Include integer parts and define
+$$
+     L(X)=\log_b\operatorname{rad}\!
+          \prod_{n=1}^{\lfloor X\rfloor}
+               \lfloor b^n\pi\rfloor\lfloor b^n/\pi\rfloor ,
+$$
+omitting the finitely many zero factors. Then
+$$
+       L(X)\gg X^{9/8}\quad\text{for all large }X,\qquad
+       L(X)\gg X^{5/4}\quad\text{for infinitely many }X .
+$$
+Thus the two lists together have $\gg X^{1/8}$ distinct prime
+divisors on every sufficiently large prefix, and $\gg X^{1/4}$
+on a subsequence. Here both the radical and the reciprocal inputs
+matter. The radical input is still conditional.
+
+Write $D(t)$ for the total number of nonzero fractional digits in
+the two streams through $t$. From
+[the local reciprocal product inequality](20261229-reciprocal-markers.md#on-which-scales-must-the-reciprocal-contribute)
+with both backgrounds zero we have
+$$
+      D(t)\gg\sqrt t,\qquad
+      D(t)(D(t)-D(t/4))\gg t.                                  \tag{4}
+$$
+This use of the product inequality also works if a zero fails to
+recur, since then the nonzero count alone gives both bounds.
+
+Put $J=D(t)-D(t/4)$ for $t\le X$ large. We have
+$L(X)\gg t\sqrt J$ whenever $J$ exceeds a sufficiently large
+constant. Indeed one stream supplies at least $J/2$ nonzero
+endings, of which all but a bounded number pass (1) with
+$\epsilon=1/2,q=1,p=0$. Divide the band into
+$\lceil 10\sqrt J\rceil$ equal intervals. Some interval contains
+at least $k=\lfloor\sqrt J/50\rfloor$ such endings. Take $k$ of
+them. The gcd of two prefix integers divides the intervening
+digit block as an integer, which is positive by the later nonzero
+ending and at most $b^{t/(10\sqrt J)}$. Thus inclusion-exclusion
+on prime divisors gives
+$$
+              L(X)\ge kt/8-\binom k2 t/(10\sqrt J)\gg t\sqrt J.
+$$
+Since $J\gg\sqrt t$ along infinitely many dyadic bands by (4)
+and geometric summation, this proves the second claim.
+
+For the first, $L(X)\gg X$ already follows by one passing nonzero
+ending in the last band, available since (3) makes the number of
+such endings unbounded there. Consequently $J\ll(L(X)/t)^2$
+also for bounded $J$. Summing this and the trivial $J\ll t$
+over quarter-scale bands gives
+$D(X)\ll L(X)^{2/3}$ by splitting at $t=L(X)^{2/3}$.
+Now (4) at $t=X$ gives $X\ll L(X)^{2/3}(L(X)/X)^2$,
+as required.
+
+## What ordinary abc already gives
+
+**Conditional only on [ordinary abc over the rationals](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/Main.lean#L11-L12)** in addition to
+the existing estimates on the actual constants. No uniformity over
+number fields or hypothesis about slopes is required.
+
+For every fixed $0<\sigma<1/2$, the three dyadic conclusions of
+this note hold with threshold $b^{\sigma n}$.
+This includes the bound of $O(1)$ exceptions for nonzero endings
+with exponentially large suffix edits, and hence at actual change
+sites for the numerator $(b-1)A_n+d_{n+1}$, since its residue modulo
+$b$ is $d_{n+1}-d_n$. The joint exponents $9/8$ and $5/4$ above hold
+unchanged. This does not give a near-full radical on dyadic bands.
+
+Indeed, fix $0<\delta<1/10$ and two moving integral forms
+$L_i(X)=u_i X+v_i$ with $1\le u_i\le X^\delta$, $|v_i|\le X^\delta$
+and distinct roots. Write $U=u_2L_1(X)$, $V=u_1L_2(X)$,
+$D=U-V\ne0$, $g=\gcd(U,V)$. For large $X$, abc on
+$U/g,V/g,D/g$ yields
+$$
+ (X/(2g))^{1-\delta}
+ \ll_\delta \operatorname{rad}(L_1(X)L_2(X))\,u_1u_2 |D|/g .
+$$
+Here primes dividing $D/g$ cost at most $|D|/g$, and $|D|\le2X^{2\delta}$.
+Thus the radical is $\gg_\delta X^{1-5\delta}$. This estimate is
+uniform over the coefficients.
+
+Choose $1-5\delta>2\sigma$ and then $\eta>0$ with $3\eta<\delta$
+and $2\sigma(1+\eta)<1-5\delta$. With $H_N=b^{\eta N}$, on any
+interval of length $\eta N$ in $[N,2N]$ two failing tests giving
+distinct rational completions are impossible. In the notation of
+the main proof take $l$ the smaller length, $X=W_l=b^{l-o(N)}$,
+$u_i=q_i b^{n_i-l}$ and $v_i=q_i c_{n_i}+p_i$. These satisfy the
+coefficient bounds, and the roots $W_l-b^l z_{n_i}$ are distinct.
+The product radical is at most $b^{2\sigma(1+\eta)l}$, a contradiction.
+The class-counting argument there now gives all three conclusions.
+
+For the joint application take $\sigma=1/3$. In the band $(t/4,t]$
+the selected $k=\lfloor\sqrt J/50\rfloor$ prefix radicals now
+contribute at least $kt/12$ on the base-$b$ log scale in place of
+$kt/8$. The identical gcd debit $\binom k2 t/(10\sqrt J)$ still leaves
+$\gg t\sqrt J$. The summation and the reciprocal product inequality
+in the main proof are unchanged, proving both exponents with ordinary abc.
+
+### Fixed spans at the full exponent
+
+Ordinary abc also gives a near-full radical statement for the
+actual prefixes $A_n=\lfloor b^n x\rfloor$ with nonzero last digit.
+For each fixed $0<\epsilon<1$ there is $k_\epsilon$ such that
+**every** interval of $W$ consecutive lengths sufficiently far
+out depending on $W$ contains at most $k_\epsilon$ such endings
+with $\operatorname{rad}(A_n)<b^{(1-\epsilon)n}$. The exceptional
+set has upper Banach density zero. The same holds for
+$(b-1)A_n+d_{n+1}$ at changes. Indeed the argument for distinct
+rational completions works for fixed $W$, restricted to the indicated
+choices of $(q,p)$. Their coefficient lists belong to a fixed finite
+family since all lengths differ by at most $W$. It suffices to show
+for fixed integral linear forms $L_i$ with nonzero slopes and distinct
+roots, $1\le i\le r$, $r\ge2$,
+$$
+ \log\operatorname{rad}\prod_i L_i(X)\ge (r-1-\delta)\log X
+$$
+for all large integers $X$ and fixed $\delta>0$.
+
+There exists a
+nonconstant rational polynomial $P$ taking all the roots to $0$ or
+$1$, with every finite critical value in $\{0,1\}$. Start by
+affinely scaling their set into $[0,1]$ including both endpoints.
+For an interior rational $a=m/(m+n)$ with positive integral $m,n$,
+compose with $z^m(1-z)^n/(a^m(1-a)^n)$. This merges both endpoints,
+takes $a$ to one, and has no other finite critical values. The finite
+tracked set decreases in size until it has just two elements.
+For $d=\deg P$, the polynomial $P(P-1)$ has precisely $d+1$
+distinct roots since the total excess multiplicity is $\deg P'=d-1$.
+Its squarefree part over the rationals is a scalar times
+$\prod L_i$ times an integral polynomial of degree $d+1-r$.
+Apply abc to the rational $P(X)$ of log height $d\log X+O(1)$.
+Outside a fixed finite set every prime counted divides that
+squarefree part evaluated at $X$. Charging the remaining polynomial
+at most $(d+1-r)\log X+O(1)$ and taking the abc tolerance sufficiently
+small proves the fixed-list estimate.
+
+## Discharging the slope premise
+
+**Proof sketch by source inspection.** At commit 9924a353b78b2920c20fdf585ae0e302d6206451
+the needed result follows under the assumption that the imported
+declarations of the abc **library** are correct. These modules need
+not be part of the checked challenge target. The assembly below has not been compiled or checked here.
+
+Use [Two.formPolylogAt_formFactor](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/AllDegrees/TwoParameters/Main.lean#L115-L131)
+and [Two.FormPolylogAt](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/AllDegrees/TwoParameters/Defs.lean#L24-L34).
+The [assembly theorem](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/RootDiscriminantBound/Assembly.lean#L51-L55)
+proves [Layer.Bounded.SlopeLaws](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/RootDiscriminantBound/UnitChoice.lean#L87-L89)
+from nine explicit hypotheses. This is equivalent to
+[Two.SlopeLaws](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/AllDegrees/TwoParameters/SlopeStatement.lean#L7-L9).
+The slope exponent and factor have identical definitions. In
+sumLevel versus level the terms logRootDisc and the power of
+one plus log degree are interchanged, so commutativity of addition
+alone is required.
+
+The following lists the imports and describes the composition.
+It is an **untested** Lean snippet.
+
+~~~lean
+import AbcConjecture.Foundations.Places.ArithmeticDataOfModel
+import AbcConjecture.NumberFields.LiouvilleRule.Model
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.FrobeniusLaw
+import AbcConjecture.NumberFields.AllDegrees.Laws.Main
+import AbcConjecture.NumberFields.AllDegrees.WittEmbeddings.PairCount
+import AbcConjecture.NumberFields.AllDegrees.WittEmbeddings.KernelPrime
+import AbcConjecture.NumberFields.AllDegrees.WittEmbeddings.ResidueMapLift
+import AbcConjecture.NumberFields.AllDegrees.GeometryOfNumbers.ReducedIntegralBasis
+import AbcConjecture.NumberFields.AllDegrees.JetContinuation.Main
+import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.Level.Main
+import AbcConjecture.NumberFields.RootDiscriminantBound.SharpDegreeExistence
+import AbcConjecture.NumberFields.RootDiscriminantBound.RemovalExistence
+import AbcConjecture.NumberFields.RootDiscriminantBound.Assembly
+import AbcConjecture.NumberFields.RootDiscriminantBound.Main
+import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Main
+
+namespace AbcNumberFields.DegreeFree
+open Layer.Bounded
+
+theorem assembledSlope : Two.SlopeLaws := by
+  obtain ⟨M⟩ := AbcNumberFields.G.modelExists
+  have h : Layer.Bounded.SlopeLaws :=
+    Layer.Bounded.slopeLaws_of
+      (existsFrobeniusArith (AbcFoundations.arith_of_model M))
+      Layer.Bounded.existsSharpDegree_holds
+      Laws.numberFieldModelLaws_holds (pairCountOf pairPrime pairLift)
+      existsGoodBasis existsRemovalData
+      (existsContinuedLevel_of_existsContinued Continued.existsContinued)
+      Layer.Bounded.pairIntervalFacts_holds Layer.Bounded.stages
+  intro F _ _ T s m J hT h1 hj
+  apply h F T s m J hT h1
+  simpa only [Layer.Bounded.sumLevel, Two.level, Layer.Bounded.slopeFactor,
+    Two.slopeFactor, Layer.Bounded.slopeExp, Two.slopeExp, add_comm] using hj
+
+end AbcNumberFields.DegreeFree
+~~~
+
+Apply Two.formPolylogAt_formFactor to assembledSlope, $3\le k$
+and $t$ with $1/(t+1)\le\rho$. At degree one over $\mathbb Q$,
+the level constant reduces to the coefficient multiplying $H$,
+so the threshold is exactly $B(1+H)$ for $B=\text{formFactor}(k,t)$,
+which can be increased to at least one. The
+[truncated radical](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbcConjecture/NumberFields/AllDegrees/Statement.lean#L24-L28)
+at $(w,1)$ is $\log\operatorname{rad}G(w,1)$. This supplies the
+moving-form input, with no separate mathematical conjecture beyond
+accepting these source declarations.

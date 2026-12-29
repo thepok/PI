@@ -4035,6 +4035,14 @@ results:
     statement: Under Dirichlet GRH, prescribed pairs of decimal arrays across logarithmically many successive rows at the largest shell primes, including projected multiples of pi. Unconditional paired version at log log scale.
     does_not_show: Not-proved:prescribed-unscaled-pi-digits;full-numerator-prescription;V1.
     source: knowledge/pi/results/intermediate/20261229-projected-rows.md
+  - id: PI-PREFIX-RADICALS
+    title: Large radicals of actual windows of pi and its reciprocal under a uniform form inequality
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-prefix-radicals.md
+    statement: Assuming the GLn binary-form estimate, almost all lengths have nearly full radical even after arbitrary sublinear suffix edits. For nonzero endings only boundedly many exceptions per proportional band remain under the stated restrictions. Joint log radical exponents 9/8 and 5/4 already follow with ordinary abc and the period input.
+    does_not_show: Not-proved:external-theorems-in-Lean;all-lengths;prescribed-digit;V1.
+    source: knowledge/pi/results/intermediate/20261229-prefix-radicals.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4362,5 +4370,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51657
+  index_estimated_tokens: 51769
   generated_by: workflows/verification/build_knowledge.py
