@@ -3483,6 +3483,14 @@ results:
     statement: In the loop-nine isolated-six case with distinct positive marker differences, only seven recurring digits in π² would force at least 399772 distinct six-marker configurations at almost all markers outside the stated exceptional fraction. The counts of 1, 8 and 18 in π² then agree up to O(J).
     does_not_show: Not-proved:impossibility of the configurations, a fourth recurrent pair of π or unconditional digit recurrence in π².
     source: knowledge/pi/results/intermediate/20261229-six-markers.md
+  - id: PI-CHANGING-TEMPLATES
+    title: Positive proportions of rows rejecting all moving templates
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-changing-templates.md
+    statement: With the full odd-prime observations outside Φ and mismatch cost 0.03m, a positive proportion of m in every large [N,20N] reject all decimal templates of length floor(0.72m). In [N,3N] a positive proportion reject every rational of denominator at most 10^(0.18m). This gives bounds on the actual reduced π phases.
+    does_not_show: Not-proved:rejection of arbitrary three-pair words at the comparison length, a density-one assertion, a fourth recurrent pair or V1.
+    source: knowledge/pi/results/intermediate/20261229-changing-templates.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3810,5 +3818,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 43107
+  index_estimated_tokens: 43233
   generated_by: workflows/verification/build_knowledge.py

@@ -1415,6 +1415,7 @@ input required to reopen.
 | [Shrinking rotations](../results/intermediate/20261229-shrinking-rotations.md) | A rational approximation adapted to the number of hits converts a moving target into few fixed arcs. A sparse control survives the weaker tests. | The stronger width bound needs additional structure on the target. It does not exclude arbitrary sparse markers. |
 | [Decoder interruptions](../results/intermediate/20261229-decoder-interruptions.md) | A regular description of ordered tuples of marks gives polynomial formulas for their positions. Nonzero identities cannot hold on most of a family. | The square exclusion uses a symmetric template and a polynomial decoder. Asymmetric templates are still possible under this argument. |
 | [Six markers](../results/intermediate/20261229-six-markers.md) | Pairing the two labels of a test produces consecutive occupied sums. The negative jump forces a sixth marker to prevent a forbidden carry. | The restrictions concern one sign and phase. A contradiction requires ruling out the joint configurations for every large marker set satisfying the slot bounds. |
+| [Changing templates](../results/intermediate/20261229-changing-templates.md) | Exact short transfers bridge omitted rows. Nested powers of ten save three denominator factors and contraction gives positive proportions of rejections. | Low digit entropy does not shorten denominators. A useful extension must handle restricted words at much greater precision. |
 
 
 ### 2026-12-27: Higher-weight sampling and mixed Tate checks (`proof sketch`)
