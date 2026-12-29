@@ -3019,6 +3019,14 @@ results:
     statement: Interpolation and a root-distance bound control loss in the full determinant maximum from independent sign and binary tail restrictions. For one-position perturbations of power markers the normalized loss at the stated scales is o(1/m).
     does_not_show: Not-proved:a bound for the actual shared decimal continuation or a digit exclusion for pi.
     source: knowledge/pi/results/intermediate/20261229-independent-remainders.md
+  - id: PI-ALIGNED-CUTOFFS
+    title: Exponentially many words on consecutive shifted Salikhov observations
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-aligned-cutoffs.md
+    statement: For length k growing up to log_10(N)/4000 and offsets from 280k to 292k beyond each rational cutoff, all but six offsets have at least order 3^k/sqrt(k) two-digit observation words and all but 120 have at least exp(k/1300) bit words. Every offset has at least 1.25^k six-digit words. A joint count also involves the actual digits of pi.
+    does_not_show: Not-proved:power growth at the original fixed offsets or positive word entropy for pi.
+    source: knowledge/pi/results/intermediate/20261229-aligned-cutoffs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3346,5 +3354,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 36764
+  index_estimated_tokens: 36894
   generated_by: workflows/verification/build_knowledge.py
