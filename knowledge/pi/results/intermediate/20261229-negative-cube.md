@@ -147,3 +147,51 @@ Adding its shifted fractional part to the cube's at $i+1$
 cannot wrap around one while keeping a leading 9, so the former
 is strictly smaller than the latter's distance from one.
 The cube's distance from one multiplies by ten from $i$ to $i+1$.
+
+## Stronger allocation and same-shift comparison
+
+The same hypotheses suffice for every fixed terminating
+$\lambda\in[0,9/5]$, with the same exceptional count
+$O((1+J(2X))^3)$. In the allocation table replace the first two
+rows by $(1/12,5/6)$ and $(1/6,5/6)$ respectively, retaining
+$(1,1)$ for one vertex. Each budget is still at most one, and
+multiplication by the respective permutation counts $6,3,1$
+gives terminating weights.
+
+For $t=3$ the first request now contributes at least $15$:
+for $j<0$ the two possibilities give
+$9\cdot2\cdot10/12$ and $9\cdot10/6$; for $j=0$ the parents
+are distinct and give $9\cdot2\cdot5/6$. The second request
+contributes at least $15/2$ (a repeated vertex with $j=0$).
+All-equal triples have $j<0$ in this case. Thus the distinct-pair
+budget is at least $45/2$ and the double budget at least $15$.
+Since $u+\lambda/3<3.75$, both required positive magnitudes
+are strictly smaller. For $t=8$ the respective request
+bounds are $160/3$ and $64/3$, again sufficient. The same
+regrouping and decimal-tail argument therefore applies.
+
+Write $a_i=\{10^i\pi^3\}$ and $b_i=\{10^i\pi^2\}$.
+Outside $O((1+J(2X))^3)$ indices $i\le X$, both $a_i$ and
+$\{a_i+b_i\}$ are at least $9/10$, using $\lambda=0,1$.
+By eventual omission of 9 from the square, $0<b_i<9/10$.
+If $a_i+b_i\ge1$, its fractional part is less than $9/10$,
+a contradiction. Hence $0<b_i<1-a_i\le1/10$; in particular
+the next square digit is zero.
+
+Discard also indices whose predecessor fails this comparison.
+Then $\lfloor10^i\pi^2\rfloor$ ends in zero, so multiplication
+by $9/5$ introduces no fractional contribution from that
+integer part. Using $\lambda=9/5$ at shift $i$ gives
+$\{a_i+(9/5)b_i\}\ge9/10$. Since $b_i<1/10$, wrapping
+would leave a fractional part below $9/50$, impossible.
+Consequently
+$$
+     0<b_i<\frac59(1-a_i)
+$$
+outside the same order of exceptional indices. The extra
+predecessor condition matters for the noninteger multiplier.
+These bounds concern the square and cube under the original
+hypotheses; neither jump is excluded and no new recurrence
+of digits in $\pi$ is proved.
+
+Research funded by Marcel Richter (thepok).
