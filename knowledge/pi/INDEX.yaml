@@ -3947,6 +3947,14 @@ results:
     statement: The inverse-square and inverse-central-binomial series weighted by 10^(-2^j) are decimal normal. Both pass the original signed graph test. The discrepancy bound improves to O((log L)^(-5)) with the included finite checks.
     does_not_show: Not-proved:analogous signed graph or normality for pi or the unweighted series pi squared over eighteen. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-lacunary-normality.md
+  - id: PI-REVERSE-INTERPOLATION
+    title: Almost the entire degree survives reciprocal cancellation
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reverse-interpolation.md
+    statement: After increasing each digit by one, outside a zero-density set of lengths n the prefix polynomial has n-o(n) zeros off the unit circle. Every long proportional window in either order avoids small integer polynomial constraints of fixed degree to full truncation precision.
+    does_not_show: Not-proved:prescribed digit or word, full degree at every prefix, or divergence of Mahler measure on all windows. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-reverse-interpolation.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4274,5 +4282,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 50480
+  index_estimated_tokens: 50597
   generated_by: workflows/verification/build_knowledge.py
