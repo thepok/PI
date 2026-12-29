@@ -3307,6 +3307,22 @@ results:
     statement: For x,y equal to π and its reciprocal in either order, three recurrent pairs in x with an interior loop and only two recurrent digits in y imply D(x,N)^2 D(y,N) ≫ N. Subpolynomial changes in both under the same hypothesis on x force arbitrarily long runs of both 0 and 9 and a recurrent digit prime to three in y.
     does_not_show: Not-proved:that either hypothesis on changes or pairs holds for π, or an unrestricted linear product.
     source: knowledge/pi/results/intermediate/20261229-reciprocal-runs.md
+  - id: PI-FORWARD-STEPS
+    title: Separated steps and disjoint witnesses for two prescribed orders
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-forward-steps.md
+    statement: On every sufficiently large three-pair window [N^θ,N) of π, each of BCA,CBA occurs on progressions with ω((log N)^2) steps separated by at least N^θ. Across both orders one can retain ω(log N) witnesses each with all pair starts and all steps separated.
+    does_not_show: Not-proved:that either order has a prescribed step or that four adjacent labels recur.
+    source: knowledge/pi/results/intermediate/20261229-forward-steps.md
+  - id: PI-REVERSE-STEPS
+    title: Counting steps in the reverse direction
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reverse-steps.md
+    statement: Under the short-window estimate, in any sufficiently large three-pair window [N^θ,N) of π each of ABC,ACB occurs at ≫ (log N)^(3/2)/(log log N)^2 different steps at least N^θ.
+    does_not_show: Not-proved:a spacing requirement between these steps, or four recurrent adjacent pairs.
+    source: knowledge/pi/results/intermediate/20261229-reverse-steps.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3634,5 +3650,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 40540
+  index_estimated_tokens: 40734
   generated_by: workflows/verification/build_knowledge.py
