@@ -2612,6 +2612,66 @@ higher-power prefixes or a target-directed decimal implication.
 
 Research funded by Marcel Richter (thepok).
 
+**Offsets away from the rounding boundaries (2026-12-29, `proof sketch`).**
+The same classical abc input gives a uniform logarithmic counting
+bound for bounded offsets, with no smooth-denominator estimate needed
+away from the two rounding boundaries. More generally, for $H\ge2$,
+$$
+ \#\{0\le n\le N:\ 1\le|\pi10^n-U|\le H
+                    \text{ for some perfect power }U\}
+ \ll (1+\log H)\log(N+2).                               \tag{9}
+$$
+In particular this is $O(\log N)$ for any fixed bounded set of offsets
+$a_n-U=h$ excluding $h=0,-1$, and $O((\log N)^2)$ for $H=N^A$
+with fixed $A>0$. The bound for squares alone is unconditional without
+abc. This neither excludes an individual square prefix nor proves R2.
+
+To see (9), write $E_n=\pi10^n-U_n$ and for $m=n+d$ put
+$w=U_m-10^dU_n=10^dE_n-E_m$, so $|w|\le H(10^d+1)$.
+Discard the $O(1+\log H)$ small indices with $n<C(1+\log H)$,
+where $C$ is an absolute constant depending only on the chosen abc
+constant. For the remaining indices $10^n\le U_n\le4\cdot10^n$.
+Sort squares into two lists by parity, and powers with an exponent at
+least three into a third list; choose one witness per index in each list.
+For two squares of the same parity with $0<d\le n/2$, the integer
+$t=\sqrt{U_n}\,10^{d/2}$ satisfies $t\ge10^{(n+d)/2}$.
+Both neighboring square gaps are at least $2t-1>H(10^d+1)$
+for the retained $n$, hence $w=0$.
+
+For $U_n=u^k$, $U_m=v^\ell$, $k,\ell\ge3$, $0<d\le n/5$,
+suppose $w\ne0$. Regardless of its sign, divide the corresponding
+positive sum by $g=\gcd(10^dU_n,|w|)$. The largest coprime
+entry is at least $10^n/(2H)$, while the radical is at most
+$10uv|w|\le C_0 H10^{n/k+m/\ell+d}\le C_0 H10^{14n/15}$,
+for an absolute $C_0$. With abc exponent $1+1/30$ this is
+impossible for $n>C(1+\log H)$, by the strict gap
+$1-(14/15)(31/30)>0$. Thus $w=0$ again.
+
+In each list, join consecutive retained indices when their distance
+is at most the corresponding threshold $n/2$ or $n/5$.
+Within a chain $E_m=10^{m-n}E_n$ and $1\le|E_n|\le H$,
+so the entire chain has span at most $\log_{10}H$. Breaks multiply
+the index by more than $3/2$ or $6/5$, giving $O(\log(N+2))$
+chains. This proves (9), including the early indices. For the two
+omitted offsets, $|E_n|$ may tend to zero; the same argument with
+the two-sided smooth-denominator bound yields density zero for the
+union of exact floor and ceiling powers (chain span at late start
+$n$ at most $\varepsilon n+O(1)$ for fixed $H$). It does not give
+the logarithmic count there.
+
+Independent finite sanity check: 561 exponent-labeled pairs with
+$1\le n<m\le6$, $m-n\le2$, $2\le k,\ell\le7$,
+$10^j\le U_j\le4\cdot10^j$, and $|w|\le7(10^{m-n}+1)$
+were enumerated; all 385 nonzero differences passed the exact
+signed coprime identity, largest-term and radical bounds
+(188 positive, 197 negative). The infinite claim uses abc, not
+that finite check. The same offset estimate holds for the earlier
+three-pair word-avoider; no new recurrence is implied. Do not
+repeat offset/range optimizations without an individual-scale
+exclusion or an actual word-target implication.
+
+Research funded by Marcel Richter (thepok).
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
