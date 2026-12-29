@@ -4059,6 +4059,22 @@ results:
     statement: Under Hecke GRH, every fixed word occurs on every sufficiently late window of length C sqrt(N) log N for bilinear products of quadratic-growth digit models. At larger powers of N word lengths reach a cube root of log N over log log N. A nonzero full-plane shell improves counts.
     does_not_show: Not-proved:quadratic-model-for-pi;unconditional-short-intervals;V1.
     source: knowledge/pi/results/intermediate/20261229-sector-windows.md
+  - id: PI-FREQUENCY-RECURRENCES
+    title: Sharp orders for digit recurrences with exponential coefficients
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-frequency-recurrences.md
+    statement: For actual pi or reciprocal windows, a fixed number s of frequencies with nontorsion ratios forces linear recurrence order with constant amplitudes. The least order is asymptotic to N/(s+1) for the stated classes, including moving powers of a non-torsion base of degree o(N/log N). Polynomial amplitudes force order at least a constant times N/log N.
+    does_not_show: Not-proved:general-periodic-coefficients;sharp-bound-for-all-frequency-sets;prescribed-word;V1.
+    source: knowledge/pi/results/intermediate/20261229-frequency-recurrences.md
+  - id: PI-PRIME-OMISSIONS
+    title: Absolute normality after sparse omissions at prime odd degrees
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-prime-omissions.md
+    statement: Computable omissions of order log log n from the paired arctangent series, or iterated logarithm from Gregory-Leibniz, give absolute normality. A synchronized binary mask preserves the original pi projection in bases divisible by six along a subsequence.
+    does_not_show: Not-proved:empty-mask;normality-of-pi;V1.
+    source: knowledge/pi/results/intermediate/20261229-prime-omissions.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4386,5 +4402,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51971
+  index_estimated_tokens: 52168
   generated_by: workflows/verification/build_knowledge.py
