@@ -3971,6 +3971,14 @@ results:
     statement: No tail of pi admits the specified weakly primitive nested presentation by three types with growing minimum length and bounded successive maximum length ratios. An almost quadratic recurrent complexity control admits such a presentation.
     does_not_show: Not-proved:general nonmorphicity, unrestricted topological rank, or any prescribed word. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-three-tiles.md
+  - id: PI-WEIGHTED-ARCTANGENTS
+    title: Ternary signed projections for weighted arctangent series
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-weighted-arctangents.md
+    statement: Weighting the paired arctangent series for pi/4 by 10^(-2^j) gives lower frequency at least a third of uniform for every word. Two other weightings give decimal normality including one with successive exponent ratios tending to one.
+    does_not_show: Not-proved:normality of the dyadic weighting, or any prescribed digit claim for the unweighted pi/4 or pi. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-weighted-arctangents.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4298,5 +4306,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 50813
+  index_estimated_tokens: 50921
   generated_by: workflows/verification/build_knowledge.py
