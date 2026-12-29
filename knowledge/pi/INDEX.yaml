@@ -4003,6 +4003,22 @@ results:
     statement: Fixed-degree polynomial recurrences in either orientation of any proportional pi digit window require order at least a constant times N/log N with no height restriction. The same lower bound holds for X-degree in fixed-degree polynomial constraints to full precision.
     does_not_show: Not-proved:linear order with polynomial coefficients, new recurrent adjacent pair, or V1. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-variable-recurrences.md
+  - id: PI-PATH-COUNTS
+    title: Arbitrary functions of finite path counts as gap laws
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-path-counts.md
+    statement: If words emitted in a pi tail depend on the edge counts of a fixed automaton reading the ordinal, the maximum length obeys a spectral lower bound. Binary pair counts require J^(1-o(1)) maximum length through J. A three-pair comparison shows sharpness for separation.
+    does_not_show: Not-proved:general exclusion of three-pair tails, all finite graph laws, or V1. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-path-counts.md
+  - id: PI-SHORT-DISTANCES
+    title: Nine representations force polynomially repeated short distances
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-short-distances.md
+    statement: Under specified marker choices for simultaneous two-digit tails, eventual cross-sum multiplicity at most nine forces a positive distance with polynomially many occurrences in one stream. With subpower sum and positive difference multiplicities the indicated choices require X^(1-o(1)) sums with at least ten representations.
+    does_not_show: Not-proved:general exclusion of bounded multiplicities or simultaneous two-digit tails. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-short-distances.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4330,5 +4346,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51247
+  index_estimated_tokens: 51468
   generated_by: workflows/verification/build_knowledge.py
