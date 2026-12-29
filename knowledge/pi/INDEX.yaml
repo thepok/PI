@@ -3043,6 +3043,22 @@ results:
     statement: Few lag changes of an affine image of pi imply many intervals of affine span and long signed runs for all rational polynomial images of fixed degree. The cubic threshold reaches cH^2/log H, with H=floor(log_2 X). Under Anderson the degrees can grow to a small multiple of log H at input size O(H^(3/2)/log H).
     does_not_show: Not-proved:that pi has sparse changes, or any particular word in its digits.
     source: knowledge/pi/results/intermediate/20261229-signed-powers.md
+  - id: PI-DOUBLE-PROGRESSIONS
+    title: Two progressions of actual adjacent pairs at a common step
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-double-progressions.md
+    statement: In every large proportional window [N,2N) in any fixed base, arbitrarily many distinct steps of order N support two progressions each of three distinct actual adjacent pairs of pi. At least one pair of positions from the two progressions is at distance at most twelve.
+    does_not_show: Not-proved:literal overlap, a fixed recurrent step, or a fourth recurrent adjacent pair.
+    source: knowledge/pi/results/intermediate/20261229-double-progressions.md
+  - id: PI-RECTANGLE-MULTIPLICITY
+    title: Total rectangle multiplicity in short lag intervals
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-rectangle-multiplicity.md
+    statement: On a three-pair tail of pi, each n+2 lag interval in [5,N/16] has a common rectangle type with total multiplicity at least order F=N/n. When period-two and period-three mismatch counts are proportional to N, at least order log N lags have all four links with multiplicity at least order F.
+    does_not_show: Not-proved:any fixed recurrent rectangle or a fourth pair.
+    source: knowledge/pi/results/intermediate/20261229-rectangle-multiplicity.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3370,5 +3386,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 37156
+  index_estimated_tokens: 37383
   generated_by: workflows/verification/build_knowledge.py
