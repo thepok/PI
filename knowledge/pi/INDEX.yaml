@@ -3787,6 +3787,14 @@ results:
     statement: For every sufficiently large prime p, a pair of rows at scale p² has nonzero normalized residues with ratio 299/2 modulo p. At least one point is at distance at least 1/602 from one half. A quadratic family of rows also gives simultaneous fixed-arc exclusions of total logarithmic weight of order log m.
     does_not_show: Not-proved:linear weight, escape for primes in the shell above 3m, a separation of decimal avoiders, or a fourth recurrent pair.
     source: knowledge/pi/results/intermediate/20261229-fixed-central-arc.md
+  - id: PI-EVERY-POSITION
+    title: Eight reciprocal marker sums ahead of every position
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-every-position.md
+    statement: If π and its reciprocal each have two recurrent decimal digits, one can choose a marker in each so that every late position m has a sum n at or ahead of it with at least eight representations, within log₁₀ r_n plus a double-logarithmic correction and a constant. Nine suffice as a guaranteed lower bound if neither digit gap is seven.
+    does_not_show: Not-proved:that the markers can always be prescribed, that the two alphabets are impossible, or that a third digit recurs in either number.
+    source: knowledge/pi/results/intermediate/20261229-every-position.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4114,5 +4122,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 47986
+  index_estimated_tokens: 48135
   generated_by: workflows/verification/build_knowledge.py
