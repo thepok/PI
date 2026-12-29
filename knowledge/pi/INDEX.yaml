@@ -2851,6 +2851,14 @@ results:
     statement: For every target lag in [R,2R], some interval of width W at distance o(R) contains omega(log(W/L)) lags with four pairs among digits of pi in [L,L+64R), when W=o(R) and W/L tends to infinity. The lags can share a witness position. Under the common multiplier input the count is at least a constant times G(W/L).
     does_not_show: Not-proved:coverage in an arbitrarily positioned width-W interval, any fixed lag, a fourth adjacent pair or a prescribed word.
     source: knowledge/pi/results/intermediate/20261229-lag-clusters.md
+  - id: PI-STACKED-PAIRS
+    title: Full stacked rank or at least seven adjacent pairs of large rank
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-stacked-pairs.md
+    statement: On the near-square windows for pi, either the stacked pair matrix has all 3r columns independent or at least seven pair masks have rank proportional to T. In the latter case the summed ranks reach 3n/2 + 3(T-r)/8 up to sublinear losses.
+    does_not_show: Not-proved:that the stack ever fails to have full rank, or that a fourth adjacent pair recurs.
+    source: knowledge/pi/results/intermediate/20261229-stacked-pairs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3178,5 +3186,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 34135
+  index_estimated_tokens: 34254
   generated_by: workflows/verification/build_knowledge.py
