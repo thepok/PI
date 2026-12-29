@@ -3819,6 +3819,14 @@ results:
     statement: For every sufficiently large N one of pi and its reciprocal has at least N^(1/2-epsilon) growing lags at which four ordered digit pairs each occur with multiplicity tending to infinity. With two recurrent digits in each stream the multiplicity reaches order log N. Every fixed multiplicity allows order at least sqrt N lags. The same holds for all but one in a fixed list with distinct rational fractional linear poles.
     does_not_show: Not-proved:prescribed-stream,one-fixed-lag,fourth-recurrent-adjacent-pair,V1.
     source: knowledge/pi/results/intermediate/20261229-frequent-lags.md
+  - id: PI-QUADRATIC-LOCATIONS
+    title: Quadratic locations in the digits of pi and its reciprocal
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-quadratic-locations.md
+    statement: At every large N at least one of pi and its reciprocal has order at least sqrt(N/log N) deviations from an extreme recurrent digit outside width c sqrt(log N) neighborhoods of any fixed number of integer quadratic sequences of bounded positive leading coefficient. Under the integer Subspace Theorem, if both streams are morphic one has recurrent complexity at least 2k-O(1).
+    does_not_show: Not-proved:prescribed-stream,nonmorphicity,fourth-recurrent-adjacent-pair,V1.
+    source: knowledge/pi/results/intermediate/20261229-quadratic-locations.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4146,5 +4154,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 48532
+  index_estimated_tokens: 48653
   generated_by: workflows/verification/build_knowledge.py
