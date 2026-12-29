@@ -2947,6 +2947,14 @@ results:
     statement: For fixed degree r at least two, if the nonzero count in pi is at most X^alpha with alpha below 1/r, pi to the r has many disjoint long zero runs followed by nonzero digits. Under Anderson their count is at least order ((log X)^(3/2)/log log X)^r, and under the integer Subspace Theorem it grows faster than (log X)^r. There is also a simultaneous version for rational polynomials.
     does_not_show: Not-proved:sparsity of the digits of pi, a prescribed digit in pi, or this lower bound for each power taken separately.
     source: knowledge/pi/results/intermediate/20261229-sparse-powers.md
+  - id: PI-THREE-PHASES
+    title: Eight recurrent digits of the square in the three-phase case
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-three-phases.md
+    statement: With three recurring pairs in decimal pi, loop 3 or 6, isolated digit differing by 1, 2, 4 or 5 in absolute value and distinct positive marker differences on a tail, every digit triple accounts for at least (1/6-o(1)) times the marker count in pi squared. At least eight digits recur in the square.
+    does_not_show: Not-proved:that pi has such a tail or that a fourth pair occurs in pi.
+    source: knowledge/pi/results/intermediate/20261229-three-phases.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3274,5 +3282,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 35690
+  index_estimated_tokens: 35820
   generated_by: workflows/verification/build_knowledge.py
