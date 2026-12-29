@@ -4043,6 +4043,22 @@ results:
     statement: Assuming the GLn binary-form estimate, almost all lengths have nearly full radical even after arbitrary sublinear suffix edits. For nonzero endings only boundedly many exceptions per proportional band remain under the stated restrictions. Joint log radical exponents 9/8 and 5/4 already follow with ordinary abc and the period input.
     does_not_show: Not-proved:external-theorems-in-Lean;all-lengths;prescribed-digit;V1.
     source: knowledge/pi/results/intermediate/20261229-prefix-radicals.md
+  - id: PI-EDIT-SIEVE
+    title: Larger substitution budgets and an ordinary RH input for quadratic products
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-edit-sieve.md
+    statement: For single-form bilinear products the frequency D_s in the earlier short-word theorem allows sqrt(N D_s) edited digits per input unconditionally. RH for zeta raises word length to c(log N/log log N)^(1/3) at N^(1-eta) frequency, with a further asymmetric budget under quadratic GRH.
+    does_not_show: Not-proved:pi-model;arbitrary-edits-at-square-root-scale;V1.
+    source: knowledge/pi/results/intermediate/20261229-edit-sieve.md
+  - id: PI-SECTOR-WINDOWS
+    title: Words in quadratic products on short intervals under rank-one GRH
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-sector-windows.md
+    statement: Under Hecke GRH, every fixed word occurs on every sufficiently late window of length C sqrt(N) log N for bilinear products of quadratic-growth digit models. At larger powers of N word lengths reach a cube root of log N over log log N. A nonzero full-plane shell improves counts.
+    does_not_show: Not-proved:quadratic-model-for-pi;unconditional-short-intervals;V1.
+    source: knowledge/pi/results/intermediate/20261229-sector-windows.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4370,5 +4386,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51769
+  index_estimated_tokens: 51971
   generated_by: workflows/verification/build_knowledge.py
