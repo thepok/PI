@@ -17,23 +17,30 @@ def counts(values, N):
     return out
 
 
-def check(limit):
-    end = 2*limit + limit.bit_length()
+def cutoff_samples(end, digits=2, min_precision=6100):
+    """Last digits at each rational cutoff, with the rounded square-marker control."""
+    modulus = 10**digits
     a, b = recurrence.seq(end)
     m = list(cutoffs(end))
-    precision = max(6100, m[-1]+20)
+    precision = max(min_precision, m[-1]+20)
     Q = 10**precision
     lo, hi = machin(Q)
     z = 3*Q+sum(10**(precision-i*i) for i in range(2, isqrt(precision)+1))
     sample, control = [], []
     for x, y, d in zip(a, b, m):
         v = -x/y
-        sample.append(int(v.numerator*10**d//v.denominator % 100))
+        sample.append(int(v.numerator*10**d//v.denominator % modulus))
         den = 10**(precision-d)
         base = v.numerator*Q//v.denominator + z
         val = (base-lo)//den
         assert (base-hi)//den == val == (base+2-lo)//den
-        control.append(int(val % 100))
+        control.append(int(val % modulus))
+    return sample, control, precision
+
+
+def check(limit):
+    end = 2*limit + limit.bit_length()
+    sample, control, precision = cutoff_samples(end)
     print("precision", precision)
     expected = {
         64: (41, 48, 26, 17), 128: (72, 128, 40, 51),
