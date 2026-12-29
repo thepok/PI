@@ -4,11 +4,12 @@ from pi_sidon_square import digits, PLACES
 N = PLACES
 
 
-def narrow_window(dec, low, high):
+def narrow_window(dec, low, high, width):
     """Minimum counts for every modulus at least four, one allowed residue."""
     positions = [[] for _ in range(10)]
-    for i in range(1, N-1):
-        if low <= dec[i] <= high:
+    for i in range(1, N-1 if width == 1 else N-4):
+        test = dec[i] if width == 1 else 10*dec[i]+dec[i+1]
+        if low <= test <= high:
             positions[dec[i-1]].append(i)
     for indices in positions:
         small = len(indices)
@@ -62,7 +63,9 @@ def parity(h, D):
 
 def check():
     mins = {1: N, 3: N}
-    narrow = {(0, 2): [N, N], (3, 6): [N, N]}
+    expected = {(0, 2, 1): [31, 16], (3, 6, 1): [49, 34], (2, 4, 1): [33, 17],
+                (0, 17, 2): [14, 4], (9, 34, 2): [27, 12], (21, 49, 2): [32, 15]}
+    narrow = {key: [N, N] for key in expected}
     for h in range(-9, 10):
         if not h:
             continue
@@ -78,7 +81,7 @@ def check():
     print("minimum disjoint parity tests by phase count", mins)
     print("minimum counts by digit interval, small and large moduli", narrow)
     assert mins == {1: 196, 3: 7}
-    assert min(min(row) for row in narrow.values()) >= 16
+    assert narrow == expected
 
 
 if __name__ == "__main__":
