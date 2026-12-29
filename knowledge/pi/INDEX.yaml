@@ -3115,6 +3115,14 @@ results:
     statement: For one growing word from each actual rational, the entropy is at least two thirds of the maximum asymptotically and essentially maximal for most dyadic widths. At sufficiently small logarithmic widths the short-list bound survives revealing binary residues of both rational coefficients and part of the index.
     does_not_show: Not-proved:entropy of any single fixed digit across consecutive rationals or of pi itself.
     source: knowledge/pi/results/intermediate/20261229-single-cutoff-entropy.md
+  - id: PI-RELATIVE-BOXES
+    title: Uniform word probabilities for rational differences and a joint entropy bound
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-relative-boxes.md
+    statement: At every offset from 280k to 292k with 4000k at most log base ten of N, every length-k word from the rational differences has asymptotically uniform relative probability for any positive lag and alphabet size dividing 100000. Each joint atom of one rational word and its matching decimal word is bounded above at the same scale.
+    does_not_show: Not-proved:that any growing words on individual rational readings have an entropy deficit, or the corresponding fixed-offset results.
+    source: knowledge/pi/results/intermediate/20261229-relative-boxes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3442,5 +3450,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 38165
+  index_estimated_tokens: 38304
   generated_by: workflows/verification/build_knowledge.py
