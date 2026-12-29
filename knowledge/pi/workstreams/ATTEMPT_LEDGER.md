@@ -1640,3 +1640,81 @@ estimate on the sparse labels. Other transfer mechanisms in the new
 library are not disposed of by this obstruction.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2026-12-30: Anabelian / period-ring transfer at the arctangent endpoint (proof sketch)
+
+The anonymous GLn library's
+[section-conjecture result](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L234)
+concerns sections, curve models and local/global representation data.
+Its [period-ring comparison](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/PadicHodgeTheory/PeriodRingComparison/Statement.lean#L65-L70)
+identifies local period-ring constructions and Galois invariants for
+each prime, not an ordered real comparison map for the decimal
+remainders of a period. The independent MIT status remains 5/8
+passed, comparator pending, two checks without verdict due to size.
+
+Test the actual paired arctangent input
+$F(z)=\arctan(z/2)+\arctan(z/3)$ from the
+[unweighted carrier](../results/intermediate/20261229-weighted-arctangents.md#unweighted-carrier-exact-five-adic-block-valuations).
+Its multiplicative logarithmic endpoint lies over $\mathbb Q(i)$:
+$$
+ e^{2iF(z)}=\frac{(2+iz)(3+iz)}{(2-iz)(3-iz)},\qquad
+ A=\frac{2+i}{2-i}=\frac{3+4i}{5},\quad
+ B=\frac{3+i}{3-i}=\frac{4+3i}{5},\quad AB=i.
+$$
+This is an exact specialization at the actual rational point $z=1$,
+where $F(1)=\pi/4$. For **any** integer labels $a,b$,
+$$
+ A^aB^b=i^b A^{a-b}.
+$$
+The two conjugate Gaussian primes $2\pm i$ give valuations
+$a-b$ and $b-a$ respectively. Hence this algebraic endpoint
+is torsion precisely when $a=b$. Its reduced common rational
+denominator in real and imaginary coordinates is exactly
+$D=5^{|a-b|}$, by those two valuations. For $a\ne b$ and any
+Gaussian unit $\zeta$, the unit-modulus identity gives
+$$
+ |A^aB^b-\zeta|^2
+  =2(1-\Re(A^aB^b\bar\zeta))\ge 2/D. 
+$$
+In particular, nontrivial approximation of a Gaussian unit
+within $10^{-n}$ by such an endpoint requires
+$|a-b|\ge (2n\log10+\log2)/\log5$. This is an elementary
+height/coupling constraint, not a decimal-distribution estimate.
+
+On the required diagonal $a=b=10^n$, the endpoint is exactly
+one for $n\ge2$; every multiplicative Kummer class of this
+specialized product is trivial in $K^\times/(K^\times)^M$
+for every positive integer $M$ and every extension field $K$.
+Keeping integral offsets $a=10^n+r,\ b=10^n+s$ produces the
+same endpoint $i^s A^{r-s}$ at every $n\ge2$. Bounded offsets
+therefore yield a fixed finite set, and changing the offset enough
+to approach a unit nontrivially at decimal precision loses the
+diagonal. This concerns the *specialized abelian projection*,
+not the full fundamental group or the function-field covering.
+
+The real logarithmic lift can retain the known winding number,
+but recovering an integer part of $10^n\pi$ also requires
+comparison against a rational real angle in radians. That
+is not present in the specialized Kummer product. In particular
+$e^{2i(10^n\pi-m)}=e^{-2im}$ for integer $m\ne0$ is
+transcendental by Lindemann, so it is not another algebraic
+endpoint of this kind. This is the concrete obstruction for
+the unweighted input, complementary to the previous synthetic
+cohomology mixed-period test.
+
+Exact arithmetic controls: 6,561 pairs of labels in $[-40,40]$,
+2,888 bounded-offset reductions for $2\le n\le9$ and
+$-9\le r,s\le9$, and 4,000 squared-distance comparisons
+for $1\le |a-b|\le500$ and the four Gaussian units. No
+external theorem is contradicted or used for these identities.
+A three-pair word-avoider with the same finite irrationality
+bounds would still pass general arithmetic size tests; none
+of the endpoint calculations actually bounds the required
+signed decimal residual for $\pi$. Close this abelian
+specialization route unless a new comparison retains the real
+logarithmic lift **and** gives a target-signed estimate at the
+fixed decimal-power label. Do not iterate fixed local-prime
+or bounded off-diagonal variants.
+
+Research funded by Marcel Richter (thepok).
