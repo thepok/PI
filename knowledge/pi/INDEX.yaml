@@ -3387,6 +3387,22 @@ results:
     statement: Assuming shift separation, every deterministic two-way finite-state decoder of a raw Champernowne stream with infinite output has prefix edit distance ω(log N) from π. Equal-length windows with linearly bounded starts have diverging edit distance. For a separated tape the same holds under exponential growth in record length.
     does_not_show: Not-proved:polynomial-growth separated case, any particular recurrent pair or V1.
     source: knowledge/pi/results/intermediate/20261229-two-way-decoder.md
+  - id: PI-ISOLATED-PERIOD
+    title: Binary linear recurrences on a three-pair tail
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-isolated-period.md
+    statement: An isolated-one periodic binary word of recurrence order r has period O(2^(r/2)), sharp in the exponent. On a three-pair π tail every digit and pair mask has affine parity recurrence order at least 2 log₂ n − O(1) on early n-digit windows. There is also a raw digit edit bound without a tail hypothesis.
+    does_not_show: Not-proved:that any digit or pair mask on a general π tail has this bound, or a fourth recurrent pair.
+    source: knowledge/pi/results/intermediate/20261229-isolated-period.md
+  - id: PI-TWO-SWITCHES
+    title: Two separated switches of one odd length force large exact steps
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-two-switches.md
+    statement: In a three-pair π window with one common length of odd marker gaps, two such gaps separated by R and starting at O(R) force both exact middle orders at steps at least floor(R/100) by O(R²), with the stated margins. Even gap lengths are unrestricted.
+    does_not_show: Not-proved:existence of such switches, the two middle orders for a general three-pair tail or V1.
+    source: knowledge/pi/results/intermediate/20261229-two-switches.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3714,5 +3730,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 41661
+  index_estimated_tokens: 41913
   generated_by: workflows/verification/build_knowledge.py
