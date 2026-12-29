@@ -3027,6 +3027,22 @@ results:
     statement: For length k growing up to log_10(N)/4000 and offsets from 280k to 292k beyond each rational cutoff, all but six offsets have at least order 3^k/sqrt(k) two-digit observation words and all but 120 have at least exp(k/1300) bit words. Every offset has at least 1.25^k six-digit words. A joint count also involves the actual digits of pi.
     does_not_show: Not-proved:power growth at the original fixed offsets or positive word entropy for pi.
     source: knowledge/pi/results/intermediate/20261229-aligned-cutoffs.md
+  - id: PI-MOST-POWERS
+    title: Most powers contain every short word under sparsity of signed changes
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-most-powers.md
+    statement: Under Anderson, if the number of fixed-lag changes of a fixed rational affine image of pi is at most (log X)^(3/2+o(1)) along a subsequence, for density one of the exponents r every word of length floor((1-eta)log_b log r) recurs in pi^r. The integer Subspace Theorem version has input exponent one. There is also a decimal fourth-power alternative.
+    does_not_show: Not-proved:sparsity of pi, one exponent working for all lengths, or word coverage in pi itself.
+    source: knowledge/pi/results/intermediate/20261229-most-powers.md
+  - id: PI-SIGNED-POWERS
+    title: Sparse signed changes and higher degree polynomial images
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-signed-powers.md
+    statement: Few lag changes of an affine image of pi imply many intervals of affine span and long signed runs for all rational polynomial images of fixed degree. The cubic threshold reaches cH^2/log H, with H=floor(log_2 X). Under Anderson the degrees can grow to a small multiple of log H at input size O(H^(3/2)/log H).
+    does_not_show: Not-proved:that pi has sparse changes, or any particular word in its digits.
+    source: knowledge/pi/results/intermediate/20261229-signed-powers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3354,5 +3370,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 36894
+  index_estimated_tokens: 37156
   generated_by: workflows/verification/build_knowledge.py
