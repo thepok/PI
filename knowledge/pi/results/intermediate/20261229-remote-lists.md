@@ -24,7 +24,7 @@ from zero and take the terminating expansion at a decimal endpoint.
   $(89/110-\epsilon)\kappa N$ digit substitutions to get down
   to three pairs.
 * For each fixed $a>0$, all but an $O_a(N^{-a})$ fraction of
-  lists have at least $\gg N/10^l$ occurrences of every word of length $l$ up to
+  lists have $\gg N/10^l$ occurrences of every word of length $l$ up to
   $\lfloor\log N-\log\log N-C_a\rfloor$ in every such window
   of every passing center, for a sufficiently large $C_a$.
 
@@ -149,13 +149,17 @@ The mean is one and the second moment is at most
 $2+2\sum_{i\ge1}10^{-i}$ by separating disjoint pairs of starts
 from overlap at lag $i$. Thus the chance of at least one
 occurrence is bounded below by an absolute positive constant
-by Cauchy–Schwarz. Independent disjoint chunks give an absence
-probability at most $\exp(-cN/10^l)$ when $10^l=o(N)$.
-Choose $l$ at the asserted cutoff, take $C_a$ sufficiently large
-and union over at most $N$ words of that length and all starts.
-Sum over all lengths up to that cutoff, since the total
-number of words is at most twice the count at the largest length. These probability calculations
-only count finite strings, with no randomness postulated for $\pi$.
+by Cauchy–Schwarz. For $10^l=o(N)$ there are $\gg N/10^l$
+disjoint chunks. Their indicators of success are independent.
+By the Chernoff lower tail bound the chance that fewer than
+$c'N/10^l$ chunks succeed is at most $\exp(-cN/10^l)$ for
+absolute $c,c'>0$ sufficiently small. Take $C_a$ large enough
+at the asserted cutoff and union over the $O(N)$ starts and
+all words up to that length. There are at most twice as many
+such words as words of the largest length, and the estimated
+failure probability only decreases at shorter lengths.
+These calculations count finite strings, with no randomness
+postulated for $\pi$.
 
 ## A test of the exceptional set
 
