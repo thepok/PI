@@ -3179,6 +3179,22 @@ results:
     statement: Under a two-digit tail the modulus of a single third-root character on three digits just before the cutoff pair is at least one quarter up to vanishing loss. Under a three-pair tail, one fixed weighted first harmonic on three overlapping pairs separates even at individual late indices in a common direction.
     does_not_show: Not-proved:that any observed small mean occurs arbitrarily late, or that three digits or four pairs recur in pi.
     source: knowledge/pi/results/intermediate/20261229-adjacent-score.md
+  - id: PI-CHANGING-COLUMNS
+    title: Local changes of the two Salikhov columns
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-changing-columns.md
+    statement: On each sublinear interval exact recurrence data with subexponential height overhead and prescribed congruences can imitate translated readings with a margin.
+    does_not_show: Not-proved:imitation-with-the-actual-initial-data-or-a-single-exponentially-accurate-center.
+    source: knowledge/pi/results/intermediate/20261229-changing-columns.md
+  - id: PI-CUTOFF-MULTIPLIERS
+    title: Cutoff multipliers on full and short progressions
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-cutoff-multipliers.md
+    statement: Exponential full-period and sublinear local exception bounds hold for Salikhov cutoff histograms. A computable three-pair control matches both local units on a density-one set.
+    does_not_show: Not-proved:small-score-at-multiplier-one.
+    source: knowledge/pi/results/intermediate/20261229-cutoff-multipliers.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3506,5 +3522,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 39173
+  index_estimated_tokens: 39301
   generated_by: workflows/verification/build_knowledge.py
