@@ -3891,6 +3891,14 @@ results:
     statement: A small least-eigenvalue obstruction and low entropy cost for signed differences on regular graphs imply uniform sampled frequencies even for almost all individual vertices. A bipartite control misses 11. Restricting to numerators prime to three forces sparse graphs in the stated slow-width regime.
     does_not_show: Not-proved:that pi supplies these graphs, low error entropy on pi, any new raw word of pi, V1.
     source: knowledge/pi/results/intermediate/20261229-signed-graphs.md
+  - id: PI-ALGEBRAIC-WEIGHTS
+    title: Fibonacci divisor sums and ratios of geometrically weighted squares
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-algebraic-weights.md
+    statement: Conditional on Goel v3 Theorem 1.7, pi and log b are algebraically independent over the modular field with the indicated divisor sums and ratios of square series for any finite family of real algebraic weights between 1 and b squared. This excludes carried formulas for pi even up to finite edits, including Fibonacci and Lucas weights.
+    does_not_show: Not-proved:external split elliptic paths input, exclusion of unnormalized or asymmetric square sums, new recurrent digit, V1.
+    source: knowledge/pi/results/intermediate/20261229-algebraic-weights.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4218,5 +4226,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 49662
+  index_estimated_tokens: 49797
   generated_by: workflows/verification/build_knowledge.py
