@@ -3331,6 +3331,14 @@ results:
     statement: With three pair labels, two orders can be realized within one place in one of two triples of prescribed windows, simultaneously for a range of offsets. In [D,N) of ordered pairs, at most one even marker-gap length gives all six orders exactly at steps at least D.
     does_not_show: Not-proved:that the restriction on even marker gaps holds for π, or a fourth pair.
     source: knowledge/pi/results/intermediate/20261229-middle-windows.md
+  - id: PI-CHAMPERNOWNE
+    title: A sharp joint word count for π and its Champernowne translate
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-champernowne.md
+    statement: For fixed k the (10^k+k)-th largest joint word count of π and π+C for Champernowne C is ω(log N) through N. With three recurrent pairs in either stream every digit in the other has lower frequency at least 9/20000.
+    does_not_show: Not-proved:that any individual digit recurs in π without a hypothesis on the translate.
+    source: knowledge/pi/results/intermediate/20261229-champernowne.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3658,5 +3666,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 40852
+  index_estimated_tokens: 40961
   generated_by: workflows/verification/build_knowledge.py
