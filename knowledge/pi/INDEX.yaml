@@ -2715,6 +2715,14 @@ results:
     statement: The pair of odd parts of the actual Salikhov coefficients is asymptotically uniform on growing binary words jointly with the digit sums, low index bits, valuations and sign. This determines a law for bits at the end of the binary period and a decimal suffix congruence encoding a long actual prefix of pi.
     does_not_show: Not-proved:that the uniform bits lie inside the pi prefix or that pi has a prescribed decimal word.
     source: knowledge/pi/results/intermediate/20261229-salikhov-units.md
+  - id: PI-SUMS-OF-LAGS
+    title: Approximating every integer by distinct four-pair lags of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-sums-of-lags.md
+    statement: Every integer through R can be approximated from below to O(L) by a sum of at most (1+o(1))log(R/L)/loglog(R/L) distinct lags with four observed digit pairs on a common interval. The corresponding leading constant for rise or fall positions is two, under Anderson Theorem 4.
+    does_not_show: Not-proved:that any fixed lag has four recurrent pairs, or that any prescribed adjacent pair recurs.
+    source: knowledge/pi/results/intermediate/20261229-sums-of-lags.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3042,5 +3050,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 31933
+  index_estimated_tokens: 32049
   generated_by: workflows/verification/build_knowledge.py
