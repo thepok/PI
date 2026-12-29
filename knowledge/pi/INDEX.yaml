@@ -3291,6 +3291,22 @@ results:
     statement: For almost all t through B, mixed digit tests on t to powers through D times fixed nonzero Laurent powers of pi have near-uniform relative counts up to near-logarithmic word length. Dedicated decimal smoothing permits D squared times log log B little-oh of log B.
     does_not_show: Not-proved:selection-of-multiplier-one-or-any-recurrent-target-in-pi.
     source: knowledge/pi/results/intermediate/20261229-multiplier-powers.md
+  - id: PI-FREQUENT-SUMS
+    title: How often nine representations are necessary
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-frequent-sums.md
+    statement: Under three recurrent pairs in both π and π² with matched backgrounds and digit gaps, nine distinct unordered off-diagonal representations occur for ω(log X) sums through X on polynomially sparse marker scales. For loop 0 or 9 the count through 2X is ≫ J(X)/sqrt(log(2+J(X))) on all large scales.
+    does_not_show: Not-proved:that the matches follow at polynomial sparsity or that π has four recurrent pairs.
+    source: knowledge/pi/results/intermediate/20261229-frequent-sums.md
+  - id: PI-RECIPROCAL-RUNS
+    title: Endpoint runs and a unit digit in the reciprocal
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-reciprocal-runs.md
+    statement: For x,y equal to π and its reciprocal in either order, three recurrent pairs in x with an interior loop and only two recurrent digits in y imply D(x,N)^2 D(y,N) ≫ N. Subpolynomial changes in both under the same hypothesis on x force arbitrarily long runs of both 0 and 9 and a recurrent digit prime to three in y.
+    does_not_show: Not-proved:that either hypothesis on changes or pairs holds for π, or an unrestricted linear product.
+    source: knowledge/pi/results/intermediate/20261229-reciprocal-runs.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3618,5 +3634,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 40285
+  index_estimated_tokens: 40540
   generated_by: workflows/verification/build_knowledge.py
