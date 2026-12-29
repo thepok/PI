@@ -211,3 +211,106 @@ sum converge along that path to its value by continuity. Hence
 $Z$ is finite there. This implies $F_{h,k,t}\to0$ for fixed
 $h,k$ as $t\to\infty$ and proves normality as before. This is
 a computability result without a feasible running time bound.
+
+## Robustness across bases, and the finite-deletion barrier
+
+The following extensions use the same coefficient differences and Gram
+argument; they are proof sketches, not new results about the empty mask.
+
+**Powers of two.** For any fixed even integer base $B$ with $3\nmid B$,
+clear the base factors in $O_B(j)$ shifts. The reduced denominator is
+still $3^b m$, with the same $b$ and $\log m=O((\log j)^2)$, now
+$(m,3B)=1$. Set $T=\operatorname{lcm}(2,\operatorname{ord}_m(B))$,
+using order 1 at $m=1$. The loss in the ternary exponent on taking
+differences of shifts $rT$ and $sT$ is
+$$
+ v_3(B^{(r-s)T}-1)=v_3(B^2-1)+v_3(T)+v_3(r-s)
+ \qquad(r>s).
+$$
+The complete-period cancellation and the denominator bounds in (1)
+therefore hold with base-dependent constants. Vandehey's Theorem 2.4
+cited above allows any fixed $B$ coprime to the odd prime 3; its
+exponent and range requirements are unchanged asymptotically.
+Consequently the *same* fair mask is normal in every such $B$ almost
+surely, by countable intersection (for example bases 2, 10 and 14).
+
+More generally, with independent omissions of fixed probability
+$p\in(0,1)$, testing the normalized Gram matrix against the vector
+of mask probabilities gives a second moment of order
+$(p^2+(1-p)^2)^k$, where
+$k=(4/3)\log_2\log L+O_{B,h,r_0}(1)$ is the number of unconditioned
+decisions. Thus the same conclusion holds when
+$$
+ \frac43\log_2\frac1{p^2+(1-p)^2}>1,
+$$
+in particular for $p=1/3$. This is an almost-sure assertion, not
+a computable selection assertion for these enlarged families.
+
+**Arbitrarily sparse opportunities.** The complete-period argument
+alone works in all bases $B\ge2$ with $6\nmid B$, including odd
+bases. Take $p=3$ if $3\nmid B$, and $p=2$ otherwise. In the first
+case the largest differing index $j$ contributes the unique
+largest ternary denominator exponent $2j+1+v_3(2j+1)$; in the
+second case it contributes the unique largest binary exponent
+$2j-1$ (including the factor 4). After clearing base factors,
+write the denominator as $p^b m$, $(m,pB)=1$. In the first case
+$m$ divides a power of 2 times the product of the $2i+1$'s
+with their factors of 2 and 3 removed. In the second case the
+large ternary factor has cleared, leaving only the small cofactor.
+In either case $\log(p^b m)\le(2\log 6)j+O((\log j)^2)$.
+Moreover for $T=\operatorname{lcm}(2,\operatorname{ord}_m(B))$,
+$v_p(T)=O((\log j)^2)$: use the bound by $\varphi(m)$ for the
+order, noting that the extra binary power in the first case
+contributes no ternary valuation. For $p=2$ use
+$v_2(B^T-1)=v_2(B^2-1)+v_2(T)-1\ge2$.
+For either prime, on each class modulo $T$ the cofactor phase
+is fixed and the surviving $p$-power units traverse a full coset
+of $1\bmod p^{v_p(B^T-1)}$. This gives an exactly zero complete
+average for each fixed nonzero frequency once $j$ is sufficiently
+large, including after the fixed loss $v_p(h)$. A full period
+$Tp^b$ is at most $\exp(4j)$ eventually.
+
+Use a single common length
+$L_r=\lfloor j_{r+1}/\sqrt{\log j_{r+1}}\rfloor$ instead of
+the earlier decimal-only length. For every fixed $B$, the
+truncation error multiplied by $B^{L_r}$ tends to zero, and
+$L_r/\exp(4j_r)\to\infty$ by the prescribed gap growth.
+Thus the pairwise Gram bounds hold simultaneously for any finite
+list of base-frequency pairs. A mask with no common uniform
+subsequence fails some finite list, at threshold $1/m$, at all
+sufficiently large stages. Among $K$ pairwise inequivalent masks
+with the same list of $H$ tests and threshold, summing the Gram
+bounds gives $K/m^2\le H$. There are only countably many lists
+and thresholds and countably many masks per finite-change class.
+Hence all but countably many masks have a **common subsequence**
+of these $L_r$ giving uniform word frequencies in every base
+not divisible by 6. This is subsequence uniformity, not ordinary
+normality or absolute normality.
+
+The excluded bases cannot simply be handled by the same period
+argument. For example choose the permissible sparse indices of
+the form $j=(3^a-1)/2$, with $a$ growing sufficiently rapidly.
+Every finite difference of masks then has only 2 and 3 in its
+denominator. In any base divisible by 6 it terminates after
+$O_B(j_r)$ shifts for the truncation at stage $r$. On the same
+$L_r$ above, each mask's mean at every fixed frequency differs
+from that of the initial real by $o(1)$ (discard these initial
+shifts, then bound the remaining tail uniformly). There is no
+pairwise orthogonality from the sparse omissions at these stages.
+
+Finally, every finite deletion is a rational translation, and by
+Wall's rational-translation theorem (see
+[Theorem 1.3](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/descriptive-complexity-in-cantor-series/19EAD3B2B426D3826A6DA9405DFB7D81))
+is normal in a given base if and only if the unmodified number is
+normal in that base. Almost-sure infinite-deletion conclusions,
+even arbitrarily close to $\pi$, do not settle this exceptional
+finite-change class.
+
+Arithmetic control: 504 exact rational cases for last differing
+indices 4 and 8, all signed lower-mask combinations, in 14 bases
+not divisible by 6. Checked reduced prime exponent, period-step
+congruence, its first surviving prime-adic digit and exact prime-power
+order when nontrivial. These are indexing and denominator controls,
+not a formal verification of the asymptotic argument.
+
+Research funded by Marcel Richter (thepok).
