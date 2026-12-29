@@ -3131,6 +3131,14 @@ results:
     statement: Three recurrent pairs force twice the squared first harmonic plus the squared second harmonic above 0.566 on all sufficiently long intervals. The six measured scores are below 0.014. Each individual nonconstant character can cancel in a three-pair replacement preserving the signed asymptotic.
     does_not_show: Not-proved:that scores below the threshold recur for the actual rational approximants or that four adjacent pairs recur in pi.
     source: knowledge/pi/results/intermediate/20261229-cutoff-score.md
+  - id: PI-ARRAY-RECURRENCES
+    title: Recurrence bounds for determinants of digit windows
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-array-recurrences.md
+    statement: At equal opposite start sums a two-by-two determinant of centered digit series has recurrence order at least one sixth of the window length asymptotically under the intervening-digit condition. For r by r arrays with proportional gaps the denominator is binomial(2r,r), improved to Fibonacci(2r+1) for arithmetic progressions. A nonperiodic comparison class passes both progression tests and fails the determinant bound.
+    does_not_show: Not-proved:a fourth recurrent adjacent pair, a positive entropy estimate or occurrence of a prescribed digit.
+    source: knowledge/pi/results/intermediate/20261229-array-recurrences.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3458,5 +3466,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 38422
+  index_estimated_tokens: 38556
   generated_by: workflows/verification/build_knowledge.py
