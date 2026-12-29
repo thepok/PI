@@ -4083,6 +4083,30 @@ results:
     statement: Every word through (log N)^alpha for any alpha below 1/2 occurs at least N^(1-eta) times in each bilinear quadratic model. A separate Hecke GRH estimate gives short windows. Counting prime partitions limits single-coefficient prescriptions.
     does_not_show: Not-proved:pi-model;endpoint-exponent;normality;V1.
     source: knowledge/pi/results/intermediate/20261229-multilinear-products.md
+  - id: PI-FREQUENCY-INTERPOLATION
+    title: Rectangular ranks and polynomial interpolation at several frequencies
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-frequency-interpolation.md
+    statement: In the separating cases, actual pi and reciprocal digit rows admit arbitrary degree-p interpolation up to p times the number of distinct p-fold exponent sums times window width with proportional slack. Exact rank thresholds give a sharp common recurrence order for multiple modulations.
+    does_not_show: Not-proved:general-periodic-coefficients;prediction-outside-the-sample;V1.
+    source: knowledge/pi/results/intermediate/20261229-frequency-interpolation.md
+  - id: PI-JOINT-SCALES
+    title: Dyadic frequency of large joint prefix radicals
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-joint-scales.md
+    statement: Under ordinary abc and the period input, the joint log radical for prefixes of pi and its reciprocal reaches order X^(5/4) on at least one fifth of dyadic scales up to bounded error. A liminf exponent of 9/8 would require limsup at least 3/2.
+    does_not_show: Not-proved:unconditional-radical-bound;exact-exponents-for-pi;V1.
+    source: knowledge/pi/results/intermediate/20261229-joint-scales.md
+  - id: PI-SUFFIX-PRIMES
+    title: Prime factors distinguishing long suffixes at every endpoint
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-suffix-primes.md
+    statement: Under the GLn moving binary form bound, at each sufficiently large endpoint only boundedly many distinct long suffixes of pi or its reciprocal lack near-full radical. In short intervals of starts the remaining suffixes have prime factors of linear total log weight to the first power unique to each.
+    does_not_show: Not-proved:prescribed-word;external-moving-form-input-here;V1.
+    source: knowledge/pi/results/intermediate/20261229-suffix-primes.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4410,5 +4434,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 52254
+  index_estimated_tokens: 52543
   generated_by: workflows/verification/build_knowledge.py
