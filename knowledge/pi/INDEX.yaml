@@ -2923,6 +2923,14 @@ results:
     statement: Independent logarithm-denominator charges still cost twice the leading budget after admissible changes of parameter and row selection at density K^(-o(1)). A full determinant retaining the exponent inequalities and binomial factors but allowing independent integral inputs can also attain twice the target.
     does_not_show: Not-proved:any lower bound of this order on the denominator of the actual centre-evaluation determinant, or an improvement for digit changes of pi.
     source: knowledge/pi/results/intermediate/20261229-jet-relaxations.md
+  - id: PI-SHARED-RECTANGLES
+    title: Rectangles with many common witnesses and a restriction on recurrent complexity
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-shared-rectangles.md
+    statement: Every large proportional digit window of pi contains a growing set of lags realizing one rectangle. Many distinct pasts share both right continuations at all these lags, and distinct exceptional pasts supply the other links. For arbitrary alphabets finitely many recurrent rectangle lags imply eventually affine recurrent complexity.
+    does_not_show: Not-proved:a fixed recurrent rectangle for pi or any particular pair. An irrational rotation realizes all 100 adjacent pairs with no recurrent rectangle.
+    source: knowledge/pi/results/intermediate/20261229-shared-rectangles.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3250,5 +3258,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 35260
+  index_estimated_tokens: 35395
   generated_by: workflows/verification/build_knowledge.py
