@@ -217,6 +217,66 @@ this interval using (4). The linear terms cost $o(N)$. With
 $D_I$ represented positions in the interval, concavity gives
 $N\ll D_I\log(2+O(N)/D_I)$, proving the assertion.
 
+## Excluding periodic cross-sum counts for the actual reciprocal
+
+There is a further restriction on the square-root comparison
+example. For $x=\pi$, $y=1/\pi$, fix the extreme backgrounds as above,
+and take the finite prefixes long enough that both rational baselines
+$u,v$ are positive. Write
+$x=u+\sigma U(1/b)$, $y=v+\tau V(1/b)$ as before.
+Put $w_i=[z^i]U(z)V(z)$ and $S=U(1/b)V(1/b)$. Then
+$$
+       \sigma\tau S=1+uv-v\pi-u/\pi .
+$$
+Thus $S$ is a transcendental real curve period: if it were algebraic,
+multiplication by $\pi$ would give a nonzero quadratic equation
+over the algebraic numbers (since $v>0$). In particular $w_i$
+cannot be eventually periodic, since an eventually periodic
+integer-coefficient series evaluated at $1/b$ is rational.
+Under the two three-pair hypotheses each $w_i$ is a fixed positive
+integer multiple of the number $r_i$ of cross-marker representations.
+Consequently these actual marker sets cannot form an eventual unique
+additive representation system, even allowing finitely many
+exceptional sums and arbitrary fixed translations of the sets.
+
+The same [integer Subspace Theorem input](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L184-L200)
+gives a quantitative raw-coefficient statement. For every fixed
+$\delta>0$ and all sufficiently large $L$, no block of the
+$w_i$ starting at $L+1$ can have period $p\ge1$ throughout
+a length
+$$
+                       W\ge 2p+\delta(L+p).
+$$
+Here $p$ may grow with $L$. Indeed $0\le w_i\le (b-1)^2i$.
+Trim the block to $W=\lceil 2p+\delta(L+p)\rceil$ and repeat its
+first $p$ coefficients forever after the prefix through $L$. The
+resulting rational value $P/Q$ has integer numerator and
+$Q=b^L(b^p-1)$, regardless of carries. The actual value differs by at
+most $O_b((L+W+1)b^{-L-W})$, from the geometric tail of the coefficient
+bound. Use archimedean forms $Q,QS-P$ and the two coordinate
+forms at each prime dividing $b$. Since their finite-place product
+is at most $b^{-L}$, their combined product is
+$$
+     \ll_b (L+W+1)b^{2p-W}
+           \le (L+W+1)O_b(b^{-\delta(L+p)}).
+$$
+Meanwhile $\max(|P|,Q)\ll_S b^{L+p}$. The theorem forces the
+vectors $(Q,P)$ satisfying these inequalities at sufficiently large
+scales into finitely many rational lines; along any infinite
+sequence $P/Q\to S$, contradicting irrationality.
+For a fixed periodic reference coefficient sequence, every sufficiently
+late proportional index interval must therefore contain a mismatch.
+By using arbitrarily fine fixed multiplicative subdivisions this gives
+$\omega(\log N)$ mismatches through $N$, including against the
+constant cross-marker count one.
+
+This excludes the eventual exactly complementary model for the actual
+reciprocal, not the general square-root order of the product bound.
+Proving a fourth recurrent pair would still require new input on
+one of the original digit streams. No local Lean formalization.
+
+Research funded by Marcel Richter (thepok).
+
 ## Relation to the ordinary digit-sum bound
 
 For positive irrational $x$ and $y=1/x$, counting nonzero digits
