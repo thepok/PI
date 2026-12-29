@@ -197,6 +197,51 @@ infinity proves the assertion. This does not imply normality
 for the dyadic weighting since a single bad band can comprise
 half of a prefix.
 
+
+### Prefix uniformity on logarithmic scales
+
+For the dyadic weighting, fix a word $w$ of length $l$ and put
+$p=10^{-l}$. Write $A_j(t)$ for the count of its occurrences minus
+$p t$ on the first $t$ starts in $[2^j,2^{j+1})$, $0\le t\le2^j$.
+The partial-band estimate above is
+$\max_t |A_j(t)|=o(2^j)$ on the good bands.
+
+For every fixed tolerance $\epsilon>0$, outside a set of $j$ of
+zero upper Banach density, **every** prefix ending at
+$2^j\le N<2^{j+1}$ has frequency of $w$ within $\epsilon$ of $p$.
+Indeed choose fixed $K$ with $2^{-K}<\epsilon/2$. If the $K+1$
+bands $j-K,\ldots,j$ are all good, the earlier starts contribute
+at most $2^{j-K}/N$, and the errors of the full good bands and the
+last partial one sum to $o(N)$. The excluded $j$ belong to a
+finite union of translates of the bad-index set, plus finitely
+many initial indices. The same holds simultaneously for any
+finite list of fixed words.
+
+There is also a uniform logarithmically weighted conclusion.
+Write $v_i=\mathbf1_{\{w\text{ starts at }i\}}-p$, with fractional
+starts from zero. Then
+$$
+ \frac{\sum_{M\le i<N}v_i/(i+1)}
+      {\sum_{M\le i<N}1/(i+1)}\longrightarrow0
+ \qquad\text{uniformly as }\log((N+1)/(M+1))\to\infty .
+$$
+Summation by parts bounds the harmonic-weighted error on any
+subinterval of a good band by $O(2^{-j}\max_t |A_j(t)|)=o(1)$.
+A bad band costs at most $O(1)$. The number of bad bands is
+$o$ of the number of bands in any sufficiently long interval
+of band indices, by zero upper Banach density. Summing these
+bounds (the two partial endpoint bands are harmless) proves
+the uniform weighted limit. In particular the weighted
+companion has the usual logarithmic word frequencies.
+
+Neither conclusion asserts ordinary normality for the dyadic
+weighting: isolated bad bands may still have macroscopic weight
+in a prefix. Both use the artificially separated rational
+approximants and give no new occurrence in the unweighted
+$\pi/4$ or $\pi$.
+
+Research funded by Marcel Richter (thepok).
+
 ## Growing words
 
 There is also a positive absolute $c$ such that simultaneously
