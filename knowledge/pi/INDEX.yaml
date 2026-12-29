@@ -4075,6 +4075,14 @@ results:
     statement: Computable omissions of order log log n from the paired arctangent series, or iterated logarithm from Gregory-Leibniz, give absolute normality. A synchronized binary mask preserves the original pi projection in bases divisible by six along a subsequence.
     does_not_show: Not-proved:empty-mask;normality-of-pi;V1.
     source: knowledge/pi/results/intermediate/20261229-prime-omissions.md
+  - id: PI-MULTILINEAR-PRODUCTS
+    title: Almost square-root powers of log N for words in quadratic products
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-multilinear-products.md
+    statement: Every word through (log N)^alpha for any alpha below 1/2 occurs at least N^(1-eta) times in each bilinear quadratic model. A separate Hecke GRH estimate gives short windows. Counting prime partitions limits single-coefficient prescriptions.
+    does_not_show: Not-proved:pi-model;endpoint-exponent;normality;V1.
+    source: knowledge/pi/results/intermediate/20261229-multilinear-products.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4402,5 +4410,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 52168
+  index_estimated_tokens: 52254
   generated_by: workflows/verification/build_knowledge.py
