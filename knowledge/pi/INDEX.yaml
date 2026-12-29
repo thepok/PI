@@ -2955,6 +2955,30 @@ results:
     statement: With three recurring pairs in decimal pi, loop 3 or 6, isolated digit differing by 1, 2, 4 or 5 in absolute value and distinct positive marker differences on a tail, every digit triple accounts for at least (1/6-o(1)) times the marker count in pi squared. At least eight digits recur in the square.
     does_not_show: Not-proved:that pi has such a tail or that a fourth pair occurs in pi.
     source: knowledge/pi/results/intermediate/20261229-three-phases.md
+  - id: PI-OVERLAPPING-PROGRESSIONS
+    title: Overlapping three-label progressions at one common step
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-overlapping-progressions.md
+    statement: Every fixed proportional step range has arbitrarily many disjoint configurations of two overlapping progressions of three distinct fixed-length words in pi at a common step. Three recurring pairs with isolated letters spaced at least nine apart give the conclusion for adjacent pairs themselves.
+    does_not_show: Not-proved:a fixed recurrent step for those configurations or the unconditional claim with word length two.
+    source: knowledge/pi/results/intermediate/20261229-overlapping-progressions.md
+  - id: PI-RECTANGLE-FAMILIES
+    title: Complete bipartite families of rectangle lags in pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-rectangle-families.md
+    statement: Every large proportional digit window of pi contains four adjacent pairs or ordered sets each of size at least order log log F whose cross differences witness one rectangle. Without a rectangle of multiplicity q the three-pair case gives a clique of order at least F/q for q below a small multiple of F.
+    does_not_show: Not-proved:that any one lag recurs with all four links.
+    source: knowledge/pi/results/intermediate/20261229-rectangle-families.md
+  - id: PI-SHORT-LAG-INTERVALS
+    title: Rectangles in every short lag interval for three recurring pairs
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-short-lag-intervals.md
+    statement: In a proportional N-digit window on a three-pair tail of pi, take n minimal with all n-words distinct and F=N/n. Every interval of n+2 lags between 5 and N/8 contains at least (log_2 F)/3-O(1) rectangular lags. A grid comparison attains both local and global orders.
+    does_not_show: Not-proved:any fixed recurrent rectangle or a fourth pair of pi.
+    source: knowledge/pi/results/intermediate/20261229-short-lag-intervals.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3282,5 +3306,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 35820
+  index_estimated_tokens: 36165
   generated_by: workflows/verification/build_knowledge.py
