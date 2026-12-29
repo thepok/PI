@@ -3931,6 +3931,14 @@ results:
     statement: For the specified marker choices on simultaneous two-digit tails, regular variation of one count with exponent in (0,1) forces positive lower mean squared excess above nine cross-sum representations. With negligible excess and two-sided power bounds every scaling limit is singular continuous.
     does_not_show: Not-proved:general exclusion of bounded multiplicities, or of simultaneous two-digit tails. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-singular-limits.md
+  - id: PI-WINDOW-MEASURE
+    title: Mahler measure of long digit windows of pi
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-window-measure.md
+    statement: At each fixed start all but boundedly many lengths on a proportional scale with nonzero endpoints have at least (1/2-epsilon)n zeros off the unit circle. Using a sparse quotient theorem, bounded Mahler measure after removing reciprocal factors is possible at only boundedly many center sums.
+    does_not_show: Not-proved:prescribed words or divergence of Mahler measure at every length. The sparse quotient theorem is a preprint input. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-window-measure.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4258,5 +4266,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 50256
+  index_estimated_tokens: 50380
   generated_by: workflows/verification/build_knowledge.py
