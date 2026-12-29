@@ -3099,6 +3099,22 @@ results:
     statement: The language of the actual fixed-width samples has superlinear complexity for every sufficiently large fixed width. From width six its word entropy equals omega times the word entropy of pi. Arbitrarily long blocks of any fixed period imply at least quadratic recurrent complexity even for the bit.
     does_not_show: Not-proved:positive word entropy or a prescribed decimal word in pi, or a dyadic time-word bound at the logarithmic scale.
     source: knowledge/pi/results/intermediate/20261229-wide-cutoffs.md
+  - id: PI-INTERLEAVED-ENTROPY
+    title: Entropy of two interleaved Salikhov streams
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-interleaved-entropy.md
+    statement: Two parity streams separately approach uniformity. Their joint entropy in bits per site is bounded below by 1.721347519 asymptotically and above by 1.721347521 plus a multiple of the empirical decimal block entropy rate at each fixed block length. A stronger joint collision estimate would give positive empirical entropy on pi.
+    does_not_show: Not-proved:the joint collision estimate for all large samples, a positive empirical entropy bound on pi, or V1.
+    source: knowledge/pi/results/intermediate/20261229-interleaved-entropy.md
+  - id: PI-SINGLE-CUTOFF-ENTROPY
+    title: One real word at the exact cutoff, even given binary residues
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-single-cutoff-entropy.md
+    statement: For one growing word from each actual rational, the entropy is at least two thirds of the maximum asymptotically and essentially maximal for most dyadic widths. At sufficiently small logarithmic widths the short-list bound survives revealing binary residues of both rational coefficients and part of the index.
+    does_not_show: Not-proved:entropy of any single fixed digit across consecutive rationals or of pi itself.
+    source: knowledge/pi/results/intermediate/20261229-single-cutoff-entropy.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3426,5 +3442,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 37922
+  index_estimated_tokens: 38165
   generated_by: workflows/verification/build_knowledge.py
