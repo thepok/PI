@@ -2979,6 +2979,14 @@ results:
     statement: In a proportional N-digit window on a three-pair tail of pi, take n minimal with all n-words distinct and F=N/n. Every interval of n+2 lags between 5 and N/8 contains at least (log_2 F)/3-O(1) rectangular lags. A grid comparison attains both local and global orders.
     does_not_show: Not-proved:any fixed recurrent rectangle or a fourth pair of pi.
     source: knowledge/pi/results/intermediate/20261229-short-lag-intervals.md
+  - id: PI-FIXED-PHASES
+    title: Fixed phases and the remaining seven-digit squares
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-fixed-phases.md
+    statement: For three recurring pairs in decimal pi and distinct positive marker differences on a tail, exactly seven recurring digits in pi squared require jump 3 or 8 in absolute value, one of the listed omissions, and O(X^0.019) markers. At jumps 1, 2 and 5 with terminating background all ten digits recur in the square.
+    does_not_show: Not-proved:that seven is impossible, that marker differences are distinct, or that more than three adjacent pairs recur in pi.
+    source: knowledge/pi/results/intermediate/20261229-fixed-phases.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3306,5 +3314,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 36165
+  index_estimated_tokens: 36298
   generated_by: workflows/verification/build_knowledge.py
