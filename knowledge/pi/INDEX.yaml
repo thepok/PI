@@ -3059,6 +3059,30 @@ results:
     statement: On a three-pair tail of pi, each n+2 lag interval in [5,N/16] has a common rectangle type with total multiplicity at least order F=N/n. When period-two and period-three mismatch counts are proportional to N, at least order log N lags have all four links with multiplicity at least order F.
     does_not_show: Not-proved:any fixed recurrent rectangle or a fourth pair.
     source: knowledge/pi/results/intermediate/20261229-rectangle-multiplicity.md
+  - id: PI-MARKER-DISPERSION
+    title: The seven-digit alternatives force dispersion of the markers
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-marker-dispersion.md
+    statement: In the seven-digit alternatives, no six residues modulo any q at least 8400 contain more than 71 percent of late prefix markers. Uniform arc estimates exclude the prescribed shifted-doubling comparison even up to changes of vanishing relative density.
+    does_not_show: Not-proved:exclusion of dispersed Sidon sets or the three-pair hypothesis.
+    source: knowledge/pi/results/intermediate/20261229-marker-dispersion.md
+  - id: PI-SQUARE-PAIRS
+    title: All 49 allowed pairs recur in the last jump-eight case
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-square-pairs.md
+    statement: The jump-eight exception with 3, 6 and 9 absent eventually forces every one of the 49 allowed ordered pairs to recur in pi squared. In each large prefix, 128 occurs at least (1/4-1/76) times the squared marker count up to linear loss.
+    does_not_show: Not-proved:an eighth digit in this case or that pi satisfies these hypotheses.
+    source: knowledge/pi/results/intermediate/20261229-square-pairs.md
+  - id: PI-WEIGHTED-SLOTS
+    title: Convex weights for the seven-digit alternatives
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-weighted-slots.md
+    statement: Under the remaining exceptional hypotheses, convex weights give growth exponents below 0.00000049 for jump three and 0.0000091 for jump eight with an eight-million-digit reference check. At the critical exponent unused parents and imbalanced representations have finite weighted sums.
+    does_not_show: Not-proved:that any remaining exception is impossible or that markers are sparse unconditionally.
+    source: knowledge/pi/results/intermediate/20261229-weighted-slots.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -3386,5 +3410,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 37383
+  index_estimated_tokens: 37691
   generated_by: workflows/verification/build_knowledge.py
