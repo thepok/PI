@@ -302,3 +302,99 @@ In the second case the left side of (1) is bounded by
 $X^{(m-1)(1-\sigma)-\eta+o(1)}=o(1)$.
 Both calculations use $\sigma>1-\eta/(2m)$, and we can
 also require $\sigma>\rho$. This proves both assertions.
+
+## A common near-uniform law for several powers
+
+The [joint rank theorem](20261228-joint-ranks.md) permits a
+simultaneous signed version, not just independently chosen laws
+for each stream. Fix any finite list of distinct nonzero integer
+exponents $e_j$, allowing negative ones, and write $d_{j,i}$ for
+the base-$b$ fractional digits of $\pi^{e_j}$.
+
+In each proportional window $I$ as above choose arbitrary sets
+$S_j\subset[0,R]\cap\mathbb Z$, $R=\lfloor N^{1/3}\rfloor$, with
+$$
+     K=\sum_j |S_j|\le\frac{\log N}{4\log\log N}.
+$$
+Here logs are natural. On the common admissible starts (reserve
+$R$ places on the right), there is **one** strictly positive
+probability law at total variation distance $O_{b,(e_j)}(N^{-1/24})$
+from uniform, under which the expected digits at $S_j$ lie on
+an affine line in the offset for **every** $j$. The slopes and
+intercepts can differ. The law may depend on the chosen sets.
+
+Moreover every nonzero real collection of filters $P_j$ supported
+on $S_j$ with $(1-z)^2\mid P_j$ separately takes both strict signs
+in the single mixed output
+$$
+        f_i=\sum_j(P_j(E)d_{j,\bullet})_i .
+$$
+For example this applies to any real linear combination of
+second differences of $\pi$ and of $1/\pi$ at distinct offsets
+within the stated budget, provided the combined filters are not
+all zero. It forbids a permanent one-sided comparison even when
+the coefficient ratio is chosen after seeing the window.
+
+Indeed, the real numbers represented by these streams, together
+with one, are rationally independent by transcendence of $\pi$,
+and lie in the curve-period field, including for negative
+exponents. Apply joint rank on a central proportional
+subinterval $J$ to the full contiguous offsets $[0,R]$ in each
+stream. Their total number is $o(N)$. The selected $K$ columns
+are independent, so choose $K$ rows with a nonzero integral
+minor. Writing $p$ for the concatenated coefficient vector,
+Hadamard's bound on the cofactors of this minor gives
+$$
+ \max_{i\in J}|f_i|
+       \ge \frac{\|p\|_1}{K^2(b\sqrt K)^{K-1}}
+       \ge N^{-1/8-o(1)}\|p\|_1 .
+$$
+Here the trivial empty case is omitted; the estimates are uniform
+in the offset choices.
+
+Set $n=N-R$ and $D=\lfloor N^{23/24}\rfloor$. On the $n$
+admissible starts use weights $w$ obtained by convolving the
+indicator of the first $n-2(D-1)$ starts with two uniform laws
+on $[0,D-1]$. They lie in $(0,1]$ throughout, equal one in the
+central proportional interval $J$, and differ from one at only
+$O(D)$ endpoints. For $Q_j=P_j/(1-z)^2$,
+$\sum_j\|Q_j\|_1\le\binom R2\|p\|_1$. Expanding the differences
+as in (5) therefore gives
+$$
+   \left|\sum_i w_i f_i\right|
+       \le O_b(N R^2/D^2)\|p\|_1
+       =O_b(N^{-1/4})\|p\|_1.
+$$
+Since $\sum_i w_i|f_i|\ge\max_{i\in J}|f_i|$, this is
+at most $\eta\sum_i w_i|f_i|$ for $\eta=N^{-1/12}$ and all
+sufficiently large $N$. The strict signs follow. The same
+zonotope argument used above, now projecting the concatenated
+rows onto the direct sum of the moment-annihilating coefficient
+spaces, adjusts each weight by a factor $1+t_i$, $|t_i|\le\eta$,
+to annihilate every direction simultaneously. Normalizing gives
+the stated total variation bound $O(D/N+\eta)$.
+
+If a stream has the three-pair form, including the successor
+offsets in its budget makes the same law balance the three
+pair indicators affinely as well, by their linear formulas.
+This is joint information about a *weighted average*, not
+simultaneous pointwise signs for all filters. In particular
+the [sparse integer-subspace control](20261227-sparse-subspace.md)
+has all the joint rank inputs over its own coefficient field,
+and only three recurrent pairs in its original digit stream.
+No new recurrent digit or pair of $\pi$ is proved. A further
+input testing a forbidden joint row or nonlinear carry, rather
+than these linear averages, is needed.
+
+Finite control: the T173 Machin enclosure certifies the first
+1200 fractional digits of $\pi,\pi^2,1/\pi$ by exact rational
+endpoint multiplication and inversion. For offsets
+$0,1+h,2+2h$ in each stream ($1\le h\le40$), the stacked
+nine columns have rank nine modulo 101 on each of three
+100-start windows beginning at $20,200,500$. Twenty exact
+integer checks on the two-box convolution also agree with
+the second-difference expansion across the three streams.
+These 120 rank and 20 convolution checks are only finite
+controls; the asymptotic conclusion uses joint rank.
+
+Research funded by Marcel Richter (thepok).
