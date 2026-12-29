@@ -3987,6 +3987,22 @@ results:
     statement: For a single bilinear product with two irrational quadratic-growth morphic models, each fixed word has at least N exp(c(log log N)^(2/3))/log N occurrences. A square-root gain in the exponent holds for words through c(log log N)^(1/9)/(log log log N)^(5/9). Sparse substitutions allowed.
     does_not_show: Not-proved:prescribed words of pi, model hypothesis for pi, or positive limiting density. No Lean verification.
     source: knowledge/pi/results/intermediate/20261229-quadratic-frequency.md
+  - id: PI-RAW-WINDOWS
+    title: Almost all raw pi prefixes lose sublinear degree to reciprocal factors
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-raw-windows.md
+    statement: In pi and its reciprocal, all but o(N) lengths in [N,2N] have n-o(n) zeros off the unit circle uniformly at any common start through CN. Only O_epsilon(log log N) distinct trimmed lengths lose epsilon N degrees.
+    does_not_show: Not-proved:individual exceptional lengths, divergent Mahler measure on every window, or V1. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-raw-windows.md
+  - id: PI-VARIABLE-RECURRENCES
+    title: Polynomial coefficients in recurrences on digit windows
+    label: proof sketch
+    lean: []
+    file: knowledge/pi/results/intermediate/20261229-variable-recurrences.md
+    statement: Fixed-degree polynomial recurrences in either orientation of any proportional pi digit window require order at least a constant times N/log N with no height restriction. The same lower bound holds for X-degree in fixed-degree polynomial constraints to full precision.
+    does_not_show: Not-proved:linear order with polynomial coefficients, new recurrent adjacent pair, or V1. No Lean verification.
+    source: knowledge/pi/results/intermediate/20261229-variable-recurrences.md
 open_problems:
   - id: P1-FD
     statement: ∀(m,w,A,c)∈𝔓₁:dim_H(C_w∩BA∩ALA_(A,c))=d_w.
@@ -4314,5 +4330,5 @@ _meta:
   generated_from: 21efcd6a24ec9c5b6c80d750a5125cf2e0e84139
   date: 2026-09-03
   token_estimate_method: word count multiplied by 1.4
-  index_estimated_tokens: 51036
+  index_estimated_tokens: 51247
   generated_by: workflows/verification/build_knowledge.py
