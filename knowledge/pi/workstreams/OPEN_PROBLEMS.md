@@ -2346,6 +2346,131 @@ endpoint. To prove CW0 or CW9 for actual π by this approach one
 must select the correct preimage, not merely an endpoint of $9\pi$.
 
 
+**Directed cold-point exponents with identical finite word laws
+(2026-12-30, proof sketch).**
+[Saiki–Yorke, §2 and Assumption P](https://arxiv.org/html/2612.47162v1)
+relate small-neighborhood mass and visit times at hyperbolic
+saddles, using the physical measure and additional flux
+hypotheses. The scalar decimal map has no stable direction
+at its fixed point, and the actual orbit of $\pi$ has not
+been shown generic for a measure satisfying those hypotheses.
+In fact even exact uniform frequencies of all words through
+any fixed length, positive entropy and the arithmetic
+baseline do not determine either one-sided coldness exponent.
+
+Fix $k\ge2$ and $0\le r_0,r_9<1$. Make a stationary
+order-$k$ Markov digit law with uniform distribution on the
+$10^k$ length-$k$ states. From state $as$ (one digit $a$
+followed by a length-$(k-1)$ suffix $s$) append digit $b$
+with probability $p_s(a,b)$ and move to $sb$. Use $1/10$
+in every entry except for $s=c^{k-1}$, $c=0,9$, where use
+$$
+p_s(a,b)=
+\begin{cases}
+r_c & a=b=c,\\
+(1-r_c)/9 & \text{exactly one of }a,b\text{ is }c,\\
+(8+r_c)/81 & a,b\ne c.
+\end{cases}
+$$
+Every such matrix is doubly stochastic, so the uniform
+state law is invariant. The only possible zero transitions
+are the two constant loops. From any state, append $k$
+ones, then append any specified target state; every edge
+on this bridge is positive. The loop at $1^k$ is positive.
+Thus the chain is irreducible and aperiodic. Its stationary
+measure $\nu$ on decimal expansions is ergodic for the
+decimal shift, with positive entropy. Almost every seed has
+exact limiting frequency $10^{-j}$ for each word of length
+$j\le k$.
+
+For $\ell\ge k$ the exact one-sided cylinder masses are
+$$
+ \nu([0,10^{-\ell}))=10^{-k}r_0^{\ell-k},\qquad
+ \nu([1-10^{-\ell},1))=10^{-k}r_9^{\ell-k}.
+$$
+The corresponding one-sided local exponents are
+$\gamma_c=-\log_{10} r_c$ for $r_c>0$, with complete absence
+of longer constant words for $r_c=0$ (write $\gamma_c=+\infty$).
+They can therefore be chosen independently, from any positive
+value through infinity. The two sides of the circle are not
+identified in this test. For a typical seed and $r_c>0$, if
+$\tau_\ell^{(c)}$ is the first start of $c^\ell$ (plus one),
+then
+$$
+ \lim_{\ell\to\infty}\frac{\log_{10}\tau_\ell^{(c)}}{\ell}
+       =\gamma_c.
+$$
+For the lower bound, a union bound up to
+$10^{(\gamma_c-\epsilon)\ell}$ starts has probability
+$O(10^{-\epsilon\ell})$ by stationarity. For the upper
+bound, every disjoint trial of $\ell+2k$ appended digits,
+given the past, has probability at least $C r_c^{\ell-k}$
+of a hit: first reach $1^k$, then $c^k$, then stay at $c^k$.
+The finite bridges have uniformly positive probability.
+By iterated conditioning the failure probability through
+$10^{(\gamma_c+\epsilon)\ell}$ starts is at most
+$\exp(-C'10^{\epsilon\ell}/(\ell+2k))$ for large $\ell$.
+Both bounds are summable, so Borel–Cantelli proves the
+claim for every positive rational $\epsilon$.
+
+These examples can even have **equal entropy rates** in
+the absence and full-coverage cases. Let $h(r)$ denote the
+mean entropy of the ten rows of a special suffix matrix.
+It is continuous, $h(1/10)=\log 10$,
+$h(0)\ge\log9$ since every entry at $r=0$ is at most $1/9$,
+and $h(1)=(9/10)\log9<h(0)$ by continuous extension.
+Thus some $r_*\in(1/10,1)$ has $h(r_*)=h(0)$.
+Compare $r_0=r_9=0$ with $r_0=r_9=r_*$: all length-$k$
+marginals and the entropy rates agree, but in the first
+case both endpoint targets fail and in the second every
+finite word has positive stationary mass and recurs.
+
+**Arithmetic of the controls.** All row probabilities are
+bounded by a fixed $\rho<1$. Conditional on a prefix
+cylinder of length $10^{-m}$, an intersecting interval of
+length at most $10^{-m-h}$ is covered by at most two
+subcylinders at depth $m+h$; its conditional mass is at
+most $C\rho^h$ (the harmless constant covers initial memory).
+Condition at the scale $q^{-1}$ and consider rational
+windows $|x-p/q|<q^{-1-\eta}$. Only boundedly many such
+windows meet each conditioned cylinder, giving probability
+$O(q^{-\eta\delta})$ for $\delta=-\log_{10}\rho>0$.
+There are polynomially many $S$-smooth denominators in
+each dyadic height band, for every fixed finite prime set
+$S$, so Borel–Cantelli gives the full smooth-denominator
+exponent-one bounds simultaneously for all $S$ and
+$\eta>0$. Non-atomicity excludes all algebraic seeds
+almost surely. The measure is also exact dimensional with
+positive dimension, by Hofbauer's entropy/Lyapunov formula
+for piecewise monotone maps with bounded derivative
+variation, here with $\chi=\log10$. See
+[Das–Fishman–Simmons–Urbański, §1.5 and Theorems 1.4–1.5](https://arxiv.org/pdf/1504.04778).
+Their extremality result in dimension one gives ordinary
+irrationality exponent exactly 2 almost surely. Any fixed
+finite $\pi$ prefix can be prepended without changing these
+asymptotic digit properties or the arithmetic bounds
+(clear the fixed denominator, enlarging $S$ as needed).
+The first-start estimate is unchanged in the limit.
+No claim of membership in the curve-period field is made.
+
+Finite integer controls: for $k=2,3$ and independent
+$r_0,r_9\in\{0,1/100,1/10,1/2,9/10,99/100\}$, verified
+39,600 row and 39,600 column sums with common denominator
+8100, 79,200 bridge paths, and 3,024 constant-run
+probabilities through length $k+20$. These are exact checks
+on the construction, not a local Lean proof. In particular
+one cannot infer even CW0 or CW9 from a finite set of
+exact asymptotic word frequencies, a matched entropy rate,
+the derivative of the decimal map, or the above
+approximation bounds. The unresolved $\pi$-specific input
+would be positive mass of arbitrarily small *one-sided*
+neighborhoods in an actual orbit limit (or actual finite
+hits); neither the local Jacobian nor the cited
+saddle theorem supplies this. Do not iterate more finite
+frequency/entropy fits without such an input.
+
+Research funded by Marcel Richter (thepok).
+
 ### Perfect-power prefixes
 
 **Adjacent partial result (2026-12-28, `proof sketch`).**
