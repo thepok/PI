@@ -1718,3 +1718,102 @@ fixed decimal-power label. Do not iterate fixed local-prime
 or bounded off-diagonal variants.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2026-12-30: Ramanujan asymptotic correction, local zero test (proof sketch)
+
+[Nian Hong Zhou, arXiv:2612.45064v1](https://arxiv.org/abs/2612.45064)
+is a new neighboring preprint, not a result about decimal recurrence.
+In its Theorem 1.1 the logarithmic correction
+$L(t)=\sum_{j\ge1}a_jt^j$ accompanies
+$\mathcal R(e^{-t})$ with leading exponential $\pi^2/(5t)$.
+Theorem 4.1 and Remark 4.2 give exact even coefficient valuations
+$v_5(a_{2r})=-2r-v_5((2r)!)$ and the odd lower bound
+$v_5(a_j)\ge-j-v_5(j!)+1/2$. We use these paper results,
+not a new independent Lean verification.
+
+There is an additional symmetry of the actual coefficients.
+Let $M_b(t)$ be Zhou's formal normalized series (2.2), with
+$Q=(\sqrt5-1)/2$; write a bar for conjugation in $\mathbb Q(\sqrt5)$.
+The recurrence (3.3) comes from
+$M_b=QM_{b+1}+Q^2 e^{-(b+1)t}M_{b+2}$.
+Put
+$$
+ N_b(t)=e^{g(b)t}M_{1-b}(-t),\qquad
+ g(b)=b(b-1)/2+1/6.
+$$
+Applying that recurrence at $-1-b$ and using
+$g(b+1)-g(b)=b$, $g(b+2)-g(b)=2b+1$ shows
+$$
+ N_b=-Q^{-1}N_{b+1}+Q^{-2} e^{-(b+1)t} N_{b+2}.
+$$
+This is exactly the conjugate recurrence, since $\bar Q=-Q^{-1}$.
+The initial series $M_0=e^{-t/60}$, $M_1=e^{11t/60}$ give
+$N_0=M_0,\ N_1=M_1$. Thus $N_b=\bar M_b$ at every
+nonnegative integer parameter, hence at all rational parameters
+by the polynomial dependence of each coefficient.
+At $b=1/2$ this gives
+$\bar M_{1/2}(t)=e^{t/24}M_{1/2}(-t)$. Using the source's
+$L(t)=\log M_{1/2}(2t)-t/24$ yields
+$\bar L(t)=L(-t)$ exactly as formal series.
+Consequently all even $a_j$ are rational and all odd $a_j$
+belong to $\sqrt5\mathbb Q$.
+
+**Local consequence.** In $K_5=\mathbb Q_5(\sqrt5)$ the exact
+convergence radius is $5^{-5/4}$, by Legendre's formula
+and the even equalities. On the boundary in a field where
+$v_5(t)=5/4$ is possible the terms with $j=2\cdot5^h$
+have valuation $1/2$, so convergence fails there too. In
+$K_5$ the convergence disk is exactly $v_5(t)\ge3/2$.
+Writing $t=5\sqrt5\,s$ gives the normalized restricted series
+$G(s)=L(5\sqrt5\,s)/5\in\mathbb Z_5\langle s\rangle$:
+rationality follows from the symmetry, and the coefficient
+valuation is at least $j/2-v_5(j!)-1$ with an extra $1/2$
+for odd $j$. For $j\ge3$ this is strictly positive (use the
+factorial bound, treating $j=3,4$ directly) and tends to
+infinity; the coefficients are rational so their valuations
+are at least one. The linear coefficient is $1/8$, and
+Theorem 1.1 gives $25 a_2\equiv1/2\bmod5$.
+Thus
+$$
+ G(s)\equiv s/8+s^2/2\equiv3s(s-1)\pmod5 .
+$$
+Both residue roots are simple. By Hensel lifting,
+$G$ has exactly two zeros on the integral disk in $K_5$:
+zero and a unique $s_*\equiv1\bmod5$. The latter lies in
+$\mathbb Z_5^\times$ since the series has rational coefficients
+and the lifting can be performed in $\mathbb Z_5$ itself.
+Hence $L$ has exactly one nonzero zero in its convergence disk,
+at $t=5\sqrt5\,s_*$, of valuation $3/2$; it has no nonzero
+rational five-adic zero.
+
+Independent exact arithmetic replay of the finite recurrence,
+Newton interpolation at $b=1/2$ and logarithmic coefficient
+recurrence through degree 16 gives
+$a_2=1/50$, $a_3=23\sqrt5/6000$, $a_4=103/15000$,
+and verifies the coefficient symmetry and stated valuation tests
+there. Among the 780 residue tests modulo $5,25,125,625$ for
+$G$, the nonzero root classes are $1,6,31,31$ respectively.
+Terms beyond degree 16 vanish modulo 625 by the proven bound.
+These are finite checks; the infinite deduction above uses Zhou's
+coefficient theorem.
+
+**Transfer boundary.** The genuine real small parameter
+$t=10^{-n}$ in the asymptotics does not lie in the local
+convergence disk (its five-adic valuation is $-n$).
+A compensating change of parameter or evaluation at $10^n$
+loses the actual real asymptotic limit. The nonzero local zero
+is not an archimedean signed digit statement. Even the real
+two-sample identity
+$$
+ 10t\big(\log\mathcal R(e^{-t})-
+          \log\mathcal R(e^{-2t})+\tfrac12\log2+a_1t\big)
+  =\pi^2-\tfrac35t^3+O(t^4)
+$$
+from $a_2=1/50$ only gives real approximations from below
+for sufficiently small $t>0$. It says nothing about which
+side of a prescribed decimal boundary the actual scaled
+period lies on. Do not iterate correction-degree / fixed-prime
+variants unless a new signed, fixed-label estimate is supplied.
+
+Research funded by Marcel Richter (thepok).
