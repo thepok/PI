@@ -2915,6 +2915,119 @@ sign. The proof is not a local Lean formalization; no new
 decimal recurrence or priority claim. Do not retry the same
 billiard transfer without a target-directed input.
 
+**Repeated blocks in Pisot power bases (2026-12-30, proof sketch).**
+[Akiyama–Hichri, Theorem 3](https://arxiv.org/html/2612.46249v1)
+bounds the total preperiod plus period of a fixed rational $p/q$ in
+base $\beta^n$, for large $n$, by $d-1+J_d(q)$, where $\beta$ is a
+Pisot number of degree $d$ and $J_d$ is the Jordan totient. A
+different quantitative statement holds for the actual curve period
+$\alpha=\pi-3$. Fix a Pisot algebraic integer $\beta>1$, let
+$B=\beta^n$ ($n\ge1$), and use the greedy $B$-expansion
+$T_B(x)=Bx-\lfloor Bx\rfloor$. For arbitrary $\varepsilon>0$,
+if the length-$\ell$ blocks after positions $s$ and $s+t$
+($s\ge0,t\ge1$) agree, then
+$$
+ \ell < d-1+\varepsilon(s+t+1)
+$$
+whenever $n(s+t)$ is sufficiently large, uniformly in $s,t,n$.
+In particular, for any fixed finite list of distinct positions,
+their length-$d$ blocks are pairwise distinct for all sufficiently
+large $n$. This is an upper bound on repeated-block length, not
+a fixed decimal digit hit. It is not a consequence of the
+rational-period bound in the cited paper.
+
+Write $m=s+t$, $A_j=\sum_{i=1}^j a_i B^{j-i}$ for the actual
+greedy digits, $P=A_m-A_s$, $U=B^m$, $V=B^s$. Then
+$R_j=T_B^j(\alpha)=B^j\alpha-A_j$, and equality of the two
+blocks implies
+$$
+ |(U-V)\alpha-P|=|R_m-R_s|<B^{-\ell}.
+$$
+At every nonidentity embedding $\sigma$ of $K=\mathbb Q(\beta)$,
+$|\sigma(B)|\le\rho^n$ with $\rho<1$. Since $0\le a_i<B$,
+$|\sigma(P)|\le2B/(1-\rho)$, uniformly in both lengths.
+All three coordinates are algebraic integers.
+
+Suppose there are violations of the claimed bound with
+$n m\to\infty$. First pass to a subsequence with $nt\to\infty$
+if possible. Apply
+[projective_subspace](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+([independent checks](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace))
+to $(P,U,V)\in K^3$. At the distinguished real place take
+the row $-P+\alpha U-\alpha V$ together with the $U,V$ rows;
+elsewhere take identity matrices. At all finite places in the
+fixed set $S$ of primes dividing $\beta$, take identity matrices.
+The product formula cancels the $S$-unit coordinates $U,V$.
+The remaining normalized product is bounded by
+$$
+ C_\beta B^{(d-1-\ell)/d}H(P,U,V)^{-3}.
+$$
+Indeed, the real residual has weight $1/d$, the other infinite
+places have total weight $(d-1)/d$, the finite factors from $P$
+are at most one, and the omitted finite coordinate maxima
+outside $S$ are at most one. The absolute projective height
+satisfies $H(P,U,V)\le C_\beta B^m$. A violation gives
+$B^{(d-1-\ell)/d}\le B^{-\varepsilon(m+1)/d}$, which
+beats a sufficiently small fixed additional negative power
+of height. Keeping both powers as separate coordinates is
+important: the single difference $U-V$ is not an $S$-unit.
+
+One proper $K$-subspace therefore contains infinitely many
+of these vectors, so $cP+eU+fV=0$ for fixed coefficients,
+not all zero. Division by $U$ gives $P/U\to\alpha$ and
+$V/U=B^{-t}\to0$. If $c\ne0$, $\alpha=-e/c\in K$, a
+contradiction. Otherwise $e=0$ and then $f=0$.
+If instead $nt$ is bounded, pass to fixed $n,t$ and $s\to\infty$.
+Use the two coordinates $(P,V)$, with residual row
+$-P+\alpha(B^t-1)V$ at the distinguished place and the $V$ row;
+the same argument gives the normalized product bound with
+$H^{-2}$ in place of $H^{-3}$. Now $P/V\to\alpha(B^t-1)$,
+a transcendental number, again excluding any fixed proper
+subspace. All matrix coefficients are allowed curve periods
+or algebraic numbers. This completes the paper argument,
+without a local Lean formalization.
+
+**Separator.** The same conclusion holds almost surely for the
+existing decimal 11/12-block Bernoulli word-avoider (with any
+fixed compatible initial prefix), by an elementary estimate
+that does not assume the subspace theorem for its seeds.
+For level $j$ of a greedy $B$-expansion the new internal
+cylinder boundaries in a parent cylinder with left endpoint
+$a$ have the form $a+kB^{-j}$ with $k\ge1$. Such new boundaries
+are mutually separated by at least $B^{-j}$, also across
+different parents. Thus an interval of length $O(B^{-m})$
+meets only $O(m+1)$ boundaries of levels up to $m$.
+Condition on a decimal block cylinder of diameter comparable
+to $B^{-m}$. On each intersecting $B$-prefix cell, $P$ is
+fixed and the bad residual inequality confines the seed to
+an interval of length $O(B^{-m-\ell})$, since
+$U-V\ge(1-\beta^{-1})B^m$. The regular block measure of
+dimension $\delta=\log 2/\log100$ gives conditional
+probability $O_\beta((m+1)B^{-\delta\ell})$.
+Sum this over $n,m\ge1$, the at most $m$ splits $s+t=m$, and
+the single critical integer length
+$\ell=\lceil d-1+\varepsilon(m+1)\rceil$.
+The sum converges; longer equal blocks imply equality at
+the critical length. Borel–Cantelli and countable choices
+of algebraic $\beta$ and rational $\varepsilon>0$ give a
+three-pair decimal control satisfying the full conclusion
+simultaneously. This is a separator for the conclusion,
+not an assertion that the control is a curve period.
+
+Finite exact arithmetic controls: for the quadratic Pisot
+units $2+\sqrt3,2+\sqrt5$, powers $n=1,\ldots,5$, rational
+seeds $a/q$ with $2\le q\le12$ and $0<a<q$, and
+$0\le s\le7,1\le t\le7$, checked 36,960 residual identities
+and conjugate bounds, including 6,643 matching-block
+bounds, using signed comparisons in the quadratic field.
+At $n=1$ the first five boundary levels gave 2,365 exact
+new-boundary spacing comparisons. These are controls, not
+a proof of the unbounded assertion. Close this transfer
+unless a new actual-$\pi$ comparison gives a fixed decimal
+target sign; no new recurrence is implied.
+
+Research funded by Marcel Richter (thepok).
+
 **Factorial-radix neighboring question (2026-12-25, `proof sketch`).**
 [Runlong Yu, Theorem 3.3](https://arxiv.org/html/2606.17303v1#S3.SS3)
 showed $e+\pi\in\mathbb Q$ iff the canonical factorial-Cantor digits
