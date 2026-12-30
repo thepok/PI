@@ -479,7 +479,7 @@ This is a separator for the order conclusion only, not a
 claim that the number satisfies all the auxiliary polynomial
 bounds or is a curve period.
 
-Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173T173MachinIntegerCertificate10015.lean)
+Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean)
 for the fractional part of $\pi$, at depths $2\le n\le256$:
 255 reduced fractions and exact order computations by
 successive factor removal from $\varphi(q)$; 1,856 successful
@@ -620,5 +620,121 @@ cylinders and integer comparisons after clearing denominators:
 12,288 symmetry, height and residual/product checks.
 This verifies the estimates in finite controls, not the
 unbounded statements by itself. No local Lean formalization.
+
+Research funded by Marcel Richter (thepok).
+
+
+## Prefix gcd with moving polynomial radix moduli
+
+**Proof sketch (2026-12-31).** Fix a nonconstant monic polynomial
+$F\in\mathbb Z[X]$ of degree $d$, an integer base $b\ge2$,
+and an irrational positive real curve period $x$ (in particular
+$\pi$). For every $0<\rho\le1$ and
+$0<\delta<1/(\lfloor1/\rho\rfloor+2)$, uniformly for large
+$n$ and $\rho n\le k\le n$, we have
+$$
+ \gcd(\lfloor b^n x\rfloor,\ |F(b^k)|)
+       \ll_{x,F,b,\rho,\delta} b^{(d-\delta)k}.             \tag{8}
+$$
+In particular even the full moving divisors $b^k-1$ and
+$b^k+1$ cease dividing the actual prefixes for proportional
+$k$. Unlike the fixed-polynomial valuations above, this
+controls a polynomial of the **radix power** with a growing
+set of possible prime divisors. No abc, GRH or GLn assumption
+is required beyond the independently checked integer
+curve-period Subspace Theorem already specified above.
+
+Put $B=b^k$, $A=\lfloor b^n x\rfloor$, $n=Lk+r$, $0\le r<k$,
+$t=k-r$, and $Z=F(B)>0$ for large $k$. Set $g=\gcd(A,Z)$,
+$h=Z/g$, $u=A/g$, $P=b^t u$. Then $L\le\lfloor1/\rho\rfloor$,
+$b^{n+t}=B^{L+1}$, and $hA=uZ$. The target (8) follows
+from the exclusion of $h\le B^\delta$ at sufficiently large
+scales.
+
+When $d>L+1$, $h\ge Z/A\gg_{x,F} B^{d-L-1}\gg B$,
+which suffices. Otherwise divide the polynomial $X^{L+1}$
+by $F(X)$ over the integers: $X^{L+1}=F(X)S(X)+R(X)$,
+$\deg R<d$, $S$ monic of degree $m=L+1-d\ge0$. There are
+only finitely many possible $S,R$ since $L$ is bounded.
+Writing $b^nx=A+\theta$, $0<\theta<1$, gives the *exact*
+real relation
+$$
+ xhS(B)-P=\frac{h(b^t\theta-xR(B))}{F(B)}.                 \tag{9}
+$$
+In particular its absolute value is
+$O_{x,F,L}(h(B^{-1}+b^tB^{-d}))$.
+
+Use the integer vector consisting of $hB^j$ for the
+$M$ distinct exponents $j$ in the support of $S$, and $P$.
+At infinity use the first $M$ coordinates and the one
+form $xhS(B)-P$ (invertible triangular row system);
+at every prime dividing $b$ use all coordinate forms.
+The product of the archimedean coordinate factors
+$h^M B^{\sum j}$ cancels the entire radix factor
+$B^{-\sum j}$ at those finite places. Crucially, the
+remaining coordinate $P$ is divisible by $b^t$, giving
+the additional factor at most $b^{-t}$. The complete
+product is thus
+$$
+ \ll h^{M+1}(b^{-t}B^{-1}+B^{-d})
+ \ll h^{M+1}B^{-1}.                                      \tag{10}
+$$
+This avoids a loss when $n$ is close to a multiple of $k$.
+Since $M+1\le L+3-d\le L+2$, the assumed
+$h\le B^\delta$ makes (10) a fixed negative power of $B$.
+The integer-vector height is $O(h B^m)$ (also when $m=0$),
+hence the product falls below a fixed negative power of
+that height. Apply the integer Subspace Theorem with
+archimedean coefficients in the curve-period field and
+finite-place coordinate forms. Along an infinite set of
+exceptions, pass to one fixed $L$ and fixed proper rational
+subspace. Dividing a nonzero rational relation by $hB^m$
+and taking the limit gives $c_m+c_P x=0$: indeed (9) gives
+$P/(hB^m)\to x$, since $S$ is monic and $d+m=L+1\ge2$.
+Irrationality gives $c_m=c_P=0$. The remaining relation,
+after division by $h$, is an integer polynomial in $B$
+with fixed coefficients, vanishing on infinitely many
+distinct integers. All coefficients are zero, contradiction.
+This proves (8). Fixed nonmonic polynomials and arbitrary
+moving coefficients are not needed for this assertion.
+
+For $F(X)=X-\sigma$, $\sigma=\pm1$, the quotient in (9)
+is $S(X)=\sum_{j=0}^L\sigma^jX^{L-j}$, and
+$R(X)=\sigma^{L+1}$. These are the moduli encoding ordinary
+or alternating sums of consecutive blocks of $k$ decimal
+digits. The mechanism bounds their *large common divisor*
+with the actual prefix, not its distribution across
+individual residues. The recent
+[Wu–Zhu cyclotomic factorization](https://arxiv.org/html/2612.46863v1)
+addresses efficient factorization and power labels over finite
+fields; it supplies no missing residue-selection step here.
+
+**Separator first and limit.** The proof only uses the same
+integer Subspace Theorem property $P(z)$ on the previously
+constructed [sparse three-pair decimal control](20261227-sparse-subspace.md);
+the forms for that replacement have coefficients in its
+allowed enlarged field. Thus even power savings in these
+gcds for every fixed monic $F$ are compatible with only
+three recurrent decimal pairs. No membership of the control
+in the curve-period field is claimed. In particular
+divisibility by $10^k\pm1$ is not known to be required by a
+three-pair tail. Reopen this approach only with a
+target-specific implication giving actual late digit
+occurrence, not a further choice of moving modulus.
+
+Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean):
+at depths $1\le n\le128$, $\lceil n/4\rceil\le k\le n$
+and both $F=X\pm1$, checked 12,544 triples, 25,088
+enclosure residual bounds and 25,088 integer identities.
+Five additional monic polynomials
+$X^2+X+1,X^2+1,X^2-X+1,X^3-1,X^3-2X+1$
+gave 31,360 triples, 62,720 quotient and integer identities,
+and 46,080 endpoint inequalities from (9) when $d\le L+1$.
+The residual checks used the rational enclosure by the first
+140 certified decimal places. One small full divisibility
+case $n=3,k=1,F=X-1,A=3141$ confirms that the eventual
+quantifier cannot simply be dropped. No local Lean
+formalization; finite checks do not prove the asymptotic
+statement or any novel recurrence.
 
 Research funded by Marcel Richter (thepok).
