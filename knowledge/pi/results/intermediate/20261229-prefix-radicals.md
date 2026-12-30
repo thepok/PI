@@ -342,3 +342,142 @@ which can be increased to at least one. The
 at $(w,1)$ is $\log\operatorname{rad}G(w,1)$. This supplies the
 moving-form input, with no separate mathematical conjecture beyond
 accepting these source declarations.
+
+
+## Near-maximal multiplicative order of reduced prefix numerators
+
+**Proof sketch (2026-12-30), independent of either abc input.**
+This is an actual arithmetic statement for the decimal prefixes,
+rather than an assertion about the radical averaged over lengths.
+Let $x>0$ be an irrational real curve period (in particular $\pi$),
+$b\ge2$ an integer, $Q=b^n$, $A=\lfloor Qx\rfloor$,
+$g=\gcd(A,Q)$, $P=A/g$, $q=Q/g$. Then
+$$
+ \log_b \operatorname{ord}_{q}(P)=n-o(n).
+ \tag{5}
+$$
+In particular the unit represented by the numerator of the reduced
+decimal truncation of $\pi$ has order $10^{n-o(n)}$ modulo its
+denominator. All statements below use sufficiently large $n$, so
+$q>1$. The order concerns the actual truncated numerator, not a
+freely selected unit in a residue interval.
+
+**Fixed polynomial valuations.** For every nonzero fixed integral
+polynomial $F$ and every fixed finite prime set $S$, the part of
+$F(P)$ supported on $S$ has base-$b$ logarithm $o(n)$. This also
+holds with $A$ in place of $P$. The only external input is
+[the integer curve-period Subspace Theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+(independently checked in the [MIT CurvePeriodSubspace challenge](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)).
+Use the corresponding solution
+[integer_subspace](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L184-L200).
+The real coefficients are in the curve-period field, and the
+finite-place coefficients below are algebraic over $\mathbb Q$.
+
+First use the integer vector $(Q,A,1)$, real linear forms
+$Q,A-xQ,1$, and coordinate forms at all primes dividing $b$.
+For any prime $p$ (include it among the finite places even if
+$p\nmid b$) replace the $A$ form at $p$ by $A-\alpha$, where
+$\alpha$ is a fixed element of $\overline{\mathbb Q}_p$
+algebraic over $\mathbb Q$. These are invertible triangular
+systems of forms. The real rounding error has absolute value
+less than one; the product of the $Q$-coordinates at the radix
+primes is $Q^{-1}$, and the remaining unmodified finite factors
+have absolute value at most one. Hence the full product is
+at most $|A-\alpha|_p$. If this is at most $b^{-\epsilon n}$
+infinitely often, the height is $\asymp_x Q$ and the theorem
+puts infinitely many vectors in a fixed proper rational
+subspace. Dividing a nonzero rational relation by $Q$, then
+passing to the limit, gives $c_1+c_2x=0$. Irrationality forces
+$c_1=c_2=0$, and the third coordinate forces $c_3=0$, a contradiction.
+Factoring $F$ over the algebraic closure of $\mathbb Q_p$
+shows that a large positive valuation of $F(A)$ forces
+exponential proximity to one of finitely many fixed roots;
+the leading coefficient only contributes a constant. This
+proves the raw-numerator claim, including $F(X)=X$, which
+gives $g=b^{o(n)}$.
+
+For the reduced numerator take the integer vector $(Q,A,g)$
+with real forms $Q,A-xQ,g$ and the same finite systems except
+for replacing $A$ by $A-\alpha g$ at $p$.
+The product is now at most $g|A-\alpha g|_p
+\le g|P-\alpha|_p$. Since $g=b^{o(n)}$, the same argument
+excludes $|P-\alpha|_p\le b^{-\epsilon n}$ infinitely often:
+$g/Q\to0$, while $g>0$ excludes a relation with only the
+third coefficient. Again factor $F$ to obtain the assertion.
+Both numerators tend to infinity, so zero polynomial values
+cause only finitely many exceptional lengths. This argument
+does not allow arbitrary moving polynomial coefficients.
+
+**Order transfer.** For every prime $p\mid b$, write
+$a_p=v_p(q)=n v_p(b)-o(n)$. The unit $P$ satisfies
+$$
+ v_p(P^{p-1}-1)=o(n)\quad(p>2),\qquad
+ v_2(P^2-1)=o(n)\quad(p=2).
+$$
+These are the fixed-polynomial estimates just proved. If
+$m=\operatorname{ord}_q(P)$, then $P^m\equiv1\bmod p^{a_p}$.
+For odd $p$, the binomial lifting-of-exponent identity applied
+to $(P^{p-1})^m$ gives
+$a_p\le v_p(P^{p-1}-1)+v_p(m)$.
+At $p=2$ apply the identity to $(P^2)^m$ (the square of an
+odd integer is $1\bmod 8$), with $P^2-1$ replacing the initial
+difference. Thus $v_p(m)\ge n v_p(b)-o(n)$ for every radix
+prime. Multiplying these prime powers gives the lower bound
+in (5); the upper bound $m\le q\le b^n$ is elementary.
+In fact no exponent of subexponential size can give a unit
+return modulo a radix prime power $p^{cn}$, for fixed $c>0$,
+when that prime power divides $q$.
+
+As a small consequence the canonical finite simple continued
+fraction of the fractional part of $A/Q$ cannot be palindromic
+for all sufficiently large $n$. The continuant matrix of
+a palindrome is symmetric (cf.
+[Adamczewski–Bugeaud, §5](https://arxiv.org/abs/math/0512014));
+its determinant is $\pm1$, so its numerator squared is
+$\pm1$ modulo its denominator. That would give order at most
+four, contrary to (5). Subtracting the integer part of $A/Q$
+does not change its numerator residue. This statement concerns
+the finite continued fractions of radix truncations, not
+palindromes in the infinite continued fraction of $\pi$.
+
+**Separator and limit of transfer.** The conclusion is shared
+by a typical continuation of any finite decimal prefix with
+independent aligned blocks 11 or 12, which has only the three
+recurrent pairs 11, 12, 21. For fixed $p,\alpha,\epsilon$, a
+condition $|A-\alpha|_p\le b^{-\epsilon n}$ meets at most one
+integer residue class modulo $p^{\lceil\epsilon n\log b/\log p\rceil}$
+(by the ultrametric inequality). The same holds for
+$|A-g\alpha|_p$ at each fixed integer $g\mid b^n$.
+Choose a last-digit block of length proportional to $n$ but
+less than $\epsilon n$ and less than $n$; after conditioning
+on the preceding digits, at most one permissible suffix can
+lie in that residue class. Its probability is exponentially
+small for the independent two-choice block law. There are
+only polynomially many divisors $g$ of $b^n$. Thus union
+bounds and Borel–Cantelli establish the raw and reduced
+fixed-polynomial estimates simultaneously for countably
+many polynomials, roots and positive rational $\epsilon$
+in radix ten (and hence (5) there). This does not claim
+that these controls belong to the curve-period field.
+
+Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean)
+for the fractional part of $\pi$, at depths $2\le n\le256$:
+255 reduced fractions and exact order computations by
+successive factor removal from $\varphi(q)$; 1,856 successful
+modular-power tests and final minimality checks, and 255
+divisibility checks against
+$2^{\max(0,v_2(q)-v_2(P^2-1))}
+ 5^{\max(0,v_5(q)-v_5(P^4-1))}$
+(omit a factor when its prime is absent from $q$).
+For example at depth 256 the reduced denominator is
+$2^{256}5^{255}$ and the order has 254 decimal digits.
+Finite arithmetic checks validate the formulas, not the
+unbounded assertion. No local Lean formalization.
+The new input restricts the multiplicative orbit of the
+actual numerator; it does not identify a member of that
+orbit with a prescribed later decimal digit of $\pi$.
+Stop order/valuation variants unless there is a separate
+label-preserving connection from this orbit to the next
+actual decimal block.
+
+Research funded by Marcel Richter (thepok).
