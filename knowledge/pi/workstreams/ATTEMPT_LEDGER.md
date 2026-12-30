@@ -1817,3 +1817,107 @@ period lies on. Do not iterate correction-degree / fixed-prime
 variants unless a new signed, fixed-label estimate is supplied.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2026-12-30: Marked cyclotomic Hurwitz values and relative rank (proof sketch)
+
+[Jia Li, arXiv:2612.44802v1, Lemma A.3](https://arxiv.org/html/2612.44802v1#A3)
+gives the cyclotomic basis of normalized even Hurwitz values.
+Its elementary tail-dominance argument also works over intermediate
+fields, and allows a precise test on the actual decimal prefix
+rather than the entire residue grid. No arithmetic tensor geometry
+or unverified odd-part independence is needed for this test.
+
+Put $A_n=\lfloor10^n\pi\rfloor$, $x_n=A_n/10^n-3$, and
+$K_n=\mathbb Q(e^{2\pi i/10^n})$. Define the normalized weight-two
+value
+$$
+ H_n=\frac{\zeta(2,x_n)+\zeta(2,1-x_n)}{\pi^2}
+     =\csc^2(\pi x_n)\in K_n.
+$$
+For $n\ge3$ its field degree over the preceding cyclotomic
+field is exactly
+$$
+ D_n=[K_{n-1}(H_n):K_{n-1}]=\frac{10}{\gcd(A_n,10)}.
+$$
+Indeed $H_n=4/(2-z-z^{-1})$ for $z=e^{2\pi i A_n/10^n}$.
+The automorphisms of $K_n/K_{n-1}$ are the ten exponents
+$1+t10^{n-1}$, $0\le t<10$. Two resulting values can coincide
+only when their root-of-unity exponents agree up to sign.
+Agreement with the original exponent without reflection is
+equivalent to $10\mid t A_n$. If the last digit is nonzero,
+one of 2 or 5 does not divide $A_n$, so reflection
+$10^n\mid(2+t10^{n-1})A_n$ is impossible for $n\ge3$.
+If the last digit is zero, the root of unity itself already
+belongs to $K_{n-1}$. These give the claimed orbit size.
+Thus degree 1 selects digit 0, degree 2 selects digit 5,
+degree 5 the nonzero even digits, and degree 10 the remaining
+odd digits.
+
+**Relative basis.** The $D_n$ distinct conjugates of $H_n$
+over $K_{n-1}$ actually form a normal basis of
+$K_{n-1}(H_n)/K_{n-1}$. More generally, take a normalized
+weight-two value at any nonintegral rational angle $a/q$
+and any subgroup of its cyclotomic automorphisms.
+After passing to the distinct orbit and an ambient Galois
+conjugation making the reduced numerator equal to 1,
+the matrix of conjugate values (row index $\sigma$,
+column index $\tau$, entry $\sigma\tau^{-1}H$)
+has constant diagonal $H(1/q')$, where $q'$ is the reduced
+denominator. All other entries in a row are distinct values
+at residues modulo $q'$ up to reflection. The partial-fraction
+formula $H(b/q')/q'^2=\pi^{-2}\sum_{m\ge1,\ m\equiv\pm b\bmod q'}m^{-2}$
+holds for distinct opposite residues ($q'>2$); the exceptional
+$q'=2$ has one constant rational value. The diagonal sum includes
+$m=1$, and the disjoint other residue sums together are bounded
+by $\sum_{m\ge2}m^{-2}<1$. Thus the conjugated matrix is strictly
+diagonally dominant, has nonzero determinant, and so does the
+original matrix. Applying its rows to a linear relation whose
+coefficients lie in the fixed field proves independence over
+that field. This is the relative version of the argument in
+Li's Lemma A.3, not an assertion about the odd Hurwitz values.
+
+It follows that multiplying one relative conjugate from each
+of the marked levels $n=3,\ldots,N$ gives
+$\prod_{n=3}^N D_n$ linearly independent products over $K_2$.
+Induct from the highest level using the relative independence
+over the entire preceding field. Even maximal rank at all
+late levels cannot force a fourth recurrent pair:
+a continuation by independent aligned blocks 11 and 13
+has only three recurrent pairs and $D_n=10$ at every late
+level. It can share any prescribed finite prefix and the
+usual finite-prime approximation properties by the standard
+packing separator.
+
+**A signed but nonselective trace.** The distinct conjugates
+are exactly $H(x_n+j/D_n)$, $0\le j<D_n$,
+where $H(x)=\csc^2(\pi x)$. The differentiated cotangent
+multiplication identity gives
+$$
+ D_n^{-2}\operatorname{Tr}_{K_{n-1}(H_n)/K_{n-1}}(H_n)
+       =H(D_nx_n).
+$$
+This is not the previous actual prefix value $H_{n-1}$:
+for $D_n>1$ and $n\ge3$ the distance of $D_nx_n$ from the
+nearest integer is strictly greater than that of $x_{n-1}$
+(using $0.141\le x_n<0.142,\ 0.14\le x_{n-1}<0.142$ and
+$D_n\in\{2,5,10\}$). Hence the displayed normalized trace
+is strictly smaller than $H_{n-1}$. For $D_n=1$ the digit
+is zero and the values agree. This actual sign only compares
+the different cyclotomic marks. The same strict inequality
+holds for the three-pair control with a matching initial
+prefix, and all nonzero digit classes give the same sign.
+
+Finite exact controls: all 110,997 nonzero residues for
+$10^n$, $n=3,4,5$ (1,109,970 automorphism evaluations);
+99,900 nontrivial orbit-set comparisons, plus 600 rational
+checks of the trace-sign distance inequalities on a grid.
+The rank and trace statements are paper proofs, not Lean.
+The fixed-modulus full Chowla–Milnor dimension and the new
+odd-part simultaneous approximation result do not choose
+the actual marked residue at an unbounded sequence of
+decimal positions. Close rank/trace transfer unless a
+new estimate picks a particular digit class or joint
+successor for the actual prefix, not merely a large rank.
+
+Research funded by Marcel Richter (thepok).
