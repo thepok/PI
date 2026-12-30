@@ -429,8 +429,8 @@ return modulo a radix prime power $p^{cn}$, for fixed $c>0$,
 when that prime power divides $q$.
 
 As a small consequence the canonical finite simple continued
-fraction of the fractional part of $A/Q$ cannot be palindromic
-for all sufficiently large $n$. The continuant matrix of
+fraction of the fractional part of $A/Q$ is not palindromic
+once $n$ is sufficiently large. The continuant matrix of
 a palindrome is symmetric (cf.
 [Adamczewski–Bugeaud, §5](https://arxiv.org/abs/math/0512014));
 its determinant is $\pm1$, so its numerator squared is
@@ -460,7 +460,26 @@ many polynomials, roots and positive rational $\epsilon$
 in radix ten (and hence (5) there). This does not claim
 that these controls belong to the curve-period field.
 
-Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean)
+**Deterministic order-only control.** Even an order within a
+constant factor of the full denominator at every depth does
+not force a fourth recurrent pair. Take the irrational decimal
+with digit 7 at positions $j^2$ for $j\ge3$ and digit 3
+elsewhere. The recurrent pairs are exactly 33, 37, 73.
+Its $n$-digit numerator $A$ is coprime to $10^n$. For $n\ge5$
+the final two digits give $A\bmod25\in\{8,12,23\}$, each of
+order 20 modulo 25, hence order $4\cdot5^{n-1}$ modulo $5^n$.
+An ending 3 gives $A\equiv5\bmod8$ and $v_2(A^2-1)=3$.
+An ending 7 has suffix 33337, giving $A\equiv25\bmod32$ and
+$v_2(A^2-1)=4$. As $A\equiv1\bmod4$, its order modulo $2^n$
+is $2^{n+1-v_2(A^2-1)}$. Taking the least common multiple
+gives exact order $10^n/20$ (ending 3) or $10^n/40$ (ending 7).
+All 508 depths 5–512 passed exact valuation tests and
+1,524 modular-power assertions for order and minimality.
+This is a separator for the order conclusion only, not a
+claim that the number satisfies all the auxiliary polynomial
+bounds or is a curve period.
+
+Finite exact controls used the [T173 certified prefix](../../../../TheoryLib/PiQuantitativeBlockHitting/T173T173T173MachinIntegerCertificate10015.lean)
 for the fractional part of $\pi$, at depths $2\le n\le256$:
 255 reduced fractions and exact order computations by
 successive factor removal from $\varphi(q)$; 1,856 successful
@@ -479,5 +498,127 @@ orbit with a prescribed later decimal digit of $\pi$.
 Stop order/valuation variants unless there is a separate
 label-preserving connection from this orbit to the next
 actual decimal block.
+
+Research funded by Marcel Richter (thepok).
+
+
+## Palindromic blocks in the infinite continued fraction
+
+**Proof sketch (2026-12-30).** Unlike the finite truncation
+observation above, this is a restriction on factors of the actual
+infinite simple continued fraction. It uses the real-place
+integer curve-period Subspace Theorem, without any modular-order
+or abc hypothesis. The classical mirror-matrix argument is
+motivated by [Adamczewski–Bugeaud](https://arxiv.org/abs/math/0512014);
+here we keep both errors in a symmetric matrix after arbitrary
+prefixes, not only palindromic prefixes.
+
+Let $x=\pi-3=[0;a_1,a_2,\ldots]$, with convergent denominators
+$q_s$ ($q_0=1$, $q_{-1}=0$). Write $K(W)$ for the continuant
+of a nonempty word of positive partial quotients $W$. For every
+$\epsilon>0$ there is $C_\epsilon$ so that *every* palindrome
+$W=a_{s+1}\cdots a_{s+l}$ satisfies
+$$
+ K(W)\le C_\epsilon q_s^\epsilon.                         \tag{6}
+$$
+In particular for each fixed start there are only finitely many
+palindromic blocks, and uniformly over palindromic blocks with
+$s\to\infty$ we have $\log K(W)=o(\log q_s)$. Their lengths
+are therefore $o(\log q_s)$, since $K(W)$ is at least the
+$(l+1)$st Fibonacci number. No claim of $o(s)$ is made.
+
+For a word $V$ put
+$M(V)=\prod_{a\in V}\begin{pmatrix}a&1\\1&0\end{pmatrix}$
+in reading order, with the identity for the empty word.
+Let $A=M(a_1\cdots a_s)$ with rows $r_0,r_1$, $B=M(W)$,
+and $v=B_{00}=K(W)$. The tail
+$t=[0;a_{s+1},a_{s+2},\ldots]$ satisfies
+$x=(p_s+p_{s-1}t)/(q_s+q_{s-1}t)$.
+Consequently
+$$
+ r_1-xr_0=\lambda(-t,1),\qquad
+ |\lambda|=(q_s+q_{s-1}t)^{-1}\le q_s^{-1}.
+$$
+The two convergent error inequalities of the tail give absolute
+values at most $1/v$ for **both** entries of $(-t,1)B$,
+also for $l=1$. The palindrome makes $B=B^{\mathsf T}$.
+Construct the symmetric integral matrix $C=ABA^{\mathsf T}$.
+Its entries have sup norm at most $4q_s^2v$, with
+$q_s^2v\le C_{00}\le4q_s^2v$. The three independent real forms
+on the three entries can be taken as
+$$
+ C_{00},\quad C_{01}-xC_{00},\quad
+ C_{11}-2xC_{01}+x^2C_{00}.
+$$
+The second is bounded in absolute value by $2/v$, and the
+last by $2/(q_s^2v)$, by the row identity twice. Their product
+is therefore at most $16/v$. In particular the *double*
+residual cancels both prefix-denominator losses; replacing it
+by only a single residual would give a weaker bound.
+
+If (6) fails for a fixed $\epsilon$, there are offending
+palindromes with $v\to\infty$ and $q_s\le v^{1/\epsilon}$.
+The product is then below a fixed negative power of the
+integer-vector height. Apply the real-place case of the
+independently checked integer Subspace Theorem used in the
+preceding section, with coefficients $1,x,x^2$ in the actual
+curve-period field. One proper rational subspace contains
+infinitely many such vectors. But dividing by $C_{00}$ and
+using the two error estimates shows the normalized vectors
+converge to $(1,x,x^2)$. This contradicts the transcendence
+of $x$. Bounded $v$ only changes the constant in (6).
+
+**Reversed words in two actual streams.** The same argument
+applies to $x=\pi-3$ and $y=\pi^2-9$. More generally take
+irrational real curve periods $0<x,y<1$ for which
+$1,x,y,xy$ are rationally linearly independent. If the word
+$W$ starts after position $s$ in the continued fraction of
+$x$ and the reversed word after position $j$ in that of
+$y$, let $r_j$ denote the convergent denominator for $y$.
+Then for every $\epsilon>0$,
+$$
+ K(W)\le C_{x,y,\epsilon}(q_s r_j)^\epsilon.               \tag{7}
+$$
+Indeed use the two prefix matrices $A,D$ and the same $B=M(W)$.
+The reversed word has matrix $B^{\mathsf T}$. Put
+$C=ABD^{\mathsf T}$ and let $t,u$ be the two actual tails.
+As above, the two row errors are proportional to $(-t,1)$
+and $(-u,1)$ with factors bounded by $q_s^{-1}$ and $r_j^{-1}$;
+both $(-t,1)B$ and $B(-u,1)^{\mathsf T}$ have entries of
+absolute value at most $1/v$. The four triangular forms
+$$
+ C_{00},\quad C_{10}-xC_{00},\quad C_{01}-yC_{00},\quad
+ C_{11}-xC_{01}-yC_{10}+xyC_{00}
+$$
+have respective bounds $4q_sr_jv$, $2r_j/(q_sv)$,
+$2q_s/(r_jv)$, $2/(q_sr_jv)$. Their product is at most
+$32/v^2$; the height is at most $4q_sr_jv$ and
+$C_{00}\ge q_sr_jv$. With $q_sr_j\le v^{1/\epsilon}$
+the fixed proper-subspace conclusion contradicts independence
+of the limiting ratio vector $(1,x,y,xy)$. For the stated
+pair involving $\pi$, independence is exactly transcendence
+through degree three. This argument would not establish (7)
+for a pair having a rational bilinear relation.
+
+**Separator and next boundary.** Both statements follow from
+the same archimedean integer Subspace Theorem property
+$P(z)$ on a [sparse three-pair decimal control](20261227-sparse-subspace.md):
+take $x=z-3$, $y=z^2-\lfloor z^2\rfloor$ there. Its coefficient
+field is $\mathbb Q(\pi,z)[i]$, and $z$ is transcendental
+over $\mathbb Q(\pi)$, so exactly the same proofs apply to
+the replacement values. No curve-period representation of
+that control is asserted. Thus strong palindromic and reversed
+word exclusion in continued fractions does not select a
+decimal hit. Reopen this approach only with a bridge between
+the actual continued-fraction block and a prescribed decimal
+cylinder, not a further symmetric matrix identity.
+
+Finite exact arithmetic used 1,024 palindromic and 1,024
+reversed-word matrix instances with arbitrary prefix matrices
+(including empty prefixes), rational tails inside the word
+cylinders and integer comparisons after clearing denominators:
+12,288 symmetry, height and residual/product checks.
+This verifies the estimates in finite controls, not the
+unbounded statements by itself. No local Lean formalization.
 
 Research funded by Marcel Richter (thepok).
