@@ -255,3 +255,140 @@ coordinate forms at 2 and 5. Their product is at most $10^{-ci}$.
 The slopes tend to the irrational $x$, contradicting the finite union
 of rational lines. As there is no infinite zero run, this proves the
 necessity of $g_A(L)=o(L)$.
+
+
+## Badly approximable three-pair controls of full graph dimension
+
+**Proof sketch (2026-12-31).** Bad approximability and the full
+integer Subspace Theorem property $P(x)$ need not be obtained on
+different comparison numbers. Let $K$ be the set of numbers in
+$[0,1]$ with digits 1 and 2, forbidding 22. Conditional on the
+same external integer theorem used above, 
+$$
+ \dim_H\{x\in K\cap\mathrm{BA}:P(x)\}
+     =\dim_H K=\frac{\log\varphi}{\log10},
+ \qquad \varphi=(1+\sqrt5)/2.
+$$
+The intersection can have any prescribed finite prefix instead
+(by attaching the tail after that prefix). In particular all
+its irrational members have exactly the recurrent pairs
+11, 12 and 21. This is stronger than obtaining BA and
+$P(x)$ on separate sets, or obtaining only irrationality
+exponent two on the same set. No assertion that these numbers
+are curve periods is involved.
+
+**A regular subset with a uniform BA constant.** Fix a tile length
+$L\ge4$, $B=10^L$, $r=B^{-1}$. Use all length-$L$ words beginning
+and ending in 1, with no 22. Their number $M=F_L$ follows by
+the binary-word recurrence ($F_1=F_2=1$). The hull of a tile
+prefix with integer value $A$ at depth $j$ is contained in
+$$
+ I_{A,j}=r^j[A+1/9,A+2/9].
+$$
+Distinct children at depth $j+1$ have gaps at least
+$(8/9)r^{j+1}$. Fix any one initial tile, put
+$H_j=\tfrac12 r^{-j/2}$ and $\kappa=r^2/100$.
+At a depth-$j$ parent, $j\ge1$, consider all reduced rationals
+$p/q$ with $H_{j-1}<q\le H_j$.
+Distinct such rationals are at distance at least
+$H_j^{-2}=4r^j$. The window within distance
+$$
+ R_j=\kappa/H_{j-1}^2=r^{j+1}/25
+$$
+of the parent interval has length strictly below $4r^j$,
+so there is at most one candidate. Its closed
+$R_j$-neighborhood can meet at most one child interval,
+since $2R_j<(8/9)r^{j+1}$. Discard that child if necessary,
+then retain exactly $M-1$ of the other children. All
+denominator ranges are processed ($H_0=1/2$), and every
+point of the resulting compact set $E_L$ satisfies
+$|x-p/q|\ge\kappa/q^2$ for all rational approximants
+(reducing a fraction can only strengthen the bound).
+
+The equal-branch probability on $E_L$ is Ahlfors regular
+of dimension
+$$
+ s_L=\frac{\log(M-1)}{L\log10}>0.
+$$
+Indeed level-$j$ cylinders have mass $(M-1)^{-(j-1)}$,
+diameter at most $r^j$ and separation comparable to $r^j$.
+A ball between two successive scales meets a bounded number
+of cells at the coarser scale, and a centered ball contains
+the complete cell at a finer scale. Thus the upper and
+lower power bounds have fixed constants (depending on $L$),
+even though the retained children vary by parent. This uses
+a fixed BA constant, not an iteration of constants tending
+to zero.
+
+**Subspace property on the same regular set.** More generally,
+for any compactly supported Ahlfors $s$-regular probability
+with $s>0$ on the real line, $P(x)$ holds almost everywhere
+under the external integer theorem. Use the rational quotient,
+the rate list, and the common algebraic specialization above,
+through (4). The fixed regular law replaces the finite-prefix
+law in (5); no truncation of $x$ is necessary. For each rate
+system use a single fixed ball containing the support, with
+center in the support. Ahlfors regularity gives Federer bounds
+and, in a support-centered ball of radius $R$, an interval of
+length $u\le R$ has relative mass $O((u/R)^s)$, with uniform
+constants on the fixed enlarged ball (also for radii above
+the support diameter). The polynomial root argument above
+then gives uniform $(C,s/D)$ goodness for the norm of every
+polynomial vector of degree at most $D$.
+
+Choose $D+1$ distinct support points once and for all.
+For every subgroup the corresponding polynomial vector of
+covolume coordinates, after scaling by $e^{-\delta n/4}$ as
+in $h(z)$ above, has norm
+$\gg e^{l\delta n/4}$ at the common specialization $\alpha$
+(rank $l$). Fixed-point Lagrange interpolation gives a
+constant-factor bound of this value by the supremum on the
+support, uniformly in the subgroup and $n$. Thus the
+required suprema are at least 1 for large $n$. The finite
+roots of $\det M$ can be deleted from the metric space
+without changing the measure. By
+[Kleinbock, Theorem 2.2](https://arxiv.org/pdf/math/0508517#page=9)
+the measure of the exceptional short-vector event with
+threshold $e^{-\delta n/8}$ is $O(e^{-s\delta n/(8D)})$.
+Every solution outside the rational subspace $W$ in (4)
+gives such a short vector for all sufficiently large $n$.
+This bound is summable for $n=2^k$. Apply Borel--Cantelli
+and the countable rate-system intersection, also removing
+the countably many numbers algebraic over $F$. This proves
+the asserted almost-everywhere property without presuming
+that an arbitrary full-dimensional BA set itself supports a
+regular measure.
+
+Apply this to $E_L$. The full-measure part has dimension $s_L$
+by the upper regular bound, and $s_L\to\log\varphi/\log10$.
+The reverse inequality follows by counting all admissible
+words in $K$. Translating and scaling by a rational affine
+map to attach a finite prefix does not change $F(x)$,
+preserves dimension, and preserves BA with an adjusted
+constant. Irrationality rules out finitely many 2's, so both
+cross pairs recur; 11 occurs at every tile seam. The fourth
+pair is absent. This construction does not preserve the
+distinct-differences tree's extra sparse-band conditions.
+
+Independent finite integer controls used bases 3, 5 and 10
+(with the analogous hull $[1/(b-1),2/(b-1)]$), lengths
+4 through 12 (27 Fibonacci counts, 1,089 gap comparisons).
+In five bounded branching experiments, 89 parents were
+tested against 1,039,923 candidate denominators, finding
+26 nearby reduced rationals and removing 22 child intervals;
+the required branch count survived at every parent. These
+are checks of the elementary pruning rule, not a local Lean
+formalization of the metric argument.
+
+**Boundary.** The relevant external input already used for
+$\pi$ is the [independently checked integer Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace).
+Even strengthening its real-place Diophantine consequences
+by the unproved assertion that $\pi$ is badly approximable
+cannot by itself force four recurrent pairs. Neither the
+regular control nor the theorem about it supplies a specific
+signed digit occurrence in $\pi$. Do not extend these
+regular comparison sets merely to add further generic
+Diophantine properties; an actual target-selecting
+period identity or estimate is still required.
+
+Research funded by Marcel Richter (thepok).
