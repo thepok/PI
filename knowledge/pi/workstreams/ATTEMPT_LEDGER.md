@@ -1921,3 +1921,120 @@ new estimate picks a particular digit class or joint
 successor for the actual prefix, not merely a large rank.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: New arithmetic tensor curve, discrete idèle powers (proof sketch)
+
+The [December 31 release](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026)
+adds the [arithmetic tensor curve series, family 389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md)
+(29 numbered papers and 10 lettered companions). This is
+a new source beyond the earlier GLn code audit. The
+[scope of its accompanying Lean formalization](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md)
+lists eleven comparator targets; the Paper XIX summation
+theorem used in this audit is not one of those listed targets.
+No new independent verification is asserted here.
+
+**Concrete transfer tested.** [Paper XIX](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex),
+Theorem \(\texttt{intro:poisson}\), introduces adelic germ
+evaluations at rational points, including boundary points.
+In particular its theorem \(\texttt{boundary:powers}\)
+characterizes the normalized period using powers of one
+fixed idèle $z$ with $|z|>1$ and one fixed direction/test
+$T_\lambda^n f$. This is precisely where a literal transfer
+of decimal powers looks plausible. But in the proof of that
+theorem the normalized period $A_n=\mathsf P_V(T_\lambda^n f)$
+has the more restrictive asymptotic form
+$$
+ A_n=\sum_{h,k}e^{nh}n^k B_{hk}(\xi^n)+r_n,\qquad
+             |r_n|=O_M(e^{-Mn})\quad\text{for each }M>0.
+ \tag{A}
+$$
+The sum is finite, $h>0$, $k$ a nonnegative integer, and
+$B_{hk}$ continuous on the compact group formed by the
+norm-one idèle classes and the circle coordinates of the
+imaginary rates. This is the expansion in the paragraph
+on recurrence of the total period, with equal rate-degree
+terms combined. We reason conditionally on that precise
+paper assertion; this is neither a local Lean replay
+nor an independent proof of (A).
+
+Already a bounded $A_n$ must have all the displayed terms
+vanish on the orbit of $\xi$: divide by the largest
+exponential rate and its largest polynomial power.
+The corresponding $B_{hk}(\xi^n)$ tends to zero.
+Every fixed power of $\xi$ is approached by arbitrarily
+late powers in the compact group, so continuity gives
+zero at every power. Repeat for the remaining terms.
+Only the rapidly decreasing remainder survives. In
+particular no fixed normalized period can equal the
+actual modulus-one phase $\exp(2\pi i10^n\pi)$.
+
+**Even allowing an exponential/polynomial renormalization.**
+For any fixed real $H$ and integer $K$, if
+$e^{-Hn}n^{-K}A_n$ is bounded, the same argument eliminates
+all terms with lexicographically larger $(h,k)$ than
+$(H,K)$, since their normalized magnitude would otherwise
+grow. The strictly smaller terms vanish asymptotically.
+What remains is
+$$
+             e^{-Hn}n^{-K}A_n=F(\xi^n)+o(1)
+ \tag{B}
+$$
+with continuous $F$ on the compact cyclic subgroup
+closure (possibly $F=0$). This does not require the
+sequence itself to be an exact geometric progression.
+
+For any irrational $x$, integer $b\ge2$ and $t\ge1$,
+$$
+ \sup_{n\ge N}|e(b^{n+t}x)-e(b^n x)|
+                 \ \ge\ 2\sin(\pi/(b+1)),
+ \qquad e(u)=\exp(2\pi iu) .                            \tag{C}
+$$
+Indeed, if the bound is violated for all late starts,
+the centered representatives $y_n$ of
+$(b^t-1)b^n x$ have $|y_n|<1/(b+1)$.
+Then $by_n-y_{n+1}$ is an integer of modulus strictly
+less than one, hence zero. Boundedness forces $y_n=0$,
+contradicting irrationality. This is an elementary
+separation statement for the actual phases, not a
+cancellation estimate.
+
+If a sequence of the form (B) approximated $e(b^n x)$
+on a tail with $\limsup$ error strictly below
+$\sin(\pi/(b+1))$, choose $t>0$ with $\xi^t$ sufficiently
+close to the identity. Uniform continuity of $F$ on
+the compact subgroup makes
+$|F(\xi^{n+t})-F(\xi^n)|$ uniformly arbitrarily small.
+The two approximation errors and the vanishing
+remainders then contradict (C).
+Consequently even with such a renormalization the fixed
+idèle-power period has asymptotic uniform error at least
+$\sin(\pi/11)$ for the marked decimal phase of $\pi$.
+A diagonal rational idèle $10$ has norm one and does
+not satisfy the source's hypothesis $|z|>1$ in the
+first place; placing the factor only at selected places
+can give norm ten, but then falls under the obstruction
+just proved. This rules out a specific fixed-test
+representation, not the nonlinear Poisson theorem
+or general varying-test transfers.
+
+Finite controls: for bases $2,\ldots,16$ and all residues
+modulo $q=2,\ldots,200$ (301,485 cases), all 17,885 transitions
+whose two centered endpoints satisfy the strict small-arc
+condition gave the exact lifted recurrence. The rational
+boundary example $1/(b+1)$ alternates the two boundary
+points, illustrating why the strict inequality is needed.
+The argument applies equally to irrational three-pair
+word-avoiders, so the nonrepresentability is not a
+digit-distribution theorem.
+
+**Reopening condition.** A genuinely varying adelic test,
+noncompact label-preserving transfer or a signed
+estimate for the original lacunary phases would be needed;
+the uniqueness of the total period on discrete idèle
+powers is not that estimate. Other new mechanisms in family
+389 (signed Hecke special values, higher periods and
+prime/automorphic harmonic analysis) remain separate
+questions, not dismissed by this fixed-test obstruction.
+
+Research funded by Marcel Richter (thepok).
