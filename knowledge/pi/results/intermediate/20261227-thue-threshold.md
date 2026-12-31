@@ -374,9 +374,129 @@ on every start while having only three recurrent pairs.
 The earlier regular three-pair controls retain the
 arithmetic premises as well. This is a genuine strict
 finite-window transfer at the new shifted thresholds,
-not a four-pair result. Reopen this approach only with
-a new actual estimate selecting an escape side or a
-specific successor, not more optimizations of the
-staircase thresholds.
+not a four-pair result. The following stronger comparison narrows what would count as
+a new directional input.
+
+### Both escape sides and the finite signed family
+
+**Proof sketch (2026-12-31).** Consider decimals obtained by
+concatenating any of these length-seven tiles:
+$$
+                 8181811,\qquad8181181,\qquad8118181 .
+$$
+Each tile is a concatenation of two copies of 81 and one
+of 811 in a different order. Every three consecutive digits
+contain both 1 and 8, including across tile boundaries;
+exactly the pairs 11, 18 and 81 recur. All tails lie in
+$[1/9,8/9]$. In centered circle representatives a tail
+starting in 1 is at least $1/9$, and a tail starting in
+8 is at most $-1/9$. Hence for **every** fixed base-ten
+staircase interval $[2\eta-T,T]$ above, both sides are
+escaped with margin at least $1/9-T>0$ in every three
+consecutive starts, not just once in a long window.
+A finite prefix can be attached without affecting this
+late result.
+
+This can be arranged on a single badly approximable
+transcendental comparison number that also satisfies the
+full integer subspace property $P(x)$ from
+[the regular-set construction](20261227-sparse-subspace.md#badly-approximable-three-pair-controls-of-full-graph-dimension).
+For clarity, reuse exactly its rational avoidance rule with
+$B=10^7$, $r=1/B$, hulls $r^j[A+1/9,A+8/9]$,
+$H_j=r^{-j/2}/2$, and $\kappa=r^2/100$.
+At a depth-$j$ parent, reduced rationals with
+$H_{j-1}<q\le H_j$ are spaced by at least $4r^j$.
+The parent hull enlarged by $R_j=r^{j+1}/25$ on each
+side has length less than that, so at most one candidate
+exists. Distinct child hulls have gap at least
+$(2/9)r^{j+1}>2R_j$, since distinct integer tile labels
+differ by at least one. Discard at most one child and
+retain two at every parent. With one fixed initial tile,
+all denominator ranges are processed, giving BA with
+constant $\kappa$. Its equal-branch law is Ahlfors regular
+of positive dimension $\log2/\log B$. By the cited
+regular-law subspace argument (using the same independently
+checked external integer theorem), almost every seed of
+this law satisfies $P(x)$ over the chosen real field.
+In particular fixed-rational separation holds for all
+rational affine images; the proof of (3) gives its
+unsigned conclusion for all of them. No claim is made
+that the seed is a curve period. Thus even both escape
+sides of the original orbit in every three starts,
+together with all those unsigned affine conclusions
+and the arithmetic input, cannot force a fourth pair.
+
+**A precise change of normalization.** To see what extra
+direction would be sufficient, let $x$ be irrational
+and suppose it has only two recurrent digits $a,a+h$,
+$0\le a\le9-h$, $1\le h\le9$. Choose a cutoff $N_0$
+after which only those digits occur. Write
+$h=h_s h_c$, where $h_s$ has only prime factors 2 and 5,
+$\gcd(h_c,10)=1$, and take
+$$
+ D_n=\lfloor10^n x\rfloor-a(10^n-1)/9 .
+$$
+For $n\ge N_0$ the relation
+$D_{n+1}=10D_n+h\varepsilon_{n+1}$ holds with
+$\varepsilon_{n+1}\in\{0,1\}$. In particular
+$D_n\equiv10^{n-N_0}D_{N_0}\pmod h$.
+Choose $0\le k<h_c$ by
+$10^{N_0}k\equiv D_{N_0}\pmod {h_c}$ (take zero if
+$h_c=1$). The $h_s$ parts vanish for sufficiently late
+$n$, so $D_n-10^n k$ is divisible by $h$ eventually.
+For the normalized image
+$$
+          y_{a,h,k}=(x-a/9-k)/h
+$$
+we have exactly
+$$
+       \{10^n y_{a,h,k}\}=0.\varepsilon_{n+1}\varepsilon_{n+2}\cdots
+                           \in[0,1/9]
+$$
+at all sufficiently late starts. Indeed substituting the
+tail expression for $x$ into $10^n y_{a,h,k}$ leaves the
+integer $(D_n-10^n k)/h$ plus that binary-digit fraction.
+This accounts for the unknown finite prefix and
+nonterminating rational denominators; simply dividing
+the fractional tail by $h$ would not preserve the
+orbit labels.
+
+Consequently it is sufficient for three recurrent digits
+(and hence four recurrent pairs) to obtain arbitrarily
+late **negative centered representatives** on every one
+of the finite family $y_{a,h,k}$, with the displayed
+ranges of $a,h,k$. There are at most
+$\sum_{h=1}^9(10-h)h_c=93$ expressions.
+A negative-side escape from any fixed base-ten staircase
+interval for each of those images would suffice, with
+no need for simultaneous times. The lower endpoint
+$2\eta-T<0$, since $\eta$ is in the stated staircase
+range. This is a sufficient directional estimate, not
+an implication of (3); in the three-tile control the
+image with $(a,h,k)=(1,7,0)$ and integer part zero has
+nonnegative centered representatives.
+
+**Checks.** All 108 complete three-digit windows in the
+nine ordered two-tile concatenations contain both digits.
+The initial BA pruning test on the three possible parents
+checked 4,743 denominator choices, finding one nearby
+reduced rational and no child intersecting its small
+neighborhood; the analytic gap bound covers later depths.
+The integer carry relation for the finite signed family
+passed 22,680 exact divisibility checks for every
+digit pair, six cutoff depths, seven initial integers
+and each of the twelve sufficiently late continuation
+steps of a fixed binary pattern. These are finite
+algebraic controls, not recurrence evidence.
+
+**Stop rule.** Even knowing both escape signs on the
+original orbit, at bounded gaps, would not suffice.
+The missing input is an actual negative hit on the
+appropriate normalized image, or another label-selecting
+successor condition that excludes this control.
+Reopen only with such an estimate, not additional
+staircase-threshold or generic-field variants.
+The finite family is unverified for $\pi$; no new
+decimal recurrence or local Lean formalization.
 
 Research funded by Marcel Richter (thepok).
