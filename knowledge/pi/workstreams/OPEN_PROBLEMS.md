@@ -34,7 +34,7 @@ below are a partial order, not a ranking of how hard the proofs are.
 | --- | --- | --- |
 | Two distinct recurrent decimal digits | `machine-checked`: [T13](../../../TheoryLib/PiDigits/T13PiDigitsTwoRecurrentDigits.lean) | Baseline: rules out an eventually constant tail. |
 | At least four distinct recurrent adjacent pairs | `conjecture`, active below | [T31](../../../TheoryLib/PiQuantitativeBlockHitting/T31T31RecurrentFactorComplexity.lean#L148-L163) machine-checks three recurrent pairs (take $n=2$). A fourth rules out a two-digit tail with one digit always isolated, and by [T32](../../../TheoryLib/PiQuantitativeBlockHitting/T32T32RecurrentRightSpecial.lean#L197-L204) would give at least $k+2$ recurrent length-$k$ words for every $k\ge2$. |
-| At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md). |
+| At least three distinct recurrent decimal digits | `conjecture` | Implies four recurrent pairs. Five recurrent pairs suffice for three digits; neither argument specifies a digit. [Current route and controls](../results/intermediate/20261213-three-recurrent-digits.md); [three-start sufficient test](#three-start-first-harmonic-criterion). |
 | One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
 | Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
 | Every word of a fixed length recurs, starting with all 100 length-two words | `conjecture` for recurrence | All 100 pairs already occur by decimal digit 606 (last new pair: `68`); the open target asks for arbitrarily late occurrences without a frequency claim. |
@@ -297,6 +297,87 @@ More generally, induction from $R(2)\ge4$ with the same checked
 increment gives $R(k)\ge k+2$ for all $k\ge2$ (conditional deduction,
 not a new machine-checked theorem or a proof of the hypothesis).
 
+#### Three-start first-harmonic criterion
+
+**Proof sketch (2026-12-31).** Research funded by Marcel Richter (thepok).
+
+A substantially shorter consumer for both the four-pair and
+three-recurrent-digit rungs is
+$$
+ M(N,3)=\tfrac13\sum_{j=0}^2 e(10^{N+j}x),\qquad e(t)=\exp(2\pi it).
+$$
+If $|M(N,3)|\le 3/10$, the three **consecutive** decimal digits
+at that start are pairwise distinct. Indeed, if two digits agree,
+their tails belong to the same tenth of the unit interval. The
+corresponding two unit vectors have sum of length at least
+$2\cos(\pi/10)$. The third vector can subtract at most one, so
+$|M(N,3)|\ge (2\cos(\pi/10)-1)/3>3/10$.
+The strict inequality follows from
+$\cos t\ge 1-t^2/2$ and $\pi<22/7$.
+Likewise, at cutoff $1/5$ no two of the three digits can even
+be cyclically adjacent (including 9 and 0): the circular
+distance would be at most $1/5$ turn and
+$(2\cos(\pi/5)-1)/3>1/5$.
+
+Consequently arbitrarily late qualifying windows force some
+three-distinct-digit triple to recur, by the finite pigeonhole
+principle. In particular three digits recur and, for irrational $x$,
+at least four adjacent pairs recur. Two starts do not suffice,
+even at cutoff $1/10$: place digit 5 at fractional positions
+$j^2$ for $j\ge2$ and 0 elsewhere. The two tails at each marked
+start approach $1/2$ and 0, yet exactly 00, 05, 50 recur.
+The number is irrational because its markers have growing gaps.
+The three-digit conclusion is sharp in general: concatenate
+$(037)^j0$ for $j=1,2,\ldots$. The block starts approach $1/27$,
+the three-term modulus tends to zero, and only 0, 3, 7 recur.
+The double-zero markers have growing gaps. This control even
+attains exactly four recurring pairs, so this test alone
+does not imply V1. Conversely three recurrent digits alone
+need not give any qualifying three-start window (double every
+digit of a nonperiodic sequence using three digits).
+
+**One marked scalar, rather than a joint independence claim.**
+Set $y=\{10^N x\}$. Then
+$$
+ |M(N,3)|=\tfrac13|1+e(9y)+e(99y)|.
+$$
+Its zeros are exactly $a/27\bmod 1$, $3\nmid a$: the three
+unit vectors must be equilateral, and $99=11\cdot9$.
+At such an $r$ the difference bound
+$|e(t)-e(s)|\le2\pi|t-s|$ gives
+$|M(N,3)|\le72\pi|y-r|$ (distance modulo one).
+In particular $|27\cdot10^N x-a|<7/200$ for an integer
+$a$ prime to 3 suffices, since $72\pi\cdot7/5400<3/10$.
+For $1\le a<27$, $3\nmid a$, the three-digit prefix of $a/27$
+is the zero-padded integer $37a$. These are the six rotation
+groups of 037, 074, 148, 185, 259 and 296, all checked distinct
+within each word. The whole corresponding three-digit
+cylinder lies within $1/1000$ of its zero and thus also qualifies.
+
+**Finite calibration, not recurrence.** The
+[T173 integer cylinder](../../../TheoryLib/PiQuantitativeBlockHitting/T173T173MachinIntegerCertificate10015.lean)
+certifies the eight-place truncated tails at zero-based
+starts 3, 4, 5 as 59265358, 92653589, 26535897 divided by $10^8$.
+Taking the last tail as origin, their offsets differ from
+$1/3,2/3$ by less than .00604 and .00550, respectively.
+The enclosure error included, the two difference bounds give
+$|M(3,3)|<(2\pi/3)(.00604+.00550)<.025$.
+The arithmetic only uses those certified digits and strict
+rational bounds. This one hit does not imply any arbitrarily
+late hit.
+
+**Missing input and stop rule.** Actual $\pi$ must return
+arbitrarily late to this explicit open set (or satisfy the
+primitive-27 condition). The square-marker control, even
+with any finite prefix attached, fails the three-start
+criterion eventually. The original periodic/rational
+arithmetic bounds and the finite calibration do not exclude
+a two-digit tail. Preserve the long-window result below and
+the [sharp asymptotic threshold](../results/intermediate/20261228-first-harmonic.md)
+as separate tests. This is a reduced sufficient target,
+not proof of a new recurrence; do not optimize cutoffs or
+rescan digits absent a new actual-$\pi$ return estimate.
+
 **A single short first-harmonic window suffices (`proof sketch`).**
 For any irrational real $x$, put $e(t)=\exp(2\pi it)$ and
 $M(N,L)=L^{-1}\sum_{n=N}^{N+L-1}e(10^n x)$.
@@ -340,6 +421,9 @@ For actual $\pi$, $e(10^n\pi)=\exp(12i\,10^n\zeta(2))
 =\exp(-i\,10^n(2\pi i)^2/2)$.
 Thus a first-harmonic cancellation bound on the specific second Tate
 period over arbitrarily late 256-term windows would suffice.
+The three-start criterion above requires only three consecutive
+actual phases and gives the stronger digit conclusion; it does not
+supply the missing period estimate.
 The [December 25 synthetic cohomology III source](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex)
 defines the real marked Dirichlet samples (labels `vol:dir` and
 `sp:dirichlet:period`) whose signed entries for weights 2 and 3
