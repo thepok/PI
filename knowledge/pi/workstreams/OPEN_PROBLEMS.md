@@ -2881,6 +2881,117 @@ exclusion or an actual word-target implication.
 
 Research funded by Marcel Richter (thepok).
 
+**Individual-scale polynomial exclusion for power images
+(2026-12-31, proof sketch).** The following neighboring result
+really excludes individual large scales, not just a density-one
+subset. Fix a positive transcendental real curve period $x$, integer
+base $b\ge2$, degree $d\ge2$, positive integer $a$ and
+$0\le\theta<1/2$. Write $n=dm+r$, $0\le r<d$, $T=b^m$.
+For any $\delta>0$, all sufficiently large $m$ satisfy
+$$
+ \left|\lfloor b^n x^d\rfloor-P(u)\right|
+    >T^{d-1-\delta},\qquad (u\in\mathbb Z),               \tag{10}
+$$
+uniformly over integer polynomials
+$$
+ P(X)=a X^d+\sum_{j=0}^{d-1}a_j X^j,\qquad
+ |a_j|\le T^\theta.
+$$
+In particular the actual prefix integers of $\pi^d$ eventually
+are not $d$th powers, and stay at exponentially growing distance
+from all integer values of any fixed degree-$d$ polynomial
+with positive leading coefficient. The exponent in (10) is
+logarithmically sharp: $P(X)=aX^d$ has values spaced by
+$O(T^{d-1})$ in the relevant range, so no fixed higher
+exponent is possible uniformly. This differs from the original
+perfect-power-prefix conjecture about $\pi$, not $\pi^d$.
+
+Use the [independently checked integer Subspace Theorem for
+curve periods](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+for the following simple consequence: if $\beta$ is a fixed
+irrational real curve period then, for each $\eta>0$,
+$$
+                   \|b^m\beta\|>b^{-\eta m}
+$$
+eventually. Indeed, apply the integer theorem to $(b^m,h)$
+with $h$ the nearest integer, using the real forms $b^m$,
+$\beta b^m-h$ and identity rows at primes dividing $b$.
+The product is at most the residual and the height is
+$O_\beta(b^m)$. Infinitely many violations force a fixed
+rational line, contradicting $h/b^m\to\beta$. Multiplying
+a curve period by a nonzero algebraic number stays within
+the exact coefficient field of the theorem.
+
+**Polynomial root localization.** Suppose (10) fails at
+arbitrarily large $m$, with $r$ fixed on a subsequence.
+Let $H=T^\theta$, $\gamma=x(b^r/a)^{1/d}>0$, and $t=\gamma T$.
+Then $P(u)=a t^d+O(T^{d-1-\delta}+1)$.
+Because $H=o(T)$, the leading term implies $|u|\asymp T$
+uniformly. Specifically for $|u|\ge1$, the sum of lower terms
+is at most $dH|u|^{d-1}$, so for $|u|$ larger than $2dH/a$
+the leading term dominates by a factor at least two;
+for smaller $|u|$ the polynomial value is $O((H+1)^d)=o(T^d)$.
+Odd degree requires $u>0$ eventually; in even degree reflect
+the argument and the corresponding odd coefficients if necessary.
+Thus assume $u\asymp T$ is positive. Write
+$$
+     D=da,\quad c=a_{d-1}/D.
+$$
+Uniformly for $u\ge H\ge1$, the binomial expansion gives
+$$
+ |P(u)-a(u+c)^d|
+   \le \big((d-1)+a\,2^d\big)H^2 u^{d-2}.
+$$
+The degree-$d-1$ term cancels, $|c|\le H$, and every lower
+term in the shifted power has the displayed bound by
+$H/u\le1$. Consequently $u+c\asymp T$ and the mean-value
+theorem for the power map yields
+$$
+ |u+c-t|
+       \ll T^{-\delta}+T^{-(d-1)}+T^{-(1-2\theta)} .
+$$
+Here all constants depend only on the fixed parameters,
+not on the chosen polynomial coefficients. The integer
+$Du+a_{d-1}$ is therefore exponentially close to $D\gamma b^m$.
+But $D\gamma$ is a fixed transcendental real curve period by the
+hypothesis on $x$ and the nonzero algebraic multiplier.
+The preceding smooth-denominator consequence contradicts
+the small error. This proves (10) in all residue classes.
+
+For the original $\lfloor 10^n\pi\rfloor$ question, this same
+argument would apply with $x=\sqrt[d]{\pi}$, **if** that root
+were in the curve-period field. In the case $d=2,a=1$ it
+would exclude all sufficiently late bounded near-square
+witnesses, including those in the R2 argument above.
+Nothing in the checked field definition (a field generated
+by iterated curve integrals over algebraic numbers) gives
+closure under arbitrary algebraic extensions of the
+field itself. This is precisely the missing arithmetic
+input; do not infer it from $\pi$ being a curve period.
+Infinitely many original bounded-offset $d$th-power prefixes
+would, conversely, imply $\sqrt[d]{\pi}$ is not in that field.
+Eventual exclusion would still require an onset and a checked
+finite range for the all-indices LTS question.
+
+**Controls.** 40,500 exact shifted-polynomial comparisons
+validated the cancellation and bound (degrees 2--6, leading
+coefficients 1--4, $H=1,2,5,13,31$, $u=H,2H,3H,10H,100H$,
+81 coefficient patterns with entries in $\{-H,0,H\}$).
+A further 121,338 cleared-denominator derivative-bound
+checks with rational $t$ within $1/D$ of $u+c$ passed.
+These are finite algebra checks, not a proof of an onset.
+The existing [three-pair field control](../results/intermediate/20261227-sparse-subspace.md)
+satisfying $P(x)$ over the countable real algebraic coefficient
+field (and hence all required algebraic multiples of its
+transcendental seed) shares (10) for its own power images.
+No assertion is made that this seed is a curve period.
+Thus no new digit recurrence follows; no local Lean
+formalization. Stop power-image variants unless the original
+root membership or an independent actual-$\pi$ fractional
+part estimate is established.
+
+Research funded by Marcel Richter (thepok).
+
 **Synchronized perfect powers of the reciprocal pair (2026-12-31,
 `proof sketch`).** There is an individual-scale exclusion for the
 two actual prefixes together, different from the one-stream
