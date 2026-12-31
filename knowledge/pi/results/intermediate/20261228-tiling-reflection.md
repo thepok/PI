@@ -84,6 +84,133 @@ scale, with $O(G(N))$ singleton markers and zero runs, or one
 constant fit with $O(G(N))$ errors. No exclusion of three recurrent
 pairs follows from these cost bounds.
 
+## The square endpoint and small affine relations
+
+**Proof sketch (2026-12-31).** Research funded by Marcel Richter (thepok).
+[Maity, Theorem 3.4](https://arxiv.org/html/2612.48291v1) characterizes
+ultimately periodic infinite words by bounded square length of all their
+finite factors. Here a piece is one letter or $XX$, and the square
+length is the minimum number of pieces. That characterization alone
+says only that the square lengths of factors of $\pi$ are unbounded.
+The preceding quantitative power cover requires exponent strictly
+greater than two. The exact square endpoint admits a different,
+qualitative but uniform strengthening for the actual $\pi$.
+
+Fix a base $b\ge2$ and $0\le\alpha<1/3$. For a length-$2L$
+piece beginning at zero-based index $i$, let $W_1,W_2$ be the
+integers encoded by its two length-$L$ halves, including initial zeros.
+Allow a piece if there exist integers $p,q,m,c$ with
+$$
+ (p,q)\ne(0,0),\qquad \max(|p|,|q|,|c|)\le b^{\alpha L},
+ \qquad p W_1+q W_2=m b^L+c.                    \tag{B}
+$$
+This includes squares and complementary squares ($W_1+W_2=b^L-1$),
+as well as many bounded-cofactor relations with a small residual.
+Singletons are allowed separately. The conclusions are:
+
+* For every $C>0$, no such length-$2L$ piece with $i\le CL$
+  exists for all sufficiently large $L$, uniformly in the
+  coefficients in (B).
+* Every cover of the first $N$ digits by these pieces and
+  singletons, even with overlaps, requires $\omega(\log N)$ pieces.
+  More generally the minimum number covering any proportional
+  window $[S,(1+\lambda)S)$, for fixed $\lambda>0$, tends to infinity
+  as $S\to\infty$.
+* The restriction $\alpha<1/3$ cannot be relaxed even to
+  $\alpha=1/3$ at every length: if $3\mid L$, every pair of
+  base-$b$ blocks of length $L$ satisfies (B) with $\alpha=1/3$.
+  For $\alpha>1/3$ this holds for all sufficiently large $L$.
+
+The plain square-length statement follows by restricting the
+permitted pieces to letters and exact squares.
+
+**Arithmetic argument.** This uses the
+[independently checked integer Subspace Theorem for curve periods](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+(the same source underlying the two-term separation above).
+Write $B=b^L$, $H=b^{\alpha L}$, $x=\pi$,
+$R_1=\{b^i x\}$ and $R_2=\{b^{i+L}x\}$.
+Then $0\le R_j-W_j/B<1/B$ and (B) implies
+$$
+ |pR_1+qR_2-m|< 3H/B .
+$$
+Let $U=q b^{i+L}$, $V=p b^i$ and
+$P=q\lfloor b^{i+L}x\rfloor+p\lfloor b^i x\rfloor+m$.
+Suppose both $p,q$ are nonzero and there are violations for
+unbounded $L$ with $i\le CL$.
+On $(U,V,P)$ use the independent real forms
+$U,V,x(U+V)-P$ and coordinate forms at all primes dividing $b$.
+Cancellation of the factors $b^{i+L}$ and $b^i$ in the product gives
+$$
+ \prod_{v,j}|L_{v,j}(U,V,P)|_v
+ \le |x(U+V)-P|\; |p q|
+ <3 b^{-(1-3\alpha)L}.
+$$
+Here the finite absolute values of $P$ are at most one.
+The height in the integer theorem is at most
+$O_x(b^{(C+1+\alpha)L})$. The product therefore decays as a
+negative fixed power of height. A fixed proper rational
+hyperplane contains infinitely many of these vectors.
+But $|V/U|\le H/B\to0$, $|U|\ge B$ and $P/U\to x$.
+Dividing its rational equation by $U$ forces the coefficients
+of $U,P$ to be zero by irrationality of $x$; the remaining
+coefficient of $V$ cannot vanish since $V\ne0$.
+This is a contradiction.
+
+If just one of $p,q$ is nonzero, use the two-coordinate
+vector $(A,P)$ where $A$ is that coefficient times its actual
+power of $b$. The real forms are $A,xA-P$; the same cancellation
+gives product $<2H^2/B$, again exponentially small.
+At bounded heights the residual cannot tend to zero since
+$xA-P\ne0$; at unbounded heights the fixed rational line from
+the theorem contradicts $P/A\to x$. Thus these cases are also
+excluded. This proves the first assertion.
+
+**Cover length.** For any $\delta>0$, every allowable piece
+starting at sufficiently large $i$ has $2L<\delta(i+1)$:
+otherwise $i\le2L/\delta$ and $L$ is large, contradicting
+the first assertion. Pieces at the finitely many earlier
+starts have uniformly bounded lengths by the same assertion.
+A singleton has the same relative length bound at large $i$.
+The harmonic mass $\sum_{j\in I}(1+j)^{-1}$ of a late piece
+$I$ is then at most $\delta$. Ignore a fixed prefix large
+enough to exclude every early piece. Covering the remaining
+prefix up to $N$ requires at least
+$(\log N-O(1))/\delta$ pieces, including for overlapping covers.
+Let $\delta\downarrow0$. For a proportional window the same
+estimate has numerator tending to $\log(1+\lambda)>0$;
+again the number of pieces diverges. No effective onset or
+power improvement in $\log N$ at the square endpoint follows.
+
+**Sharp coefficient scale.** Put $H_0=\lceil B^{1/3}\rceil$.
+The $(H_0+1)^2$ vectors $(a,d)\in\{0,\ldots,H_0\}^2$
+give residues $aW_1+dW_2\bmod B$.
+Partition $[0,B)$ into at most $H_0^2$ intervals of length
+at most $H_0$ (since $B\le H_0^3$).
+Two distinct vectors land in one interval. Subtract them
+to get (B) with $|p|,|q|\le H_0$ and $|c|<H_0$.
+This proves the claimed endpoint and larger-exponent
+obstructions to any cover-cost conclusion there.
+
+**Checks and separator.** Exact rational arithmetic on bases
+2, 3 and 10 (lengths 1 through 8, starts 0 through 7, five
+numerators and four denominators, coefficient bound
+$\min(5,\lfloor B^{1/5}\rfloor)$) checked 73,600
+two-coefficient residual identities, including 4,612 accepted
+small residues with their product bound, plus 20,480
+one-coefficient identities, 1,635 with accepted residues.
+The pigeonhole construction was checked on all 21,916 block
+pairs for $B=2,3,4,8,9,10,16,27,64,81,100$.
+These are finite algebra checks, not tests of the asymptotic
+onset. The proof uses only the integer subspace property
+with coefficient $x$ and irrationality, so the existing
+[three-pair field control](20261227-sparse-subspace.md)
+satisfying $P(x)$ has the same cover bounds (without being
+claimed to be a curve period). Thus even the endpoint and
+its sharp cofactor generalization do not force a fourth
+recurrent pair. Further cover-cost variants need an actual
+digit-label restriction not shared by that control.
+No local Lean formalization or new decimal recurrence is claimed.
+
 ## A different obstruction for quadratic growth
 
 **Label** — `proof sketch`. The assertions about $\pi$ are conditional on
