@@ -2852,7 +2852,8 @@ Thus the positive integer $uv$ must equal $Q-1$ exactly.
 This forces both roots coprime to 10 and in particular
 both prefix integers to have last digit 1 or 9, the same
 one in both streams because $(uv)^2\equiv1\bmod10$.
-The same identity gives a conditional next-digit restriction:
+Using the certified tighter bound $3.14<\pi<22/7$, the same
+identity gives a conditional next-digit restriction:
 $$
  (\pi-a/Q)c=2-1/Q-a/\pi,\qquad
  0.53<c<0.64 \quad(Q\ge100).
