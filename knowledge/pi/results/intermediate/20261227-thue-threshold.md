@@ -199,3 +199,184 @@ That argument and the
 apply to each of them, after prefixing an integer part 3 if necessary.
 Almost surely both arithmetic estimates used above hold. Thus no fixed
 positive addition to $\tau_b$ follows from those estimates alone.
+
+
+## Inhomogeneous staircase thresholds in proportional windows
+
+**Proof sketch (2026-12-31).** The new preprint
+[Hajime Kaneko, arXiv:2612.48772v1, Theorem 2](https://arxiv.org/html/2612.48772v1)
+gives explicit first accumulation points of the spectrum of
+$\limsup_n\|b^n x-\eta\|$, for certain intervals of nonzero
+centers $\eta$ tending to zero. It concerns a free real $x$,
+not a distribution theorem for $\pi$. Its finite-word
+staircase nevertheless admits an actual arithmetic-window
+transfer. For every fixed **rational** center in any one of
+these intervals, every $\lambda>0,\epsilon>0$, and all large
+integers $S$, the orbit of $\pi$ satisfies
+$$
+ \exists n\in[S,(1+\lambda)S)\cap\mathbb Z:
+       \quad\|b^n\pi-\eta\|>g(\eta)+b^{-\epsilon S}.
+ \tag{3}
+$$
+This holds also for any fixed rational affine image of $\pi$
+with nonzero slope. Only the previously used one-term
+smooth-denominator separation is needed. The thresholds
+are rational, unlike the limiting homogeneous threshold in
+(1). The conclusion still does not select the side of the
+escape or any particular decimal pair.
+
+**Notation and a strict inhomogeneous gain.** For $b\ge10$,
+start $W_0=(1,-1)$ and recursively put
+$W_{j+1}=W_j^+\overline{W_j^+}$, where $+$ increases the
+last digit by one and the bar negates all digits. These are
+Kaneko's words (Proposition 4). Fix $k\ge1$ and put
+$W=W_k$, $U=W^+$, $d=|W|=2^{k+1}$, $z=b^{-d}$.
+For a finite signed word $v$ write
+$\phi(v)=\sum_{i=1}^{|v|} v_i b^{-i}$, extended to infinite
+words by convergence. Then set
+$$
+ P=\phi(W),\quad h=P/(1-z),\quad
+ T=\phi(U(\overline W)^\infty)=P+z-zh=h+z(1-2h).
+$$
+The paper's center interval $I_k$ is
+$$
+ \eta=\Big(\frac1{3b-3}+\delta\Big)b^{1-d},
+ \qquad |\delta|\le\frac{b-9}{12b(b-1)},
+$$
+and its first accumulation point is $g(\eta)=T-\eta$.
+In particular $\eta\ge z/4$, $0<g(\eta)<T<1/(b-1)$
+(the last bound follows already from the initial digits 10).
+The homogeneous threshold is
+$\tau_b=\phi(W^{(\infty)})$ in the paper's notation.
+In fact $T>\tau_b$: the limiting word begins
+$U\overline W\,\overline U$ by two more iterations of the
+recurrence, whereas $U(\overline W)^\infty$ begins
+$U\overline W\,\overline W$. The first differing digit is at
+$3d$ and the latter is greater there by one. The following
+tail can offset by at most $2b^{-3d}/(b-1)$. Thus (3) is
+not just the triangle-inequality bound $\tau_b-\eta$.
+
+**Local word test with a rational boundary.** Suppose on a
+consecutive interval of starts that $\|b^n x-\eta\|\le T-\eta$.
+The representatives $y_n$ congruent to $b^n x$ modulo one
+are uniquely selected in $[2\eta-T,T]\subset(-1/2,1/2)$.
+On each internal edge put $e_n=by_n-y_{n+1}$, an integer
+of magnitude at most $(b+1)T<2$. Thus the letters are in
+$\{-1,0,1\}$. Every complete $d$-letter block $v$ with
+its endpoint inside the interval obeys
+$$
+ y_n=\phi(v)+z y_{n+d}.
+$$
+The numeric order of finite equal-length ternary words is
+their lexicographic order, and distinct values differ by
+at least $z$. Consequently every such block belongs to
+the lexicographic interval $[\overline W,U]$:
+
+* If $v<\overline W$, its value is at most $-P-z$.
+  Then $y_n\le-P-z+zT<2\eta-T$, since the margin is
+  $2\eta+z(h-T)>0$ (use $\eta\ge z/4$, $T-h=z(1-2h)$).
+* If $v>U$, its value is at least $P+2z$.
+  Then $y_n\ge P+2z-zT>T$ since $1+h-T>0$.
+
+If the word $U$ occurs, the endpoint necessarily has
+$y_{n+d}\le-h$ because $y_n\le T=P+z-zh$.
+At any subsequent complete block beginning with such a value,
+the block must be $\overline W$: every larger allowed word
+gives $y_{n+d}\ge -P+z-zT>-h$. The exact identity
+$-P=-h(1-z)$ then forces the next endpoint also $\le-h$.
+Inductively that whole remaining string is periodic with
+period $d$ (up to the final incomplete block). This uses the
+actual ordered lifts, rather than a comparison of absolute
+moments. It gives the needed finite-version control
+at the rational threshold itself.
+
+**The other branch.** If the first half of a long string
+has no $U$ as a complete $d$-block, all its complete
+$d$-blocks belong to $[\overline W,W]$. In general, a finite
+string all of whose complete $|W_j|$-blocks lie between
+$\overline W_j$ and $W_j$ has a periodic substring of
+length at least a positive fraction of its length, minus
+a constant, with period at most $|W_j|$ (constants may
+depend on $j$). To prove this, put $V=W_{j-1}^+$ when
+$j\ge1$; $W_j=V\overline V$. Every half-length block with
+a full-length extension is between $\overline V,V$.
+If there is a $V$ or $\overline V$ in the first half of
+the string, its following half-block is forced to be the
+opposite by both bounds: a $V$ prefix leaves an upper
+bound $\overline V$ for the following half, and the next
+half-block also has lower bound $\overline V$. Repeat
+until within a full block of the right endpoint. If there
+is no such block in the first half, its half-length blocks
+are all between $\overline W_{j-1},W_{j-1}$, since incrementing
+the final digit creates the immediate lexicographic
+successor. Recurse on that first half (it has the required
+extensions when the original string is long enough).
+For $j=0$ the interval is $[-1,1]\le_{\rm lex}v\le_{\rm lex}[1,-1]$
+on two-letter words, so an initial zero run is followed,
+if anything, by a forced alternating signed run.
+With $j$ fixed this proves the claimed finite fraction.
+In particular the full infinite shift for the homogeneous
+discrete level is eventually periodic. Together with the
+$U$ branch above, it confirms that a strict subthreshold
+inhomogeneous value from the paper's discrete staircase
+cannot be obtained by an irrational orbit.
+
+**Actual input to (3).** Suppose every start in the
+specified proportional window has distance at most
+$T-\eta+b^{-\epsilon S}$. Since $\eta,T$ are fixed rationals,
+the two boundary points $\eta\pm(T-\eta)$ have fixed
+rational denominators. By one-term separation, for large
+$S$ no actual orbit point can lie within $b^{-\epsilon S}$
+of either endpoint (clear their denominators and use a
+smaller positive exponent in separation). Hence all starts
+are inside the exact interval, and the preceding local
+test applies. An occurrence of $U$ in the first half now
+forces the rest of the window to be periodic on signed
+letters. Otherwise the bounded-level argument gives a
+periodic substring in the first half. Either way its
+length $\ell$ is $\gg_{k,\lambda} S$, with fixed-bounded
+period $p\le d$ and start $i=O_\lambda(S)$. Comparing the
+value of the signed expansion to its periodic continuation,
+the latter a rational of denominator $b^p-1$, yields
+$$
+ \big\|(b^p-1)b^i x\big\|\ll_b b^{p-\ell}.
+$$
+This contradicts one-term smooth-denominator separation,
+uniformly for the finite set of multipliers $b^p-1$.
+For rational affine images clear their fixed denominator
+first. The real coefficient at infinity is then a rational
+multiple of $\pi$ in the independently checked
+[integer Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace);
+the powers $b^i$ give the cancellation at the radix primes.
+No asymptotic property of a freely selected extremizing
+point is being ascribed to $\pi$.
+
+Exact finite checks: four bases 10, 11, 16, 100, levels
+$1,\ldots,8$, centers at both endpoints and the midpoint
+of $I_k$ (96 parameter sets, 480 margin comparisons,
+32 first-difference checks against the limiting word).
+All 79,704 ternary length-4 and length-8 block tests with
+those bases and centers passed the numerical interval
+exclusion and forced-suffix tests (31,080 outside the
+admitted lex interval, 48,600 above $\overline W$ inside
+it). A separate finite prefix automaton for
+$[\overline W_j,W_j]$, $j=0,\ldots,8$, had $2|W_j|-1$
+reachable states; its recurrent components were simple
+cycles of lengths $1,2,\ldots,2^{j+1}$ with powers of two
+as the lengths. The infinite finite-fraction argument
+does not depend on these bounded controls or on a local
+Lean formalization of Kaneko's theorem.
+
+**Separator first and stop.** A decimal continuation with
+digits 1 and 2, forbidding 22, has all its late tails
+above $1/9>T$ and below $2/9$, so it satisfies the escape
+on every start while having only three recurrent pairs.
+The earlier regular three-pair controls retain the
+arithmetic premises as well. This is a genuine strict
+finite-window transfer at the new shifted thresholds,
+not a four-pair result. Reopen this approach only with
+a new actual estimate selecting an escape side or a
+specific successor, not more optimizations of the
+staircase thresholds.
+
+Research funded by Marcel Richter (thepok).
