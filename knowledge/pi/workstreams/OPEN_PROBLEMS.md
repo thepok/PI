@@ -2797,6 +2797,107 @@ exclusion or an actual word-target implication.
 
 Research funded by Marcel Richter (thepok).
 
+**Synchronized perfect powers of the reciprocal pair (2026-12-31,
+`proof sketch`).** There is an individual-scale exclusion for the
+two actual prefixes together, different from the one-stream
+density-zero conclusion. Put $Q=10^n$, $A=\lfloor Q\pi\rfloor$,
+$B=\lfloor Q/\pi\rfloor$. With the same independently checked
+ordinary abc theorem as above,
+$$
+  \operatorname{rad}(AB)\ge Q^{1-o(1)}=10^{n-o(n)}
+$$
+in the lower-bound sense (the radical can be larger). Consequently
+for every sufficiently large $n$, if $A=u^k$ and $B=v^\ell$
+with integers $u,v,k,\ell\ge2$, **both must be squares**:
+no exponent choice with at least one exponent $\ge3$ is possible.
+The exclusion is uniform even over moving exponents. The possible
+double-square indices through $N$ number only $O(\log(N+2))$,
+so this logarithmic bound holds for simultaneous perfect powers
+as well. Neither assertion excludes a square or a higher power
+of the individual $\pi$ prefix.
+
+Indeed the radical estimate holds for every fixed positive
+irrational $x$ and its reciprocal, with integer base $b\ge2$
+and $Q=b^n$. For the corresponding $A,B$ let
+$a=Qx-A,\ c=Q/x-B$, with $0<a,c<1$. For large $n$ both
+prefixes are positive, and
+$$
+ D=Q^2-AB=Q(xc+a/x)-ac,\qquad
+ 0<D<(x+x^{-1})Q.
+$$
+Write $g=\gcd(AB,Q^2)=\gcd(AB,D)$. Apply abc to the positive
+coprime sum $AB/g+D/g=Q^2/g$. Its radical is at most
+$\operatorname{rad}(b)\operatorname{rad}(AB)D/g$.
+For any fixed $\epsilon>0$ this gives
+$$
+ \operatorname{rad}(AB)\gg_{x,b,\epsilon}
+ Q^{2/(1+\epsilon)-1}g^{\epsilon/(1+\epsilon)}
+ \ge Q^{2/(1+\epsilon)-1}\cdot C_{x,b,\epsilon}.
+$$
+The gcd must be retained in the bound for $D/g$; charging
+$D$ instead would lose the conclusion for a possibly large
+smooth part. No Subspace Theorem or smooth-denominator
+estimate is needed here. If $A=u^k,\ B=v^\ell$ then
+$\operatorname{rad}(AB)\le uv\ll_x Q^{1/k+1/\ell}$.
+If either exponent is at least three, $1/k+1/\ell\le5/6$,
+whereas taking $\epsilon=1/20$ in the radical lower bound
+gives exponent $19/21>5/6$.
+
+For the double-square case of $\pi$, use only
+$3<\pi<22/7$, so $\pi+1/\pi<7/2$. For $Q\ge100$,
+$$
+ 0<Q^2-(uv)^2<(7/2)Q<4Q-4.
+$$
+Thus the positive integer $uv$ must equal $Q-1$ exactly.
+This forces both roots coprime to 10 and in particular
+both prefix integers to have last digit 1 or 9, the same
+one in both streams because $(uv)^2\equiv1\bmod10$.
+The same identity gives a conditional next-digit restriction:
+$$
+ (\pi-a/Q)c=2-1/Q-a/\pi,\qquad
+ 0.53<c<0.64 \quad(Q\ge100).
+$$
+Hence if both square prefixes occur, the *following*
+reciprocal digit is 5 or 6. This is a restriction on a
+hypothetical event, not an actual late hit of that digit.
+
+Now consider two double-square indices $m>n\ge2$ of the
+same parity and put $d=m-n$. If $d\le n$, decimal truncation
+places $A_m$ in $[10^d A_n,10^d A_n+10^d)$.
+With $t=10^{d/2}\sqrt{A_n}\ge10^d$ the next square
+$(t+1)^2$ is outside that interval. Thus
+$\sqrt{A_m}=t$ is divisible by 10, contradicting
+$\sqrt{A_m}\sqrt{B_m}=10^m-1$. Consecutive indices in
+each parity therefore satisfy $m>2n$, giving the logarithmic
+bound. This part is unconditional (even without abc).
+
+Finite exact controls of the product-deficit and coprime-sum
+calculation: 56,635 reduced rational seed/scale pairs
+with both fractional parts nonzero, denominators at most 100,
+positive seed at most 5 and $1\le n\le4$; 116 integer
+factorizations $uv=10^n-1$, $u>v$, $1\le n\le10$ for
+which the two square-prefix intervals overlap. Indeed
+$(u^2+1)(v^2+1)>Q^2$ follows when $u\ne v$,
+and an interior rational of the intersection gives the two
+square prefixes. These are local compatibility controls,
+not evidence that double-square events occur unboundedly
+for a fixed seed. The T173 certificate also yielded
+512 exact synchronized actual $\pi,1/\pi$ prefix pairs,
+with the positive deficit below $(7/2)Q$ verified for each.
+No new Lean formalization.
+
+Since the radical bound applies to all positive irrational
+seeds, including the three-pair controls, it does not select
+an original $\pi$ digit. Even the special square-case
+restriction cannot imply a fourth pair without an actual
+unbounded supply of its premise (and control of the
+corresponding original labels). This is an adjacent
+perfect-power result only. Do not repeat synchronized
+radical/offset optimizations absent individual-stream
+exclusion or an actual target-selecting link.
+
+Research funded by Marcel Richter (thepok).
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
