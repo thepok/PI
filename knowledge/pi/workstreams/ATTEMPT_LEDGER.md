@@ -2038,3 +2038,116 @@ prime/automorphic harmonic analysis) remain separate
 questions, not dismissed by this fixed-test obstruction.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: Signed Artin orientations on growing decimal quotients (proof sketch)
+
+**Transfer tested.** In family 389,
+[Paper XV.A](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex)
+(Theorem \(\texttt{thm:artin}\), Proposition
+\(\texttt{criterion:signs}\)) compares signed special values
+through a single integral orientation. The proposition studies
+changes of orientation represented by a unit of the completed
+2-adic Galois group ring; its biquadratic example already rules
+out arbitrary independent sign changes. Can allowing the conductor
+to **grow with the decimal position**, as well as twisting by the
+actual powers of ten, give a compatible sign-only decoder?
+
+Let \(D_n\) be the maximal 2-power quotient of
+\((\mathbb Z/10^n\mathbb Z)^\times\), for \(n\ge3\).
+It is the product of \((\mathbb Z/2^n\mathbb Z)^\times\)
+and the fixed cyclic group of order four from the 5-component.
+Let \(h_n=10^n\). For a single fixed
+\(u\in\mathbb Z_2[[\Gamma_{\mathbb Q}]]^\times\) put \(a_n\)
+equal to its image by the continuous specialization
+\[
+             g\longmapsto\kappa_2(g)^{h_n}[g|_{D_n}].
+\]
+Here the restriction denotes the projection to the indicated
+cyclotomic quotient. Suppose **all** character evaluations of
+\(a_n\) are signs for every sufficiently large \(n\).
+This is a test of a proposed sign-only change of bases, not a
+claim that the actual special values themselves are signs.
+
+For a finite abelian 2-group \(D\), any element of
+\(\mathbb Z_2[D]\) whose evaluations at every character are
+\(\pm1\) is \(\epsilon[d]\), \(\epsilon=\pm1\), \(d^2=1\).
+Indeed the inverse character transform has coefficients in
+\(|D|^{-1}\mathbb Z\): its cyclotomic sums are algebraic
+integers fixed by the full Galois group of the 2-power
+roots of unity (the 2-adic evaluations are Galois equivariant).
+Integrality at two makes these coefficients integers.
+Complex character orthogonality then gives sum of squared
+coefficients one. Evaluation of the remaining monomial on
+all characters forces \(d^2=1\).
+
+Consequently \(a_n=\epsilon_n[d_n]\). For each odd 2-adic
+unit \(v\), \(v^{10^n}\equiv1\bmod 2^{n+2}\), by the
+congruence \(v^2\equiv1\bmod8\) and repeated squaring.
+Project \(a_{n+1}\) to \(D_n\). Both this projection and
+\(a_n\) agree modulo \(2^{n+2}\) with the untwisted image
+of the same \(u\). Thus their signed monomials agree
+exactly (distinct such monomials cannot agree modulo four).
+The signs are constant and the \(d_n\)'s compatible.
+An involution in \((\mathbb Z/2^{n+1}\mathbb Z)^\times\)
+projects to \(1\) or \(-1\) modulo \(2^n\);
+the two other involutions modulo \(2^n\) have no involution
+lift. The cyclic four-factor has exactly two involutions
+including the identity. Therefore throughout the tail the
+entire compatible sign profile is one fixed choice from
+at most eight possibilities: one overall sign, a sign
+on the \(-1\) factor, and an element of order dividing two
+in the fixed cyclic four-factor. This proves stabilization
+even when the conductor grows along the proposed decimal
+tower. For fixed restrictions to these torsion factors the
+character signs are independent of \(n\).
+
+There is also a direct check on the **actual marked
+numerator** \(A_n=\lfloor10^n\pi\rfloor\). Whenever this
+is a unit modulo ten, a profile of signs at all characters
+of \(D_n\) equal to the character evaluations of \(A_n\)
+would force \(A_n^2\equiv1\bmod 2^n\), even without tower
+compatibility. The previously established
+[fixed-polynomial valuation bound](https://github.com/thepok/PI/blob/53cec335852299ca8cd36e1bb346958b9550d6b5/knowledge/pi/results/intermediate/20261229-prefix-radicals.md#near-maximal-multiplicative-order-of-reduced-prefix-numerators)
+applied with \(F(X)=X^2-1\) and \(S=\{2\}\) gives
+\(v_2(A_n^2-1)=o(n)\), conditional only on the separately
+checked integer curve-period Subspace Theorem cited there.
+It excludes that proposed reading at every sufficiently
+large unit prefix. Nonunit prefixes do not define group
+elements in the first place. The valuation bound is also
+shared by the three-pair full-subspace controls, so this
+is an exclusion for a representation, not a new digit
+recurrence statement.
+
+[Paper XV.B](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex)
+measures heights and periods of specified columns
+(Theorem \(\texttt{clock:period}\)); its proof uses
+\(t_i-t_j=m_{ij}\log q_*+x_i-x_j\) at an extra prime and
+subdivides the already specified coordinates
+\(x_i/\log q_*\). The resulting first jet reads the height
+or regulator, not the distribution of those input
+coordinates. Its proper/tangent row signs in
+\(\texttt{finite:signs}\) refer to those multipliers,
+not automatically to signs of \(10^n\pi-m\).
+Nothing here excludes genuine varying non-sign-valued units,
+new varying period columns or real-order estimates.
+
+Finite exact controls: 2,636 Galois-invariant sign tables
+on cyclic 2-groups of orders 2 through 256 and the products
+\(C_2^2,C_2^3,C_2\times C_4,C_2\times C_8,C_4^2\), using
+integer orbit sums in inverse character transforms.
+Exactly 80 tables are integral, all signed involutions,
+as predicted. Checked 4,092 odd unit power congruences
+at \(n=1,\ldots,10\), and involution projections for
+\(n=3,\ldots,14\) (96 involution checks).
+These checks are not a Lean replay of XV.A/B, which are
+not themselves listed comparator targets of family 389.
+
+**Reopening condition.** A new real signed estimate or a
+varying marked family whose non-sign-valued comparison
+retains the original decimal labels. Do not iterate
+sign-only group-ring changes of basis or use already
+specified clock coordinates as proofs of target hits.
+No change to the active four-pair conjecture.
+
+Research funded by Marcel Richter (thepok).
