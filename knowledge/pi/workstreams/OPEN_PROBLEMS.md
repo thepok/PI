@@ -2992,6 +2992,139 @@ part estimate is established.
 
 Research funded by Marcel Richter (thepok).
 
+**Root membership test from the new arithmetic tensor curve
+(2027-01-01, proof sketch).** The December 31
+[Paper XXIX](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex)
+gives a way to test the missing root hypothesis rather than assume
+it. Conditional on its simultaneous realization, generic period
+comparison and tensor-filtration splitting
+(\(\texttt{arithmetic:joint}\), \(\texttt{arithmetic:pairs}\),
+\(\texttt{arithmetic:points}\), \(\texttt{intrinsic:levi}\)),
+the result is negative: **the earlier curve-period field contains
+no nonrational algebraic function of \(\pi\) over
+\(\overline{\mathbb Q}(\pi)\)**. In particular it does not contain
+\(\sqrt[d]{\pi}\) for any \(d\ge2\).
+These XXIX claims are not independently replayed here (they are
+not separate targets of the
+[family 389 comparator scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md)).
+The conclusion below is conditional on precisely those assertions.
+
+Let \(k=\overline{\mathbb Q}\) and \(M\) be the field defined in
+XXIX, Section \(\texttt{sec:archimedean}\): generated over \(k\)
+by the actual complex comparison entries of all its rational
+systems. The exact
+[earlier coefficient field](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+is a subfield of \(M\) under \(\texttt{arithmetic:pairs}\).
+Indeed for a length-\(\ell\) iterated integral on a smooth
+affine algebraic curve \(C\) along the specified path \(c\)
+from \(a\) to \(b\), use \(C^\ell\) and its closed boundary
+union \(Y\) defined by \(x_1=b,\ x_\ell=a,\ x_i=x_{i+1}\)
+(\(1\le i<\ell\)). The product form
+\(\operatorname{pr}_1^*\omega_1\wedge\cdots\wedge
+\operatorname{pr}_\ell^*\omega_\ell\) is closed and restricts
+to zero on each boundary component: either a coordinate is
+constant or two 1-forms on the same curve are wedged. It
+represents a relative de Rham class (using the boundary
+components and their intersections). The path-simplex
+\(1\ge t_1\ge\cdots\ge t_\ell\ge0\), mapped by
+\((c(t_1),\ldots,c(t_\ell))\), is a relative Betti chain.
+Their pairing is the iterated integral by integration in
+order. This works for the piecewise \(C^1\) paths in the
+comparator, not just for line segments. Descend the
+finitely many algebraic data to a number field and use
+the induced system of this pair over \(\mathbb Q\); its
+marked complex component retains the pairing. Thus each
+generator belongs to \(M\), including the loop integral
+\(2\pi i\) on \(\mathbb G_m\).
+
+Here is the algebraic obstruction, stronger than just
+nonmembership of a square root. Let \(y\in M\) be algebraic
+over \(k(\pi)\). Take a finite tensor subcategory containing
+the systems required to express \(y=f(P_\infty)\) as a
+rational function of their comparison matrices, as well as
+the Tate line. Genericity of \(P_\infty\) on its comparison
+torsor component \(Z_*\) means that any equation over \(k\)
+true of these entries holds in the function field of that
+component. In particular if \(H(X,Y)\in k[X,Y]\setminus
+\{0\}\) satisfies \(H(\pi,y)=0\), then
+\[
+                        H(p(P),f(P))=0
+\]
+on \(Z_*\). Here \(p\) denotes the marked Tate coordinate
+normalized by \(2i\), using the dual line if necessary,
+so \(p(P_\infty)=\pi\).
+
+Split the de Rham Hodge filtration by a tensor cocharacter
+\(\lambda:\mathbb G_m\to G_{\mathrm{dR}}\), as in
+\(\texttt{intrinsic:levi}\) (a complex splitting suffices).
+The Tate line has Hodge exponent of absolute value one;
+replace the cocharacter by its inverse if necessary so
+\(p(\lambda(t)P)=t\,p(P)\). Its connected image stays in
+\(Z_*\). All matrix entries on the path
+\(P=\lambda(t)P_\infty\) are Laurent polynomials in \(t\);
+the rational function \(r(t)=f(\lambda(t)P_\infty)\) is
+defined at \(t=1\) since the chosen denominator is nonzero
+there. We obtain the rational-function identity
+\[
+                    H(\pi t,r(t))=0,\qquad r(1)=y.
+\]
+Set \(R(X)=r(X/\pi)\in\mathbb C(X)\). An element of
+\(\mathbb C(X)\) algebraic over \(k(X)\) belongs to \(k(X)\):
+choose more than twice its numerator/denominator degree
+many distinct points in \(k\) avoiding poles and zeros of
+the specialized polynomial; the evaluations are algebraic
+over the algebraically closed \(k\), hence in \(k\). The
+linear rational interpolation equations over \(k\) have a
+nonzero denominator solution since they do over \(\mathbb C\).
+Cross-multiplication, of degree at most twice that bound,
+makes the solution identical with \(R\).
+It follows that \(y=R(\pi)\in k(\pi)\).
+
+Thus \(M\cap\overline{k(\pi)}=k(\pi)\), where the bar means
+algebraic closure inside \(\mathbb C\). The root
+\(\pi^{1/d}\) is not in this rational function field:
+the order at \(X=0\) of a \(d\)th power of a rational
+function is divisible by \(d\), while that of \(X\) is one.
+Moreover XXIX's Corollary \(\texttt{archimedean:free}\)
+would make the field obtained by adjoining all its
+normalized higher logarithmic coefficients a purely
+transcendental extension of \(M\). It would still have the
+same intersection with \(\overline{k(\pi)}\); adjoining
+Euler's constant, \(\log(2\pi)\), or these higher
+coefficients as field generators does not change this
+conclusion. This concerns the *normalized* germs, not
+every unnormalized leading scalar. The abstract field
+isomorphisms of \(\texttt{tower:field}\) and
+\(\texttt{comparison:points}\) give no real-order or
+continuity estimates for the actual decimal residual.
+
+Finite exact check of the relative integral convention:
+21,840 nested monomial-form integrals on the line,
+\(\omega_i=x^{a_i}\,dx,\ 0\le a_i\le3,\ 1\le\ell\le6\),
+with four parametrizations \(c(t)=t^r,\ 1\le r\le4\),
+gave the same rational value
+\(\prod_{i=1}^{\ell}(\sum_{j=i}^{\ell}(a_j+1))^{-1}\).
+The torsor argument is a paper proof, not a finite check
+or a machine-checked proof. The cocharacter path is a
+function-field test, not permission to change the actual
+Tate period. Abstract field statements without that actual
+mark are also preserved under an embedding taking \(\pi\)
+to a transcendental three-pair word-avoider; they do not
+supply an ordered decimal estimate.
+
+**Consequence for the pool:** if the indicated XXIX
+results withstand verification, the missing \(\sqrt[d]{\pi}\)
+coefficient in (10) is genuinely outside the exact earlier
+Subspace Theorem field, not a membership fact waiting to be
+looked up. No eventual nonsquare-prefix claim for \(\pi\)
+or its digit recurrence follows. Reopen this particular
+power-image route only with a new approximation theorem
+covering the algebraic extension of that field, or with
+an independent actual-\(\pi\) estimate. Do not silently
+replace the earlier field by its algebraic closure.
+
+Research funded by Marcel Richter (thepok).
+
 **Synchronized perfect powers of the reciprocal pair (2026-12-31,
 `proof sketch`).** There is an individual-scale exclusion for the
 two actual prefixes together, different from the one-stream
