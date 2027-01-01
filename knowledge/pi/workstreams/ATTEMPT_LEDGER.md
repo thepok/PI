@@ -2863,3 +2863,190 @@ local refinements or branch counts without that
 comparison cannot establish recurrence in π.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: Height cost of marked regulator readouts (proof sketch)
+
+**Transfer tested.** In [Paper XVI.B of family 389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex),
+\(\texttt{intro:extensions}\) and \(\texttt{positive:product}\),
+the real scalar extension of the geometric extension space
+has specified regulator and finite-residue coordinates.
+The real product formulas determine the permitted data,
+but a real scalar lift is not an arithmetic rational lift
+of controlled height. Test a readout of the actual decimal
+phase by a finite-dimensional rational regulator menu,
+not just an abstract representation of the phase.
+
+**Actual precision bound.** Let \(x>0\) be an irrational
+real curve period, in particular \(x=\pi\), and fix any
+finite family \(\beta_1,\ldots,\beta_r\) of real elements
+of the curve-period field. They need not be independent;
+even \(\pi\) itself is permitted among the \(\beta_i\).
+Put \(Q=10^n,\ A=\lfloor Qx\rfloor,\ \theta_n=Qx-A\).
+Write \(s(q)=2^{v_2(q)}5^{v_5(q)}\).
+For every \(K>0,\ 0<\sigma<1,\ \epsilon>0\), uniformly
+at all sufficiently large \(n\), all integer \(a_i\),
+\(a_0\in\mathbb Z\), and \(1\le q\le Q^K\) with
+\(|a_i|\le qQ^{1-\sigma}\) for \(1\le i\le r\), satisfy
+\[
+ \left|\theta_n-\frac{a_0+\sum_{i=1}^r a_i\beta_i}{q}\right|
+ >
+ \frac{Q^{-\epsilon}s(q)}
+      {q^2\prod_{i=1}^r\max(1,|a_i|)} .                 \tag{1}
+\]
+There is no bound required on the integer offset \(a_0\).
+The onset is non-effective and depends on the fixed family.
+Only the earlier independently checked
+[integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+is used in (1), not the assertions about general
+higher Chow classes from the new preprint.
+
+To prove (1), suppose the inequality fails along
+infinitely many depths with the same fixed parameters.
+Remove zero coordinates by passing to a subsequence
+with the same set of nonzero \(a_i\). Put \(U=qQ\),
+\(V=qA+a_0\), \(W_i=a_i\), and denote the absolute
+approximation error by \(d_n\). The exact residual is
+\[
+            xU-V-\sum_i\beta_i W_i
+                 =q\left(\theta_n-
+                    \frac{a_0+\sum_i a_i\beta_i}{q}\right).
+\]
+The right side has absolute value \(q d_n\).
+Since \(d_n\le1\) and \(W_i/U=O(Q^{-\sigma})\),
+we have \(V/U\to x\) and the vector height is
+\(O_x(Q^{K+1})\) (the constant may also depend on
+the family). Use the independent real forms consisting
+of \(U\), the displayed residual, and the \(W_i\).
+At the primes 2 and 5 use coordinate forms.
+The \(U\)-factor becomes \(q/s(q)\) after multiplying
+by its finite norms. All other finite norms are at
+most one, as the vector is integral. Thus the product
+is bounded above by
+\[
+    \frac{q^2}{s(q)}\,d_n\prod_i\max(1,|W_i|)
+                              \le Q^{-\epsilon}.
+\]
+It is smaller than the negative power of the
+integer-vector height required by the external theorem,
+with any fixed sufficiently small positive exponent.
+The vector is nonzero and the coefficients at infinity
+are in the asserted field; finite forms have rational
+coefficients.
+
+A fixed rational hyperplane therefore contains
+infinitely many of the vectors. Divide its relation
+by \(U\). Irrationality of \(x\) forces the coefficients
+of \(U,V\) to be zero. If any \(W_i\) remain, a
+nontrivial fixed relation among just those coordinates
+must hold on the subsequence. Solve for one of them
+in terms of the other original integer coordinates,
+substituting into the real residual. The new
+\(\beta_i\) are fixed rational linear combinations
+of the old ones, so are again curve periods in the
+field. Crucially, the remaining coordinates are a
+**subset** of the original coordinates and not
+new, potentially larger numerators. The proof uses
+the unchanged residual and \(U,V\); the truncated
+product is no larger than the original upper bound.
+Repeat, removing zeros if necessary. After at most
+\(r\) eliminations, a fixed rational line for
+\((U,V)\) contradicts \(V/U\to x\). This handles
+dependent or repeated \(\beta_i\) without presuming
+independence of the moving numerators. It also
+handles \(r=0\) directly.
+
+For a common coefficient height \(H\le Q^\alpha\)
+with fixed \(0\le\alpha<1\), meaning \(q,|a_i|\le H\)
+(and arbitrary \(a_0\)), the bound excludes accuracy
+\(Q^{-\lambda}\) at all large depths for every
+\(\lambda>(r+2)\alpha\).
+If \(q\) is 2,5-smooth the exponent improves to
+\((r+1)\alpha\) because \(s(q)=q\).
+In particular, subexponential height \(H=10^{o(n)}\)
+cannot give any fixed positive exponential precision
+on the actual phase, however the coefficients are
+selected at each depth. These estimates concern
+inhomogeneous approximations modulo the integer
+offset, not approximation of a static period by
+polynomials. They do not give sharp upper bounds
+for an optimal approximating menu.
+
+**Specialization to actual Kummer regulators.**
+In XVI.B's \(\texttt{positive:kummer}\) the normalized
+real regulator of a positive rational Kummer input
+is \(\log a/(2\pi)\), and a finitely supported
+valuation tuple is real-linear in its coordinates.
+Over \(\mathbb Q\) with fixed finite prime support
+\(S\), the rational extension space has generators
+\(\kappa(p)\) for \(p\in S\): the coordinates of a
+rational class with common denominator \(q\) are
+\(a_p/q\). All the normalized real basis entries
+\(\beta_p=\log p/(2\pi)\), as well as unnormalized
+\(\log p\), belong to the curve-period field:
+\(\log p\) is the integral of \(dz/z\) from \(1\)
+to \(p\) on the multiplicative group and \(2\pi\)
+is a nonzero Tate period.
+Thus (1) applies to these actual fixed local
+generator menus, including fixed rational changes
+of their basis, without any higher-regulator
+surjectivity assumption.
+
+Allowing arbitrary real coefficients in the real
+extension space would realize any prescribed real
+coordinate, even \(\theta_n\) itself: for example
+divide by the nonzero regulator of \(\kappa(2)\).
+This simply supplies the missing phase as a choice
+of real scalar. It says nothing about rational
+residues of bounded arithmetic height. Even the
+fixed-surface claim of [XVI.C](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex)
+(\(\texttt{payoff:surface}\), \(\texttt{overlap:classes}\))
+is not a bound on the height of such a lift;
+the source explicitly allows changing cycles
+and describes an infinite-dimensional extension
+space in the elliptic square. We do not assert
+that arbitrary higher-cohomological regulator
+entries belong to the *curve*-period field or
+that the finite-family estimate covers that
+infinite-dimensional space.
+
+**Separator.** The proof of (1) uses irrationality
+and the integer Subspace Theorem over a fixed
+field enlarged by the comparison scalar. The
+[full-subspace three-pair controls](https://github.com/thepok/PI/commit/a7401b62d1dda74d88075d7f747efbe5b9ce8dac)
+allow the same argument for any fixed family
+from the original curve-period field. Even a
+control sharing any finite π prefix satisfies
+(1) while only three adjacent pairs recur.
+The theorem supplies a height requirement for
+exponentially accurate readouts, not a way to
+force a target on the actual orbit. Fixed-precision
+or subexponential-precision approximations,
+varying period families or large-height designated
+rational lifts are not excluded by (1).
+
+Finite exact controls: 106,920 rational residual
+and radix-factor identities for depths 1 through 12,
+seeds \(3+1/d\), \(11\le d\le40\), three fixed
+rational template coefficients, varying integer
+numerators and eleven denominators; 1,992 exact
+zeros occur (as allowed for the rational test
+seeds). 6,561 rational coefficient substitutions
+test the elimination step, and 724 cleared residual
+identities on a finite three-pair square-position
+decimal control check the offset construction.
+These test only the arithmetic identities, not the
+external theorem or actual π recurrence. No local
+Lean formalization. XVI.B and XVI.C are not listed
+as separate comparator targets in the
+[family 389 scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md).
+
+**Reopening condition.** A marked, height-controlled
+comparison that supplies actual target-signed
+information, or an arithmetic estimate at the
+needed scale in a genuinely varying family. The
+real extension-space parametrization alone
+and more rational lifts in a fixed menu do not
+select the fourth pair.
+
+Research funded by Marcel Richter (thepok).
