@@ -3050,3 +3050,159 @@ and more rational lifts in a fixed menu do not
 select the fourth pair.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-02: Sparse lengths with bounded approximate palindromic factorization (proof sketch)
+
+**Question.** How many lengths of actual π prefixes admit a
+concatenation of a fixed number of reflected blocks, allowing
+bounded errors? [Rukavicka](https://arxiv.org/abs/2410.12714)
+proved unbounded palindromic length of factors for every aperiodic
+infinite word. The question here is stronger in a different
+direction: density of lengths from a specified start, including
+approximate and complementary reflections. It needs no assumption
+of a forbidden word, fixed alphabet, or globally power-free word.
+It is distinct from the reciprocal-polynomial degree bounds and
+the square-cover bound above.
+
+Fix a radix \(b\ge2\), a positive irrational real curve period
+\(x\) (in particular \(\pi\)), and \(C>0\). Use zero-based fractional
+digits \(d_i\). A block on \([a,e)\) is an \(E\)-reflection if for one
+of the two involutions \(f(u)=u\) or \(f(u)=b-1-u\) at most \(E\)
+indices fail \(d_{a+e-1-i}=f(d_i)\). Thus \(E=0\) includes
+ordinary and complementary palindromes. Errors count directed
+positions (not unordered pairs). For each fixed \(K\ge1,E\ge0\),
+uniformly over starts \(s\le CN\), the number of lengths
+\(N\le l\le2N\) for which \([s,s+l)\) is a concatenation of at most
+\(K\) such nonempty blocks is \(o(N)\).
+More strongly, those lengths lie in at most \(K\) intervals of
+length \(o(N)\), uniformly in \(s\). In particular the minimum
+ordinary palindromic length of the fractional prefix tends to
+infinity in natural density. This neither claims divergence at
+every length nor rules out arbitrarily long individual palindromes.
+
+**Arithmetic input.** Let \(R_N\) be the longest equal or
+digitwise-complementary pair of blocks at distinct starts in the
+first \(\lceil(C+2)N\rceil\) digits (zero if there is no pair).
+Then \(R_N=o(N)\). For completeness, with starts \(i<j\), length
+\(L\ge\eta N\) for fixed \(\eta>0\), and
+\(A_t=\lfloor b^t x\rfloor\), such a pair gives, respectively,
+\[
+ |x(b^j-b^i)-(A_j-A_i)|<b^{-L},\qquad
+ |x(b^j+b^i)-(A_j+A_i+1)|<b^{-L}.
+\]
+The second inequality follows by adding the two length-\(L\)
+block values, whose sum is \(b^L-1\); irrationality makes
+the endpoint inequalities strict. If \(j\) stays bounded,
+neither residual can tend to zero. Otherwise apply the
+independently checked external
+[integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+to \((b^j,b^i,P)\) with real forms the first two coordinates
+and the indicated residual, and coordinate forms at primes
+dividing \(b\). The radix factors cancel, leaving product
+at most \(b^{-L}\), a negative power of the height since
+\(j=O(N)\). If \(j-i\to\infty\), a fixed rational hyperplane
+from the theorem is impossible: dividing by \(b^j\) gives
+ratios tending to \((1,0,x)\), so irrationality forces both
+the first and third coefficients to vanish; the remaining
+coordinate is nonzero. If the gap is bounded, pass to
+one fixed gap \(t\ge1\) and use \((b^i,P)\) with residual
+\(x(b^t\pm1)b^i-P\); the same cancellation and irrational
+limiting ratio exclude a rational line. This proves the
+uniform separation, including complements, not just squares.
+
+**Finite reflection packing lemma.** In any finite word let
+\(R\) be the maximal length of an equal or complementary pair
+at distinct starts. Two \(E\)-reflections with different center
+sums \(a+e\) overlap in at most
+\(D=(2E+1)R+2E\) positions. Indeed reflect each index in the
+intersection in both intervals. The two images trace
+distinct reversed blocks. Away from the at most \(2E\) bad
+indices the images agree up to the composition of the two
+involutions. Cutting at bad indices gives at most \(2E+1\)
+runs of length at most \(R\). This handles overlapping,
+nested and disjoint reflections without any need to compare
+the two center sums with the word length.
+
+Here is an explicit bound for concatenations. Put
+\(A=4K+4,\ M=K(K+1),\ T_* = A^M(D+1)\).
+Among lengths from a common start which are \(>KT_*\), there
+cannot be \(K+1\) qualifying endpoints pairwise separated by
+more than \(2KT_*\).
+Suppose otherwise and select one factorization per endpoint,
+at most \(M\) block lengths in total. Of the \(M+1\) intervals
+\((A^j(D+1),A^{j+1}(D+1)]\), \(0\le j\le M\), one is empty
+of these lengths. Write \(T=A^j(D+1)\le T_*\).
+Every block is either short (\(\le T\)) or long (\(>AT\)).
+Each factorization has between one and \(K\) long blocks:
+otherwise its total length is \(\le KT_*\).
+Two factorizations have the same number of long blocks.
+Read those two in order, ignoring the short blocks.
+Their first long starts are within \(2KT\) of each other,
+and the two long intervals overlap by more than \(D\),
+since their lengths exceed \(AT\).
+Their centers must therefore agree; their ends differ by
+the negative of their start difference. Inductively the
+distance between the next starts is bounded by the total
+length of the short blocks passed in both factorizations,
+at most \(2KT\). Hence every corresponding pair of long
+blocks has the same center, and the final endpoints differ
+by at most \(2KT\) after the remaining short blocks.
+This contradicts the selected separation.
+
+A maximal separated set of qualifying endpoints now has
+size at most \(K\), and the qualifying set is contained in
+the union of the radius-\(2KT_*\) intervals around that set.
+For the actual digits \(D=o(N)\), so \(T_*=o(N)\) and all
+lengths in \([N,2N]\) exceed \(KT_*\) for large \(N\).
+This gives the claimed uniform density and packing bounds
+(with constants depending on \(K,E\)).
+Even a varying tolerance \(E=E_N\) is allowed provided
+\((E_N+1)(R_N+1)=o(N)\), without an effective rate.
+Dyadic summation of the uniform \(o(N)\) count yields
+density zero of the exceptional prefix lengths \(l\le N\)
+for each fixed bound \(K\).
+
+**Separator and limit.** The
+[full-subspace three-pair controls](https://github.com/thepok/PI/commit/a7401b62d1dda74d88075d7f747efbe5b9ce8dac)
+also satisfy the arithmetic input (over the enlarged field)
+and hence all the packing conclusions. This excludes a
+very specific low-reflection description at almost all
+lengths in the actual π digits, but a general three-pair
+tail need not have low palindromic length. Not a fourth-pair
+theorem. The finite lemma is combinatorial; no local Lean
+formalization. Exact finite controls: all binary words of
+length 2–10 and ternary words of length 2–7, tolerances
+0 and 1 (10,640 word/tolerance cases), with 1,185,200
+overlapping distinct-center reflection pairs verify the
+composition error and overlap inequalities. Separately
+67,030 rational block equalities or complements in bases
+2, 3 and 10 check the residual bounds in their weak form
+on rational test inputs (146 complementary endpoint
+equalities, excluded by irrationality in the proof).
+These are arithmetic and combinatorial controls only.
+
+**Stop rule.** No further reflection packing variants
+unless a new actual π input supplies a mismatch or
+target-label estimate not shared by the three-pair controls.
+Return to the first open pool rung rather than treating
+this neighboring theorem as digit recurrence.
+
+Research funded by Marcel Richter (thepok).
+
+**External scope-389 verification update (01 January 2027).**
+[Andrew V. Sutherland's MIT report](https://math.mit.edu/~drew/arithmetic-tensor-curve/),
+updated 16:02 UTC, records all 88 counted checks passing
+(eight per each of the eleven exact formal challenges)
+at the pinned OpenAI/math commit a2bbc6fd79ca. Challenge
+exports were built independently; the comparator and
+counted kernel checks accepted the exact statements and
+allowed axioms. Nine earlier resource-interrupted checks
+passed on rerun; stopped duplicate runs were not verdicts.
+This covers the
+[eleven comparator statements](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md)
+including the grand RH, GL-product functorial transfer and
+weight −1 Bloch–Kato statement. It does not independently
+verify the seven extra paper-level transfer hypotheses
+tested above, nor all 29 papers or ten companions, and
+does not establish any new π digit recurrence.
