@@ -2635,8 +2635,8 @@ If the actual unscaled difference \(F_u(V_n)-F_u(v)\)
 were supplied
 with error \(O(Q_n^{-1-\rho})\) for any \(\rho>0\),
 with the fixed calibrations known to corresponding
-precision, then subtracting \(\tau_u\) and dividing
-by \(dF(R)\) recovers \(\theta_n\) to error
+precision, then dividing the scaled share difference by \(dF(R)\)
+and subtracting the quotient from \(\tau_u\) recovers \(\theta_n\) to error
 \(O(Q_n^{-\min(1,\rho)})\).
 For each fixed word length \(k\), the earlier independently
 checked [integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace) gives
@@ -2690,5 +2690,176 @@ More generic directions, recovery of the rational
 line from exact heights, and additional branch
 velocities do not give that estimate or force a
 fourth recurring pair. Stop this transfer.
+
+Research funded by Marcel Richter (thepok).
+
+### 2027-01-01: Single-prime separation of decimal prefix labels and contracting local clocks (proof sketch)
+
+**Transfer tested.** [Paper XXVII of family 389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex),
+\(\texttt{intro:data}\), \(\texttt{ol:lists}\) and
+\(\texttt{ol:main}\), distinguishes ordered local characters,
+including powers of embeddings acting on units and uniformizers.
+It identifies admissible ordered lists via triangulations and
+weight transfers. It does not assert that a decimal power is
+an admissible transfer exponent or that a π prefix is a local
+eigenvalue. Test the concrete proposed readout of the growing
+prefix modulo a single radix prime by evaluating finite local
+analytic branches at contracting radix marks. This is different
+from the earlier all-character sign and fixed-modulus tests.
+
+**Actual prefix separation.** For a positive irrational real
+curve period \(x\) (in particular \(x=\pi\)), put
+\(Q_n=10^n,\ A_n=\lfloor xQ_n\rfloor\).
+For a fixed finite prime set \(S\), write \(s_S(d)\)
+for the \(S\)-smooth part of a nonzero integer \(d\).
+Then
+\[
+  \max_{0\le n<m,\ A_m\ne A_n}
+    \log_{10}s_S(A_m-A_n)=o(m).                    \tag{1}
+\]
+In particular, arbitrarily close residues at a **single**
+prime \(p=2\) or \(5\) are not possible at a precision
+proportional to the larger prefix depth. The bound is
+non-effective. For large \(m\), all the displayed
+differences are positive.
+
+Use the independently checked external
+[integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+(\(\texttt{integer_subspace}\), with its unnormalized
+product for integer vectors). Enlarge \(S\) by 2 and 5,
+which can only strengthen the assertion. Suppose
+\(D=A_m-A_n\) violates (1) along infinitely many
+\(m>n\), with \(s_S(D)\ge10^{\epsilon m}\) for
+a fixed \(\epsilon>0\). For the case in which \(n\)
+and \(m-n\) both tend to infinity take the integer
+vector \((Q_m,Q_n,D)\), the independent real forms
+\[
+             Q_m,\ Q_n,\ x(Q_m-Q_n)-D
+\]
+and the coordinate forms at all primes in \(S\).
+The residual has absolute value less than 1.
+The factors of the two decimal powers cancel exactly
+in the real and finite products, leaving at most
+\(1/s_S(D)\). The height is \(O_x(10^m)\).
+Hence the integer Subspace Theorem (with a smaller
+positive exponent) forces a fixed proper rational
+hyperplane on an infinite subsequence. Divide its
+relation by \(Q_m\); since \(Q_n/Q_m\to0\)
+and \(D/Q_m\to x\), irrationality forces the
+coefficients of \(Q_m\) and \(D\) to be zero.
+The remaining coefficient must also be zero.
+
+If the gap \(t=m-n\ge1\) stays bounded, fix its value
+on a subsequence and instead take \((Q_n,D)\)
+with independent forms \(Q_n,x(10^t-1)Q_n-D\)
+and finite coordinate forms. Again the residual
+is bounded by 1, and the smooth factor gives an
+exponentially small product. A fixed rational line
+would contradict \(D/Q_n\to x(10^t-1)\) irrational.
+If \(n\) stays bounded, fix \(n\) and take
+\((Q_m,D,1)\) with real forms
+\(Q_m,xQ_m-D,1\), now with residual bounded by
+\(A_n+1\), and the same finite coordinate forms.
+The nonzero constant last coordinate makes a
+proper fixed hyperplane impossible after the same
+normalization by \(Q_m\) and irrationality of \(x\).
+These three cases exhaust any infinite exceptional
+sequence. This proves (1).
+
+**Uniform shrinking targets for local prefix residues.**
+For any fixed \(p\in S\), \(\eta>0\) and \(C>1\), all
+large \(N\) have the \(A_n\), \(N\le n\le CN\),
+pairwise distinct modulo \(p^{\lceil\eta N\rceil}\).
+This follows from (1) with a sufficiently small
+\(\epsilon\) depending on \(\eta,C,p\);
+no full decimal suffix agreement is assumed.
+In fact uniformly over every center \(a\in\mathbb Z_p\),
+\[
+ \#\{1\le n\le M:\ A_n\equiv a
+          \pmod {p^{\lceil\eta n\rceil}}\}=o(\log M).
+                                                        \tag{2}
+\]
+For two hits with \(n<m\le Cn\), the difference
+is divisible by \(p^{\lceil\eta n\rceil}\), which
+contradicts (1) once \(n\) is sufficiently large.
+Thus for each fixed \(C>1\) the count is bounded
+by a center-independent initial constant plus
+\(1+\log M/\log C\). Let \(C\to\infty\).
+The result also permits choosing a new center for
+each \(M\), with the same uniform bound.
+
+**What the local analytic construction would require.**
+For example a fixed rational \(p\)-adic unit \(u\)
+at \(p=2,5\) satisfies \(u^{10^n}\equiv1\bmod p^{n+1}\)
+for \(n\ge2\), by the unit-group exponent (or
+lifting the exponent). Fixed analytic functions of
+finitely many such marked unit values, or of \(10^n\)
+itself near zero, therefore converge to their
+respective limiting values with
+\(v_p(F(z_n)-F(z_*))\ge n-O(1)\).
+Here the functions must be analytic on a neighborhood
+of the limit, and the finite tuple uses the maximum
+norm. A uniform local Lipschitz bound gives precisely
+this conclusion; a pole or an inverse rescaling by
+\(p^{\Theta(n)}\) is not in this model.
+
+More generally, on \(N\le n\le CN\), allow an arbitrary
+family of \(J_N\) functions and a different branch
+at each depth, provided all have integral readouts
+and limiting centers in \(\mathbb Z_p\), and the
+common loss in the valuation bound is \(o(N)\).
+For a fixed \(0<\eta<1\), each branch stays in a
+single residue class modulo \(p^{\lceil\eta N\rceil}\)
+throughout that window. By (1), at most one actual
+π prefix on the window can agree with each branch
+at the prescribed precision. Hence if every prefix
+is read correctly, \(J_N\ge\lfloor CN\rfloor-N+1\).
+Even allowing a branch selector at every index, a
+sublinear family can read only a vanishing fraction
+of a proportional window. A fixed finite family
+with fixed limiting centers also has only \(o(\log M)\)
+correct reads at precision \(p^{\lceil\eta n\rceil}\)
+through depth \(M\), by (2). These are obstructions
+to a specific contracting, uniformly conditioned
+readout; they do not bound the number or slopes of
+all eigenvariety branches in the paper. Neither
+the admissible-list theorem nor a dimension formula
+gives a comparison from these local characters to
+the **ordered real** remainder \(10^n\pi-A_n\).
+
+**Separator and stop rule.** The proof of (1) uses
+only the integer Subspace Theorem at a finite set
+of primes. The [full-subspace three-pair controls](https://github.com/thepok/PI/commit/a7401b62d1dda74d88075d7f747efbe5b9ce8dac)
+have the same property for their prefixes and can
+agree with any finite π prefix. Thus (1), (2) and
+the local-clock obstruction do not force a fourth
+recurrent pair. The new result is about distinct
+actual marked prefix residues at one prime, rather
+than a lower bound for real phase cancellation.
+
+Finite exact controls: 187,200 prefix-pair arithmetic
+identities on rational seeds \(3+1/d,3+5/d,4-3/d\),
+\(11\le d\le90,\ 1\le n<m\le40\), check the strict
+residual bound and radix-factor cancellation.
+For integral units from 1 through 160 at 2 and 5,
+depths 2 through 24, 4,784 modular exponent tests
+and 23,920 polynomial readout checks verify the
+contracting model. In a separate finite decimal
+control (digit 2 on square positions, otherwise 1),
+20,100 pair differences at depths 200 through 400
+were checked for valuations, with maximum 71 at
+each of 2 and 5. This deterministic finite control
+is not asserted to have the full Subspace Theorem
+property. No numerical π scan or local Lean proof.
+The analytic readout is not a theorem of XXVII;
+that paper is not separately listed as a comparator
+target in the [family 389 scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md).
+
+**Reopening condition.** A marked comparison that
+survives contraction while constraining the actual
+real remainder's sign, or a new estimate at fixed
+digit precision with label selection. Additional
+local refinements or branch counts without that
+comparison cannot establish recurrence in π.
 
 Research funded by Marcel Richter (thepok).
