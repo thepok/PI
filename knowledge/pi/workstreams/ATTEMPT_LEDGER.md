@@ -2472,3 +2472,223 @@ does not select a measure-zero column. No local Lean
 formalization; the Kadyrov input remains a preprint.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: Quantitative stationary-branch resolution and the free decimal threshold (proof sketch)
+
+**Transfer tested.** [Paper XVIII of family 389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex),
+\(\texttt{intro:point}\), \(\texttt{points:metric}\) and
+\(\texttt{points:lines}\), identifies the branch components
+of a rational elliptic point with projections in its
+Néron--Tate height metric. For a generic real skew operator
+\(D_1\) every component is nonzero, and in rank at least
+three an exact branch share determines the rational line.
+Can this be turned into finite-precision recovery of a
+marked decimal rounding sign? The source has no uniform
+tolerance for unrestricted heights. The following
+quantitative bounds concern its linear-algebraic model;
+their interpretation as arithmetic spectral branches is
+conditional on the paper, not independently verified.
+
+**A quantitative version of the stationary-line assertion.**
+Let \(r\ge3\) be odd, let \(\Lambda\) be the fixed full
+rank lattice of rational point coordinates in a Euclidean
+height space, and use coefficient height \(H\) in one
+fixed lattice basis (canonical height is comparable to
+\(H^2\) for vectors of that norm).
+Represent each rational projective line by a primitive
+integer coefficient vector up to sign. For a unit
+stationary axis \(u\), put
+\[
+             F_u(P)=\frac{(u\cdot P)^2}{\|P\|^2}.
+\]
+For almost every \(u\) on the unit sphere, and every
+\(\eta>0\), there is \(c_{u,\eta,\Lambda}>0\) such that
+for every \(H\ge2\) all distinct rational lines of
+coefficient height at most \(H\) satisfy
+\[
+             |F_u(P)-F_u(Q)|
+                      \ge c_{u,\eta,\Lambda} H^{-2r-\eta}.
+                                                        \tag{1}
+\]
+This is a non-effective metric bound, not a result for
+every algebraically independent choice of entries. It
+holds for almost every rotation of a fixed generic
+skew matrix even with its eigenvalues kept unchanged.
+
+Here is the proof. Orient unit representatives \(p,q\)
+of the two lines to make their angle acute and put
+\(s=\sin\angle(p,q)>0\). The two normalized vectors
+in the directions \(p+q,p-q\) are orthogonal, and
+\(\|p+q\|\|p-q\|=2s\). Thus the difference of the
+two shares is \(2s(u\cdot e_1)(u\cdot e_2)\).
+For a uniform \(u\), the radius \(\rho\) of its
+projection onto their plane has density a constant
+times \(\rho(1-\rho^2)^{(r-4)/2}\) on \(0<\rho<1\);
+its angle is uniform. At fixed radius,
+\(|(u\cdot e_1)(u\cdot e_2)|=(\rho^2/2)|\sin 2\varphi|\).
+The fraction of angles where this is at most \(t\)
+is \(O(\min(1,t/\rho^2))\). Integrate first over
+\(\rho\le\sqrt t\), then up to \(1/\sqrt2\), then
+over the remaining integrable density. This gives
+\(O_r(t\log(2/t))\) for \(0<t\le1/2\).
+
+Crucially we may sum the inverse angles rather than
+replace them all by the worst-case angle. Two
+noncollinear lattice vectors have wedge norm bounded
+below by a positive constant, so \(s\gg_\Lambda H^{-2}\).
+For one line, the number of lattice vectors of height
+at most \(H\) with sine of the angle at most \(z\)
+is \(O_\Lambda(H(1+Hz)^{r-1})\): the vectors lie
+in a tube of length \(O(H)\) and radius \(O(Hz)\),
+and disjoint fixed-radius lattice balls bound its count.
+Summing the reciprocal sines on dyadic shells
+\(z\gtrsim H^{-2}\) costs \(O(H^3)\) below \(1/H\),
+and \(O(H^r\sum_{j\ge0}2^{-j(r-2)})\) above it.
+Hence the total over all pairs is \(O_\Lambda(H^{2r})\).
+The probability of some pair with difference at most
+\(\epsilon=H^{-2r-\eta}\) is therefore
+\(O_\Lambda(H^{-\eta}\log H)\) by the small-ball estimate.
+These probabilities are summable for dyadic \(H\).
+Borel--Cantelli, enlargement to the next dyadic height
+and a countable choice of \(\eta\) prove (1).
+Exact equalities have measure zero, so finitely many
+small-height pairs can be absorbed in the constant.
+
+For comparison there are \(\gg H^r\) distinct lines
+(take the first two positive coordinates coprime and
+the others between 1 and \(H\)). Since all shares
+lie in \([0,1]\), the minimum separation is always
+\(O(H^{-r})\). Thus a height-independent resolution
+is impossible, while almost every stationary axis
+does admit a polynomial resolution on bounded heights.
+For rank three the two moving branches of the source
+have shares \((1-F_u)/2\), and the same bounds apply.
+
+Fix a generic skew matrix from the source with
+the specified small, simple velocities. Its conjugates
+by \(SO(r)\) have the same eigenvalues. Every nonzero
+polynomial over the countable base field in
+\(\texttt{points:lines}\) stays nonzero at almost every
+conjugate: on that connected rotation group it is a
+real-analytic function nonzero at the original matrix.
+The union of exceptional zero sets is countable.
+The stationary axis is uniform under Haar rotations,
+so (1) holds while retaining the source's algebraic
+independence condition on almost every such conjugate.
+This supplies a possible resolution requirement on
+height-bounded labels, not an arithmetic measurement
+algorithm or a distinguished marking.
+
+**Actual rounding scale and the free threshold.**
+Now use rank three, three independent rational point
+vectors \(P,R,T\), \(v=P+\pi R\), \(Q_n=10^n\),
+\(A_n=\lfloor Q_n\pi\rfloor\) and
+\(\theta_n=Q_n\pi-A_n\). The actual marked lattice
+vector \(V_n=Q_n P+A_n R+T\) has coefficient height
+\(O(Q_n)\). Homogeneity and Taylor expansion of
+\(F_u\) about the nonzero \(v\) give
+\[
+ Q_n(F_u(V_n)-F_u(v))
+         = dF_{u,v}(T)-\theta_n dF_{u,v}(R)+O(Q_n^{-1}),
+                                                        \tag{2}
+\]
+uniformly for \(\theta_n\in[0,1]\).
+The differential on \(Z\) is
+\[
+ dF_{u,v}(Z)
+ =\frac{2(u\cdot v)}{\|v\|^2}\,
+                 u\cdot\left(Z-\frac{v\cdot Z}{\|v\|^2}v\right).
+\]
+The tangent projections of \(R,T\) onto \(v^\perp\)
+are independent. Consequently, with \(dF(R)\ne0\),
+the ratio \(\tau_u=dF(T)/dF(R)\) can be placed in
+**any prescribed open real interval** by rotating the
+stationary axis, while keeping the central velocities.
+This is already true in any such open set of generic
+markings, by the preceding full-measure argument.
+In particular \(\tau_u<0\) and \(\tau_u>1\) give
+opposite fixed signs of (2) divided by \(dF(R)\) at
+all late depths, irrespective of the actual digits.
+The positive branch shares alone do not control this
+signed difference.
+
+There is even a restriction on exact target calibration
+in the source's generic construction: include \(\pi\)
+and a rational target \(\tau\) in its allowed countable
+base field. The equality \(\tau_u=\tau\) imposes
+\(u\cdot\operatorname{proj}_{v^\perp}(T-\tau R)=0\).
+The latter projection is nonzero by independence.
+In rank three the stationary axis is proportional to
+the vector of the three upper skew entries, with a
+fixed permutation and signs. The equality is a
+nontrivial linear relation over that field and so
+is excluded by their algebraic independence.
+This does not rule out specially constrained,
+nongeneric markings; it rules out claiming that
+the generic injectivity construction pins a rational
+decimal threshold automatically.
+
+There is a useful exact scale check even with a
+calibrated arbitrary \(\tau_u\).
+If the actual unscaled difference \(F_u(V_n)-F_u(v)\)
+were supplied
+with error \(O(Q_n^{-1-\rho})\) for any \(\rho>0\),
+with the fixed calibrations known to corresponding
+precision, then subtracting \(\tau_u\) and dividing
+by \(dF(R)\) recovers \(\theta_n\) to error
+\(O(Q_n^{-\min(1,\rho)})\).
+For each fixed word length \(k\), the earlier independently
+checked [integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace) gives
+\(\|10^{n+k}\pi\|>10^{-\epsilon(n+k)}\) ultimately
+for every \(\epsilon>0\). Thus the distance from
+\(\theta_n\) to every endpoint \(j/10^k\) is eventually
+larger than the error for \(\epsilon<\min(1,\rho)\).
+The scaled share would then read the exact next
+\(k\) decimal digits, not just approximate the phase.
+No such signed height-difference estimate is in XVIII;
+(1) describes how much accuracy is sufficient to
+read a rational label, not a theorem giving that
+accuracy. The actual prefix numerator is already
+an input to the point \(V_n\).
+
+**Separator.** The same expansion, generic choices
+and smooth-denominator separation apply to the
+[three-pair full-subspace controls](https://github.com/thepok/PI/commit/a7401b62d1dda74d88075d7f747efbe5b9ce8dac),
+including one with an arbitrary finite π prefix,
+by replacing \(\pi\) by that comparison number.
+The generic branch construction and any asserted
+polynomial resolution only address marked rational
+lines, not the distribution of the inputs.
+XVIII's \(\texttt{interpolation:theorem}\) changes the
+Euler factors to prescribe zero trajectories; its
+\(\texttt{motion:growth}\) moreover states that the
+perturbed completions have infinite order and leave
+the classical cuspidal class. It is not a new
+fixed-period estimate for the actual original π.
+
+Finite controls: 593,088 distinct primitive line pairs
+in the standard three-dimensional integer lattice
+at coefficient heights 2 through 6 satisfy the exact
+wedge and separation identities. In the Euclidean
+coordinate model \(P=e_1,R=e_2,T=e_3\), 27,280 exact
+rational checks of (2) with the limiting slope replaced
+by points in \([3,4]\), \(Q=10,100,1000,10000\),
+and rational remainders in \([0,1]\) satisfy
+the Taylor remainder bound \(20/Q^2\) before scaling;
+26,400 nonzero-derivative ratios checked exactly.
+These are algebraic controls, not evidence of generic
+metric bounds or a numerical π scan. The source XVIII
+is not a separate comparator target in the
+[family 389 scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md).
+No local Lean replay.
+
+**Reopening condition.** A genuinely fixed arithmetic
+orientation and signed estimates on marked actual
+height differences near the \(10^{-n}\) scale.
+More generic directions, recovery of the rational
+line from exact heights, and additional branch
+velocities do not give that estimate or force a
+fourth recurring pair. Stop this transfer.
+
+Research funded by Marcel Richter (thepok).
