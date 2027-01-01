@@ -2299,3 +2299,176 @@ indices supplies that estimate. No new π recurrence,
 and no stronger status for the four-pair conjecture.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: Sublinear-window word coverage for actual mixed π multipliers (proof sketch)
+
+A new input is Kadyrov, [Nonconcentration for circle endomorphisms and lacunary Kazhdan sets, arXiv:2612.50253v1](https://arxiv.org/pdf/2612.50253).
+Theorem 1.6 concerns words in integer products, averaged over
+at least four independent multiplier exponents. The stronger
+input for the actual irrational orbit is the estimate for
+small approximation polytopes in Lemma 3.1, especially (3.6).
+The following transfer assumes this preprint estimate, not
+that its proof has been independently verified. It also uses
+Hochman's dense-orbit lemma (Lemma 5.1 there) and the existing
+[integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+whose challenge passed independent checks.
+
+**Actual neighboring statement.** Fix multiplicatively
+independent integers \(g=(10,g_1,g_2,g_3,g_4)\)
+(all at least two), for example \(g_i=3,7,11,13\).
+Let \(P\) be their prime support.
+There is a non-effective integer function \(h(N)\to\infty\),
+\(h(N)=o(N)\), with the following property.
+For every fixed word length \(k\ge1\) and \(\delta>0\),
+there is \(c>0\) such that, uniformly for large \(N\),
+\(h(N)\le H\le N\), and every positive \(P\)-smooth integer
+\(M\le2^N\), at least a proportion \(1-\delta\) of
+\(v\in\{0,\ldots,H-1\}^4\) satisfy
+\[
+  \min_{|w|=k}\#\{0\le j<H:
+   \{10^{N+j}M\prod_{i=1}^{4} g_i^{v_i}\pi\}\in I_w\}
+       \ \ge cH .                                      \tag{1}
+\]
+Here \(I_w\) is the open decimal cylinder with endpoints
+\([w]_{10}/10^k\) and \(([w]_{10}+1)/10^k\).
+This is coverage of every fixed-length word with a
+positive lower count in the indicated actual shifted
+multiplier streams, not normality or uniform frequency.
+In particular it allows a common window length \(o(N)\).
+
+**Uniform arithmetic input, including varying multipliers.**
+For any fixed finite prime set \(S\) and positive irrational
+real curve period \(x\), the two-coordinate integer
+Subspace Theorem gives
+\[
+        \|Qx\|>Q^{-\epsilon}
+\quad\text{for all sufficiently large \(S\)-smooth \(Q\)}
+                                                        \tag{2}
+\]
+for each \(\epsilon>0\). Use the archimedean forms
+\(Q,xQ-p\) and coordinate forms at each prime of \(S\),
+with \(p\) the nearest integer; the \(Q\)-factor cancels,
+and the height is \(O_x(Q)\). An infinite exceptional
+rational line would force \(p/Q=x\), impossible.
+This works for \(x=\pi\), including arbitrary extra fixed
+integer factors.
+
+Write \(b_i=\log_2 g_i\) for the five generator logarithms
+(including \(b_0=\log_2 10\)), \(B=\max b_i\), and let
+\(L=BH\). The source box has coordinates \(b_i v_i\le L\).
+For \(a\) a fixed positive integer and
+\(y=aM10^N x\), any nonempty approximation polytope
+of (3.1) comes from a reduced fraction \(\xi=p/q\)
+with \(P\)-smooth \(q\le2^{5L}\). Its accuracy gain is
+\(D_y(\xi)=-\log_2(q|y-\xi|)\).
+The integer \(aMq10^N\) is smooth on the fixed set
+\(P\cup\{p:p\mid a\}\) and is between \(10^N\) and
+\(a\,2^{(1+5B+\log_2 10)N}\) when \(H\le N\).
+By (2), uniformly over all these \(M,q,p\),
+\[
+                \max D_{aM10^Nx}(\xi)^+=o(N).
+                                                        \tag{3}
+\]
+For each integer \(r\ge1\) choose a common sufficiently
+large \(N_r\ge r^2\), increasing strictly, such that
+the left side of (3) is \(\le N/r^2\) for all
+\(1\le a\le r\), all allowed \(M\) and all
+\(q\le2^{5BN}\). Let \(r(N)=\max\{r:N_r\le N\}\)
+and \(h(N)=\lceil N/r(N)\rceil\).
+Then \(h\to\infty,\ h=o(N)\), and for each fixed \(a\)
+the maximum in (3) is \(o(H)\) uniformly over the stated
+range. No explicit rate or computable onset is claimed.
+
+**Why every limiting box measure is nonatomic.**
+In the source notation the polytope inequalities are
+\(LAw\ge z(\xi)\), \(L|w|_1\le D+|z(\xi)|_1-T\),
+where the scaled prime-valuation matrix \(A\) is injective
+and its columns sum to one. Hence nonempty polytopes
+have \(D\ge T\), diameter \(O_g(D/L)\), and volume
+\(O_g((D/L)^5)\). By (3) all nonempty polytopes
+have \(D/L=o(1)\). For arbitrary fixed large \(T\),
+the fixed-cutoff version of Lemma 3.1 (3.6) therefore
+bounds the limiting total volume by
+\(O_g(\eta^4+\psi_g(T))\), for each \(\eta>0\),
+where \(\psi_g(T)\to0\). Let \(\eta\downarrow0\).
+Each grid point with
+\(\|n(v)y\|<2^{-T-\sum b_i}\) gives a cell contained
+in its associated polytope by (3.3).
+The equal-volume cells, apart from an \(O_g(1/H)\)
+boundary proportion, consequently give the bound
+\(O_g(\psi_g(T))\) for the corresponding limiting
+small-residue fraction. The \(H^5\) rectangular sample
+with all exponents in \([0,H)\) sits inside this source
+box and occupies a proportion bounded below by a
+positive constant depending only on \(g\); thus it
+inherits the same vanishing bound as \(T\to\infty\).
+All steps are uniform in \(M,H\).
+
+Let \(\mu_{N,H,M}\) be the empirical circle measure of
+those \(H^5\) points \(10^{N+j}M\prod g_i^{v_i}x\).
+Every subsequential weak limit \(\mu\) is invariant
+under all five generators by the \(O(1/H)\) face error.
+For each fixed \(a\ge1\), apply the preceding bound
+with \(y=aM10^Nx\) and use the open arcs about zero
+in the weak-limit inequality. It gives
+\(\mu\{z:az=0\bmod1\}=0\).
+Any atom of a \(T_{10}\)-invariant probability has a
+finite forward orbit (the successive atom masses
+are nondecreasing), so it must be rational.
+The rational-root bounds for all \(a\) exclude
+every such atom. Thus \(\mu\) is nonatomic.
+The rectangular samples themselves are finite atomic
+measures; it is the limiting measures that are nonatomic.
+
+**From box mass to most individual columns.** If (1)
+fails, fix \(k,\delta\) and extract arbitrarily late
+parameters and a positive fraction of columns with
+\(o(H)\) visits to the same word cylinder \(I_w\)
+(using the finite union over words). Let \(\nu\)
+be a weak limit of the averages over just those columns
+and all their \(j\)'s; domination gives
+\(\nu\le C_{k,\delta}\mu\).
+Both measures are \(T_{10}\)-invariant, and \(\mu\)
+is also \(T_{g_1}\)-invariant. The open-cylinder
+inequality gives \(\nu(I_w)=0\), hence \(\nu\)-almost
+every forward decimal orbit avoids \(I_w\).
+But Hochman's Lemma 5.1 says that for \(\mu\)-almost
+every irrational point the decimal orbit is dense,
+since \(g_1\) and 10 are multiplicatively independent.
+Domination and nonatomicity contradict the avoidance.
+This proves the uniform positive constant for (1).
+
+**Separator and boundary.** Only (2), not curve-period
+membership itself, is used after the arithmetic step.
+The [full-subspace three-pair controls](https://github.com/thepok/PI/commit/a7401b62d1dda74d88075d7f747efbe5b9ce8dac)
+with tails in \(\{1,2\}\) forbidding 22 have (2) for
+every fixed prime set, and can share any finite π prefix.
+They therefore satisfy the entire transfer, with their
+own non-effective \(h\), while their original decimal
+orbits still have precisely three recurring pairs.
+The all-zero exponent vector, even with \(M=1\),
+has relative mass \(H^{-4}\), so (1) cannot select it.
+This is a new multiple-stream coverage statement,
+not the earlier fixed-multiplier existence theorem;
+it makes no new claim of recurrence in π itself.
+
+Finite exact controls of the geometric cell inclusion:
+110,592 cells in the five-generator box with each exponent
+0 through 3, rational seeds \(a/d+1/(dE)\) with
+\(a=1,3,9\), twelve \(d\)'s, and three precision scales.
+For the 74,123 small-residue cells, the reduced
+denominator divided the grid multiplier; all 2,371,936
+corner inequalities (32 per cell) satisfied the
+divisibility and error bounds of (3.1).
+These are arithmetic checks of (3.3), not a replay of
+Proposition 2.1 or Lemma 3.1 and not a finite π scan.
+
+**Reopening condition.** An estimate selecting the
+unmultiplied column or a fixed signed successor on
+actual π. Increasing the number of multiplier directions
+or proving more statements averaged across the growing box
+does not select a measure-zero column. No local Lean
+formalization; the Kadyrov input remains a preprint.
+
+Research funded by Marcel Richter (thepok).
