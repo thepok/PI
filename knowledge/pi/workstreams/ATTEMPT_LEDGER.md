@@ -2151,3 +2151,151 @@ specified clock coordinates as proofs of target hits.
 No change to the active four-pair conjecture.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-01: Actual decimal blocks in quartic heights, invisible to the pole dictionary (proof sketch)
+
+**Transfer tested.** In [Paper XX of family 389](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex),
+\(\texttt{graph:law}\) and \(\texttt{graph:count}\) convert
+power-accurate signed lattice sums into unweighted positive
+integral-point counts of a fixed smooth quartic graph.
+Theorems \(\texttt{intro:count}\) and
+\(\texttt{inverse:dictionary}\) read automorphic data from
+the poles of its height zeta function. Can this technique
+retain the actual decimal index rather than merely compare
+prime labels? Unlike the fixed-idèle route, one can retain
+arbitrarily long actual blocks by stretching the height scale.
+However, even exact block recovery from counts does not
+make the pole data select the block.
+
+**Actual input.** Let
+\[
+  W_n=\lfloor10^{2n}\pi\rfloor\bmod 10^n,\qquad
+  m_n=10^{n^K},\qquad
+  u_m=\begin{cases} W_n/10^n&m=m_n,\ n\ge1,\\0&\text{otherwise.}\end{cases}
+\]
+The word represented by \(W_n\), padded to length \(n\),
+is the actual decimal block at one-based places \(n+1,\ldots,2n\).
+For a sufficiently large fixed integer \(K\), \(u_m\) belongs
+to the paper's class \(\Lambda\), conditional on its short
+arithmetic and lattice-sum results. To see the scale requirement:
+
+* At height \(X=m\), recognize \(m=10^{j}\), \(j=n^K\) by
+  \(\texttt{calculus:binary}\): sum over \(j,n,M_2,M_5\)
+  with \(M_2=2^j,\ M_5=5^j,\ M_2M_5=m,\ j=n^K\).
+  The possible exponents are in a power box; at most one
+  tuple passes. The nonnegative-integer relation \(j=n^K\)
+  is polynomial of fixed degree. Thus the marked position
+  and its \(n\) are accessible, without assuming that
+  general exponentiation has small unique witnesses.
+* Put \(L=20n\) and use the exact rational Machin truncation
+  \(r_n=16\sum_{j=0}^{L-1}(-1)^j5^{-2j-1}/(2j+1)
+       -4\sum_{j=0}^{L-1}(-1)^j239^{-2j-1}/(2j+1)\).
+  The two alternating-series error bounds give
+  \(|r_n-\pi|\le20\cdot5^{-2L-1}<10^{-18n}\).
+  By the established [Zeilberger--Zudilin irrationality measure bound](https://arxiv.org/abs/1912.06345v2)
+  (the weaker \(\mu(\pi)<8\) is enough), every rational
+  boundary \(a/10^{2n}\) has distance \(>10^{-16n}\) from
+  \(\pi\) for all sufficiently large \(n\).
+  Therefore \(\lfloor10^{2n}r_n\rfloor=\lfloor10^{2n}\pi\rfloor\)
+  eventually. This is a uniform rounding certificate, not a
+  digit-frequency assertion.
+* Corollaries \(\texttt{calculus:short}\) and
+  \(\texttt{calculus:taylor}\) give the reduced rational Taylor
+  values and their arithmetic on the short range
+  \(R\le\lceil\log_2 X\rceil^\delta\) for some fixed
+  \(\delta>0\). Take \(R=n+1\) and \(K\delta>1\).
+  The rational calculations (including \(10^n,10^{2n}\),
+  integer quotient, remainder and normalization) therefore
+  fit the promised range and use a fixed number of lattice
+  coordinates. Set the value to zero off the accessible
+  marked set by \(\texttt{calculus:operations}\).
+  Finitely many small rounding exceptions, if any, can be
+  treated by fixed exact prefix data; the eventual assertion
+  alone suffices below. This step does not apply the floor
+  directly to an arbitrary real-valued signed sum at scale
+  \(10^n\), which the paper explicitly does not allow.
+
+**What the poles lose.** Use the real coefficient family \(c_m\)
+in XX, \(\texttt{poles:cm}\), and apply its graph construction
+at accuracy \(A=2\) to \(c_m\) and \(c_m+u_m\).
+Use the same denominator exponent \(d\), enlarged box
+exponent \(b\), and number \(P\) of supplementary pairs
+for both constructions: pad unused summation coordinates,
+raise the denominator as in \(\texttt{calculus:operations}\),
+use common bounds in \(\texttt{graph:strings}\) and choose
+\(P\) to satisfy \(\texttt{graph:margin}\) for both.
+Let \(S_0,S_\pi\) be the resulting graphs, \(D=d+P\),
+and \(C_i(m)\) count their positive integral points of
+height exactly \(m\). The construction gives, at all large \(m\),
+\[
+ m^{-D}(C_\pi(m)-C_0(m))=u_m+O(m^{-1}).
+\]
+Indeed the \(t=1\) contribution differs by \(u_m+O(m^{-2})\)
+after the common full box and reserve are removed.
+The remaining \(t\ge2\) contribution at height \(m\)
+is bounded by the cumulative \(O(m^{1+k/3})\) count,
+where \(k\) is the corresponding number of other coordinates;
+\(\texttt{graph:margin}\) makes \(1+k/3-D<-1\).
+Consequently rounding \(10^n m_n^{-D}
+(C_\pi(m_n)-C_0(m_n))\) to the nearest integer returns
+\(W_n\) for every sufficiently large \(n\).
+This is an existential construction, not an efficient
+point-counting algorithm or a computed quartic.
+
+But their shifted height zeta functions differ by
+\[
+ Z_{S_\pi}(D+s)-Z_{S_0}(D+s)
+       =\sum_{n\ge1}u_{m_n}\,10^{-s n^K}+E(s),
+ \qquad E\text{ holomorphic on }\Re s>-1 .
+\]
+The series is normally convergent on \(\Re s>0\)
+regardless of the decimal values (\(0\le u_m<1\)).
+Thus all Laurent principal parts in the paper's
+recovery half-plane \(\Re s>1/2\) agree, including the
+background pole. The full functions, and exact height
+coefficients, need not agree. The entire automorphic pole
+dictionary is insensitive even to this exact encoding
+of growing marked blocks. It does not inspect the
+holomorphic difference.
+
+**Separator.** After any common fixed decimal prefix,
+compare irrational tails consisting of ones with twos
+at square positions \(j^2\), \(j\ge3\), versus twos at
+\(j^2,j^2+1\). The first has exactly recurrent pairs
+11,12,21, the second has all four 11,12,21,22.
+They both have nonperiodic marker gaps tending to infinity.
+Their analogous normalized length-\(n\) block values
+belong to \(\Lambda\) by summing \(10^{-i}\) times
+the exact digit tests at \(n+i\), \(1\le i\le n\).
+The square tests have unique nonnegative roots when
+true; the powers and fixed prefix are accessible
+as above. Replacing \(u_m\) with either sequence
+preserves the same pole principal parts, while the
+counts recover blocks having opposite answers to
+the four-pair question. This is a separator for
+pole-only selection, not for the full marked counts
+or for all arithmetic properties of \(\pi\).
+
+Finite exact controls: 64 Machin scaled-integer enclosures
+at \(n=1,\ldots,64\) (83,200 terms with outward rounding)
+certify the indicated floors and block remainders.
+159,607 exponent-pair tests through 150 at \(K=2,\ldots,8\)
+check the marked-height predicate; these are tests of
+the predicate, not a bound for the required \(K\).
+The two comparison tails checked through 20,000
+positions give precisely the stated pair alphabets.
+No point-count quartic was generated or independently
+replayed. XX's calculus and point-count theorem are
+not separate targets of the [family 389 comparator scope](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md);
+the transfer is conditional on those assertions.
+
+**Reopening condition.** A new analytic estimate for the
+actual marked height coefficients (or their holomorphic
+difference), strong enough to distinguish a target word
+from the separator. Neither recovering more automorphic
+poles nor encoding further digits or using more stretched
+indices supplies that estimate. No new π recurrence,
+and no stronger status for the four-pair conjecture.
+
+Research funded by Marcel Richter (thepok).
