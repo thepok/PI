@@ -3206,3 +3206,242 @@ weight −1 Bloch–Kato statement. It does not independently
 verify the seven extra paper-level transfer hypotheses
 tested above, nor all 29 papers or ten companions, and
 does not establish any new π digit recurrence.
+
+
+### 2027-01-02: Dual Padé test for the asymmetric pentagonal marker law (proof sketch)
+
+**Target.** Revisit the explicitly open pure gap \(3j+1\)
+case of
+[quadratic marker laws](../results/intermediate/20261229-moving-quadratic-masks.md),
+not the previously excluded symmetric theta masks.
+If the eventual two-digit decimal tail of \(\pi\) has markers
+at \(j(3j-1)/2+C\) for all sufficiently large \(j\), then
+\(\pi\) is a rational affine image with nonzero slope of
+\[
+ X=T_q(z)=\sum_{j\ge0}z^j q^{-\binom j2},\qquad
+ q=b^3,\ z=b^{-1},\ b=10 .
+\]
+The finite prefix and constant background contribute a rational
+offset. The branch is not the full modular theta sum; the earlier
+symmetric modular route does not apply.
+[Krisman's false-theta discussion](https://hexagonmath.org/pdf/2612.01116v1#page=7)
+likewise distinguishes one-sided values from modular theta-nulls.
+Test whether extending [Zudilin's elementary Padé construction,
+(3),(7)–(10)](https://arxiv.org/pdf/math/0506086)
+by roots directed at the finite places forces \(X\) outside
+the real curve-period field. That would exclude this particular
+three-pair model for \(\pi\). We obtain a precise remaining
+cancellation requirement, not the exclusion.
+
+**Dual root construction.** In general fix integers \(b\ge2\),
+\(d\ge2,c\ge1\), put \(q=b^d,z=b^{-c}\).
+Take integers \(n,r\ge0\), \(D=n+r\ge1\), \(m\ge r\), and
+\[
+ R(T)=\prod_{j=1}^n(1-q^jT)
+       \prod_{h=0}^{r-1}(T-q^h)=\sum_{k=0}^D C_kT^k .
+\]
+The first set of roots kills the first \(n\) real tail terms;
+the second kills the first \(r\) terms in the numerator's
+radix-adic expansion. Put
+\[
+ S=z^{-m}q^{\binom m2},\quad
+ I=\sum_{t\ge1} R(q^{-t})z^{m+t}q^{-\binom{m+t}{2}} .
+\]
+Expanding \(R\) and shifting the summation by \(k\) in its
+\(k\)-th term gives \(SI=BX-A\), where the **integer**
+coefficients are
+\[
+ B=\sum_{k=0}^D C_k b^{c(m+k)}q^{\binom{m+k}{2}},\qquad
+ A=\sum_{k=0}^D C_k\sum_{h=0}^{m+k}
+            b^{ch}q^{h(m+k)-h(h+1)/2}.
+\]
+All powers in the inner sum are nonnegative.
+In particular \(A\)'s \(h\)-th grouped summand is
+\(b^{ch}q^{hm-h(h+1)/2}
+\sum_{k\ge\max(0,h-m)}C_kq^{hk}\), which for \(h\le m\)
+contains \(R(q^h)\). Thus the extra roots do enforce
+genuine finite-place cancellation.
+
+**Exact radix factors.** Write \(s_b(u)\) for the part of a
+nonzero integer supported on the primes dividing \(b\).
+For \(p\mid b\), the coefficient \(C_k\) has valuation at
+least \(\binom{\max(0,r-k)}2 v_p(q)\), by selecting the
+remaining constants from the second product. Use the
+exact constant coefficient \((-1)^rq^{\binom r2}\).
+In \(B\) the \(k=0\) term is the unique least-valued term:
+for \(k\le r\) the lower bound on the extra \(q\)-exponent
+is \(k(m-r)+k^2\); for \(k>r\) it increases further.
+For \(h\le m\), the \(h<r\) grouped summands in \(A\)
+vanish, and \(v_p(R(q^h))=\binom r2 v_p(q)\) for \(r\le h\le m\).
+Hence \(h=r\) has strictly least valuation among them,
+using \(c\ge1\) even when successive \(q\)-exponents tie.
+For \(h=m+l>m\), \(k\ge l\), the lower bound on the
+\(q\)-exponent is at least
+\(\binom{m+l}2+\binom{\max(0,r-l)}2\), minimized at \(k=l\).
+For \(1\le l\le r\) this exceeds the exponent at \(h=m\)
+by \(l(m-r)+l^2\); thereafter it continues increasing.
+Consequently
+\[
+ s_b(B)=b^{cm}q^{\binom m2+\binom r2},\qquad
+ s_b(A)=b^{cr}q^{rm-r}.                            \tag{1}
+\]
+The case \(r=0\) permits \(m=0\) and gives \(s_b(A)=1\).
+
+**Real sizes.** Uniformly as \(m+D\to\infty\),
+\[
+ |B|\asymp b^{c(m+D)}
+    q^{n(n+1)/2+\binom{m+D}{2}},\qquad
+ |SI|\asymp b^{-c(n+1)}
+    q^{\binom m2-\binom{m+n+1}{2}+\binom r2}.
+\]
+For \(B\), the highest term dominates: the ratio of
+\(C_{D-j}\) to the leading coefficient in absolute
+value is at most \(\binom Dj q^{(r-1)j}\), by the
+root list (also for \(r=0\)). The ratios of the
+other weighted summands to the highest term sum to
+at most
+\((1+b^{-c}q^{-(D+1)/2})^D-1\).
+This is bounded strictly below 1 for \(q\ge4\);
+for fixed \(D\) it tends to zero as \(m\to\infty\)
+using the extra \(q^{-j(m-r)}\) factor.
+For \(SI\) the terms with \(t\le n\) vanish; every later
+term has sign \((-1)^r\). The root products after
+factoring \(q^{\binom r2}\) are uniformly bounded
+above by 1 and below by positive convergent infinite
+products. The first nonzero term dominates up to
+a bounded factor by geometric tail comparison.
+Combining with (1) gives the exact order of the
+two-coordinate integer Subspace Theorem product:
+\[
+ \frac{|B|\ |BX-A|}{s_b(B)s_b(A)}
+       \asymp b^{-c}q^{\binom D2+r-m}.              \tag{2}
+\]
+Here only the finite places dividing \(b\) are used.
+The added finite roots do **not** make this product
+a fixed negative power of the height. The quadratic
+cost involves the **total** degree \(D\); when
+\(m\gg D^2\) it can decay, but only subexponentially
+in the height, whose logarithm is of order \((m+D)^2\).
+This conclusion also holds after removing the
+common radix prime factors, which leave (2) unchanged.
+
+**A genuine nonradix common divisor.** Regard the two
+integers above as polynomials in the base variable
+\(b\), with \(d,c,n,r,m\) fixed. For clarity write
+\(\Phi_h\) for the cyclotomic polynomial of order \(h\).
+For odd \(h\) coprime to \(d\), set
+\(L_h=\lfloor n/h\rfloor+\lfloor r/h\rfloor\).
+Both polynomials are divisible by
+\[
+ G(b)=
+ \prod_{\substack{1\le h\le D\\h\ {\rm odd},\ (h,d)=1}}
+     \Phi_h(b)^{\lfloor L_h/2\rfloor}.              \tag{3}
+\]
+To see this at a primitive \(h\)-th root \(\zeta\)
+of the base variable, \(q=\zeta^d\) has order \(h\).
+Each complete group of \(h\) factors in either
+root product specializes to a signed \(T^h-1\).
+The \(u\)-th base derivative of \(R\) retains
+at least \(\max(0,L_h-u)\) such factors, by product
+differentiation before specialization.
+The weights defining \(B\), after \(v\) base
+derivatives at \(\zeta\), are polynomials of degree
+at most \(2v\) in the index \(k\) on each fixed
+residue class modulo \(h\). This follows by the
+falling factorial of the quadratic exponent
+and the periodicity of its root-of-unity factor
+(\(h\) odd). For \(A\), the weight is the sum
+of the corresponding derivatives over \(0\le j\le m+k\).
+On each residue class of \(k\), split \(j\) into
+residue classes modulo \(h\); the root-of-unity
+factor is constant on each such class and the
+degree-\(2v\) polynomial in \(k,j\) has a sum of
+degree at most \(2v+1\) in \(k\). Hence pairing
+these weights with a polynomial multiple of
+\((T^h-1)^{2v+2}\) vanishes by finite differences.
+In a base derivative of total order \(j=u+v\),
+\(L_h\ge2j+2\) ensures \(L_h-u\ge2v+2\).
+Thus both evaluations and all derivatives of
+orders \(j<\lfloor L_h/2\rfloor\) vanish.
+This proves (3) over the integers by monicity
+and distinct cyclotomic factors. Each has
+constant term of absolute value 1, so the divisor
+is coprime to the base.
+
+This guaranteed cancellation alone still does not
+supply the needed exponent. Indeed
+\[
+ \deg G\le \frac{n(n+1)+r(r+1)}4
+ \le (D^2+D)/4
+\]
+using \(\sum_{h\le n}\varphi(h)\lfloor n/h\rfloor
+=n(n+1)/2\), and
+\(\log_b G(b)\le\deg G\log_b(b+1)\).
+Since \(\log_b(b+1)<2\le d\), dividing only (3)
+and the common radix part leaves the logarithm
+of (2) bounded below by
+\((d-\log_b(b+1))D^2/2-O_d(m+D+1)\).
+The reduced height still has logarithm
+\(\gg_{b,c,d}(m+D)^2\): subtract at most
+\(cr+d(rm-r)+\log_b G(b)\) from the displayed
+leading size of \(B\) and use \(m\ge r\).
+Thus this guaranteed divisor, even with arbitrarily
+many dual roots, still cannot produce the strict
+negative-power product needed for the
+[independently checked integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace).
+
+**Exact remaining test.** This is not a bound on the
+entire gcd, nor on nonradix finite-place forms.
+If \(g\) is the part of \(\gcd(A,B)\) coprime to \(b\),
+the fully reduced product is exactly the raw
+product divided by \(g^2\). For a real curve period
+\(X\) this must not be a fixed negative power of
+the reduced height on infinitely many large scales.
+To make the argument rule out the pentagonal
+marker law it would therefore suffice to prove
+\[
+  2\log_q g \ \ge\ \binom D2+r-m
+      +\varepsilon \log_q H_{\rm red}
+\]
+for a fixed \(\varepsilon>0\) on such a sequence,
+where \(H_{\rm red}\) is the height of the reduced
+pair and tends to infinity (by the irrationality
+of the Tschakaloff value and convergence).
+The factor (3) is insufficient. Neither the real
+Padé estimate nor the radix divisibility proves
+the extra common-prime assertion. This identifies
+a concrete arithmetic gap rather than an equivalent
+digit consumer. Other possible auxiliary forms
+or additional fixed primes are not ruled out.
+
+Finite controls: 3,150 integer pairs, 8,400 exact
+radix valuation checks and 3,150 leading-term
+bounds in bases \(2,3,10\), \(d=2,3,4,c=1,2\),
+\(0\le n,r\le5,r\le m\le r+4\), \(D>0\).
+An independent expansion test checks 1,296
+cleared finite-tail identities and 3,888 nonzero
+tail signs. The guaranteed cyclotomic common divisor
+was checked on 5,346 pairs through \(n,r\le9\),
+\(r\le m\le r+2\), with 9,738 positive factor
+exponents. In a separate scan of 10,692 pairs
+through \(n,r\le9,m\le r+5\), 9,992 had nontrivial
+nonradix gcd; no bound on its asymptotic size
+is inferred. A 95-case scan at \(b=10,d=3,c=1\)
+through \(n=20\) and several relative \(r,m\)
+values tested the reduced budget: a small negative
+budget occurs at \(n=4,r=0,m=8\), but none of these
+finite data establish fixed-power decay at unbounded
+height. No local Lean formalization.
+
+**Stop rule and relevance.** The asymmetric gap
+\(3j+1\) is genuinely still open. Neither generic
+word-avoiders nor the earlier symmetric modular
+exclusions discharge the new gcd test. Do not
+repeat raw or guaranteed-cyclotomic two-coordinate
+root tuning. Reopen this approach only with an
+independent additional gcd/finite-place estimate
+at the required scale, or a new theorem about
+the asymmetric partial-theta values themselves.
+No fourth recurrent pair or new named π digit.
+
+Research funded by Marcel Richter (thepok).
