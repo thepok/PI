@@ -3588,11 +3588,174 @@ The truncated positive primitive sum defining \(C\), at the same
 height 1280, was \(0.626013\). These are numerical checks, not a
 proof of the remainder estimate or of digit recurrence.
 
+A certification corollary (conditional on
+[Yu, arXiv:2612.06532v1](https://arxiv.org/abs/2612.06532v1)):
+for \(\delta>0\), set \(H_n=\lfloor10^{(1/4+\delta)n}\rfloor\).
+The scaled corrected error is \(O(n10^{-4\delta n})\), whereas
+Yu's bound with \(0<\epsilon<4\delta\) keeps \(10^n\pi\) more than
+\(10^{-k-\epsilon(n+k)}\) from every length-\(k\) cylinder boundary
+(including wrap), for fixed \(k\) at sufficiently large \(n\).
+The finite corrected formula thus reproduces the exact cylinder
+at all sufficiently large \(n\), without a fixed positive margin.
+No effective threshold or occurrence is supplied.
+
 **Stop rule.** This new signed carrier gives an explicit locked
 geometric error scale, but not a selected real phase. Reopen only
 with an independent modular estimate on the actual corrected lattice
 sum (or a new cancellation theorem which retains that label), not
 higher-order height corrections or tuning freely chosen cutoffs.
 No new recurrent digit or pair of \(\pi\); no local Lean formalization.
+
+Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-02: Prefix-return schedules with arithmetic separation (proof sketch)
+
+**New source and smaller target.**
+[Exact first returns of prefixes in normal digit sequences,
+Hexagon 2701.01660v1](https://hexagonmath.org/2701.01660v1),
+released today as [PrefixReturns v0.1.0](https://github.com/wdlpiaoyi/PrefixReturns/releases/tag/v0.1.0),
+prescribes grouped first-return times using disjoint destinations.
+The contributor reports no independent human peer review;
+we check the copy-and-gap argument below, not an asserted
+machine-checked transfer. Write \(R_x(k)\) for the least positive
+shift at which the initial length-\(k\) decimal word of \(x\)
+reappears, and \(+\infty\) if none. For irrational \(\pi\),
+finiteness of every \(R_\pi(k)\) is equivalent to unboundedly
+late returns of each initial prefix: otherwise arbitrarily
+long prefixes would return at a fixed shift, making the
+expansion periodic. This would give recurrence of every word
+in the known prefix, including all 100 adjacent pairs. It is
+weaker than V1: below all prefixes recur while a longer word never occurs.
+
+**Actual arithmetic input.** For any irrational real curve
+period \(x\), a matching prefix of length \(k\) at shift
+\(\ell>0\) gives \(|(10^\ell-1)x-p|<10^{-k}\) for some integer
+\(p\). Use the independently verified exact
+[integer curve-period Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+on \((Q,1,p)\), \(Q=10^\ell\), with archimedean forms
+\(Q,1,(Q-1)x-p\) and identity finite forms at 2 and 5.
+The forms are fixed and independent, and the product is at most
+\(10^{-k}\) since the \(Q\) factor cancels. If \(k\ge\epsilon\ell\)
+for unbounded \(\ell\), heights are \(\asymp_x Q\); a fixed
+proper rational subspace contains infinitely many such vectors.
+Its hyperplane \(aQ+b+cp=0\) gives \(a+cx=0\) in the limit,
+contradicting irrationality unless \(a=c=0\), then \(b=0\).
+Fixed shifts cannot match unbounded lengths for an irrational \(x\).
+Consequently \(R_\pi(k)/k\to\infty\) in the extended sense.
+This excludes linearly bounded schedules (including whole-period
+copies of length at least the shift), but supplies no upper bound.
+
+**Separator with arbitrarily slow superlinear returns.**
+Given any nonempty finite prefix \(P\) of length \(s\) and any
+nondecreasing \(h(k)\to\infty\), construct an uncountable family
+of word-avoiders with that prefix, having every prefix recurrent
+and \(R(k)/k\le h(k)\) eventually. Moreover almost every member
+of a specified probability law satisfies the following simultaneous
+separation: for any preassigned countable list of denominator
+families \(\mathcal Q\) with
+\[
+ \#(\mathcal Q\cap[10^N,10^{N+1}))=\exp(o(N)),
+\]
+every nonconstant rational polynomial \(F\), and every
+\(\eta>0\), for all sufficiently large \(q\in\mathcal Q\),
+\[
+             |F(x)-p/q|>q^{-1-\eta}
+                    \quad(p\in\mathbb Z).                       \tag{1}
+\]
+This covers all fixed finite-prime denominator sets,
+\(10^j-10^i>0\), and fixed multiples of those. It does not assert
+the full integer Subspace Theorem for the control.
+
+Take \(n_0>s,\ n_i=2^i n_0,\ \ell_i=g_i n_i\);
+\(g_0=2\) and \(g_i=\max(2,\lfloor h(n_{i-1})/4\rfloor)\)
+for \(i\ge1\). These are nondecreasing \(g_i\to\infty\);
+destinations \([\ell_i,\ell_i+n_i)\) are disjoint with positive
+gaps. Preserve \(P\); before the first destination fill the rest
+with a constant from \(\{0,1,2\}\) different from the first digit.
+At each destination copy the prefix of length \(n_i\). Fill its
+following gap by choosing freely between two digits of
+\(\{0,1,2\}\setminus\{x_{n_i}\}\), with independent fair bits
+and the two choices determined by the already written prefix.
+All digit indices start at zero.
+
+The firstness mechanism of the cited preprint's §3.1,
+Lemma 3.1, can be checked directly. Before \(\ell_0\), a putative
+match longer than \(s\) starting at \(0<t<s\) propagates the
+first digit along multiples of \(t\) to \([s,2s)\), contrary
+to the filler; a start at or beyond \(s\) fails immediately.
+In row \(i\), let \(N=n_i,\ c=x_N\). A length-\(N+1\) match
+beginning anywhere in its destination or following gap ends
+at or after the gap begins. If the last letter is in the gap it
+is not \(c\). Otherwise the candidate consists of a suffix of the
+copy of length \(b\), a nonempty gap portion, and the next
+prefix of length \(r\le N-b\). Let \(D(j)\) count \(c\)'s in
+the first \(j\) digits. For a match, its suffix identifies
+\(D(N)-D(N-b)=D(b)\), while the whole candidate would contain
+\(D(b)+D(r)\le D(N)\) copies of \(c\), instead of \(D(N)+1\).
+Thus the first return is exactly \(\ell_i\) for
+\(n_{i-1}<k\le n_i\), and \(\ell_0\) for \(s<k\le n_0\).
+In particular \(R(k)/k\to\infty\) but \(\le h(k)\) eventually.
+Copied positions below any \(M\) number \(o(M)\): if
+\(\ell_i\le M<\ell_{i+1}\) their count is at most
+\(2n_i\le2M/g_i\). All gap digits are 0,1,2; copies cannot
+create new runs of 9s across a gap. Hence \(9^{s+1}\) never
+occurs even though the entire prescribed prefix recurs.
+By the preprint's Theorem A the same schedule also has a
+normal realization (the copied density, hence the ancestral count
+divided by length, tends to zero); this normal realizability
+is only the cited input, not a conclusion about these avoiders.
+
+For (1), the positions where fresh fair bits are read are
+deterministic with only \(o(M)\) exceptions through \(M\).
+Given a cylinder of length \(m\), any specified extension to
+length \(t>m\) has conditional probability at most
+\(2^{-(t-m-o(t))}\), uniformly. Partition into coarse cells
+of length \(10^{-m}\), \(m=\lfloor\log_{10}q\rfloor\),
+and fine cells at \(t=\lfloor(1+\eta)\log_{10}q\rfloor\).
+Each coarse cell on a compact interval with \(0<c\le|F'|\le C\)
+can meet only \(O_F(1)\) of the inverse images of rational
+intervals of radius \(q^{-1-\eta}\), each meeting \(O_F(1)\)
+fine cells. The conditional probability bound is thus
+\(O_F(2^{-\eta\log_{10}q+o(\log q)})\) after summing coarse
+cells. Exhaust the complement of the finitely many critical
+points of \(F\) by compact intervals; the law has no atoms
+because infinitely many fresh bits are read. Subexponential
+denominator count gives summability over shells, and
+Borel--Cantelli plus countably many rational \(\eta>0\), rational
+polynomials and preassigned families proves (1).
+
+A related control retains exactly the three recurrent pairs
+00,01,10: build the same schedule over three symbols (no
+prescribed decimal prefix needed), encode them respectively as
+0000,0100,0010 and concatenate. Symbol copies give decimal
+prefix returns at shifts \(4\ell_i\) for lengths through \(4n_i\);
+earlier unaligned returns may occur, but the same coarse/fine
+conditional bound holds with exponent divided by 4 and a bounded
+end loss, since each complete codeword identifies the symbol.
+In particular (1) enforces \(R(k)/k\to\infty\) by
+\(q=10^\ell-1\), while copies ensure \(R(k)/k\le h(k)\) eventually.
+No 11 occurs and infinitely many nonzero blocks occur almost
+surely, giving all three other pairs recurrent. This control
+does not preserve the known ten-digit alphabet of the initial
+\(\pi\) prefix: copying that prefix would already defeat a
+three-pair tail. It shows why the slow return rate alone (or
+the rate for a shifted tail) does not supply a fourth pair.
+
+**Controls (experiment).** 240 finite schedules with arbitrary
+initial words of length 1–16 and four to six doubling rows,
+varying \(g_i\), checked via the exact prefix Z-array: 45,267
+prescribed first-return lengths, 91,974 copied positions and
+499,704 written digits, no forbidden 9-run. Another 80 encoded
+schedules checked 15,040 upper-bound return lengths and avoidance
+of 11. No actual \(\pi\) digit scan or local Lean formalization.
+
+**Stop rule.** This intermediate target is return of arbitrarily
+long actual prefixes, not a normality criterion assumed for
+\(\pi\). Neither the preprint's normal schedule realizability
+nor the arithmetic lower bound proves return existence for
+unboundedly many lengths. Reopen only on an independent
+upper-bound/existence argument for the actual initial marked
+words, not fitting a first-return profile. No new recurrence claim.
 
 Research funded by Marcel Richter (thepok).
