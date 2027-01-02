@@ -38,6 +38,7 @@ below are a partial order, not a ranking of how hard the proofs are.
 | One specified recurrent digit, for example 7 | `conjecture` | A first proof that picks a target in advance. Does not itself force three different digits. |
 | Arbitrarily long runs of zeros or of nines | `conjecture`: [CW0 / CW9](../../../FRONTIER.md#target-and-ladder) | Tests one end of the decimal interval; even the weaker disjunction remains open. |
 | Every word of a fixed length recurs, starting with all 100 length-two words | `conjecture` for recurrence | All 100 pairs already occur by decimal digit 606 (last new pair: `68`); the open target asks for arbitrarily late occurrences without a frequency claim. |
+| Arbitrarily long initial prefixes return at positive shifts | `conjecture`: [prefix-return schedule audit](ATTEMPT_LEDGER.md#2027-01-02-prefix-return-schedules-with-arithmetic-separation-proof-sketch) | Every word already seen recurs (in particular all 100 pairs). Strictly weaker than V1 in general; arithmetic separation gives only a lower bound on return shifts. |
 | Every finite decimal word occurs | `conjecture`: [frozen V1](../../../TheoryLib/PiDigits/T7Statements.lean) | Full decimal coverage, still weaker than decimal normality. |
 
 **Working rule.** Develop one candidate at a time. Record the exact missing
