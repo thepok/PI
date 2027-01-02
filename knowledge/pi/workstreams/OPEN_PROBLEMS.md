@@ -3566,13 +3566,16 @@ powers of either prefix, and decimal recurrence of $\pi$, open.
 
 **Boundary and controls.** If $g=1$, the displayed budget has
 $E_k=0$ for every $k$, since the ceiling is exact and the
-negative term disappears. Thus the weighted-subspace argument alone does not settle
-coprime cases with $\gcd(rd,s)=1$: there is no claimed strict
-power saving at that boundary. The separate abc argument above
-supplies the missing uniform result for moving exponents. The independently checked statement used
-is the exact `integer_subspace` from
+negative term disappears. Thus the weighted-subspace argument alone
+does not settle coprime cases with $\gcd(rd,s)=1$: there is no claimed
+strict power saving at that boundary. The separate abc argument
+above supplies the missing uniform result for moving exponents.
+The independently checked subspace statement is the exact
+`integer_subspace` from
 [CurvePeriodSubspace.lean](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean).
-No root membership, ABC assumption or local Lean proof is used.
+The fixed-exponent result with $g>1$ uses no abc input.
+Neither proof requires root membership or is a new local Lean
+formalization.
 
 Finite exact controls: among $2\le r,s,d\le6$, 91 triples with
 $g>1$ and 34 with $g=1$; 728 degree/exponent calculations
