@@ -3445,3 +3445,145 @@ the asymmetric partial-theta values themselves.
 No fourth recurrent pair or new named π digit.
 
 Research funded by Marcel Richter (thepok).
+
+
+### 2027-01-02: Euclidean-height truncation of the lattice corner sum (proof sketch)
+
+**Target.** Switch from perfect-power prefixes to a new actual-\(\pi\)
+carrier. Can a signed geometric remainder select late decimal cylinders,
+rather than only certify their precision? [Kalinin--Shkolnikov, arXiv:1701.07584v2](https://arxiv.org/abs/1701.07584)
+prove the positive sum over ordered nonnegative integral vectors \(u,v\)
+with \(\det(u,v)=1\):
+\[
+ \pi=4-2\sum f(u,v)^2,\qquad
+ f(u,v)=|u|+|v|-|u+v|.
+\]
+Here and below the norm is Euclidean. Their
+[sequel, arXiv:1711.02089, Petrov's observation](https://arxiv.org/pdf/1711.02089#page=7)
+uses the two parent-vector lengths to establish convergence of the
+triangle-defect zeta series. The newer
+[Kalinin--Lupercio--Shkolnikov preprint, arXiv:2604.21709, §6](https://arxiv.org/abs/2604.21709)
+uses a different truncation for a parabolic-domain lattice discrepancy;
+it does not supply a decimal label for the disk. Use a fixed Euclidean
+height rather than selecting a favorable decimal cutoff:
+\[
+ P_H=4-2\sum_{|u+v|\le H} f(u,v)^2,\qquad H\ge2.
+\]
+We obtain the following signed error expansion (not a digit theorem):
+\[
+ P_H-\pi=\frac{C}{H^3}+O\!\left(\frac{\log(2H)}{H^4}\right),
+ \quad
+ C=\frac1{12}\sum_{\substack{w\in\mathbb Z^2\setminus\{0\}\\
+                       \gcd(|w_1|,|w_2|)=1}} |w|^{-3}>0.       \tag{1}
+\]
+Equivalently the classical Gaussian-lattice Dirichlet series gives
+\(C=\zeta(3/2)L(3/2,\chi_{-4})/(3\zeta(3))\). The primitive
+sum alone suffices below. No claim of priority for the asymptotic is made.
+
+**Proof.** Write \(A=|u|, B=|v|, D=u\cdot v\).
+Then \(A^2B^2-D^2=1\), and rationalization gives
+\[
+ f=\frac{2}{(AB+D)(A+B+|u+v|)}.                       \tag{2}
+\]
+Group by the shorter vector \(u\) (use either order of the determinant
+in this grouping). Equality of lengths occurs only for the two unit
+axes, since \((A^2-D)(A^2+D)=1\); that corner is absent from the tail.
+For each fixed primitive nonnegative \(u\), the longer partners in
+each of the possible determinant-\(\pm1\) families form an eventual
+one-sided progression \(v=v_0+ku\). There are two families for an
+interior \(u\), and only one for an axis; denote this number by
+\(\nu(u)\). This follows from the integral solutions of a linear
+Bezout equation, since adding sufficiently many copies of an interior
+vector makes both coordinates nonnegative. For an axis, the other
+orientation has a negative coordinate and contributes nothing.
+Write \(t=(u\cdot v)/A\): the progression spacing is \(A\), and
+\[
+ B^2=t^2+A^{-2},\qquad |u+v|^2=(t+A)^2+A^{-2}.
+\]
+For \(A\le H/4\) and large \(H\), the height cutoff is precisely
+\(t>T=\sqrt{H^2-A^{-2}}-A=H-A+O(H^{-1})\).
+It guarantees \(B>A\), and also nonnegative partner coordinates:
+for interior \(u\) each perpendicular coordinate correction is at
+most \(1/A\), whereas \(t u_i/A>1/A\); for axes use the allowed
+orientation. Thus no extra truncation of these progressions is needed.
+Uniformly for \(t>T\), (2) gives
+\[
+ f^2=\frac{1}{4A^2t^4}(1+O(A/t)).
+\]
+For a progression of spacing \(A\) starting at the first point above
+\(T\), monotone integral bounds give
+\(\sum_{t>T} t^{-4}=1/(3AT^3)+O(T^{-4})\) and
+\(\sum_{t>T}t^{-5}=O(1/(AT^4))\). Replacing \(T\) by \(H\)
+therefore gives, per family,
+\[
+ \sum f^2=\frac1{12A^3H^3}+O(A^{-2}H^{-4}).
+\]
+For the remaining \(A>H/4\), restrict to \(B\ge A\).
+Here \(B\ge A\to\infty\), \(t\gg B\), and
+\(f^2\le4/(A^2B^4)\). The same progression comparison bounds
+the sum by \(O(A^{-6})\) per family. Summing over the lattice
+gives \(O(H^{-4})\) for this part. Also
+\(\sum_{A>H/4} A^{-3}=O(H^{-1})\) and
+\(\sum_{A\le H/4}A^{-2}=O(\log(2H))\), by unit-square lattice
+point bounds on dyadic shells; the primitive restrictions only reduce
+these upper bounds. Thus the tail of \(2\sum f^2\) is
+\((1/6H^3)\sum_{u}\nu(u)|u|^{-3}+O(H^{-4}\log(2H))\).
+The full primitive lattice counts each interior direction four times
+and the two axes twice each; this yields (1).
+
+**Fixed decimal clock and separator.** On the actual locked sequence
+\(H=10^m\) we now have
+\[
+ 10^{3m}P_{10^m}=10^{3m}\pi+C+O(m10^{-m}).
+\]
+The corrected geometric carrier has an exponentially small error on
+this subsequence. Four recurrent adjacent pairs would follow if four
+distinct pair cylinders were hit, each at unbounded \(m\), by
+\(\{10^{3m}P_{10^m}-C\}\) with a positive margin from its
+boundaries. Likewise even just one specified recurrent digit would
+follow from its cylinder test. **No such estimate of the algebraic
+partial sums is established.** The leading positive error cannot
+be treated as a phase estimate: for any three-pair word-avoiding
+constant \(x\) (e.g. an irrational tail of isolated 1s on 0s), the
+rational upper approximants
+\(Q_H=H^{-5}\lceil H^5(x+C/H^3)\rceil\) at integer heights have
+exactly the same expansion (1), with \(x\) in place of \(\pi\).
+They even decrease eventually, since the main term decreases by
+order \(H^{-4}\) and rounding is \(O(H^{-5})\).
+This control shares the error asymptotic, not the specific lattice
+sum. At a freely selected scale
+\(H=\lfloor t10^{n/3}\rfloor\), for \(t>0\) in any compact
+interval, (1) gives
+\(10^n(P_H-\pi)=C/t^3+o(1)\) uniformly. If the range of \(C/t^3\)
+has length greater than 1, every open cylinder can be visited by the
+*uncorrected approximants* at every sufficiently large \(n\), regardless
+of the true digit at \(n\). Subtracting the signed remainder removes
+this apparent freedom. Do not use adaptive-height phase scans as
+recurrence evidence.
+
+**Finite calibration (experiment).** Enumerate primitive sums
+\(w=(a,b)\) with \(a,b\ge1\) and \(|w|\le1280\).
+For \(a>1\), take \(x\) the inverse of \(b\bmod a\) in
+\([1,a-1]\), \(y=(xb-1)/a\); for \(a=1\), take
+\((x,y)=(1,b-1)\). Then the ordered parents \((x,y)\) and
+\((a-x,b-y)\) are unique: the determinant equation fixes \(x\bmod a\),
+and the nonnegative coordinate bounds fix the representative.
+All 782,269 enumerated pairs passed the integer determinant and
+nonnegativity checks. Sum the positive rationalized expression (2)
+in disjoint shells using floating-point arithmetic, avoiding catastrophic
+subtraction of two nearly equal lengths. The coefficients
+\(2\sum_{H<|w|\le2H} f^2/(H^{-3}-(2H)^{-3})\) for
+\(H=10,20,40,80,160,320,640\) were respectively
+\(0.839424,0.747454,0.700134,0.662239,0.648886,0.639142,0.632540\).
+The truncated positive primitive sum defining \(C\), at the same
+height 1280, was \(0.626013\). These are numerical checks, not a
+proof of the remainder estimate or of digit recurrence.
+
+**Stop rule.** This new signed carrier gives an explicit locked
+geometric error scale, but not a selected real phase. Reopen only
+with an independent modular estimate on the actual corrected lattice
+sum (or a new cancellation theorem which retains that label), not
+higher-order height corrections or tuning freely chosen cutoffs.
+No new recurrent digit or pair of \(\pi\); no local Lean formalization.
+
+Research funded by Marcel Richter (thepok).
