@@ -3537,9 +3537,18 @@ and the two axes twice each; this yields (1).
  10^{3m}P_{10^m}=10^{3m}\pi+C+O(m10^{-m}).
 \]
 The corrected geometric carrier has an exponentially small error on
-this subsequence. Four recurrent adjacent pairs would follow if four
-distinct pair cylinders were hit, each at unbounded \(m\), by
-\(\{10^{3m}P_{10^m}-C\}\) with a positive margin from its
+this subsequence. It can in fact be made wholly finite and algebraic:
+replace \(C\) by the primitive sum \(C_H\) restricted to \(|w|\le H\).
+The lattice tail bound above gives \(C-C_H=O(H^{-1})\), so
+\[
+ 10^{3m}P_{10^m}-C_{10^m}=10^{3m}\pi+O(m10^{-m}).
+\]
+Both finite sums use the same height cutoff, with
+\(C_H=1/3+(1/3)\sum_{a,b\ge1,\ (a,b)=1,\ a^2+b^2\le H^2}
+(a^2+b^2)^{-3/2}\).
+Four recurrent adjacent pairs would follow if four distinct pair
+cylinders were hit, each at unbounded \(m\), by
+\(\{10^{3m}P_{10^m}-C_{10^m}\}\) with a positive margin from its
 boundaries. Likewise even just one specified recurrent digit would
 follow from its cylinder test. **No such estimate of the algebraic
 partial sums is established.** The leading positive error cannot
