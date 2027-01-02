@@ -3227,6 +3227,169 @@ exclusion or an actual target-selecting link.
 
 Research funded by Marcel Richter (thepok).
 
+**Cross-residue separation of near-perfect-power prefixes (2027-01-02,
+`proof sketch`).** Fix an exponent $r\ge2$ and $0<\delta<r-1$.
+Let $H(n)\ge1$ with $\log H(n)=o(n)$. For every sufficiently large
+$n$, uniformly for $n<m\le(r-\delta)n$, if positive integers $u,v$
+satisfy
+$$
+ |10^n\pi-u^r|\le H(n),\qquad |10^m\pi-v^r|\le H(n),
+$$
+then necessarily
+$$
+ r\mid m-n,\qquad v=10^{(m-n)/r}u.                 \tag{11}
+$$
+In particular, two late square prefixes with different parity cannot
+lie at depths $n<m\le(2-\delta)n$. This fills the cross-parity gap in
+the earlier near-square-chain argument without requiring membership
+of $\sqrt{\pi}$ in the curve-period field. For any fixed exponent it
+also handles moving gaps across *all* residue classes, not just
+a pair of fixed depths or the same residue modulo the exponent.
+
+The input is precisely the independently checked
+[`integer_subspace` theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean)
+([MIT verification](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)).
+The proof works for every fixed positive transcendental real curve
+period $x$ in place of $\pi$. The period membership needed here is
+only that of $x$ itself; for $\pi$ use
+$4\int_0^1 dt/(1+t^2)$ on the affine line with $\pm i$ removed.
+
+Write $m-n=r\ell+s$ with $0\le s<r$, set
+$Q=10^n$, $T=10^\ell$, $q=T^rQ$, $A=Tu$, $B=v$ and
+$c=10^{s/r}$. Pass to a fixed residue $s$ if a sequence of
+counterexamples exists. For large $n$, $A,B\asymp_{x,r}TQ^{1/r}$.
+The two near-power hypotheses give
+$$
+ |A^r-xq|\le T^r H(n),\quad
+ |B^r-c^r A^r|\le (10^s+1)T^r H(n),\quad
+ |B-cA|\ll_{x,r} T H(n)Q^{1/r-1}.                \tag{12}
+$$
+The last inequality follows by factoring the difference of the
+positive $r$-th powers; the other factor is
+$\gg_{x,r}(TQ^{1/r})^{r-1}$. If $B=cA$, positivity and the
+2-adic valuation of the rational $v/u$ show $r\mid m-n$ and (11).
+We need to exclude infinitely many cases $B\ne cA$.
+
+Use the integer vector of *all* monomials of weighted degree $rk$
+in $(q,A,B)$, with weights $(r,1,1)$, where $k$ is fixed later:
+$$
+ X_{a,j}=q^a A^{rk-ra-j}B^j,\quad
+ 0\le j\le rk,\quad 0\le a\le M_j=k-\lceil j/r\rceil .
+$$
+Let $i_j=rk-j-rM_j$ (between $0$ and $r-1$).
+At the infinite place use the linear forms on this monomial vector
+whose evaluations are
+$$
+ L_{h,j}(X)=q^{M_j-h}(A^r-xq)^h A^{i_j}(B-cA)^j,
+ \qquad 0\le h\le M_j.
+$$
+This is an invertible linear change: first replace $B$ by
+$B-cA$ (triangular in its exponent); then for each new exponent
+$j$ replace the powers of $A^r$ by the powers of $A^r-xq$
+(triangular in the powers of $q$). Both diagonals are 1.
+All coefficients lie in the curve-period field, since $c$ is
+algebraic and $x$ belongs to that field. In particular no coefficients
+involve $x^{1/r}$. From (12),
+$$
+ |L_{h,j}(X)|\ll_{x,r,k} T^{rk}Q^{k-h-j}H(n)^{h+j}.
+$$
+At 2 and 5 use coordinate forms. Each original coordinate
+$X_{a,j}$ is divisible by $T^{rk-j}Q^a$.
+The product of all real and finite absolute values is therefore at
+most
+$$
+ C_{x,r,k}\ T^E Q^{-F} H(n)^G,
+$$
+where
+$$
+ E=\sum_{j=0}^{rk}(M_j+1)j,\quad
+ F=\sum_{j=0}^{rk}(M_j+1)(j-\lceil j/r\rceil),\quad
+ G=\sum_{j=0}^{rk}\sum_{h=0}^{M_j}(h+j).
+$$
+Indeed, the sum of the $Q$-exponents at fixed $j$, including
+the finite-place contribution, is
+$(M_j+1)(k-j-M_j)$.
+The important feature of using the growing *family* of monomials,
+rather than only the quadratic relation, is
+$$
+ 0\le \frac{r-1}{r} E-F
+ < \sum_{j=0}^{rk}(M_j+1)=O_r(k^2),\qquad E\gg_r k^3 .
+$$
+Choose one fixed $k$ large enough that
+$F/E>(r-1-\delta/2)/r$. Because
+$T\le Q^{(r-1-\delta)/r}$ and $H(n)=Q^{o(1)}$, the product
+is $\le Q^{-\eta}$ for some fixed $\eta>0$ at all large $n$.
+The height of the integer vector is at most
+$C_{x,r,k}T^{rk}Q^k\le C_{x,r,k}Q^{rk}$.
+Consequently the exact small-product hypothesis of
+`integer_subspace` holds with a fixed positive exponent.
+
+**Eliminate all rational subspaces, including the apparent
+dependencies in the limiting vector.** A fixed proper subspace
+containing infinitely many of these vectors gives a nonzero
+rational polynomial $P(q,A,B)$ homogeneous for weights $(r,1,1)$
+and vanishing at them. Over $\overline{\mathbb Q}$ divide out the
+maximal power of $B-cA$. Because that factor is nonzero at every
+counterexample, the nonzero weighted-homogeneous quotient $P_0$
+still vanishes at those triples. If its weighted degree is $D$,
+divide by $q^{D/r}$ and take the limit:
+$$
+ 0=P_0(1,x^{1/r},c x^{1/r}).
+$$
+Here $x^{1/r}$ is transcendental over the algebraic numbers;
+no period-field membership for it is needed. Thus
+$P_0(1,t,ct)$ is the zero polynomial in $t$.
+Weighted homogeneity then gives $P_0(q,A,cA)=0$ identically:
+monomials $q^a A^{D-ra}$ have distinct powers of $A$ when $q=1$.
+It follows that $B-cA$ divides $P_0$, contradicting maximality.
+This excludes every fixed proper rational subspace, even though
+the limit of the original monomial vector by itself satisfies
+many rational relations. It proves (11).
+
+**Consequences for the actual prefix question.** Call a floor
+$r$-th-power prefix primitive if its root is not divisible by 10.
+Every nonprimitive floor power at depth $n\ge r$ descends to
+another floor power at depth $n-r$, by truncating the last $r$
+zeros. Equation (11) gives, for any two sufficiently late primitive
+depths, $m>(r-\delta)n$, now regardless of their residues modulo $r$.
+Hence if $C_r(N)$ counts all primitive depths up to $N$,
+$$
+ \limsup_{N\to\infty}\frac{C_r(N)}{\log N}\le\frac1{\log r}.
+$$
+For squares this improves the earlier separate-parity factor in
+the logarithmic chain-start bound. For double-square events of
+$\pi,1/\pi$ from the preceding section, the roots are already
+primitive, so the same bound applies to their total count.
+For bounded near-powers or subexponential errors, (11) also
+couples the roots and their signs of error on such close scales:
+the later error must be exactly $10^{m-n}$ times the earlier one.
+The statement does not assert finiteness of primitive depths
+or absence of an individual square prefix.
+
+Finite exact controls (not a proof of the unbounded step):
+67,150 monomial expansion terms for $2\le r\le6,1\le k\le8$
+verified weighted degree, triangularity and unit diagonals;
+40 exponent-accounting cases checked the displayed ratio bound.
+24,192 rational-surrogate evaluations independently compared the
+expanded forms and the factored expressions. For
+$2\le r\le6,1\le k\le6$, 4,320 integer vector cases with
+$n=1,\ldots,4$, $\ell=0,\ldots,3$, $u=1,3,10$, $v=2,7,20$
+checked the summed 2- and 5-adic divisibility bounds. No new
+local Lean formalization, actual-prefix scan, or priority claim.
+
+**Separator and stop.** A transcendental three-pair control with
+the full integer Subspace Theorem over the enlarged coefficient
+field, as in [the sparse-subspace construction](../results/intermediate/20261227-sparse-subspace.md),
+satisfies this entire argument with its own constant in place of
+$\pi$. Hence this is genuine arithmetic information about the
+near-power pool, not sufficient for a fourth recurrent pair or
+a named recurrent digit. Stop increasing the monomial degree
+solely to optimize the proportional gap: the asymptotic threshold
+$r$ is already reached from below. A new individual primitive
+prefix exclusion or genuinely label-selecting estimate is needed.
+
+Research funded by Marcel Richter (thepok).
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
