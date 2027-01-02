@@ -3514,13 +3514,62 @@ A fixed proper rational subspace would give a rational
 limit to $u^r/Q\to x$, impossible. This excludes the zero
 difference case and completes (13).
 
+**Uniform moving-exponent corollary, using ordinary abc as
+an additional input.** Add the independently checked
+[classical abc theorem](https://math.mit.edu/~drew/abc/#ClassicalABC).
+Then for any fixed $d\ge2$ and $H(n)=10^{o(n)}$, simultaneous
+near-powers (13) are impossible at *every* sufficiently large
+common depth, even allowing both exponents $r,s\ge2$ to vary
+with $n$. There is no longer a gcd restriction in this
+corollary. The essential fixed-exponent argument above
+handles the otherwise borderline case $r=s=2$.
+
+Indeed set $U=Q^{d-1}v^s$, $V=u^{rd}$,
+$W=|U-V|$, where $Q=10^n$. Uniformly in the exponents,
+$U,V\asymp_x Q^d$ and $W\ll_{x,d}H(n)Q^{d-1}$.
+If $W=0$, the divisibility $Q^{d-1}\mid u^{rd}$ again gives
+$v_p(u^r)\ge (d-1)n/d$ for $p=2,5$. The preceding
+two-coordinate subspace argument excludes this for all late
+$n$, uniformly, since the integer coordinate is $u^r$ itself
+rather than the moving root. If $W>0$, take
+$D=\gcd(U,V)=\gcd(U,W)$ and divide the positive sum with
+terms $U,V,W$ by $D$. Its coprime radical is bounded by
+$$
+ \operatorname{rad}(UVW/D^3)
+ \le 10uv\,W/D
+ \ll_{x,d} H(n)Q^{d-1+1/r+1/s}/D .
+$$
+Here primes dividing the reduced $U,V$ already divide
+$10uv$, and primes in the remaining term divide $W/D$.
+For any $\epsilon>0$ abc therefore gives
+$$
+ Q^d\ll_{x,d,\epsilon}
+ H(n)^{1+\epsilon}
+ Q^{(d-1+1/r+1/s)(1+\epsilon)}D^{-\epsilon}.
+$$
+If either exponent is at least three, $1/r+1/s\le5/6$.
+Taking $\epsilon=1/(12d)$ gives a strict power saving
+even after the factor $H(n)^{1+\epsilon}=Q^{o(1)}$.
+This leaves only $r=s=2$, already excluded by the checked
+subspace input, since $\gcd(2d,2)>1$.
+
+Finite controls: 900 exact nonzero difference integer sums,
+$n=1,2$, $d=2,3$, $r,s=2,3,4$, $1\le u,v\le5$,
+checked the coprime reduction and radical inequality;
+125 synthetic zero cases checked the corresponding radix
+divisibility for $2\le d,r,s\le6$. The exponent margin was
+checked exactly for $2\le d\le100$. No new local Lean proof.
+This additional input closes the moving-exponent question
+for the two synchronized positive-power streams, not
+for a single stream. It still leaves individual perfect
+powers of either prefix, and decimal recurrence of $\pi$, open.
+
 **Boundary and controls.** If $g=1$, the displayed budget has
 $E_k=0$ for every $k$, since the ceiling is exact and the
-negative term disappears. Thus this argument does not settle
+negative term disappears. Thus the weighted-subspace argument alone does not settle
 coprime cases with $\gcd(rd,s)=1$: there is no claimed strict
-power saving at that boundary. In particular it would be
-incorrect to infer this method proves a uniform result for
-all moving exponents. The independently checked statement used
+power saving at that boundary. The separate abc argument above
+supplies the missing uniform result for moving exponents. The independently checked statement used
 is the exact `integer_subspace` from
 [CurvePeriodSubspace.lean](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean).
 No root membership, ABC assumption or local Lean proof is used.
@@ -3542,9 +3591,10 @@ control satisfying the full subspace input over its enlarged
 field again inherits the conclusion for itself and its powers.
 So even this stricter signed arithmetic relation across two
 streams does not establish a fourth recurrent pair. Stop
-further weighted-degree optimization on this family: $g=1$
-requires an additional arithmetic input, or a new connection
-that selects an actual decimal label of the original stream.
+further weighted-degree optimization on this family: the
+additional abc input handles the $g=1$ boundary and moving
+exponents. Reopen only with an individual-stream exclusion or
+a new connection selecting an actual decimal label.
 
 Research funded by Marcel Richter (thepok).
 
