@@ -3390,6 +3390,164 @@ prefix exclusion or genuinely label-selecting estimate is needed.
 
 Research funded by Marcel Richter (thepok).
 
+**Synchronized near-powers of $\pi$ and a positive power of $\pi$
+(2027-01-02, `proof sketch`).** A different individual-scale
+exclusion, not another improvement of the gap in (11): fix integers
+$r,s,d\ge2$ such that
+$$
+                         g=\gcd(rd,s)>1.
+$$
+For every $H(n)\ge1$ with $\log H(n)=o(n)$ and every sufficiently
+large $n$, there are **no** positive integers $u,v$ with
+$$
+       |10^n\pi-u^r|\le H(n),\qquad
+       |10^n\pi^d-v^s|\le H(n).                    \tag{13}
+$$
+In particular the decimal prefixes of $\pi$ and $\pi^2$ cannot
+both be squares at any sufficiently late common depth. More
+generally this excludes simultaneous $r$-th powers of $\pi$
+and $\pi^d$ for each fixed $r\ge2$, and mixed exponents such as
+$r=3,s=2,d=2$. This uses the checked integer curve-period
+Subspace Theorem and does not require either root of $\pi$
+to be a curve period. In contrast to the earlier reciprocal
+case, the synchronized square case itself is excluded.
+
+We apply the weighted-lift idea from (11) to the nonlinear
+relation between the two roots at the same actual decimal scale.
+It works for every fixed positive transcendental real curve
+period $x$ replacing $\pi$. Put
+$$
+ L=\operatorname{lcm}(r,s),\quad n=L\ell+e,\quad
+ 0\le e<L,\quad Q=10^n,\quad T=10^\ell,\quad
+ a=rd/g,\quad b=s/g,\quad c=10^{-e(d-1)/g},
+$$
+where $b$ in this proof denotes a positive exponent, not the
+decimal base. Set $A=u$, $C=T^{(d-1)L/g}v^b$.
+The integer exponent of $T$ is legitimate because $g\mid s$.
+For (13), $A\asymp_x Q^{1/r}$ and $C\asymp_{x,r,s,d} Q^{d/g}$.
+We have
+$$
+ |A^r-xQ|\le H(n),\qquad
+ |C^g-(c A^a)^g|\ll_{x,r,s,d} H(n)Q^{d-1}.
+$$
+Indeed $C^g=10^{-e(d-1)}Q^{d-1}v^s$ and
+$(c A^a)^g=10^{-e(d-1)}(u^r)^d$; both approximate
+$10^{-e(d-1)}Q^d x^d$. Factoring the difference of those $g$-th
+powers, whose arguments are positive and comparable to $Q^{d/g}$,
+gives
+$$
+                |C-cA^a|\ll H(n)Q^{d/g-1}.        \tag{14}
+$$
+
+**Nonzero difference.** Suppose there are infinitely many scales
+with $C\ne cA^a$, and fix the residue $e$ along a subsequence so
+that $c$ is fixed algebraic. For a fixed integer $k\ge1$ take
+the integer vector of all monomials of weighted degree $rk$
+in $(Q,A,C)$, with weights $(r,1,a)$:
+$$
+ X_{z,t}=Q^z A^{rk-rz-at}C^t,\quad
+ 0\le t\le\lfloor rk/a\rfloor,\quad
+ 0\le z\le M_t=k-\lceil at/r\rceil .
+$$
+Let $i_t=rk-at-rM_t$. As in (11) the forms
+$$
+ Q^{M_t-h}(A^r-xQ)^h A^{i_t}(C-c A^a)^t,
+ \qquad 0\le h\le M_t
+$$
+are an independent basis (first substitute $C-cA^a$ for $C$,
+then substitute $A^r-xQ$ for $A^r$). All their coefficients
+are in the curve-period field. Their real sizes are at most
+$C_0 Q^{k-h-t}H(n)^{h+t}$ by (14). At 2 and 5 use the original
+coordinate forms, whose product costs at most
+$Q^{-\sum z} T^{-(d-1)L/g\sum t}$.
+As $T^L=Q10^{-e}$, the full product is at most
+$$
+ C_1\,Q^{\,E_k} H(n)^{G_k},\qquad
+ E_k=\sum_t (M_t+1)\left[
+    \left\lceil\frac{dt}{g}\right\rceil-
+    \frac{dt}{g}-\left(1-\frac1g\right)t\right],\quad
+ G_k=\sum_{t,h}(h+t).
+$$
+Here $k,r,s,d,e$ are fixed when taking $n\to\infty$.
+To verify the exponent, sum the archimedean factors and subtract
+the two radix-prime contributions at each fixed $t$:
+the $Q$-exponent is
+$(M_t+1)[k-t-M_t-(d-1)t/g]$, exactly the displayed bracket.
+The nonnegative rounding contribution is $O_{r,s,d}(k^2)$
+while $\sum_t (M_t+1)t\gg_{r,s,d} k^3$.
+Since $g>1$, choose one fixed $k$ with $E_k<0$.
+The factor $H(n)^{G_k}$ is subexponential in $n$.
+The vector height is $O_{x,r,s,d,k}(Q^k)$, so the exact
+small-product hypothesis of the
+[independently checked integer Subspace Theorem](https://math.mit.edu/~drew/leopoldt/#CurvePeriodSubspace)
+holds with some fixed positive exponent at every sufficiently
+late scale in the subsequence.
+
+A proper fixed rational subspace now gives a nonzero
+weighted-homogeneous rational polynomial $P(Q,A,C)$ vanishing
+at infinitely many of these triples. Remove over the algebraic
+numbers its maximal factor $(C-cA^a)^j$. The quotient still
+vanishes on the triples because their difference in (14) is
+nonzero. Normalize by $Q^{D/r}$ for its weighted degree $D$:
+the limit is a polynomial relation at
+$(1,x^{1/r},c x^{a/r})$. Transcendence of $x^{1/r}$ gives an
+identical polynomial relation at $(1,z,cz^a)$. By weighted
+homogeneity the quotient vanishes identically after substituting
+$C=cA^a$ (the surviving powers of $A$ for different powers of
+$Q$ are distinct). This contradicts maximality of the removed
+factor, excluding the infinite sequence.
+
+**Zero difference.** If $C=cA^a$ exactly, $c$ must be rational
+since $A,C$ are nonzero integers. Unique prime factorization
+then forces $e(d-1)/g$ to be an integer. In particular
+$$
+     u^a=10^{e(d-1)/g}T^{(d-1)L/g}v^b
+        =10^{n(d-1)/g}v^b .
+$$
+For both primes $p=2,5$ this implies
+$v_p(u^r)\ge (d-1)n/d$. But $|xQ-u^r|\le H(n)$ with
+$u^r\asymp Q$ is incompatible with so large a radix part:
+on $(Q,u^r)$ use real forms $Q,xQ-u^r$ and identity forms
+at 2 and 5. Their product is at most
+$H(n)10^{-n(d-1)/d}$, a fixed negative power of the height.
+A fixed proper rational subspace would give a rational
+limit to $u^r/Q\to x$, impossible. This excludes the zero
+difference case and completes (13).
+
+**Boundary and controls.** If $g=1$, the displayed budget has
+$E_k=0$ for every $k$, since the ceiling is exact and the
+negative term disappears. Thus this argument does not settle
+coprime cases with $\gcd(rd,s)=1$: there is no claimed strict
+power saving at that boundary. In particular it would be
+incorrect to infer this method proves a uniform result for
+all moving exponents. The independently checked statement used
+is the exact `integer_subspace` from
+[CurvePeriodSubspace.lean](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/CurvePeriodSubspace.lean).
+No root membership, ABC assumption or local Lean proof is used.
+
+Finite exact controls: among $2\le r,s,d\le6$, 91 triples with
+$g>1$ and 34 with $g=1$; 728 degree/exponent calculations
+and 119,055 expansion terms checked weighted degree and
+unit triangular structure for $1\le k\le8$ in the $g>1$ cases.
+A bounded search found a negative exponent for each of the
+91 triples. 21,824 rational-surrogate evaluations independently
+compared the expanded forms to their factored expressions;
+5,040 integer monomial-vector cases checked the summed 2-
+and 5-adic divisibility inequalities. No actual numerical
+prefix scan, priority claim, or new local Lean verification.
+
+This settles an individual synchronized exclusion, not the
+absence of perfect-power prefixes in $\pi$ alone. The three-pair
+control satisfying the full subspace input over its enlarged
+field again inherits the conclusion for itself and its powers.
+So even this stricter signed arithmetic relation across two
+streams does not establish a fourth recurrent pair. Stop
+further weighted-degree optimization on this family: $g=1$
+requires an additional arithmetic input, or a new connection
+that selects an actual decimal label of the original stream.
+
+Research funded by Marcel Richter (thepok).
+
 **Adjacent solved-asymptotic problem: Galperin's billiard count (2026-12-24, `proof sketch`).**
 [Galperin (2003), §10, Question 1](https://rcd.ics.org.ru/RD2003v008n04ABEH000252/)
 asks whether
